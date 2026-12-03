@@ -79,8 +79,12 @@ with open(at('release', 'icon.png'), 'rb') as f:
     need(struct.unpack('>II', f.read(24)[16:24]) == (256, 256), 'the icon must be 256x256')
 
 dll = os.path.join(src, 'bin', 'Release', 'netstandard2.1', 'ModpackHarmonizer.dll')
+given = '--dll' in sys.argv  # --dll <path>: check that DLL for test code instead (with --check; never packaged)
+if given:
+    dll = sys.argv[sys.argv.index('--dll') + 1]
+    need('--check' in sys.argv, '--dll only works with --check')
 need(os.path.exists(dll), 'build it first: dotnet build -c Release src/ModpackHarmonizer')
-for f in glob.glob(os.path.join(src, '**', '*.cs'), recursive=True) + glob.glob(os.path.join(src, '**', '*.json'), recursive=True) + [os.path.join(src, 'ModpackHarmonizer.csproj')]:
+for f in ([] if given else glob.glob(os.path.join(src, '**', '*.cs'), recursive=True) + glob.glob(os.path.join(src, '**', '*.json'), recursive=True) + [os.path.join(src, 'ModpackHarmonizer.csproj')]):
     if os.sep + 'bin' + os.sep in f or os.sep + 'obj' + os.sep in f:
         continue
     need(os.path.getmtime(dll) >= os.path.getmtime(f), f'build again: {os.path.relpath(f, src)} is newer than the DLL')
