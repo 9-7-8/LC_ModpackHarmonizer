@@ -1,10 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using InteractiveTerminalAPI.UI;
-using InteractiveTerminalAPI.UI.Application;
 using InteractiveTerminalAPI.UI.Cursor;
-using InteractiveTerminalAPI.UI.Screen;
 
 namespace ModpackHarmonizer.Tweaks
 {
@@ -12,31 +9,14 @@ namespace ModpackHarmonizer.Tweaks
     internal class Menu : PartMenu
     {
         internal const string Command = "tweaks";
-        const int PerPage = 8;
 
         internal static void Register() => InteractiveTerminalManager.RegisterApplication<Menu>(Command, false);
 
         public override void Initialization() => Main();
 
-        static CursorElement Item(string name, Action action) => CursorElement.Create(name, "", action);
-
-        void Show(string title, string text, List<CursorElement> lines)
-        {
-            var menu = CursorMenu<CursorElement>.Create(0, '>', lines.ToArray());
-            SwitchScreen(BoxedScreen.Create(title, new ITextElement[] { TextElement.Create(text), TextElement.Create(" "), menu }), menu, false);
-        }
-
-        static List<CursorElement> Page(List<CursorElement> all, int page, Action<int> show)
-        {
-            var lines = all.Skip(page * PerPage).Take(PerPage).ToList();
-            if ((page + 1) * PerPage < all.Count) lines.Add(Item("More", () => show(page + 1)));
-            if (page > 0) lines.Add(Item("Earlier", () => show(page - 1)));
-            return lines;
-        }
-
         void Main()
         {
-            var leave = Item("Leave", () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance.gameObject));
+            var leave = Leave();
             if (Safety.Off != null || (Lines.All.Count == 0 && Picks.All.Count == 0))
             {
                 Show(Plugin.Name, Safety.Off ?? "There's nothing to change. This mod needs two or more tweak mods that can do the same thing.", WithAllParts(leave));

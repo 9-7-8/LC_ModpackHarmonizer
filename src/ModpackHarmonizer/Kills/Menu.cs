@@ -1,8 +1,4 @@
-using System.Collections.Generic;
 using System.Linq;
-using InteractiveTerminalAPI.UI;
-using InteractiveTerminalAPI.UI.Cursor;
-using InteractiveTerminalAPI.UI.Screen;
 
 namespace ModpackHarmonizer.Kills
 {
@@ -14,10 +10,7 @@ namespace ModpackHarmonizer.Kills
 
         void Main()
         {
-            var lines = new List<CursorElement> { CursorElement.Create("Leave", "", () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance.gameObject)) };
-            AddAllParts(lines);
-            var menu = CursorMenu<CursorElement>.Create(0, '>', lines.ToArray());
-            SwitchScreen(BoxedScreen.Create(Plugin.Title, new ITextElement[] { TextElement.Create(Text()), TextElement.Create(" "), menu }), menu, false);
+            Show(Plugin.Title, Text(), WithAllParts(Leave()));
         }
 
         static string Text()
