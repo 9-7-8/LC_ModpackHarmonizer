@@ -1,0 +1,63 @@
+{
+  "about": [
+    "Every mod this harmonizer supports, what it does when an enemy dies, and the exact code of it that we use. Built into the mod.",
+    "plugin = its BepInEx GUID. version = the version its plugin reports (it can differ from Thunderstore's: see tools/versions.json). page = its Thunderstore page.",
+    "does: gives = it pays something for a kill (body, sample, loot, scrap, special, credits). kills = enemies can die without a player (traps, other enemies, clean-up). removes = it takes dead enemies away. hides = it moves dead enemies to (-10000, -10000, -10000). spawns = it spawns items where an enemy is after it died. animates = it plays death animations.",
+    "rewards = its own methods that pay for a kill. To stop a payment, ours skips that method for that kill, and nothing else.",
+    "uses = other code of it that we read or patch. tools/health_test checks every name in rewards and uses against the mod's real DLL.",
+    "stop: 'checked' = stopping its payment was seen to work in one of our automated game runs (single player; not a human test), 'read' = from reading its code only. A menu choice that has to stop a mod is only ready if that mod's stop is checked.",
+    "guests: 'host' = only the host's game uses its kill code; 'everyone' = every player's game runs it; 'owner' = the game that owns the enemy. Our choices are sent to guests (Net.cs); none of these mods' own settings need sending for what we do in 0.1.0."
+  ],
+  "mods": {
+    "SellBodies": { "plugin": "Entity378.sellbodies", "version": "1.14.1", "page": "Entity378/SellBodiesFixed", "does": ["gives:body"], "guests": "host",
+      "rewards": ["SellBodies.Patches.KillEnemyServerRpcPatcher:SpawnScrapBody", "SellBodies.Patches.KillEnemyPatcher:MoveBody", "SellBodies.Patches.KillMaskedPatcher:DropMaskOnDeath"],
+      "uses": ["SellBodies.Patches.KillEnemyServerRpcPatcher:currentEnemy", "SellBodies.Plugin:cfg", "CleaningCompany.Misc.PluginConfig:BODY_SPAWN_DELAY"], "stop": "checked" },
+    "EnhancedMonsters": { "plugin": "com.velddev.enhancedmonsters", "version": "1.4.0", "page": "VELD/Enhanced_Monsters", "does": ["gives:body", "hides"], "guests": "host",
+      "rewards": ["EnhancedMonsters.Patches.EnemyAI_Patches:KillEnemy"], "stop": "checked" },
+    "LGU": { "plugin": "com.malco.lethalcompany.moreshipupgrades", "version": "3.14.3", "page": "malco/Lategame_Upgrades", "does": ["gives:sample"], "guests": "host",
+      "rewards": ["MoreShipUpgrades.Patches.Enemies.EnemyAIPatcher:SpawnSample"], "stop": "checked" },
+    "GetLootForKills": { "plugin": "GoldenKitten.GetLootForKills", "version": "1.0.0", "page": "TheFluff/GetLootForKills", "does": ["gives:loot"], "guests": "owner",
+      "rewards": ["GetLootForKills.Patches.KillPatch:PatchKillEnemyOnOwnerClient"], "stop": "checked" },
+    "MobDrops": { "plugin": "com.MamboDancer.MobDrops", "version": "1.3.0", "page": "MamboDancer/MobDrops", "does": ["gives:scrap", "spawns"], "guests": "everyone",
+      "rewards": ["PDCompany.MobDropPlugin+PatchHoarderDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchCentipedeDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchBaboonDrop:instantiateDrop",
+        "PDCompany.MobDropPlugin+PatchCrawlerDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchDoublewingDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchFlowermanDrop:instantiateDrop",
+        "PDCompany.MobDropPlugin+PatchGiantDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchDogDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchNutcrackerDrop:instantiateDrop",
+        "PDCompany.MobDropPlugin+PatchPufferDrop:instantiateDrop", "PDCompany.MobDropPlugin+PatchSpiderDrop:instantiateDrop"], "stop": "checked" },
+    "EnemyLoot": { "plugin": "SilasMeyer.EnemyLoot", "version": "0.3.4", "page": "N4ghtwolf/EnemyLoot", "does": ["gives:special", "spawns"], "guests": "host",
+      "rewards": ["EnemyLoot.Patches.ButlerDrop:Patch", "EnemyLoot.Patches.EyelessDogDrop:Patch", "EnemyLoot.Patches.ManeaterDrop:Patch", "EnemyLoot.Patches.SnakeDrop:Patch",
+        "EnemyLoot.Patches.BrakenDrop:Patch", "EnemyLoot.Patches.HawkDrop:Patch", "EnemyLoot.Patches.HoarderBugDrop:Patch", "EnemyLoot.Patches.MaskedDrop:Patch",
+        "EnemyLoot.Patches.SnareFleaDrop:Patch", "EnemyLoot.Patches.SpiderDrop:Patch", "EnemyLoot.Patches.ThumperDrop:Patch"], "stop": "checked" },
+    "MoneyForKills": { "plugin": "Jack.MoneyForKills", "version": "1.4.4", "page": "Plotection/MoneyForKills", "does": ["gives:credits"], "guests": "everyone",
+      "rewards": ["LC_MoneyForKills.Patches.MoneyPatch:KillEnemyPatch"], "stop": "checked" },
+    "Huntdown": { "plugin": "doggosuki.Huntdown", "version": "1.6.4", "page": "doggosuki/Huntdown", "does": ["spawns"], "guests": "host",
+      "uses": ["Huntdown.Patches.RoundManagerPatch:SpawnMissionReward", "Huntdown.Patches.RoundManagerPatch:_lastEnemyKilledPosition", "Huntdown.Huntdown:_lastEnemyKilled"] },
+    "BodyRemover": { "plugin": "deadbegone", "version": "1.0.0", "page": "Pandemonius/BodyRemover", "does": ["removes"], "guests": "host",
+      "uses": ["CleanEnemies.Patches.UpdateListLoop:CheckIfDespawn", "CleanEnemies.CleanEnemies:Despawnlist"] },
+    "ECDA": { "plugin": "nwnt.EverythingCanDieAlternative", "version": "1.1.83", "page": "Lutschlon/EverythingCanDieAlternative", "does": ["removes", "kills"], "guests": "host",
+      "uses": ["EverythingCanDieAlternative.HealthManager:WaitForDeathAnimationAndDespawn", "EverythingCanDieAlternative.Patches:HandleSpikeKillCleanup",
+        "EverythingCanDieAlternative.HealthManager:ProcessHit", "EverythingCanDieAlternative.HealthManager:ProcessDamageDirectly"] },
+    "TheFluffECD": { "plugin": "nwnt.EverythingCanDie", "version": "1.3.1", "page": "TheFluff/EverythingCanDie", "does": ["removes", "hides", "kills"], "guests": "everyone",
+      "uses": ["EverythingCanDie.Patches:MoveBody"] },
+    "DeathAnimations": { "plugin": "com.chillosophia.deathanimations", "version": "0.1.0", "page": "chillosopher/DeathAnimations", "does": ["animates"], "guests": "everyone",
+      "uses": ["deathanimations.Plugin:Controllers"] },
+    "FairAI": { "plugin": "GoldenKitten.FairAI", "version": "1.6.0", "page": "TheFluff/FairAI", "does": ["kills"], "guests": "host" },
+    "NaturalSelection": { "plugin": "fandovec03.NaturalSelection", "version": "0.4.19", "page": "Fandovec03/Natural_selection", "does": ["kills"], "guests": "host" },
+    "LostEnemyFix": { "plugin": "JacobG5.LostEnemyFix", "version": "1.1.1", "page": "JacobG5/LostEnemyFix", "does": ["kills"], "guests": "host" }
+  },
+  "lines": [
+    { "id": "gives", "label": "What a kill gives",
+      "choices": [
+        { "id": "all", "text": "Everything each mod gives, all together" },
+        { "id": "body", "text": "Only the enemy's body, to sell" },
+        { "id": "sample", "text": "Only a Hunter sample" },
+        { "id": "loot", "text": "Only a drop from the enemy's loot list" },
+        { "id": "scrap", "text": "Only a random piece of scrap" },
+        { "id": "special", "text": "Only the enemy's special item" }
+      ] },
+    { "id": "pays", "label": "Which kills pay",
+      "choices": [
+        { "id": "all", "text": "Every kill, as now" },
+        { "id": "players", "text": "Only kills by players" }
+      ] }
+  ]
+}

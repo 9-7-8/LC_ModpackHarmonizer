@@ -1,0 +1,1374 @@
+{
+  "about": "One line per thing two or more tweak mods can do. 'ways' = how each mod does it. setting = 'Section|Key' of that mod's config. value = the setting that holds the line's value (key, seconds, number, direction); enable = the setting that turns it on. invert = the mod's setting means 'off' when true. builtin = the mod always does it, with no setting. patch = NicheTweaks patch classes (patched/unpatched live). reads = when the mod reads it: live (each use), join (when your player connects), lobby (when a lobby loads), start (game start). Sources: ../../../broad-overlap/result*.md and the decompiled code in work/src (2026-12-02).",
+  "mods": {
+    "GI": {
+      "name": "GeneralImprovements",
+      "plugin": "ShaosilGaming.GeneralImprovements",
+      "thunderstore": "ShaosilGaming/GeneralImprovements",
+      "version": "1.5.5"
+    },
+    "NT": {
+      "name": "NicheTweaks",
+      "plugin": "MrHat.NicheTweaks",
+      "thunderstore": "mr_hat/NicheTweaks",
+      "version": "0.5.8"
+    },
+    "BF": {
+      "name": "ButteryFixes",
+      "plugin": "butterystancakes.lethalcompany.butteryfixes",
+      "thunderstore": "ButteryStancakes/ButteryFixes",
+      "version": "1.17.27"
+    },
+    "SB": {
+      "name": "ScienceBird Tweaks",
+      "plugin": "ScienceBird.ScienceBirdTweaks",
+      "thunderstore": "ScienceBird/ScienceBird_Tweaks",
+      "version": "4.7.5"
+    },
+    "LF": {
+      "name": "LethalFixes",
+      "plugin": "uk.1a3.lethalfixes",
+      "thunderstore": "Dev1A3/LethalFixes",
+      "version": "1.3.3"
+    },
+    "LL": {
+      "name": "LCLocalFixes",
+      "plugin": "local.SimonTendo.LCLocalFixes",
+      "thunderstore": "SimonTendo/LCLocalFixes",
+      "version": "0.0.5"
+    },
+    "MF": {
+      "name": "Matty's Fixes",
+      "plugin": "mattymatty.MattyFixes",
+      "thunderstore": "mattymatty/Matty_Fixes",
+      "version": "1.1.41"
+    },
+    "QC": {
+      "name": "QualityCompany",
+      "plugin": "umno.QualityCompany",
+      "thunderstore": "Um_no/QualityCompany",
+      "version": "1.5.2"
+    },
+    "LH": {
+      "name": "LethalHUD",
+      "plugin": "LethalHUD",
+      "thunderstore": "s1ckboy/LethalHUD",
+      "version": "1.6.3"
+    },
+    "GIS": {
+      "name": "GoodItemScan",
+      "plugin": "TestAccount666.GoodItemScan",
+      "thunderstore": "TestAccount666/GoodItemScan",
+      "version": "2.2.0"
+    },
+    "CQ": {
+      "name": "Configurable Quota",
+      "plugin": "com.seeya.configurablequota",
+      "thunderstore": "seechela/Configurable_Quota",
+      "version": "2.0.0"
+    },
+    "CDP": {
+      "name": "CustomDeathPenalty",
+      "plugin": "impulse.CustomDeathPenalty",
+      "thunderstore": "SillySquad/CustomDeathPenalty",
+      "version": "1.9.5"
+    },
+    "BS": {
+      "name": "BetterShotgun",
+      "plugin": "Hypick.BetterShotgun",
+      "thunderstore": "Hypick/BetterShotgun",
+      "version": "1.4.7"
+    }
+  },
+  "lines": [
+    {
+      "id": "pickup-in-order",
+      "group": "Inventory",
+      "label": "Pick up items into the leftmost free slot",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Inventory|PickupInOrder",
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Pick up items in order",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.PickupInOrderTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "rearrange-on-drop",
+      "group": "Inventory",
+      "label": "Move items left after dropping one",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Inventory|RearrangeOnDrop",
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Rearrange inventory after dropping",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.RearrangeInventoryOnDropTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "two-handed-slot-one",
+      "group": "Inventory",
+      "label": "Two-handed items go in slot one",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Inventory|TwoHandedInSlotOne",
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Put two handed items in slot one",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.TwoHandedSlotOneTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "invert-scroll",
+      "group": "Inventory",
+      "label": "Invert the inventory scroll direction",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Inventory|InvertScrollDirection",
+          "reads": "start",
+          "note": "baked into a transpiler"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Invert inventory scroll direction",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.HotbarScrollDirectionTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "swap-delay",
+      "group": "Inventory",
+      "label": "Time between inventory slot swaps (seconds; vanilla 0.3)",
+      "type": "seconds",
+      "min": 0.1,
+      "max": 0.3,
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "value": "Inventory|ScrollDelay",
+          "offValue": 0.3,
+          "reads": "live",
+          "note": "on by default at 0.1"
+        },
+        {
+          "mod": "NT",
+          "enable": "Gameplay|Item swap interval override",
+          "value": "Gameplay|Item swap interval",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.ItemSwapIntervalTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "number-keys",
+      "group": "Hotkeys",
+      "label": "Number keys select inventory slots",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Inventory|NumberKeysSwitchItemSlots",
+          "reads": "join",
+          "note": "takes over the emote keys"
+        },
+        {
+          "mod": "NT",
+          "setting": "zInputUtils|Use inventory number hotkeys",
+          "patch": [
+            "NicheTweaks.ExternalTweaks.InputUtils.HotbarNumberHotkeyTweak"
+          ],
+          "reads": "start",
+          "needs": "com.rune580.LethalCompanyInputUtils"
+        }
+      ]
+    },
+    {
+      "id": "flashlight-key",
+      "group": "Hotkeys",
+      "label": "Flashlight toggle key",
+      "type": "key",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "value": "Tools|FlashlightToggleShortcut",
+          "offValue": "None",
+          "reads": "join",
+          "cache": "GeneralImprovements.Patches.PlayerControllerBPatch._flashlightToggleButton"
+        },
+        {
+          "mod": "NT",
+          "enable": "zInputUtils|Flashlight toggle hotkey",
+          "inputAction": "NicheTweaks.ExternalTweaks.InputUtils.FlashlightToggleHotkeyInputActions|toggleFlashlight",
+          "patch": [
+            "NicheTweaks.ExternalTweaks.InputUtils.FlashlightToggleHotkeyTweak"
+          ],
+          "reads": "start",
+          "needs": "com.rune580.LethalCompanyInputUtils"
+        }
+      ]
+    },
+    {
+      "id": "walkie-key",
+      "group": "Hotkeys",
+      "label": "Walkie-talkie key",
+      "type": "key",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "value": "Tools|WalkieUseShortcut",
+          "offValue": "None",
+          "reads": "join",
+          "cache": "GeneralImprovements.Patches.PlayerControllerBPatch._walkieUseButton"
+        },
+        {
+          "mod": "NT",
+          "enable": "zInputUtils|Walkie-talkie hotkey",
+          "inputAction": "NicheTweaks.ExternalTweaks.InputUtils.WalkieTalkieHotkeyInputActions|useWalkieTalkie",
+          "patch": [
+            "NicheTweaks.ExternalTweaks.InputUtils.WalkieTalkieHotkeyTweak"
+          ],
+          "reads": "start",
+          "needs": "com.rune580.LethalCompanyInputUtils"
+        }
+      ]
+    },
+    {
+      "id": "flashlight-handling",
+      "group": "Flashlights",
+      "label": "Only one flashlight on at a time (better flashlight handling)",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Tools|OnlyAllowOneActiveFlashlight",
+          "reads": "live",
+          "note": "on by default; ButteryFixes already steps aside for GI"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Better Flashlight Handling",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.BetterFlashlightHandlingTweak"
+          ],
+          "reads": "start",
+          "note": "replaces SwitchFlashlight"
+        }
+      ]
+    },
+    {
+      "id": "unlock-from-inventory",
+      "group": "Keys and doors",
+      "label": "Keys unlock doors from any inventory slot",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Mechanics|UnlockDoorsFromInventory",
+          "reads": "start",
+          "note": "DoorLock transpiler; KeysHaveInfiniteUses only works through GI's version"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Unlock doors from inventory",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.DoorUnlockFromInventoryTweak",
+            "NicheTweaks.ExternalTweaks.CodeRebirth.CodeRebirthKeyCompatibilityTweak"
+          ],
+          "reads": "start",
+          "note": "its KeyItem prefix always skips the original"
+        }
+      ]
+    },
+    {
+      "id": "hide-player-names",
+      "group": "Players",
+      "label": "Hide names above players",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "UI|HidePlayerNames",
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Hide player names",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.PlayerNameHideTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "auto-charge-orbit",
+      "group": "Ship",
+      "label": "Charge batteries when going into orbit",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Tools|AutoChargeOnOrbit",
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Ship|Auto recharge batteries in orbit",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.AutoChargeOnOrbitTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "hide-cabinet-doors",
+      "group": "Ship",
+      "label": "Hide the ship cabinet doors",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Ship|HideShipCabinetDoors",
+          "reads": "lobby"
+        },
+        {
+          "mod": "NT",
+          "setting": "Ship|Hide ship cabinet doors",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.ShipCabinetDoorHideTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "ship-map-rotation",
+      "group": "Ship",
+      "label": "Ship map camera direction",
+      "type": "direction",
+      "choices": [
+        "None",
+        "North",
+        "East",
+        "South",
+        "West"
+      ],
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "value": "Ship|ShipMapCamRotation",
+          "offValue": "None",
+          "reads": "lobby"
+        },
+        {
+          "mod": "NT",
+          "value": "Ship|Ship map camera rotation",
+          "offValue": "None",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.ShipMapCameraRotationTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "intro-voice",
+      "group": "Ship",
+      "label": "Ship speaker plays the intro voice",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Ship|SpeakerPlaysIntroVoice",
+          "reads": "lobby",
+          "note": "true = plays (vanilla)"
+        },
+        {
+          "mod": "NT",
+          "setting": "Ship|Disable speaker intro voice",
+          "invert": true,
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.SpeakerIntroVoiceDisableTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "light-switch-scan",
+      "group": "Ship",
+      "label": "Scan node on the ship light switch",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Ship|LightSwitchScanNode",
+          "reads": "lobby",
+          "note": "on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "Ship|Add light switch scan node",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.LightSwitchScanNodeTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "pickup-before-start",
+      "group": "Ship",
+      "label": "Pick up any item before the game starts",
+      "type": "toggle",
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Mechanics|AllowPickupOfAllItemsPreStart",
+          "reads": "start",
+          "note": "on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Allow pickup of items before game start",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.PreStartItemPickupTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "dropship-limit",
+      "group": "Ship",
+      "label": "Most items in one dropship order (vanilla 12)",
+      "type": "number",
+      "min": 12,
+      "max": 100,
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "GI",
+          "value": "Fixes|DropShipItemLimit",
+          "offValue": 12,
+          "reads": "start",
+          "note": "transpiler; on by default at 24; ButteryFixes' own cap steps aside for GI"
+        },
+        {
+          "mod": "NT",
+          "enable": "Ship|Enable dropship item limit override",
+          "value": "Ship|Dropship item limit",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.DropshipItemLimitTweak"
+          ],
+          "reads": "start",
+          "note": "transpiler on the same IL as GI: the second one fails"
+        }
+      ]
+    },
+    {
+      "id": "deposit-desk-cooldown",
+      "group": "Ship",
+      "label": "No cooldown when placing items on the Company desk",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "builtin": true,
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Remove deposit desk cooldown",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.DepositDeskCooldownTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "teleporter-glass-text",
+      "group": "Ship",
+      "label": "Teleporter button and glass tooltips",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "builtin": true,
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Ship|Fix teleporter glass text",
+          "patch": [
+            "NicheTweaks.Tweaks.Ship.TeleporterGlassTextTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "hide-empty-subtext",
+      "group": "HUD",
+      "label": "Hide empty scan node subtext",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "UI|HideEmptySubtextOfScanNodes",
+          "reads": "start",
+          "note": "transpiler; on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "UI|Hide empty scan node subtext",
+          "patch": [
+            "NicheTweaks.Tweaks.HUD.EmptyScanNodeSubtextTweak"
+          ],
+          "reads": "start"
+        },
+        {
+          "mod": "GIS",
+          "setting": "Special Cases|Hide Empty Scan Node Sub Text",
+          "reads": "?",
+          "note": "on by default"
+        }
+      ]
+    },
+    {
+      "id": "lightning-warning",
+      "group": "HUD",
+      "label": "Warn which inventory item lightning is about to hit",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "UI|ShowLightningWarnings",
+          "reads": "live",
+          "note": "on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "UI|Item Lightning Warning",
+          "patch": [
+            "NicheTweaks.Tweaks.HUD.ItemLightningBorderSetup",
+            "NicheTweaks.Tweaks.HUD.ItemLightningBorderTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "nonscrap-values",
+      "group": "HUD",
+      "label": "No value shown for non-scrap items",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "builtin": true,
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "Gameplay|Remove nonscrap item values",
+          "patch": [
+            "NicheTweaks.Tweaks.Gameplay.NonScrapValueRemovalTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "flooded-visor",
+      "group": "HUD",
+      "label": "Visor condensation in Flooded weather",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "BF",
+          "builtin": true,
+          "reads": "live"
+        },
+        {
+          "mod": "NT",
+          "setting": "UI|Enable condensation on visor during flooded",
+          "patch": [
+            "NicheTweaks.Tweaks.HUD.FloodedCondensationTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "lightning-static",
+      "group": "Audio",
+      "label": "Stop lightning static buzzing indoors",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "SB",
+          "setting": "3. General Tweaks|Lingering Lightning Fix",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "Audio|Silence lightning static audio",
+          "patch": [
+            "NicheTweaks.Tweaks.Audio.LightningStaticAudioTweak"
+          ],
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "terminal-camera-lock",
+      "group": "Terminal",
+      "label": "Freeze the camera while using the terminal",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Terminal|LockCameraAtTerminal",
+          "reads": "live",
+          "note": "on by default"
+        },
+        {
+          "mod": "BF",
+          "setting": "Extra|LockInTerminal",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "scan-command",
+      "group": "Terminal",
+      "label": "Terminal 'scan' result",
+      "type": "pick",
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "BF",
+          "setting": "Extra|ScanImprovements",
+          "reads": "?",
+          "note": "runs first and wins; on by default"
+        },
+        {
+          "mod": "GI",
+          "setting": "Mechanics|ScanCommandUsesExactAmount",
+          "reads": "live"
+        },
+        {
+          "mod": "LF",
+          "setting": "Settings|Exact Item Scan",
+          "reads": "?"
+        },
+        {
+          "mod": "QC",
+          "setting": "Terminal|PatchFixScanEnabled",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "ladder-stamina",
+      "group": "Movement",
+      "label": "Sprinting on ladders",
+      "type": "pick",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "BF",
+          "setting": "Compatibility|PatchLadders",
+          "reads": "?",
+          "note": "on by default: no stamina drain"
+        },
+        {
+          "mod": "GI",
+          "value": "Mechanics|SprintOnLadders",
+          "offValue": "None",
+          "reads": "start",
+          "note": "NoDrain = same as ButteryFixes; Allow clashes with ButteryFixes"
+        }
+      ]
+    },
+    {
+      "id": "mineshaft-radar-line",
+      "group": "Radar",
+      "label": "Radar exit line for players in the mineshaft",
+      "type": "pick",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "BF",
+          "builtin": true,
+          "reads": "live",
+          "note": "always skips the original and draws its own"
+        },
+        {
+          "mod": "LL",
+          "setting": "General|Navigation In Mineshaft",
+          "reads": "?",
+          "note": "never runs while ButteryFixes is installed"
+        },
+        {
+          "mod": "SB",
+          "setting": "3. General Tweaks|Radar Pathfind To All Exits",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "ship-loot-radar-icons",
+      "group": "Radar",
+      "label": "Remove leftover radar icons of ship loot",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "LL",
+          "setting": "General|Destroy Radar Icons",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "MF",
+          "setting": "Radar|ship_loot",
+          "reads": "?",
+          "note": "on by default"
+        }
+      ]
+    },
+    {
+      "id": "ship-windows-shutters",
+      "group": "Ship",
+      "label": "Close the ShipWindows shutters when the ship takes off",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "SB",
+          "setting": "X. Mod Tweaks|ShipWindows - Shutter Fix",
+          "needs": "TestAccount666.ShipWindows",
+          "reads": "live",
+          "note": "on by default"
+        },
+        {
+          "mod": "NT",
+          "setting": "zShipWindows|Window shutters close on departure",
+          "patch": [
+            "NicheTweaks.ExternalTweaks.ShipWindows.ShipWindowsOpenCloseTweak"
+          ],
+          "needs": "TestAccount666.ShipWindows",
+          "reads": "start"
+        }
+      ]
+    },
+    {
+      "id": "center-signal-text",
+      "group": "HUD",
+      "label": "Centre the signal translator message",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "UI|CenterSignalTranslatorText",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "LH",
+          "setting": "Signal Translator|Center Transmitter Text",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "hit-points-number",
+      "group": "HUD",
+      "label": "Show your health as a number",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "UI|ShowHitPoints",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "LH",
+          "setting": "Health/Stamina/Weight|Health Indicator",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "slot-scrap-values",
+      "group": "HUD",
+      "label": "Show each held item's scrap value on its slot",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "QC",
+          "setting": "HUD|ShowScrapUI",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "LH",
+          "setting": "Inventory|Show Item Value",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "held-scrap-total",
+      "group": "HUD",
+      "label": "Show the total value of what you're holding",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "QC",
+          "setting": "HUD|ShowTotalScrapUI",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "LH",
+          "setting": "Inventory|Show Total Inventory Value",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "ping-display",
+      "group": "HUD",
+      "label": "Show your ping to the host",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "QC",
+          "setting": "HUD|Show latency to host",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "LH",
+          "setting": "Misc|Ping Counter",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "landmine-scan-node",
+      "group": "HUD",
+      "label": "An exploded mine can't be scanned any more",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "GI",
+          "builtin": true,
+          "reads": "live"
+        },
+        {
+          "mod": "GIS",
+          "setting": "Special Cases|Fix Landmine ScanNode",
+          "reads": "?",
+          "note": "on by default"
+        }
+      ]
+    },
+    {
+      "id": "shotgun-shell-count",
+      "group": "Shotgun",
+      "label": "Show how many shells the shotgun has loaded",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "BS",
+          "setting": "3 >> Shotgun Tweaks << 3|ShowAmmoCount",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "SB",
+          "setting": "8. Shotgun QOL|Show Loaded Shells",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "shotgun-check-animation",
+      "group": "Shotgun",
+      "label": "Animation to check the shotgun's shells",
+      "type": "toggle",
+      "scope": "player",
+      "ways": [
+        {
+          "mod": "BS",
+          "setting": "3 >> Shotgun Tweaks << 3|AmmoCheckAnimation",
+          "reads": "?"
+        },
+        {
+          "mod": "SB",
+          "setting": "8. Shotgun QOL|Check and Unload Animation",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "items-falling-through",
+      "group": "Ship",
+      "label": "Stop ship items falling through the floor when a save loads",
+      "type": "toggle",
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "GI",
+          "setting": "Fixes|FixItemsFallingThrough",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "MF",
+          "setting": "OutOfBounds|enabled",
+          "reads": "?",
+          "note": "on by default"
+        }
+      ]
+    },
+    {
+      "id": "bee-hive-price",
+      "group": "Moons",
+      "label": "Re-roll the price of bee hives so it isn't always the same",
+      "type": "toggle",
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "BF",
+          "setting": "Gameplay|FixSurfacePrices",
+          "reads": "?",
+          "note": "on by default"
+        },
+        {
+          "mod": "CQ",
+          "setting": "F. Bee.Hive|Enabled",
+          "reads": "?"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-interior-size",
+      "group": "Moons",
+      "label": "Interior size grows with the crew or quota",
+      "type": "toggle",
+      "scope": "host",
+      "ways": [
+        {
+          "mod": "CDP",
+          "setting": "4. Dynamic Interior Size|Dynamic Interior Size Calculation",
+          "reads": "?"
+        },
+        {
+          "mod": "CQ",
+          "setting": "A. Dynamic.Interior.Size|Enabled",
+          "reads": "?"
+        }
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "id": "shotgun",
+      "group": "Mod picks (restart)",
+      "label": "Who changes how the shotgun works",
+      "whenAny": [
+        "HexiBetterShotgun",
+        "Hypick.BetterShotgun"
+      ],
+      "default": "game",
+      "why": "HexiBetterShotgun replaces the whole firing code and BetterShotgun replaces the reload, so other mods' shotgun changes (Company R&D and Lategame Upgrades upgrades, MeleeFixes) are lost.",
+      "options": [
+        {
+          "id": "game",
+          "label": "The game's own shotgun, so other mods' upgrades work",
+          "off": [
+            {
+              "owner": "HexiBetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "HexiBetterShotgun"
+            },
+            {
+              "owner": "Hypick.BetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "BetterShotgun"
+            }
+          ]
+        },
+        {
+          "id": "HexiBetterShotgun",
+          "label": "HexiBetterShotgun",
+          "needs": "HexiBetterShotgun",
+          "off": [
+            {
+              "owner": "Hypick.BetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "BetterShotgun"
+            }
+          ]
+        },
+        {
+          "id": "BetterShotgun",
+          "label": "BetterShotgun",
+          "needs": "Hypick.BetterShotgun",
+          "off": [
+            {
+              "owner": "HexiBetterShotgun",
+              "type": "ShotgunItem",
+              "mod": "HexiBetterShotgun"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-join",
+      "group": "Mod picks (restart)",
+      "label": "Who handles joining a game late",
+      "when": [
+        "VeryLateCompany",
+        "mattymatty.LobbyControl"
+      ],
+      "default": "VeryLateCompany",
+      "why": "LobbyControl refuses joins once the ship has landed, which VeryLateCompany exists to allow. LobbyControl turns itself off next to the original VeryLateCompany, but not next to this one.",
+      "options": [
+        {
+          "id": "VeryLateCompany",
+          "label": "VeryLateCompany (LobbyControl is turned off, as it does itself next to VeryLateCompany)",
+          "off": [
+            {
+              "owner": "mattymatty.LobbyControl",
+              "hooks": "LobbyControl.LobbyControl:Hooks",
+              "mod": "LobbyControl"
+            }
+          ]
+        },
+        {
+          "id": "LobbyControl",
+          "label": "LobbyControl (VeryLateCompany is turned off)",
+          "off": [
+            {
+              "owner": "VeryLateCompany",
+              "mod": "VeryLateCompany"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scan-fix",
+      "group": "Mod picks (restart)",
+      "label": "Nebulaetrix ScanFix",
+      "when": [
+        "ScanFix"
+      ],
+      "whenAny": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "uk.1a3.lethalfixes",
+        "ShaosilGaming.GeneralImprovements",
+        "ThePotato-scanFixForItemsFix"
+      ],
+      "default": "off",
+      "why": "ScanFix removes the marker the terminal's scan command uses, so the other scan fixes (ButteryFixes, LethalFixes, GeneralImprovements, scanForItemsFix) can't work.",
+      "options": [
+        {
+          "id": "off",
+          "label": "Off, so the other scan fixes work",
+          "off": [
+            {
+              "owner": "ScanFix",
+              "mod": "ScanFix"
+            }
+          ]
+        },
+        {
+          "id": "on",
+          "label": "On (the other scan fixes don't work)",
+          "off": []
+        }
+      ]
+    }
+  ],
+  "clashes": [
+    {
+      "id": "shotgun-upgrades",
+      "of": [
+        "HexiBetterShotgun"
+      ],
+      "text": "HexiBetterShotgun replaces the shotgun's firing code, so shotgun upgrades and fixes from other mods do nothing. Pick \"game\" under Mod picks to use them.",
+      "any": [
+        "nine78.companyrnd",
+        "com.malco.lethalcompany.moreshipupgrades",
+        "butterystancakes.lethalcompany.meleefixes"
+      ],
+      "unlessPick": "shotgun=game"
+    },
+    {
+      "id": "shotgun-reload",
+      "of": [
+        "Hypick.BetterShotgun"
+      ],
+      "text": "BetterShotgun replaces the shotgun reload (2 shells unless ReloadNoLimit), so other mods' shell-capacity and reload upgrades do nothing. Pick \"game\" under Mod picks to use them.",
+      "any": [
+        "nine78.companyrnd",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "unlessPick": "shotgun=game"
+    },
+    {
+      "id": "scan-fix",
+      "of": [
+        "ScanFix"
+      ],
+      "text": "Nebulaetrix ScanFix is on, so the other terminal scan fixes can't work.",
+      "any": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "uk.1a3.lethalfixes",
+        "ShaosilGaming.GeneralImprovements",
+        "ThePotato-scanFixForItemsFix"
+      ],
+      "unlessPick": "scan-fix=off"
+    },
+    {
+      "id": "spray-paint-twice",
+      "of": [
+        "taffyko.BetterSprayPaint",
+        "mine9289.BetterSprayPaint"
+      ],
+      "text": "Two copies of BetterSprayPaint (the original and a fork) both run, so every spray paint change happens twice. Keep one."
+    },
+    {
+      "id": "buyable-shotgun",
+      "of": [
+        "MegaPiggy.BuyableShotgun",
+        "Entity378.BuyableShotgunPlus",
+        "Hypick.BetterShotgun"
+      ],
+      "text": "More than one mod puts the shotgun in the store, so it can be listed more than once. Keep one (BetterShotgun's price -1 takes it off sale).",
+      "min": 2
+    },
+    {
+      "id": "buyable-shells",
+      "of": [
+        "MegaPiggy.BuyableShotgunShells",
+        "Entity378.BuyableShotgunPlus",
+        "Hypick.BetterShotgun"
+      ],
+      "text": "More than one mod puts shotgun shells in the store, so they can be listed more than once. Keep one.",
+      "min": 2
+    },
+    {
+      "id": "flashlight-slot",
+      "of": [
+        "FlipMods.ReservedFlashlightSlot",
+        "Zel.ReserveFlashPlus"
+      ],
+      "text": "Two reserved flashlight slot mods with the same code. Keep one."
+    },
+    {
+      "id": "boombox-slot",
+      "of": [
+        "Luck.ReservedBoomboxSlot",
+        "Luck.ReservedPersonalBoomboxSlot"
+      ],
+      "text": "Two reserved boombox slot mods with the same code. Keep one."
+    },
+    {
+      "id": "extra-deadline-days",
+      "of": [
+        "com.github.WhiteSpike.ExtendDeadline",
+        "ExtraDaysToDeadline"
+      ],
+      "text": "Two mods that sell extra deadline days, each with its own enemy spawn workaround. Keep one."
+    },
+    {
+      "id": "vent-spawns",
+      "of": [
+        "butterystancakes.lethalcompany.spawncyclefixes",
+        "butterystancakes.lethalcompany.ventspawnfix"
+      ],
+      "text": "SpawnCycleFixes already contains VentSpawnFix, so group spawns are asked for twice. Remove VentSpawnFix."
+    },
+    {
+      "id": "deadline-length",
+      "of": [
+        "LethalOrg.ProgressiveDeadline",
+        "com.seeya.configurablequota",
+        "ExtraDaysToDeadline"
+      ],
+      "text": "More than one mod sets the deadline length; which one wins depends on load order (ProgressiveDeadline also always sets the Company buy rate). Keep one.",
+      "min": 2
+    },
+    {
+      "id": "lethalhud-clock",
+      "of": [
+        "LethalHUD",
+        "ShaosilGaming.GeneralImprovements"
+      ],
+      "text": "LethalHUD rewrites the clock every time it changes: GeneralImprovements' 24-hour clock and always-show-clock only work if the same options are on in LethalHUD."
+    },
+    {
+      "id": "lethalhud-translator",
+      "of": [
+        "LethalHUD",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "LethalHUD replaces the signal translator, so Lategame Upgrades' Fast Encryption does nothing."
+    },
+    {
+      "id": "mineshaft-beacon",
+      "of": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft."
+    },
+    {
+      "id": "teleporter-items",
+      "of": [
+        "kerotein.TeleporterItems"
+      ],
+      "text": "TeleporterItems replaces the inverse teleport, so GeneralImprovements' KeepItemsDuringInverse and Lategame Upgrades' changes there do nothing.",
+      "any": [
+        "ShaosilGaming.GeneralImprovements",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ]
+    },
+    {
+      "id": "scanner-rewrite",
+      "of": [
+        "TestAccount666.GoodItemScan",
+        "PopleZoo.BetterItemScan"
+      ],
+      "text": "GoodItemScan replaces the scan, so BetterItemScan's scanner (and GeneralImprovements' FixPersonalScanner) do mostly nothing. Keep one."
+    },
+    {
+      "id": "free-moons",
+      "of": [
+        "SlushyRH.LethalCompany.FreeMoons",
+        "com.xmods.lethalmoonunlocks"
+      ],
+      "text": "FreeeeeeMoooooons makes every route free, so LethalMoonUnlocks never sees a paid route and never unlocks anything."
+    },
+    {
+      "id": "helmet-light",
+      "of": [
+        "MrHat.DimmingFlashlights",
+        "MrHat.NicheTweaks"
+      ],
+      "text": "DimmingFlashlights resets the helmet light brightness, so NicheTweaks' \"Normalise helmet light brightness\" doesn't work.",
+      "setting": "MrHat.NicheTweaks|QoL|Normalise helmet light brightness"
+    },
+    {
+      "id": "ghost-girl",
+      "of": [
+        "butterystancakes.lethalcompany.butteryfixes",
+        "MrHat.NicheTweaks"
+      ],
+      "text": "ButteryFixes hides the ghost girl for everyone she isn't haunting, so NicheTweaks' \"Dead players see ghost girl\" shows nothing.",
+      "setting": "MrHat.NicheTweaks|QoL|Dead players see ghost girl"
+    },
+    {
+      "id": "life-insurance",
+      "of": [
+        "impulse.CustomDeathPenalty",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "CustomDeathPenalty may change the death penalty before Lategame Upgrades can, and then Life Insurance does nothing (depends on load order)."
+    },
+    {
+      "id": "sell-hold",
+      "of": [
+        "uk.1a3.lethalfixes",
+        "com.github.zehsteam.SellMyScrap"
+      ],
+      "text": "LethalFixes may reset the lever hold time, so SellMyScrap's long \"HALT!\" hold at the Company can be cut short (depends on load order)."
+    },
+    {
+      "id": "wipe-scrap-keeper",
+      "of": [
+        "com.seeya.configurablequota",
+        "com.malco.lethalcompany.moreshipupgrades"
+      ],
+      "text": "On a full crew wipe Configurable Quota replaces the scrap clean-up, so Lategame Upgrades' Scrap Keeper never runs."
+    }
+  ]
+}

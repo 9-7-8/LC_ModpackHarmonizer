@@ -1,0 +1,77 @@
+using System;
+using System.Linq;
+using BepInEx;
+using BepInEx.Logging;
+
+namespace ModpackHarmonizer
+{
+    /// <summary>Makes mods in a modpack work together. It has three parts, each the code of an older harmonizer that it replaces:
+    /// firing and team wipes (was Firing &amp; Team Wipe Patcher), kill enemies (was Kill Enemies Harmonizer) and tweaks (was Tweaks
+    /// Harmonizer). Each part has its own patches, settings, messages and safety switch, so one part going wrong turns off only
+    /// that part. It has no rules, items or rewards of its own, and does nothing without the mods it supports.</summary>
+    [BepInPlugin(Guid, Name, Version)]
+    [BepInDependency("WhiteSpike.InteractiveTerminalAPI")]
+    [BepInDependency("ainavt.lc.lethalconfig", BepInDependency.DependencyFlags.SoftDependency)]
+    // the older harmonizers: if one is installed too, it loads first, so the matching part sees it and stays off
+    [BepInDependency(Firing.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Kills.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Tweaks.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    // every supported mod of every part, so they've all loaded (and added their patches and settings) before this one starts
+    [BepInDependency("Entity378.sellbodies", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.velddev.enhancedmonsters", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.malco.lethalcompany.moreshipupgrades", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("GoldenKitten.GetLootForKills", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.MamboDancer.MobDrops", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("SilasMeyer.EnemyLoot", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Jack.MoneyForKills", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("doggosuki.Huntdown", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("deadbegone", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nwnt.EverythingCanDieAlternative", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nwnt.EverythingCanDie", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.chillosophia.deathanimations", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("GoldenKitten.FairAI", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("fandovec03.NaturalSelection", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("JacobG5.LostEnemyFix", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ShaosilGaming.GeneralImprovements", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("MrHat.NicheTweaks", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("butterystancakes.lethalcompany.butteryfixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ScienceBird.ScienceBirdTweaks", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("uk.1a3.lethalfixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("local.SimonTendo.LCLocalFixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("mattymatty.MattyFixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("umno.QualityCompany", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("LethalHUD", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("TestAccount666.GoodItemScan", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("com.seeya.configurablequota", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("impulse.CustomDeathPenalty", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Hypick.BetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("TestAccount666.ShipWindows", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("VeryLateCompany", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("mattymatty.LobbyControl", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ScanFix", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("HexiBetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ThePotato-scanFixForItemsFix", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nine78.companyrnd", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("butterystancakes.lethalcompany.meleefixes", BepInDependency.DependencyFlags.SoftDependency)]
+    public class HarmonizerPlugin : BaseUnityPlugin
+    {
+        public const string Guid = "nine78.modpackharmonizer", Name = "Modpack Harmonizer", Version = "0.1.0";
+        /// <summary>Every network message's name starts with this, then the part's name.</summary>
+        internal const string NetPrefix = "ModpackHarmonizer.";
+        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, and tweaks several mods share. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
+        internal static ManualLogSource Log;
+
+        void Awake()
+        {
+            Log = Logger;
+            // before anything is bound, so the parts read the copied values
+            try { Migration.Run(Config, Part.All); }
+            catch (Exception e) { Log.LogError("Copying the settings of the older harmonizers went wrong. Nothing was deleted, and the parts start with their own defaults: " + e); }
+            LethalConfigSupport.TryRegister(Config, Description, Logger);
+            foreach (var part in Part.All) part.Start(Config);
+            try { HarmonizeMenu.Register(); }
+            catch (Exception e) { Log.LogError("The \"" + HarmonizeMenu.Command + "\" terminal menu couldn't be added: " + e); }
+            Log.LogInfo($"{Name} {Version} loaded. " + string.Join("; ", Part.All.Select(p => p.Title + ": " + (p.Off() == null ? "on" : "off"))));
+        }
+    }
+}

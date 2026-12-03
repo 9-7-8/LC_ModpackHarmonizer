@@ -1,0 +1,15 @@
+# private notes
+SPEC-raw.md
+DESIGN.md
+CLAUDE.md
+# downloads, decompiled code and test results
+work/
+results/
+drafts/
+# builds
+src/**/bin/
+src/**/obj/
+tools/**/bin/
+tools/**/obj/
+**/__pycache__/
+release/*.zip

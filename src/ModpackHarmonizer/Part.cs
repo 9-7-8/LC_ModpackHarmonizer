@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BepInEx.Bootstrap;
+using BepInEx.Configuration;
+using HarmonyLib;
+
+namespace ModpackHarmonizer
+{
+    /// <summary>One part of the mod: the code of one older harmonizer, in its own namespace. Each part has its own safety switch
+    /// (its Safety.Off), its own Harmony names (all starting with its <see cref="Guid"/>), its own settings sections and its own
+    /// network messages. A part that goes wrong is turned off on its own; the other parts keep working.</summary>
+    internal class Part
+    {
+        /// <summary>Shown in the terminal menu and the log, and the start of each of its settings sections.</summary>
+        internal string Title;
+        /// <summary>The start of every Harmony name it uses.</summary>
+        internal string Guid;
+        /// <summary>The older harmonizer it replaces. If that's installed too, this part stays off and the old mod keeps working.</summary>
+        internal string OldGuid, OldName;
+        internal Action<ConfigFile> Begin;
+        internal Action<string> TurnOff;
+        /// <summary>Why it's off, or null.</summary>
+        internal Func<string> Off;
+        internal Func<PartMenu> Menu;
+
+        internal string Section(string section) => SectionName(Title, section);
+
+        /// <summary>Settings sections are the old ones with the part's title in front, so two parts never share a section.</summary>
+        internal static string SectionName(string title, string section) => title + " - " + section;
+
+        internal static readonly List<Part> All = new List<Part>
+        {
+            new Part { Title = Firing.Plugin.Title, Guid = Firing.Plugin.Guid, OldGuid = Firing.Plugin.OldGuid, OldName = Firing.Plugin.OldName,
+                Begin = Firing.Plugin.Start, TurnOff = Firing.Plugin.TurnOff, Off = () => Firing.Safety.Off, Menu = () => new Firing.Menu() },
+            new Part { Title = Kills.Plugin.Title, Guid = Kills.Plugin.Guid, OldGuid = Kills.Plugin.OldGuid, OldName = Kills.Plugin.OldName,
+                Begin = Kills.Plugin.Start, TurnOff = Kills.Plugin.TurnOff, Off = () => Kills.Safety.Off, Menu = () => new Kills.Menu() },
+            new Part { Title = Tweaks.Plugin.Title, Guid = Tweaks.Plugin.Guid, OldGuid = Tweaks.Plugin.OldGuid, OldName = Tweaks.Plugin.OldName,
+                Begin = Tweaks.Plugin.Start, TurnOff = Tweaks.Plugin.TurnOff, Off = () => Tweaks.Safety.Off, Menu = () => new Tweaks.Menu() },
+        };
+
+        internal bool Replaced => Chainloader.PluginInfos.ContainsKey(OldGuid);
+
+        internal void Start(ConfigFile config)
+        {
+            if (Replaced)
+            {
+                HarmonizerPlugin.Log.LogError($"{OldName} is installed too. Remove it: {HarmonizerPlugin.Name} does everything it did. Until then, {HarmonizerPlugin.Name}'s \"{Title}\" part is off, and {OldName} keeps working.");
+                TurnOff($"OFF: {OldName} is installed too, so it does this instead. Remove {OldName} to use this part.");
+                return;
+            }
+            try { Begin(config); }
+            catch (Exception e)
+            {
+                HarmonizerPlugin.Log.LogError($"The \"{Title}\" part couldn't start, so it's off. The other parts still work, and your other mods haven't been changed by it: {e}");
+                try { TurnOff("It's OFF, because it couldn't be set up. Your other mods haven't been changed, so they might conflict. See the log."); }
+                catch (Exception e2) { HarmonizerPlugin.Log.LogError($"Turning the \"{Title}\" part off went wrong: {e2}"); }
+                Unpatch(Guid);
+            }
+        }
+
+        /// <summary>Takes out every patch this part added, under any of its Harmony names, and no one else's.</summary>
+        internal static void Unpatch(string guid)
+        {
+            foreach (var method in Harmony.GetAllPatchedMethods().ToList())
+            {
+                var info = Harmony.GetPatchInfo(method);
+                if (info == null) continue;
+                foreach (var owner in info.Owners.Where(o => o == guid || o.StartsWith(guid + ".")).ToList())
+                {
+                    try { new Harmony(owner).Unpatch(method, HarmonyPatchType.All, owner); }
+                    catch (Exception e) { HarmonizerPlugin.Log.LogError($"A patch of {owner} on {method.DeclaringType?.Name}.{method.Name} couldn't be taken out: {e}"); }
+                }
+            }
+        }
+    }
+}
