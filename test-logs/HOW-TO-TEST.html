@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test Modpack Harmonizer with two players</title>
+<style>
+/* theme.css, from SmallPages <https://github.com/9-7-8/SmallPages>
+   Copyright (C) 2026 9-7-8. SPDX-License-Identifier: GPL-3.0-or-later
+   Free software with no warranty, under the GNU General Public License,
+   version 3 or later: see LICENSE in the repository, or
+   <https://www.gnu.org/licenses/>. */
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;300;400;500;600&display=swap");
+:root{
+  --sat:0;--h:288;
+  --s-accent:calc(var(--sat)*100%);--s-deep:calc(var(--sat)*85%);--s-line:calc(var(--sat)*45%);--s-ink:calc(var(--sat)*18%);
+  --l-neon:calc(68% + (1 - var(--sat))*30%);--l-hot:calc(80% + (1 - var(--sat))*20%);
+  --l-deep:calc(46% + (1 - var(--sat))*16%);--l-glow:calc(62% + (1 - var(--sat))*38%);
+  --tint:var(--h) var(--s-accent) var(--l-glow);
+  --bg:#000000;--raised:hsl(var(--h) var(--s-line) 6%);--sunken:hsl(var(--h) var(--s-line) 3%);
+  --neon:hsl(var(--h) var(--s-accent) var(--l-neon));--neon-hot:hsl(var(--h) var(--s-accent) var(--l-hot));
+  --neon-deep:hsl(var(--h) var(--s-deep) var(--l-deep));
+  --glow:0 0 14px hsl(var(--tint)/.40);--glow-soft:0 0 8px hsl(var(--tint)/.22);--text-glow:0 0 10px hsl(var(--tint)/.45);
+  --text:hsl(var(--h) var(--s-ink) 94%);--text-dim:hsl(var(--h) var(--s-ink) 58%);--text-faint:hsl(var(--h) var(--s-ink) 38%);
+  --line:hsl(var(--h) var(--s-line) 22%);--line-soft:hsl(var(--h) var(--s-line) 14%);
+  --sans:"Lexend Deca","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;accent-color:var(--neon);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;font-size:15px;line-height:1.6;letter-spacing:.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:hsl(var(--tint)/.28);color:#fff}
+:focus-visible{outline:1px solid var(--neon);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+h1{font-weight:200;font-size:1.9rem;letter-spacing:.02em;color:var(--neon);text-shadow:var(--text-glow);margin:0 0 .3rem}
+a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--neon-hot);border-color:var(--neon)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+/* page */
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+p.sub{color:var(--text-dim);margin:0 0 18px}
+section{margin-top:30px}
+h2{font-weight:300;font-size:1.1rem;letter-spacing:.06em;text-transform:uppercase;color:var(--neon);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-weight:400;font-size:.95rem;letter-spacing:.04em;color:var(--text);margin:18px 0 6px}
+code{font-family:var(--mono);font-size:.9em;background:var(--sunken);border:1px solid var(--line-soft);padding:0 .3em;word-break:break-all}
+.name{display:block;font-family:var(--mono);font-size:1.05rem;color:var(--neon);text-shadow:var(--text-glow);background:var(--sunken);border:1px solid var(--line);padding:.6rem .7rem;margin:8px 0;word-break:break-all;user-select:all}
+.hash{font-family:var(--mono);font-size:12px;color:var(--text-dim);word-break:break-all}
+ol,ul{padding-left:1.3rem}
+li{margin:.35rem 0}
+.who{display:inline-block;min-width:4.2em;font-size:12px;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);padding:0 6px;margin-right:6px;color:var(--text-dim)}
+.who.host{color:var(--neon);border-color:var(--neon)}
+.who.client{color:var(--text);border-color:var(--text-dim);border-style:dashed}
+.note{border-left:2px solid var(--neon);padding-left:.6rem;color:var(--text-dim);font-size:14px}
+.warn{border-left:2px solid #e0b46c;padding-left:.6rem;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-weight:400;color:var(--text-dim);letter-spacing:.04em;border-bottom:1px solid var(--line)}
+td.v{font-family:var(--mono);white-space:nowrap}
+.scroll{overflow-x:auto}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--text-dim)}
+footer{margin-top:40px;color:var(--text-faint);font-size:12px}
+@media (max-width:520px){body{font-size:16px}th:nth-child(3),td:nth-child(3){display:none}}
+
+</style>
+</head>
+<body>
+<main>
+<h1>How to test Modpack Harmonizer</h1>
+<p class="sub">A two-player session: one of you hosts, the other joins. About 20 minutes.</p>
+
+<section>
+<h2>1. What this mod does</h2>
+<p>Makes mods in a modpack work together where they get in each other's way. This session tests its newest part: suit packs loaded by More Suits.</p>
+<p>It checks that both players see the same suits on the rack even when their suit setups differ, and that the host's rack order applies to both.</p>
+</section>
+
+<section>
+<h2>2. Install</h2>
+<p>Both players install the same mods. The easy way is Pack Launcher, a small mod manager that installs this exact set in one go.
+It keeps its mods separate, so your normal game and your other mod profiles aren't touched.</p>
+<ol>
+<li>Download <b>PackLauncher-0.1.1.zip</b> from <a href="https://github.com/9-7-8/LC_PackLauncher/releases/tag/v0.1.1">its GitHub release page</a> (under Assets). Unzip it and put <code>PackLauncher.exe</code> anywhere, for example your Desktop.</li>
+<li>Start it. Windows may say <b>"Windows protected your PC"</b>, because the app is new and not signed. Click <b>More info</b>, check it says <code>PackLauncher.exe</code>, then <b>Run anyway</b>.
+<details><summary>Check you have the real file (optional)</summary>
+<p>In PowerShell: <code>Get-FileHash .\PackLauncher.exe -Algorithm SHA256</code>. It should match:</p>
+<p class="hash">PackLauncher.exe: 3b1f6b4abf6a20b135c450476d488768ae08330c1b257f87e89fd73ed77a1be6<br>PackLauncher-0.1.1.zip: d27e4042beb485789312f795ff3f7c01361638b48455c371fe062f5e82494011</p>
+</details></li>
+<li>Type this pack name in the box:
+<span class="name">9-7-8/LC_PackLauncher/packs/test-modpack-harmonizer</span></li>
+<li>Press <b>Install / Update</b>. The first time, it lists every place it downloads from and every mod: press <b>Install</b>.</li>
+<li>Press <b>Play</b>. Steam starts Lethal Company with these mods.</li>
+</ol>
+
+<h3>The mods in this pack</h3>
+<p>To check what you have, or to set it up by hand in r2modman instead: make a new profile and install each mod at exactly this version.
+Thunderstore mods: search for them in r2modman. GitHub releases: download the <code>.zip</code> from the link, then in r2modman use <b>Settings → Import local mod</b>.</p>
+
+<div class="scroll"><table>
+<tr><th>Mod</th><th>Version</th><th>From</th></tr>
+<tr><td><a href="https://github.com/9-7-8/LC_ModpackHarmonizer/releases/tag/v0.1.0">9_7_8-Modpack_Harmonizer</a></td><td class="v">0.1.0</td><td>GitHub release (Import local mod)</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/">AinaVT-LethalConfig</a></td><td class="v">1.4.6</td><td>Thunderstore</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/">BepInEx-BepInExPack</a></td><td class="v">5.4.2305</td><td>Thunderstore</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/Rune580/LethalCompany_InputUtils/">Rune580-LethalCompany_InputUtils</a></td><td class="v">0.7.14</td><td>Thunderstore</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/Verity/TooManySuits/">Verity-TooManySuits</a></td><td class="v">2.0.4</td><td>Thunderstore</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/">WhiteSpike-Interactive_Terminal_API</a></td><td class="v">1.3.3</td><td>Thunderstore</td></tr>
+<tr><td><a href="https://thunderstore.io/c/lethal-company/p/x753/More_Suits/">x753-More_Suits</a></td><td class="v">1.5.4</td><td>Thunderstore</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>3. Who does what</h2>
+<p>Decide who is the <b>Host</b> (makes the lobby) and who is the <b>Client</b> (joins it). Use a new save slot. Invite each other through Steam as usual.</p>
+<h3>Before you start</h3>
+<ul><li>Client only: start the game once and quit (so the settings file exists), then open <code>BepInEx/config/x753.More_Suits.cfg</code> and add <code>,Kirby.png</code> to the end of <b>Disabled Suit List</b>. That gives the client different suit IDs from the host, which is the problem this fixes.</li><li>Host only: in LethalConfig (main menu), <b>Modpack Harmonizer</b>, set <b>Suits - Rack / Order</b> to <code>Name</code>.</li></ul>
+<h3>Steps</h3>
+<ol>
+<li><span class="who host">Host</span>Host a lobby. At the terminal, type <code>suits</code>: the page lists More Suits' packs and the order.</li>
+<li><span class="who client">Client</span>Join. Type <code>suits</code>: it should say it matched the host's suit IDs and that one suit (Kirby) is missing on your side.</li>
+<li><span class="who ">Both</span>Look at the rack: the suits hang in A to Z order, the same for both of you.</li>
+<li><span class="who host">Host</span>Put on a suit (for example Luigi). The client should see you in the same suit.</li>
+<li><span class="who client">Client</span>Put on a different suit. The host should see you in the same one.</li>
+<li><span class="who host">Host</span>Put on Kirby. The client sees Kirby too, or the plain orange suit named Kirby; never a different suit.</li>
+<li><span class="who client">Client</span>Quit and join again. The rack and both suits are still the same for both.</li>
+<li><span class="who ">Both</span>At the terminal, type <code>harmonize</code>: it lists four parts, and each opens its page.</li>
+</ol>
+<h3>Also worth a try</h3><ul><li>Different PCs only: give each player a different extra suit pack from Thunderstore. Each should still see the other in the right suit.</li></ul>
+<p class="note"><b>It worked if:</b> Both players see the same suit on every rack hook and on each other, even with different suit setups.</p>
+</section>
+
+<section>
+<h2>4. After playing</h2>
+<p>Close the game. Each player then finds their own log file, <code>LogOutput.log</code>:</p>
+<ul>
+<li><b>Pack Launcher:</b> press <b>Open profile folder</b>, then open <code>BepInEx</code>. The file is <code>LogOutput.log</code>.</li>
+<li><b>r2modman:</b> <b>Settings → Browse profile folder</b>, then <code>BepInEx</code> → <code>LogOutput.log</code>.</li>
+</ul>
+<p class="warn"><b>Copy it somewhere (your Desktop) before you start the game again.</b> The game writes a new one every time it starts, and the old one is gone.</p>
+</section>
+
+<section>
+<h2>5. Send it</h2>
+<ol>
+<li>Open <a href="<tailnet-host>/"><tailnet-host>/</a>. It only works on our Tailscale network, so have Tailscale on.</li>
+<li>Pick the mod (<b>Modpack Harmonizer</b>), and pick <b>Host</b> or <b>Client</b>.</li>
+<li>Add a nickname and your notes: what you did and what you saw.</li>
+<li>Attach your <code>LogOutput.log</code> and send.</li>
+</ol>
+<p class="note">Logs are cleaned of names, Steam IDs and IP addresses, then published in this folder on GitHub.
+Your nickname is never published.</p>
+</section>
+
+<section>
+<h2>6. Something broke?</h2>
+<p>Write what happened in the notes: what you did, and what each of you saw. A screenshot helps. Small bugs are fine, keep playing.
+Stop only if the game crashes or gets stuck, and send the log anyway.</p>
+</section>
+
+<footer>Test steps from the two-player test plan. Pack: <code>9-7-8/LC_PackLauncher/packs/test-modpack-harmonizer</code>.</footer>
+</main>
+</body>
+</html>
