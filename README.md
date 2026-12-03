@@ -640,6 +640,12 @@ two-copy LAN runs (2026-12-03, below), which checked the suits part; the other p
 do was checked in the game. The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
 
+### Alone (2026-12-03, automated smoke run, one player)
+The Release build after "nothing on screen but the terminal menu", with only Interactive Terminal API, InputUtils and
+LethalConfig: main menu, new save, land on Experimentation, die (a team wipe), take off, alive again in orbit. All four parts
+started (Firing, Kills and Tweaks on with nothing to harmonize, Suits off without More Suits) and every setting showed in
+LethalConfig; no errors or warnings of its own. The terminal menu wasn't used. [Summary and log](test-logs/2026-12-03-smoke-alone/summary.md).
+
 ### Suits part (2026-12-03, automated, two copies of the game on one PC)
 Lethal Company v81. Mods: Modpack Harmonizer 0.1.0 (Debug build: adds only `Suits/SelfTest`, run with `--mh-suits-test`),
 More Suits 1.5.4 (with its own suits), TooManySuits 2.0.4, Interactive Terminal API 1.3.3, InputUtils, and three small suit packs
