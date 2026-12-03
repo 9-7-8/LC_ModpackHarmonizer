@@ -53,20 +53,17 @@ namespace ModpackHarmonizer.Kills
             finally { resetting = false; }
         }
 
-        internal static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
-        internal static bool InLobby => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
-
         /// <summary>What the host sent. Null until it does (or if the host doesn't have this mod): then every mod pays as usual.</summary>
         internal static Dictionary<string, string> FromHost;
 
         /// <summary>Whether to change anything now. Guests follow the host.</summary>
-        internal static bool On => Enabled != null && Safety.Off == null && (IsHost || !InLobby ? Enabled.Value : FromHost != null && FromHost.TryGetValue("on", out var on) && on == "1");
+        internal static bool On => Enabled != null && Safety.Off == null && (Session.IsHost || !Session.InLobby ? Enabled.Value : FromHost != null && FromHost.TryGetValue("on", out var on) && on == "1");
 
         /// <summary>The choice in use for that line: its id, or "all" (every mod as usual).</summary>
         internal static string Choice(string line)
         {
             if (!On) return "all";
-            if (!IsHost && InLobby) return FromHost != null && FromHost.TryGetValue(line, out var sent) && Plan.Current.LineFor(line)?.Choices.Any(c => c.Roster.Id == sent && c.Ready) == true ? sent : "all";
+            if (!Session.IsHost && Session.InLobby) return FromHost != null && FromHost.TryGetValue(line, out var sent) && Plan.Current.LineFor(line)?.Choices.Any(c => c.Roster.Id == sent && c.Ready) == true ? sent : "all";
             if (!lines.TryGetValue(line, out var entry)) return "all";
             var picked = Plan.Current.LineFor(line)?.Choices.FirstOrDefault(c => c.Text == entry.Value);
             return picked != null && picked.Ready ? picked.Roster.Id : "all";

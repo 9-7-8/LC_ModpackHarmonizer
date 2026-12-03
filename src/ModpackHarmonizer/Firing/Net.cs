@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using GameNetcodeStuff;
 using HarmonyLib;
-using Newtonsoft.Json;
-using Unity.Collections;
 using Unity.Netcode;
 
 namespace ModpackHarmonizer.Firing
@@ -17,7 +15,7 @@ namespace ModpackHarmonizer.Firing
             MHello = Prefix + "Hello", MAsk = Prefix + "Ask", MAnswer = Prefix + "Answer", MMove = Prefix + "Move",
             MSettings = Prefix + "Settings", MRefused = Prefix + "Refused";
 
-        static CustomMessagingManager Messages => NetworkManager.Singleton?.CustomMessagingManager;
+        static CustomMessagingManager Messages => JsonMessages.Manager;
 
         internal static void Init()
         {
@@ -30,7 +28,7 @@ namespace ModpackHarmonizer.Firing
             FromHost<string>(MAnswer, a => Options.LastAnswer = a);
             FromGuest<int>(MHello, (sender, _) => SendTo(sender));
             FromGuest<Ask>(MAsk, (sender, ask) => Write(MAnswer, Options.Change(sender, ask), sender));
-            if (Settings.IsHost) return;
+            if (Session.IsHost) return;
             GuestSettings.PutAllBack();
             Deciders.FromHost = null; // until the host says it has this mod, use every mod as usual
             Deciders.Apply();
@@ -39,18 +37,17 @@ namespace ModpackHarmonizer.Firing
 
         static void FromHost<T>(string name, Action<T> then) => Listen<T>(name, (sender, what) =>
         {
-            if (!Settings.IsHost && sender == NetworkManager.ServerClientId) then(what);
+            if (!Session.IsHost && sender == NetworkManager.ServerClientId) then(what);
         });
 
-        static void FromGuest<T>(string name, Action<ulong, T> then) => Listen<T>(name, (sender, what) => { if (Settings.IsHost) then(sender, what); });
+        static void FromGuest<T>(string name, Action<ulong, T> then) => Listen<T>(name, (sender, what) => { if (Session.IsHost) then(sender, what); });
 
         static void Listen<T>(string name, Action<ulong, T> then) => Messages.RegisterNamedMessageHandler(name, (sender, r) =>
         {
             T what;
             try
             {
-                r.ReadValueSafe(out string json);
-                what = JsonConvert.DeserializeObject<T>(json);
+                what = JsonMessages.Read<T>(r);
             }
             catch (Exception e)
             {
@@ -76,13 +73,13 @@ namespace ModpackHarmonizer.Firing
         /// <summary>Host only. Tells every guest which mod decides each event now, and what the menu shows.</summary>
         internal static void SendChoices()
         {
-            if (!Settings.IsHost || Messages == null || Safety.Off != null) return;
-            foreach (ulong player in NetworkManager.Singleton.ConnectedClientsIds.Where(p => p != NetworkManager.ServerClientId).ToList()) SendTo(player);
+            if (!Session.IsHost || Messages == null || Safety.Off != null) return;
+            foreach (ulong player in Session.Guests) SendTo(player);
         }
 
         internal static void SendRefused(List<Refused> refused)
         {
-            if (!Settings.IsHost && refused.Count > 0) Write(MRefused, refused, NetworkManager.ServerClientId);
+            if (!Session.IsHost && refused.Count > 0) Write(MRefused, refused, NetworkManager.ServerClientId);
         }
 
         /// <summary>Without any formatting, because it's shown on the host's screen.</summary>
@@ -95,20 +92,11 @@ namespace ModpackHarmonizer.Firing
 
         internal static void SendAsk(Ask ask)
         {
-            if (Settings.IsHost) Safety.Try("a change at the terminal", () => Options.LastAnswer = Options.Change(NetworkManager.ServerClientId, ask));
+            if (Session.IsHost) Safety.Try("a change at the terminal", () => Options.LastAnswer = Options.Change(NetworkManager.ServerClientId, ask));
             else Write(MAsk, ask, NetworkManager.ServerClientId);
         }
 
-        static void Write(string name, object what, ulong to)
-        {
-            if (Messages == null) return;
-            string json = JsonConvert.SerializeObject(what);
-            using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(json) + 16, Allocator.Temp, 1 << 20))
-            {
-                w.WriteValueSafe(json);
-                Messages.SendNamedMessage(name, to, w, NetworkDelivery.ReliableFragmentedSequenced);
-            }
-        }
+        static void Write(string name, object what, ulong to) => JsonMessages.Send(name, what, to);
     }
 
     [HarmonyPatch(typeof(PlayerControllerB), "ConnectClientToPlayerObject")]

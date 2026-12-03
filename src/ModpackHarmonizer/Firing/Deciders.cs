@@ -157,7 +157,7 @@ namespace ModpackHarmonizer.Firing
             foreach (var method in All.SelectMany(d => d.Methods).Where(m => m != null).Distinct())
                 foreach (var kind in PatchesOn(method).Where(p => !p.patch.owner.StartsWith(HarmonizerPlugin.Guid)).GroupBy(p => p.kind, p => p.patch))
                     PatchOrder.Remember(method, kind.Key.ToString(), kind);
-            bool guest = Settings.InLobby && !Settings.IsHost;
+            bool guest = Session.InLobby && !Session.IsHost;
             bool on = Settings.Enabled.Value && (!guest || FromHost != null);
             foreach (When when in Enum.GetValues(typeof(When)))
             {

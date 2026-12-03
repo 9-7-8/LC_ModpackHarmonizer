@@ -251,7 +251,7 @@ namespace ModpackHarmonizer.Firing
             return TomlTypeConverter.ConvertToString(value, entry.SettingType);
         }
 
-        internal static List<Shown> ForMenu() => Settings.IsHost ? All().Select(l => l.Shown).ToList() : FromHost;
+        internal static List<Shown> ForMenu() => Session.IsHost ? All().Select(l => l.Shown).ToList() : FromHost;
 
         // ---------------- changing things ----------------
 

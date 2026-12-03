@@ -48,8 +48,6 @@ namespace ModpackHarmonizer.Tweaks
             Terminal = c.Bind(Plugin.Section("General"), "TerminalAccess", Access.HostOnly, "Who can change the lobby-wide lines (the dropship limit, picking up items before the game starts, the terminal scan) at the terminal: Off or HostOnly. Each player's own lines (keys, inventory, HUD) can always be changed by that player.");
         }
 
-        internal static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
-        internal static bool InLobby => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
     }
 
     // every mod has loaded by the time the main menu opens

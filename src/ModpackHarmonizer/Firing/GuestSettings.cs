@@ -64,7 +64,7 @@ namespace ModpackHarmonizer.Firing
                 if (!(OtherMods.Setting(mod, setting.At) is Found f) || !watched.Add(f.Entry)) continue;
                 f.Entry.ConfigFile.SettingChanged += (_, change) =>
                 {
-                    if (change.ChangedSetting == f.Entry && Settings.IsHost) Safety.Try("sending a changed setting", () =>
+                    if (change.ChangedSetting == f.Entry && Session.IsHost) Safety.Try("sending a changed setting", () =>
                     {
                         if (!OtherMods.Changing) OtherMods.Use(f); // our menu does this itself
                         Net.SendChoices();
@@ -104,8 +104,8 @@ namespace ModpackHarmonizer.Firing
             while (true)
             {
                 yield return new WaitForSecondsRealtime(0.5f);
-                if (!Settings.InLobby) { waiting = null; continue; }
-                if (waiting == null || Settings.IsHost || Settings.Busy) continue;
+                if (!Session.InLobby) { waiting = null; continue; }
+                if (waiting == null || Session.IsHost || Settings.Busy) continue;
                 var now = waiting;
                 waiting = null;
                 Safety.Try("using the host's settings", () =>

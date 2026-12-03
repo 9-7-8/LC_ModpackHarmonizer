@@ -72,7 +72,7 @@ namespace ModpackHarmonizer.Firing
             lines.Add(Line("Enter the PIN", () => { pin = ""; EnterPin(); }));
             lines.Add(leave);
             AddAllParts(lines);
-            string warnings = Settings.IsHost ? string.Join("\n", Support.Warnings.Select(w => "! " + w)) : "";
+            string warnings = Session.IsHost ? string.Join("\n", Support.Warnings.Select(w => "! " + w)) : "";
             Show(Plugin.Name, (warnings == "" ? "" : warnings + "\n\n") + "Choose what happens. Changes are made in this lobby.", lines);
         }
 

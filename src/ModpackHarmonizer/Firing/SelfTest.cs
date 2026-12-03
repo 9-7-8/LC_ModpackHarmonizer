@@ -144,7 +144,7 @@ namespace ModpackHarmonizer.Firing
             GameNetworkManager.Instance.StartHost();
             yield return Until(() => Ship?.localPlayerController != null && Ship.inShipPhase && TimeOfDay.Instance != null, 120f);
             Check("in the ship as host, on the test save", () => Ship?.localPlayerController == null ? "not in the ship"
-                : !Settings.IsHost ? "not the host" : GameNetworkManager.Instance.currentSaveFileName != SaveName ? GameNetworkManager.Instance.currentSaveFileName : null);
+                : !Session.IsHost ? "not the host" : GameNetworkManager.Instance.currentSaveFileName != SaveName ? GameNetworkManager.Instance.currentSaveFileName : null);
             if (failed > 0) yield break;
             yield return new WaitForSecondsRealtime(12f);
             Check(Broken ? "this mod couldn't be set up, on purpose" : "this mod could be set up", () => !Broken ? Safety.Off : Safety.Off == null ? "it could" : null);

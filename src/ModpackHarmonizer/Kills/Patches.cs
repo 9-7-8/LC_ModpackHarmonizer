@@ -74,7 +74,7 @@ namespace ModpackHarmonizer.Kills
             try
             {
                 NewDay();
-                if (Settings.IsHost) Support.CheckMods();
+                if (Session.IsHost) Support.CheckMods();
             }
             catch (Exception e) { Safety.Failed("checking the mods", e); }
         }

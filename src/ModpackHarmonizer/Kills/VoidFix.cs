@@ -33,7 +33,7 @@ namespace ModpackHarmonizer.Kills
         {
             try
             {
-                if (!Settings.On || !Settings.IsHost || __instance == null) return;
+                if (!Settings.On || !Session.IsHost || __instance == null) return;
                 var at = __instance.transform.position;
                 if (!Deaths.InVoid(at) || __instance.GetComponentInChildren<GrabbableObject>() == null) return;
                 var death = Deaths.LatestHidden(10f);

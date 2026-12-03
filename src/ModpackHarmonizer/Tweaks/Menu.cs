@@ -62,12 +62,12 @@ namespace ModpackHarmonizer.Tweaks
         {
             var lines = pick.Options.Select(o => Item(o.Label + (o.Id == pick.Now.Id ? "  (picked)" : "") + (o.Id == pick.AtStart ? "  (running now)" : ""), () =>
             {
-                if (Settings.InLobby && !Settings.IsHost) { PickPage(pick); return; }
+                if (Session.InLobby && !Session.IsHost) { PickPage(pick); return; }
                 pick.Entry.Value = o.Id;
                 PickPage(pick);
             })).ToList();
             lines.Add(Item("Back", PicksPage));
-            var guest = Settings.InLobby && !Settings.IsHost ? "\nOnly the host can change this during a game." : "";
+            var guest = Session.InLobby && !Session.IsHost ? "\nOnly the host can change this during a game." : "";
             Show(pick.Spec.Label, pick.Spec.Why + "\nEveryone in the lobby should pick the same." + guest, lines);
         }
 
@@ -82,7 +82,7 @@ namespace ModpackHarmonizer.Tweaks
         static string CantChange(Line line)
         {
             if (!line.Spec.ForHost) return null;
-            if (!Settings.IsHost && Settings.InLobby) return "Only the host can change this. It's the same for everyone in the lobby.";
+            if (!Session.IsHost && Session.InLobby) return "Only the host can change this. It's the same for everyone in the lobby.";
             if (Settings.Terminal.Value == Access.Off) return "Changing this at the terminal is turned off in the settings.";
             return null;
         }

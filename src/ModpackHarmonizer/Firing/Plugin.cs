@@ -90,8 +90,6 @@ namespace ModpackHarmonizer.Firing
 
         internal static ConfigEntry<string> InCharge(When when) => when == When.Fired ? Fired : Died;
 
-        internal static bool IsHost => NetworkManager.Singleton != null && NetworkManager.Singleton.IsServer;
-        internal static bool InLobby => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
         /// <summary>An event may be happening, so nothing can change now.</summary>
         internal static bool Busy => StartOfRound.Instance != null && (StartOfRound.Instance.firingPlayersCutsceneRunning || StartOfRound.Instance.shipIsLeaving);
@@ -102,7 +100,7 @@ namespace ModpackHarmonizer.Firing
 
     // Every mod has loaded by the time the main menu opens
     [HarmonyPatch(typeof(MenuManager), "Start")]
-    internal static class MenuPatch { static void Postfix() { if (!Settings.InLobby) { GuestSettings.PutAllBack(); Deciders.Apply(); } } }
+    internal static class MenuPatch { static void Postfix() { if (!Session.InLobby) { GuestSettings.PutAllBack(); Deciders.Apply(); } } }
 
     [HarmonyPatch(typeof(StartOfRound), "Awake")]
     internal static class NewLobbyPatch
@@ -120,6 +118,6 @@ namespace ModpackHarmonizer.Firing
     internal static class LobbyPatch
     {
         [HarmonyPriority(Priority.Last)]
-        static void Postfix() { if (Settings.IsHost) { Deciders.Apply(); Support.CheckMods(); OtherMods.LookAgain(); GuestSettings.WatchChanges(); } }
+        static void Postfix() { if (Session.IsHost) { Deciders.Apply(); Support.CheckMods(); OtherMods.LookAgain(); GuestSettings.WatchChanges(); } }
     }
 }

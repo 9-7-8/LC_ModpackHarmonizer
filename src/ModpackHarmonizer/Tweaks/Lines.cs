@@ -112,7 +112,7 @@ namespace ModpackHarmonizer.Tweaks
                 EventHandler changed = (_, __) => Safety.Try("changing " + spec.Id, () =>
                 {
                     line.Apply(true);
-                    if (spec.ForHost && Settings.IsHost) Net.SendHostLines();
+                    if (spec.ForHost && Session.IsHost) Net.SendHostLines();
                 });
                 line.Value.SettingChanged += changed;
                 line.By.SettingChanged += changed;

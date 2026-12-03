@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
-using Unity.Collections;
 using Unity.Netcode;
 
 namespace ModpackHarmonizer.Kills
@@ -13,7 +11,7 @@ namespace ModpackHarmonizer.Kills
     {
         const string MChoices = HarmonizerPlugin.NetPrefix + "Kills.Choices", MHello = HarmonizerPlugin.NetPrefix + "Kills.Hello";
 
-        static CustomMessagingManager Messages => NetworkManager.Singleton?.CustomMessagingManager;
+        static CustomMessagingManager Messages => JsonMessages.Manager;
 
         /// <summary>When this player has joined a lobby.</summary>
         internal static void Init()
@@ -24,7 +22,7 @@ namespace ModpackHarmonizer.Kills
                 Settings.FromHost = null; // until the host says, every mod pays as usual
                 Messages.RegisterNamedMessageHandler(MChoices, (sender, reader) =>
                 {
-                    if (Settings.IsHost || sender != NetworkManager.ServerClientId) return;
+                    if (Session.IsHost || sender != NetworkManager.ServerClientId) return;
                     var sent = Read<Dictionary<string, string>>(reader, sender);
                     if (sent == null) return;
                     // only what we know, whatever was sent
@@ -33,9 +31,9 @@ namespace ModpackHarmonizer.Kills
                 });
                 Messages.RegisterNamedMessageHandler(MHello, (sender, reader) =>
                 {
-                    if (Settings.IsHost) Safety.Try("sending choices", () => Send(sender));
+                    if (Session.IsHost) Safety.Try("sending choices", () => Send(sender));
                 });
-                if (!Settings.IsHost) Write(MHello, "", NetworkManager.ServerClientId);
+                if (!Session.IsHost) Write(MHello, "", NetworkManager.ServerClientId);
             }
             catch (Exception e) { Safety.Failed("connecting", e); }
         }
@@ -44,8 +42,7 @@ namespace ModpackHarmonizer.Kills
         {
             try
             {
-                reader.ReadValueSafe(out string json);
-                return JsonConvert.DeserializeObject<T>(json);
+                return JsonMessages.Read<T>(reader);
             }
             catch (Exception e)
             {
@@ -59,19 +56,11 @@ namespace ModpackHarmonizer.Kills
         /// <summary>Host only: after a change.</summary>
         internal static void SendChoices()
         {
-            if (!Settings.IsHost || Messages == null) return;
-            foreach (ulong player in NetworkManager.Singleton.ConnectedClientsIds.Where(p => p != NetworkManager.ServerClientId).ToList()) Send(player);
+            if (!Session.IsHost || Messages == null) return;
+            foreach (ulong player in Session.Guests) Send(player);
         }
 
-        static void Write(string name, object what, ulong to)
-        {
-            if (Messages == null) return;
-            string json = JsonConvert.SerializeObject(what);
-            using (var w = new FastBufferWriter(FastBufferWriter.GetWriteSize(json) + 16, Allocator.Temp))
-            {
-                w.WriteValueSafe(json);
-                Messages.SendNamedMessage(name, to, w, NetworkDelivery.Reliable);
-            }
-        }
+        // small, so not in fragments, and only the space it needs
+        static void Write(string name, object what, ulong to) => JsonMessages.Send(name, what, to, NetworkDelivery.Reliable, -1);
     }
 }

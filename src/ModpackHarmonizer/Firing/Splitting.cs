@@ -226,11 +226,11 @@ namespace ModpackHarmonizer.Firing
                 bool now = ship != null && ship.suckingFurnitureOutOfShip;
                 if (now && !before) Safety.Try("moving items off furniture", () =>
                 {
-                    plan = Settings.IsHost ? ForGuests : FromHost;
+                    plan = Session.IsHost ? ForGuests : FromHost;
                     if (plan != null && (plan[0] || plan[1])) MoveItems(ship, plan[0], plan[1], plan[5] || plan[2], plan[5] || plan[4]);
                 });
                 // the host does this as the ship is reset
-                if (!now && before && ship != null && !Settings.IsHost && plan != null) Safety.Try("clearing what was lost", () => ClearOwned(ship, plan[2], plan[3], plan[4]));
+                if (!now && before && ship != null && !Session.IsHost && plan != null) Safety.Try("clearing what was lost", () => ClearOwned(ship, plan[2], plan[3], plan[4]));
                 if (!now) plan = null;
                 before = now;
             }
