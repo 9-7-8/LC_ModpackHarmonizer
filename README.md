@@ -621,4 +621,4 @@ test code: the firing part's game test (`Firing/SelfTest.cs`) is only in Debug b
 
 ## Licence
 GPL-3.0. The source code is [on GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer). It contains nothing from the game or other
-mods, and it isn't connected to the game's developer or the makers of the mods listed here. Most of it was made with Claude, an AI by Anthropic.
+mods, and it isn't connected to the game's developer or the makers of the mods listed here.

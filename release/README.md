@@ -40,4 +40,4 @@ our three older harmonizers put together. Two of them passed our own automated s
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
-GPL-3.0. Made mostly with Claude, an AI by Anthropic.
+GPL-3.0.
