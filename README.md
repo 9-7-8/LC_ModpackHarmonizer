@@ -446,7 +446,7 @@ version isn't the one it was made for. The tools check these names against the r
   narrowing LethalWashing's check to scrap, and keeping PersistentPurchasesRewritten's unmoved furniture in the ship. Each only
   works with the exact versions it was made for.
 - **Splitting** (`Splitting.cs`) lets scrap and gear (and, with KeepFurniture, furniture, suits and upgrades) be chosen one at a time.
-- **Health** (`Health.cs` + `MissingCode.cs`) reads each supported mod's patch methods from its DLL and looks for game code that's
+- **Health** (`Shared/PatchHealth.cs` + `Shared/MissingCode.cs`) reads each supported mod's patch methods from its DLL and looks for game code that's
   gone. A decider with broken patches is kept off.
 
 ### Kill enemies: watching kills, holding bodies, stopping rewards
@@ -490,6 +490,27 @@ files are only read.
 ### Terminal
 `harmonize` opens `HarmonizeMenu`. A part's menu derives from `PartMenu`: opened from `harmonize`, its pages are drawn in the
 `harmonize` app, with an "All parts" line; typed by its old command (`firing`, `tweaks`), it works alone, as before.
+
+### Source files
+All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing in one part uses another part's code.
+
+| File | What it does |
+|---|---|
+| `HarmonizerPlugin.cs` | The only BepInEx plugin: its GUID, soft dependencies, and starting the parts |
+| `Part.cs` | The list of parts, and each part's safety switch (start, turn off, take its patches out) |
+| `Migration.cs` | Copies the older harmonizers' settings on the first run |
+| `Terminal/TerminalMenu.cs` | What every menu draws with (a page of text over a list of lines, pages of 8, "Leave") |
+| `Terminal/PartMenu.cs`, `Terminal/HarmonizeMenu.cs` | A part's menu, drawn on its own or under `harmonize`; the `harmonize` page |
+| `Shared/Session.cs` | Host or guest, in a lobby or not, and the list of guests |
+| `Shared/JsonMessages.cs` | Sending and reading the parts' named messages (one JSON string each) |
+| `Shared/PartPatches.cs` | Finds a part's own `[HarmonyPatch]` classes and guards their methods before they're added |
+| `Shared/PatchHealth.cs`, `Shared/MissingCode.cs` | Finds other mods' patches that use game code that's gone (one `PatchHealth` per part) |
+| `Shared/OtherPlugins.cs`, `Shared/Tips.cs` | The plugin a patch method comes from; showing a HUD tip |
+| `Shared/LethalConfigSupport.cs` | Shows the settings in LethalConfig, if it's installed |
+| **Each part** | `Plugin.cs` (start and turn off), `Settings.cs` (its settings), `Safety.cs` (its guard and Off), `Net.cs` (its messages), `Menu.cs` (its terminal pages), `Roster.cs` + `roster.json` (the mods it supports) |
+| `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
+| `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
+| `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 
 ## Every method it patches
 From the built Release DLL (its `[HarmonyPatch]` classes, read with a patch inventory tool) and its `Harmony.Patch` calls, which
@@ -609,10 +630,11 @@ and leave us a comment with the link, so we can watch it.
 ## Building
 You need the game, plus a mod profile with Interactive Terminal API and LethalConfig. Change the folders in the `.csproj` to match
 yours (`LethalConfigDll` can be set on its own), then run `dotnet build -c Release src/ModpackHarmonizer`. Release builds contain no
-test code: the firing part's game test (`Firing/SelfTest.cs`) is only in Debug builds.
+test code: the firing part's game test (`Firing/SelfTest/`) is only in Debug builds.
 
-- **`src/ModpackHarmonizer`**: the plugin, the `harmonize` menu, copying old settings, and the shared LethalConfig and missing-code
-  helpers. **`Firing/`, `Kills/` and `Tweaks/`** are the three parts, each with its own `roster.json`.
+- **`src/ModpackHarmonizer`**: the plugin, its parts, and copying old settings; `Terminal/` has the menus and `Shared/` the plumbing
+  every part uses. **`Firing/`, `Kills/` and `Tweaks/`** are the three parts, each with its own `roster.json` (see
+  [Source files](#source-files)).
 - **`tools/firing`**: `fetch_mods.py` downloads the supported mods into `work/` (gitignored) for `check_roster.py` and
   `health_test`; `plan_test`, `order_test` and `check_readme.py` need nothing else.
 - **`tools/kills`**: `health_test` and `check_readme.py`. **`tools/tweaks`**: `list_settings.py` and `check_roster.py`, which read
