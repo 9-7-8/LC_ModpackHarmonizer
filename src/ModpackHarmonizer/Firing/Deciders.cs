@@ -113,7 +113,7 @@ namespace ModpackHarmonizer.Firing
 
         /// <summary>What's missing from the game that one of its patches needs, or null. When that patch runs, the game's code stops.</summary>
         internal static string Broken(Decider d) => d.Methods.SelectMany(m => PatchesOn(m)).Select(p => p.patch).Concat(removed.Select(r => r.Patch))
-            .Where(p => p.owner == d.Owner).Select(p => Health.Missing(p.PatchMethod)).FirstOrDefault(m => m != null);
+            .Where(p => p.owner == d.Owner).Select(p => Plugin.Health.Missing(p.PatchMethod)).FirstOrDefault(m => m != null);
 
         static bool HasChoice(Decider d) => OtherMods.Roster.Lines.Any(l => l.IsChoice && l.When == InRoster(d.When) && l.Entries.Any(e => e.Mod == d.Mod && Ready(e.Status)));
 

@@ -23,6 +23,8 @@ namespace ModpackHarmonizer.Firing
         public const string Guid = HarmonizerPlugin.Guid + ".firing", Name = HarmonizerPlugin.Name + ": firing and team wipes", Version = HarmonizerPlugin.Version;
         internal const string Title = "Firing and team wipes", OldGuid = "nine78.firingteamwipepatcher", OldName = "Firing & Team Wipe Patcher";
         internal static readonly ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource(HarmonizerPlugin.Name + "/Firing");
+        /// <summary>Finds supported and unsupported mods' patches that use game code that's gone (logged to this part's log).</summary>
+        internal static readonly PatchHealth Health = new PatchHealth(Log);
         static GameObject runnerObject;
 
         /// <summary>A settings section of this part.</summary>

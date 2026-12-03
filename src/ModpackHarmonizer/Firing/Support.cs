@@ -109,7 +109,7 @@ namespace ModpackHarmonizer.Firing
         }
 
         static bool UsesMissingCode(PluginInfo mod) => new[] { Deciders.EndOfRound, Deciders.Furniture, Deciders.ResetShip, Deciders.FiredSequence, Deciders.SavedValues, Deciders.Unlockables }
-            .SelectMany(m => Deciders.PatchesOn(m)).Any(p => OtherMods.PluginOf(p.patch) == mod && Health.Missing(p.patch.PatchMethod) != null);
+            .SelectMany(m => Deciders.PatchesOn(m)).Any(p => OtherMods.PluginOf(p.patch) == mod && Plugin.Health.Missing(p.patch.PatchMethod) != null);
 
         /// <summary>Host only, when a lobby starts. By itself, or with nothing to work with, this mod says nothing.</summary>
         internal static void CheckMods()

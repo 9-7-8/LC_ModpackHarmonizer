@@ -16,6 +16,8 @@ namespace ModpackHarmonizer.Kills
         public const string Guid = HarmonizerPlugin.Guid + ".kills", Name = HarmonizerPlugin.Name + ": kill enemies", Version = HarmonizerPlugin.Version;
         internal const string Title = "Kill enemies", OldGuid = "nine78.killenemiesharmonizer", OldName = "Kill Enemies Harmonizer";
         internal static readonly ManualLogSource Log = BepInEx.Logging.Logger.CreateLogSource(HarmonizerPlugin.Name + "/Kills");
+        /// <summary>Finds supported and unsupported mods' patches that use game code that's gone (logged to this part's log).</summary>
+        internal static readonly PatchHealth Health = new PatchHealth(Log);
         static GameObject runnerObject;
 
         /// <summary>A settings section of this part.</summary>

@@ -97,7 +97,7 @@ namespace ModpackHarmonizer.Kills
                 foreach (var patch in info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers).Concat(info.Finalizers))
                 {
                     var asm = patch.PatchMethod?.DeclaringType?.Assembly;
-                    if (asm != null && supported.Contains(asm) && Health.Missing(patch.PatchMethod) != null)
+                    if (asm != null && supported.Contains(asm) && Plugin.Health.Missing(patch.PatchMethod) != null)
                         broken.Add(PluginOf(patch.PatchMethod)?.Metadata.Name ?? asm.GetName().Name);
                 }
             }
