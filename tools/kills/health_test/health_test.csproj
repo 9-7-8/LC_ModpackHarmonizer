@@ -11,7 +11,7 @@
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../../src/ModpackHarmonizer/MissingCode.cs" />
+    <Compile Include="../../../src/ModpackHarmonizer/Shared/MissingCode.cs" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="$(Core)/Mono.Cecil.dll" />
     <Reference Include="$(GameManaged)/Newtonsoft.Json.dll" />

@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Tests ../../../src/ModpackHarmonizer/MissingCode.cs on real mods' DLLs, with the game's own files. It doesn't open the game -->
+  <!-- Tests ../../../src/ModpackHarmonizer/Shared/MissingCode.cs on real mods' DLLs, with the game's own files. It doesn't open the game -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net472</TargetFramework>
@@ -9,7 +9,7 @@
     <Core>$(APPDATA)/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/2026.11.27.01/BepInEx/core</Core>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../../src/ModpackHarmonizer/MissingCode.cs" />
+    <Compile Include="../../../src/ModpackHarmonizer/Shared/MissingCode.cs" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="$(Core)/Mono.Cecil.dll" />
   </ItemGroup>
