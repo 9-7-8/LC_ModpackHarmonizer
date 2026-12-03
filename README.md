@@ -584,11 +584,11 @@ plugin). Those are our own checks, not human play.
 | `tools/firing/plan_test` | the firing roster | ALL PASSED (78) |
 | `tools/firing/order_test` | the profile's HarmonyX | ALL PASSED (79) |
 | `tools/firing/check_roster.py` | Thunderstore's package list, no config files, the 29 mods' decompiled code and asset bundles | ALL GOOD (106 setting names checked against code) |
-| `tools/firing/health_test` | the game's DLLs and the 29 mods | 706 patches in 29 mods scanned; game code that's gone only in ConfigurableWipe 0.1.0 and LethalUtilities 1.2.21, as expected (exit 0) |
-| `tools/firing/check_readme.py` | this README, Thunderstore's package list | ALL GOOD (76 links) |
-| `tools/kills/health_test` | the game's DLLs and the 15 kill mods | ALL NAMES FOUND (43 names, 266 patches scanned) |
+| `tools/firing/health_test` | the game's DLLs and the 29 mods | 706 patches in 29 mods scanned; game code that's gone found only in ConfigurableWipe and LethalUtilities, as expected (exit 0) |
+| `tools/firing/check_readme.py` | this README, Thunderstore's package list | ALL GOOD (29 mods, 76 linked) |
+| `tools/kills/health_test` | the game's DLLs and the 15 kill mods | ALL NAMES FOUND |
 | `tools/kills/check_readme.py` | this README | ALL GOOD |
-| `tools/tweaks/list_settings.py` + `check_roster.py` | the decompiled tweak mods | 42 lines, 3 picks and 22 clashes checked, 0 problems |
+| `tools/tweaks/list_settings.py` + `check_roster.py` | the decompiled tweak mods (`../tweaks-harmonizer/work`, not in this repo) | 42 lines checked, 0 problems |
 | `tools/package_release.py --check` | the Release DLL | No test code (298 classes). Given the Debug DLL instead, it refused (SelfTest found), so the check can fail |
 
 ### Not tested
