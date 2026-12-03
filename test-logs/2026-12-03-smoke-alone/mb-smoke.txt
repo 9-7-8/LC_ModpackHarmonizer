@@ -1,0 +1,20 @@
+DONE
+3 exceptions, 0 errors
+
+   12.9 s  OK   reached the main menu
+   36.1 s  OK   new save, in the ship
+   79.1 s  OK   landed on 41 Experimentation (interior built: True)
+  102.2 s  OK   died
+  133.7 s  OK   ship took off, back in orbit
+  153.7 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:0)
+[ship leaving] Exception: NullReferenceException
+    MeteorShowers.MeteorUpdate (Meteor meteor) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+    MeteorShowers.Update () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+[ship leaving] Exception: NullReferenceException
+    MeteorShowers.MeteorUpdate (Meteor meteor) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+    MeteorShowers.Update () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
