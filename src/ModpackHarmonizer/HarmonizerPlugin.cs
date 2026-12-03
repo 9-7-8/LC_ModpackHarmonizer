@@ -53,12 +53,14 @@ namespace ModpackHarmonizer
     [BepInDependency("ThePotato-scanFixForItemsFix", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("nine78.companyrnd", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("butterystancakes.lethalcompany.meleefixes", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("TooManySuits", BepInDependency.DependencyFlags.SoftDependency)]
     public class HarmonizerPlugin : BaseUnityPlugin
     {
         public const string Guid = "nine78.modpackharmonizer", Name = "Modpack Harmonizer", Version = "0.1.0";
         /// <summary>Every network message's name starts with this, then the part's name.</summary>
         internal const string NetPrefix = "ModpackHarmonizer.";
-        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, and tweaks several mods share. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
+        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, tweaks several mods share, and suit packs (the same suit IDs for everyone, and the rack order). Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
         internal static ManualLogSource Log;
 
         void Awake()

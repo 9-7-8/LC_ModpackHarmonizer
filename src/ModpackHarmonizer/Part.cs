@@ -16,7 +16,7 @@ namespace ModpackHarmonizer
         internal string Title;
         /// <summary>The start of every Harmony name it uses.</summary>
         internal string Guid;
-        /// <summary>The older harmonizer it replaces. If that's installed too, this part stays off and the old mod keeps working.</summary>
+        /// <summary>The older harmonizer it replaces (null for a part that's new). If that's installed too, this part stays off and the old mod keeps working.</summary>
         internal string OldGuid, OldName;
         internal Action<ConfigFile> Begin;
         internal Action<string> TurnOff;
@@ -37,9 +37,11 @@ namespace ModpackHarmonizer
                 Begin = Kills.Plugin.Start, TurnOff = Kills.Plugin.TurnOff, Off = () => Kills.Safety.Off, Menu = () => new Kills.Menu() },
             new Part { Title = Tweaks.Plugin.Title, Guid = Tweaks.Plugin.Guid, OldGuid = Tweaks.Plugin.OldGuid, OldName = Tweaks.Plugin.OldName,
                 Begin = Tweaks.Plugin.Start, TurnOff = Tweaks.Plugin.TurnOff, Off = () => Tweaks.Safety.Off, Menu = () => new Tweaks.Menu() },
+            new Part { Title = Suits.Plugin.Title, Guid = Suits.Plugin.Guid,   // added 2026-12-03: no older mod
+                Begin = Suits.Plugin.Start, TurnOff = Suits.Plugin.TurnOff, Off = () => Suits.Safety.Off, Menu = () => new Suits.Menu() },
         };
 
-        internal bool Replaced => Chainloader.PluginInfos.ContainsKey(OldGuid);
+        internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
 
         internal void Start(ConfigFile config)
         {

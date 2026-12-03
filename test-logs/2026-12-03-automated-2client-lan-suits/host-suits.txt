@@ -1,0 +1,20 @@
+ALL PASSED: 5 passed  (2026-12-03 12:05:04, host)
+NOTE  host; More Suits stretch 34..133; order Name; packs first: TestAuthor-PackC; packs: TestAuthor-PackB, TestAuthor-PackC, x753-More_Suits
+PASS  More Suits' stretch was found
+PASS  suits are on the rack
+PASS  chosen packs come first
+PASS  within each pack group, by name
+PASS  shop suits' terminal pages point at their own IDs
+RACK  0=Orange suit
+RACK  34=Middle Blue
+RACK  36=Apple Red
+RACK  37=Apple Red
+RACK  38=Kirby
+RACK  40=Knuckles
+RACK  41=Luigi
+RACK  42=Mario
+RACK  43=Minion
+RACK  44=Skeleton
+RACK  45=Slayer
+RACK  46=Smile
+RACK  47=Zebra Stripes

@@ -2,7 +2,8 @@
 
 **A patch for modpacks, not a stand-alone mod.** It makes the mods in a Lethal Company modpack work together where they get in
 each other's way: mods that change what's lost **when your whole team dies or you're fired**, mods that change what happens
-**when an enemy dies**, and small **tweak and fix mods** that can do the same thing twice.
+**when an enemy dies**, small **tweak and fix mods** that can do the same thing twice, and **suit packs** loaded by More Suits
+(which can give players different suits under the same ID).
 
 **It does nothing on its own.** It has no rules, items, rewards or tweaks of its own. With none of the mods below installed,
 nothing changes. **If you want what another mod does, you still need that mod.**
@@ -12,9 +13,11 @@ patches, and how it was tested. **Players:** the short version is [release/READM
 in the release zip).
 
 > ## ⚠️ Read this first
-> **This hasn't been tested with more than one player.** And **this merged mod has never been run in the game.** It's the code of
-> three older harmonizers put together (see [Testing](#testing)). Each of them was checked on its own, as far as its own README
-> said, but Modpack Harmonizer itself hasn't been started even once. Expect problems, and please report them.
+> **This hasn't been tested with more than one player.** Only automated two-copy runs on one PC, and nobody has played it by
+> hand, alone or together. It's the code of three older harmonizers put together, plus a new
+> suits part (see [Testing](#testing)). Each older harmonizer was checked on its own, as far as its own README said. Modpack
+> Harmonizer itself has only been started in two automated two-copy LAN runs (2026-12-03), which checked the suits part; the
+> other three parts started without errors there, but what they do wasn't checked. Expect problems, and please report them.
 >
 > - **Back up your saves before you use it,** especially in multiplayer. They're in
 >   `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company`.
@@ -23,16 +26,17 @@ in the release zip).
 >   and tell us your mods and how many players you had. It really helps.
 
 ## What's in it
-It has three parts. Each one is an older harmonizer of ours, with its code changed as little as possible:
+It has four parts. The first three are older harmonizers of ours, with their code changed as little as possible; the fourth is new:
 
 | Part | Was | What it makes work together |
 |---|---|---|
 | [Firing and team wipes](#firing-and-team-wipes) | [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher) 0.1.2 | Mods that change what's kept or lost when everyone dies or you're fired |
 | [Kill enemies](#kill-enemies) | [Kill Enemies Harmonizer](https://github.com/9-7-8/LC_KillEnemiesHarmonizer) 0.1.0 | Mods that change what happens when an enemy dies (drops, bodies, corpse removers, death animations) |
 | [Tweaks](#tweaks) | [Tweaks Harmonizer](https://github.com/9-7-8/LC_TweaksHarmonizer) 0.1.0 | Small tweak and fix mods that can do the same thing |
+| [Suits](#suits) | (new, 2026-12-03) | Suit packs loaded by More Suits, with each other and between players; the rack's order |
 
-- **At the ship's terminal, type `harmonize`.** It shows the three parts, and each part's own menu opens under it. The old
-  commands still work: `firing` opens the first part's menu and `tweaks` the third's. The kill enemies part's choices are in
+- **At the ship's terminal, type `harmonize`.** It shows the four parts, and each part's own menu opens under it. The old
+  commands still work: `firing` opens the first part's menu and `tweaks` the third's; `suits` opens the fourth's. The kill enemies part's choices are in
   LethalConfig or the settings file, as before; its page at the terminal only shows them.
 - **Each part has its own safety switch.** If a part can't start, or goes wrong while starting, only that part turns itself off
   and takes out its own patches. The other parts keep working. It's in the log, and the terminal page says why.
@@ -409,6 +413,53 @@ the store), it writes a red error in the BepInEx log naming them. The game carri
 The NicheTweaks hotkey lines need [InputUtils](https://thunderstore.io/c/lethal-company/p/Rune580/LethalCompany_InputUtils/), as NicheTweaks itself does.
 <!-- /part: tweaks -->
 
+## Suits
+<!-- part: suits -->
+**The problem.** [More Suits](https://thunderstore.io/c/lethal-company/p/x753/More_Suits/) loads every suit picture it finds in any
+`moresuits` folder and gives each the next free unlockable ID, in the order of the folders' paths and then the file names. The rack
+and the game send only the ID between players. So if two players have different suit packs, a different load order, or one has
+disabled a suit, **the same ID is a different suit for each of them**: a guest sees the host in the wrong suit, and wears the wrong
+one. Two packs with a suit of the same name are loaded as two suits with one name. There's no way to choose where a pack's suits
+hang on the rack.
+
+**What this part does** (only when More Suits is installed; otherwise it's off and says so):
+- **The same suit IDs for everyone.** When a guest joins, the host sends its names for More Suits' IDs, and the guest moves its own
+  suits so each has the host's ID. A suit the host has and the guest doesn't shows as the plain suit with the host's suit's name;
+  suits only the guest has are left off the guest's list (the host never hangs them). Players already wearing a suit are redrawn.
+  Setting `MatchHostSuitIds` (each player's own, on by default).
+- **Shop suits stay buyable.** More Suits writes a shop suit's ID into its terminal pages; after any move, those pages point at the
+  suit's new ID.
+- **The rack's order** (host): the free suits More Suits adds, as loaded (default, More Suits' own order) or by name, with chosen
+  packs first (`Order`, `PackOrder`; also in the terminal menu). More Suits and TooManySuits hang suits in ID order, so this
+  swaps the free suits' IDs among themselves. The game's own suits, shop suits and spare IDs never move, and nothing outside More
+  Suits' IDs changes (so Suit Tailor's IDs and every other unlockable stay put). Works the next time you host.
+- **Reports clashes:** two packs with the same suit name (a warning in the log and on the terminal page), and what a guest's match
+  did (how many moved, what's missing, what's extra).
+- Each time the ship loads, More Suits' IDs are first put back the way More Suits made them, so a guest's match with one host
+  never carries over to the next lobby.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [More Suits](https://thunderstore.io/c/lethal-company/p/x753/More_Suits/) | 1.5.4 | Our automated two-copy LAN run (2026-12-03), and its code |
+| [TooManySuits](https://thunderstore.io/c/lethal-company/p/Verity/TooManySuits/) | 2.0.4 | In the same run (it pages the rack by ID, so it follows the new order), and its code |
+
+**How it works.** It patches More Suits' own prefix on `StartOfRound.Start` (`MoreSuits.MoreSuitsMod+StartOfRoundPatch.StartPatch`,
+found by name): a prefix notes how long the unlockables list is before More Suits adds its suits, and a postfix records More Suits'
+stretch of IDs (its suits, then its spare copies up to Max Suits) the first time, puts the stretch back as made, sorts the free
+suits, and points shop pages at their IDs. Which pack a suit is from is found the way More Suits finds them (each `moresuits`
+folder under `BepInEx/plugins`; the pack is the plugin folder). Messages `ModpackHarmonizer.Suits.Hello` (guest to host) and
+`ModpackHarmonizer.Suits.Ids` (host to guest: the first ID and the names) are registered in a postfix on
+`PlayerControllerB.ConnectClientToPlayerObject`. A guest matches only when the host's stretch starts at the same ID and has the
+same length (otherwise other mods' IDs differ anyway, and it says so). Files: `src/ModpackHarmonizer/Suits/` (Plugin, Settings,
+Safety, Packs, Ids, Net, Menu; `SelfTest/` is Debug only).
+
+**Limits.** Suits with the same name in two packs can't be told apart by name: the match pairs them in order. Changing the order
+mid-lobby waits for the next time you host (the rack's IDs are already given out). Suit mods that add suits without More Suits
+aren't handled.
+<!-- /part: suits -->
+
 ## How it works
 ### One plugin, three parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
@@ -524,7 +575,8 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `StartOfRound::Awake` | Postfix | Firing | always | A new lobby: remembers the game's starting moon, resets the menu and warnings |
 | `StartOfRound::Start` | Postfix (last) | Firing | always | Host: applies the deciders again (some mods patch as a lobby starts), warns about unsupported mods, watches settings |
 | `StartOfRound::Start` | Postfix (last) | Kills | 2+ supported mods | Starts a new day's records; host warns about unsupported mods |
-| `PlayerControllerB::ConnectClientToPlayerObject` | Postfix | Firing, Kills, Tweaks | Firing and Tweaks always; Kills when it has menu lines | Registers each part's messages once this player is in a lobby |
+| `PlayerControllerB::ConnectClientToPlayerObject` | Postfix | Firing, Kills, Tweaks, Suits | Firing, Tweaks always; Kills when it has menu lines; Suits with More Suits | Registers each part's messages once this player is in a lobby (Suits: a guest also asks for the host's suit IDs) |
+| `MenuManager::Start` | Postfix | Suits | with More Suits | Finds the suit packs once |
 | `PlayerControllerB::ConnectClientToPlayerObject` | Postfix (last) | Tweaks | always | Sets key lines again (GeneralImprovements reads its keys as the player connects) |
 | `EnemyAI::KillEnemy` | Prefix (first) | Kills | 2+ supported mods | Records where and when an enemy died. Changes nothing |
 | `EnemyAI::HitEnemy`, `EnemyAI::HitEnemyOnLocalClient` | Prefix (first) | Kills | 2+ supported mods | Records who hit it. Changes nothing |
@@ -558,6 +610,7 @@ mod's own Harmony name.
 | `CleanEnemies.Patches.UpdateListLoop:CheckIfDespawn` (Body Remover) | Prefix | Kills | Skips an enemy until its body and animation are done |
 | `Huntdown.Patches.RoundManagerPatch:SpawnMissionReward` | Prefix | Kills | Its reward lands where the last target died |
 | SellBodies (`SpawnScrapBody`, `MoveBody`, `DropMaskOnDeath`), Enhanced Monsters (`EnemyAI_Patches:KillEnemy`), Lategame Upgrades (`EnemyAIPatcher:SpawnSample`), GetLootForKills (`KillPatch:PatchKillEnemyOnOwnerClient`), MobDrops (each `Patch…Drop:instantiateDrop`), EnemyLoot (each `…Drop:Patch`), MoneyForKills (`MoneyPatch:KillEnemyPatch`) | Prefix (first) | Kills | Only when the host has menu lines: skips that mod's reward for a kill the host's choice excludes |
+| `MoreSuits.MoreSuitsMod+StartOfRoundPatch:StartPatch` (More Suits) | Prefix, Postfix | Suits | Notes the list length before More Suits adds suits; afterwards records its IDs, restores them, applies the host's order and fixes shop pages |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
@@ -570,14 +623,36 @@ sections that start with the part's name:
   supported kill mods are installed.
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
+- **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
+  (plugin folder names to hang first), both the host's.
 
 [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) is optional: with it, every setting is in its
 in-game menu with its description. Without it, nothing changes.
 
 ## Testing
-**Modpack Harmonizer itself has never been run in the game,** not even once, and **nobody has played with it by hand.** It hasn't
-been tested with more than one player. Everything below was done on the three older harmonizers, each on its own, before they were
-put together. The merged mod has only been built (with no warnings) and put through the checks that don't open the game.
+**Nobody has played with Modpack Harmonizer by hand,** alone or together. It has been started in the game only in automated
+two-copy LAN runs (2026-12-03, below), which checked the suits part; the other parts started there with no errors, but nothing they
+do was checked in the game. The older parts' testing below was done on the three older harmonizers, each on its own, before they
+were put together.
+
+### Suits part (2026-12-03, automated, two copies of the game on one PC)
+Lethal Company v81. Mods: Modpack Harmonizer 0.1.0 (Debug build: adds only `Suits/SelfTest`, run with `--mh-suits-test`),
+More Suits 1.5.4 (with its own suits), TooManySuits 2.0.4, Interactive Terminal API 1.3.3, InputUtils, and three small suit packs
+made for the test: `TestAuthor-PackB` (two free suits and a 50-credit shop suit), `TestAuthor-PackC` (a suit with the same name as
+one in PackB, and one more), and, **on the guest only**, `AAA-ClientOnly` (one suit, loaded first, which moves every other suit's
+More Suits ID on the guest). The host's settings: `Order = Name`, `PackOrder = TestAuthor-PackC`.
+Driven by our LAN test plugin (host hosts, guest joins, they land). Each side then wrote what it saw on the rack.
+
+| Side | Result |
+|---|---|
+| Host | 5 of 5: More Suits' IDs found (34 to 133), suits on the rack, PackC's suits first, by name within each group, shop page points at its own ID |
+| Guest | 4 of 4: IDs found, suits on the rack, "Matched the host's suit IDs: 14 suits, 13 of them moved. 1 only you have: Aardvark", shop page fixed |
+| Both | The same suit name at every one of the 13 rack IDs on host and guest |
+
+Logs: [test-logs/2026-12-03-automated-2client-lan-suits/](test-logs/2026-12-03-automated-2client-lan-suits/summary.md). Both sides
+logged the game's own main-menu `NullReferenceException` (guest) and a ragdoll "Invalid Destroy" error, which every session that
+day showed. Not tested: the `suits` terminal menu, `Order = LoadOrder`, a host with more suits than the guest, a guest without this
+mod, More Suits' Max Suits differing, buying a shop suit after a match, and people playing.
 
 | Part | Tested as | What was tested | Not tested |
 |---|---|---|---|
@@ -613,7 +688,7 @@ plugin). Those are our own checks, not human play.
 | `tools/package_release.py --check` | the Release DLL | No test code (298 classes). Given the Debug DLL instead, it refused (SelfTest found), so the check can fail |
 
 ### Not tested
-- **Anything in the game:** starting the merged mod, the `harmonize` menu, the old commands under it, copying the old settings,
+- **Anything in the game but the suits part's run above:** what the other parts do once started, the `harmonize` menu, the old commands under it, copying the old settings,
   turning a part off when its older harmonizer is installed, and one part going wrong while the others keep working.
 - **More than one player,** and playing by hand.
 - Everything each part's own tables and notes above mark as not tested.

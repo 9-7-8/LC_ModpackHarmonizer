@@ -23,6 +23,7 @@ namespace ModpackHarmonizer
             int copied = 0;
             foreach (var part in parts)
             {
+                if (part.OldGuid == null) continue;   // a new part: nothing to copy
                 string old = Path.Combine(Paths.ConfigPath, part.OldGuid + ".cfg");
                 if (!File.Exists(old)) continue;
                 int before = copied;

@@ -58,7 +58,7 @@ need(WARNING in readme[:2500], 'the multiplayer warning has to be near the top o
 # the zip gets the player page, release/README.md; the root README is the developer documentation on GitHub
 store = read('release', 'README.md')
 need(store.startswith('# Modpack Harmonizer\n\n'), 'release/README.md starts differently')
-need("hasn't been tested with more than one player" in store and 'never been run in the game' in store, 'release/README.md needs its honest Testing note')
+need("hasn't been tested with more than one player" in store and 'automated' in store, 'release/README.md needs its honest Testing note (not tested by players; only automated runs)')
 style = 'style=flat-square&labelColor=1d1f24'
 badges = '\n'.join((
     f'![Lethal Company: v81](https://img.shields.io/badge/Lethal%20Company-v81-3f9b57?{style})',
@@ -71,7 +71,7 @@ manifest = {
     'name': NAME,
     'version_number': version,
     'website_url': REPO,
-    'description': "For modpacks: makes firing and team-wipe mods, kill-enemy mods and small tweak mods work together. Does nothing on its own. Replaces our three older harmonizers. Not run in the game yet.",
+    'description': "For modpacks: makes firing and team-wipe mods, kill-enemy mods and small tweak mods work together, and gives everyone the same suit IDs with More Suits. Does nothing on its own. Replaces our three older harmonizers.",
     'dependencies': ['BepInEx-BepInExPack-5.4.2305', 'WhiteSpike-Interactive_Terminal_API-1.3.3'],
 }
 need(len(manifest['description']) <= 250, f"the description has {len(manifest['description'])} characters")

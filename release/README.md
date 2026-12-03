@@ -25,6 +25,12 @@ straight off again because two mods both handle it. Modpack Harmonizer makes the
 - Pick one shotgun mod, one late-join mod, and whether to use ScanFix, when they can't run together.
 - Warns in the log about pairs of mods that break each other.
 
+**Suit packs** (More Suits, TooManySuits)
+- **Friends in the wrong suits?** When players' suit packs or load order differ, More Suits gives the same suit different IDs, so
+  you see each other in the wrong suits. Guests now line their suits up with the host's, by name.
+- **Choose the rack's order:** as loaded or A to Z, with your favourite packs hung first. Shop suits stay buyable.
+- Warns about two packs with a suit of the same name.
+
 ## How to use it
 At the ship terminal, type **`harmonize`**. The host makes the choices; guests follow. If you used our older Firing & Team Wipe
 Patcher, Kill Enemies Harmonizer or Tweaks Harmonizer, **remove them**: your settings are copied over the first time.
@@ -35,8 +41,8 @@ Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/Whit
 **The full list of supported mods, exact versions, and how each was checked** is on [GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer).
 
 ## Testing
-**This hasn't been tested with more than one player, and this merged version has never been run in the game.** It's the code of
-our three older harmonizers put together. Two of them passed our own automated single-player game checks; the tweaks part was only
+**This hasn't been tested with more than one player** (only our automated two-copy runs on one PC, which checked the suits part). It's the code of
+our three older harmonizers put together, plus the new suits part. Two of them passed our own automated single-player game checks; the tweaks part was only
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
