@@ -1,10 +1,7 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using BepInEx;
-using BepInEx.Bootstrap;
 using HarmonyLib;
 using UnityEngine;
 
@@ -50,8 +47,7 @@ namespace ModpackHarmonizer.Kills
                 }
                 if (toShow.Count == 0 || ship.localPlayerController.isPlayerDead) continue;
                 var (text, warning) = toShow.Dequeue();
-                if (text.Length > 170) text = text.Substring(0, 167) + "...";
-                HUDManager.Instance.DisplayTip(Plugin.Name, text, warning);
+                Tips.Show(Plugin.Name, text, warning);
                 yield return new WaitForSecondsRealtime(8f);
             }
         }
@@ -73,12 +69,6 @@ namespace ModpackHarmonizer.Kills
                     if (m.Name == nameof(EnemyAI.KillEnemy)) yield return m;
         }
 
-        static PluginInfo PluginOf(MethodInfo patch)
-        {
-            var asm = patch?.DeclaringType?.Assembly;
-            return Chainloader.PluginInfos.Values.FirstOrDefault(p => !(p.Instance is null) && p.Instance.GetType().Assembly == asm);
-        }
-
         /// <summary>Host only, as a lobby starts.</summary>
         internal static void CheckMods()
         {
@@ -98,7 +88,7 @@ namespace ModpackHarmonizer.Kills
                 {
                     var asm = patch.PatchMethod?.DeclaringType?.Assembly;
                     if (asm != null && supported.Contains(asm) && Plugin.Health.Missing(patch.PatchMethod) != null)
-                        broken.Add(PluginOf(patch.PatchMethod)?.Metadata.Name ?? asm.GetName().Name);
+                        broken.Add(OtherPlugins.Of(patch.PatchMethod)?.Metadata.Name ?? asm.GetName().Name);
                 }
             }
             foreach (var method in DeathMethods())
@@ -108,7 +98,7 @@ namespace ModpackHarmonizer.Kills
                 foreach (var patch in info.Prefixes.Concat(info.Postfixes).Concat(info.Transpilers))
                 {
                     if (patch.owner.StartsWith(HarmonizerPlugin.Guid)) continue; // any part of this mod
-                    var mod = PluginOf(patch.PatchMethod);
+                    var mod = OtherPlugins.Of(patch.PatchMethod);
                     if (mod == null || supported.Contains(mod.Instance.GetType().Assembly) || Read.Contains(mod.Metadata.GUID)) continue;
                     unsupported.Add(mod.Metadata.Name);
                 }

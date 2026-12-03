@@ -152,12 +152,7 @@ namespace ModpackHarmonizer.Firing
         }
 
         /// <summary>The plugin a patch comes from. Harmony names can't be used for this: they often don't match plugin IDs, and some are random.</summary>
-        internal static PluginInfo PluginOf(Patch patch)
-        {
-            var assembly = patch.PatchMethod?.DeclaringType?.Assembly;
-            // Never "== null" on a plugin. The game destroys the object they're on (unless BepInEx hides it), so Unity says they're all null. They still work
-            return assembly == null ? null : Chainloader.PluginInfos.Values.FirstOrDefault(i => !(i.Instance is null) && i.Instance.GetType().Assembly == assembly);
-        }
+        internal static PluginInfo PluginOf(Patch patch) => OtherPlugins.Of(patch.PatchMethod);
 
         /// <summary>Settings that are, or might be, about team deaths or being fired: the ones we know, ones that match by their
         /// wording, and all of them from small mods that patch the code that decides what's lost. It can't find settings

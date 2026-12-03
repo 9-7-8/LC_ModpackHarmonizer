@@ -60,8 +60,7 @@ namespace ModpackHarmonizer.Firing
                 }
                 if (toShow.Count == 0 || ship.firingPlayersCutsceneRunning || ship.localPlayerController.isPlayerDead) continue;
                 var (text, warning) = toShow.Dequeue();
-                if (text.Length > 170) text = text.Substring(0, 167) + "...";
-                HUDManager.Instance.DisplayTip(Plugin.Name, text, warning);
+                Tips.Show(Plugin.Name, text, warning);
                 yield return new WaitForSecondsRealtime(8f); // one at a time
             }
         }
