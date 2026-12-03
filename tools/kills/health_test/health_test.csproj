@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks roster.json's names and the supported mods' patches against their real DLLs, with the game's own files. It doesn't open the game:
+       dotnet run -c Release (project tools/kills/health_test), then the game Managed folder, src/ModpackHarmonizer/Kills/roster.json ../kill-harmonizer/work/ext -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>none</DebugType>
+    <Core>$(APPDATA)/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/2026.11.27.01/BepInEx/core</Core>
+    <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/ModpackHarmonizer/MissingCode.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(Core)/Mono.Cecil.dll" />
+    <Reference Include="$(GameManaged)/Newtonsoft.Json.dll" />
+  </ItemGroup>
+</Project>

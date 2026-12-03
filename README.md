@@ -1,0 +1,476 @@
+# Modpack Harmonizer
+
+**A patch for modpacks, not a stand-alone mod.** It makes the mods in a Lethal Company modpack work together where they get in
+each other's way: mods that change what's lost **when your whole team dies or you're fired**, mods that change what happens
+**when an enemy dies**, and small **tweak and fix mods** that can do the same thing twice.
+
+**It does nothing on its own.** It has no rules, items, rewards or tweaks of its own. With none of the mods below installed,
+nothing changes. **If you want what another mod does, you still need that mod.**
+
+> ## ⚠️ Read this first
+> **This hasn't been tested with more than one player.** And **this merged mod has never been run in the game.** It's the code of
+> three older harmonizers put together (see [Testing](#testing)). Each of them was checked on its own, as far as its own README
+> said, but Modpack Harmonizer itself hasn't been started even once. Expect problems, and please report them.
+>
+> - **Back up your saves before you use it,** especially in multiplayer. They're in
+>   `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company`.
+> - **Everyone should have this mod,** with the same versions of it and their other mods.
+> - **If something goes wrong,** or everything works, please [open an issue](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new)
+>   and tell us your mods and how many players you had. It really helps.
+
+## What's in it
+It has three parts. Each one is an older harmonizer of ours, with its code changed as little as possible:
+
+| Part | Was | What it makes work together |
+|---|---|---|
+| [Firing and team wipes](#firing-and-team-wipes) | [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher) 0.1.2 | Mods that change what's kept or lost when everyone dies or you're fired |
+| [Kill enemies](#kill-enemies) | [Kill Enemies Harmonizer](https://github.com/9-7-8/LC_KillEnemiesHarmonizer) 0.1.0 | Mods that change what happens when an enemy dies (drops, bodies, corpse removers, death animations) |
+| [Tweaks](#tweaks) | [Tweaks Harmonizer](https://github.com/9-7-8/LC_TweaksHarmonizer) 0.1.0 | Small tweak and fix mods that can do the same thing |
+
+- **At the ship's terminal, type `harmonize`.** It shows the three parts, and each part's own menu opens under it. The old
+  commands still work: `firing` opens the first part's menu and `tweaks` the third's. The kill enemies part's choices are in
+  LethalConfig or the settings file, as before; its page at the terminal only shows them.
+- **Each part has its own safety switch.** If a part can't start, or goes wrong while starting, only that part turns itself off
+  and takes out its own patches. The other parts keep working. It's in the log, and the terminal page says why.
+- Each part only does anything when the mods it supports are installed.
+
+### Moving from the older harmonizers
+- **Remove the old ones.** If Firing & Team Wipe Patcher, Kill Enemies Harmonizer or Tweaks Harmonizer is still installed, the
+  matching part of this mod stays off and writes a red error in the BepInEx log saying to remove the old mod. The old mod keeps
+  working as before, so nothing happens twice.
+- **Your settings come with you.** The first time it runs (when it has no settings file of its own yet), it copies every value
+  from the old mods' settings files (`nine78.firingteamwipepatcher.cfg`, `nine78.killenemiesharmonizer.cfg` and
+  `nine78.tweaksharmonizer.cfg` in `BepInEx/config`) to the same settings in its own file. It lists what it copied in the log
+  (but not the terminal PIN). The old files are never changed or deleted.
+- The backups the old mods made of other mods' settings stay where they were, and this mod keeps using them:
+  `BepInEx/config/FiringTeamWipePatcher-backups` and `BepInEx/config/TweaksHarmonizer-backups`.
+- Its messages between players have new names, so **everyone in a lobby needs the same mod**: a guest with an older harmonizer
+  doesn't get the host's choices from this one, and the other way round.
+
+## Firing and team wipes
+<!-- part: firing -->
+Was [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher) 0.1.2. Lethal Company has lots of mods that change what's kept or lost when **your whole team dies** or **you're fired**. With several installed, they often conflict. This part gets them working together, and lets you choose what happens at the ship's terminal.
+
+### How it works
+1. At the ship's terminal, type `harmonize` and pick **Firing and team wipes** (or type the old command, `firing`).
+2. Pick **What happens when you team wipe** or **What happens when you're fired**. There's a line for everything that your
+   installed mods affect, even if only one mod affects it.
+3. Choose **what happens**, not which mod does it. For example, if one mod saves all your scrap and another saves about half,
+   you can pick "All of it is saved", "Each piece has about a 50% chance of being saved", or the normal game's result.
+
+- **You don't need to restart for these choices.** They change in your current lobby, but not while you're being fired or the ship is leaving.
+- **No surprises.** If a choice changes anything else in these two sections, the menu lists it and asks first. If the result isn't
+  what it said, it tries to undo it, and tells you if it can't.
+- **It only switches off the patches that get in the way,** and only while the game is running. It never changes other mods' files,
+  apart from their settings (see below).
+- **Only choices that have passed a game test can be picked.** The rest say "not ready yet".
+- **Until you choose,** if two or more supported mods do the same job, it uses the one that's meant to keep the most. With
+  only one, it leaves that mod alone.
+- **More settings from your mods** has other settings that might be about this. They're found by their wording, or because their mod patches this
+  code, so some might not be related, and some might need a restart.
+- **If it can't start properly, this part turns itself off** and tells you. Your other mods, and the other two parts, keep working as usual, so these mods might conflict.
+
+#### Who can make changes
+By default, only the host can, with no PIN. In `BepInEx/config/nine78.modpackharmonizer.cfg` (the sections that start with "Firing and team wipes"), you can let everyone make
+changes, turn off changes at the terminal, ask for a PIN (`0000` by default, so change it), or only allow changes at the start of a run.
+
+#### Other mods' settings
+It only changes another mod's settings when someone picks a choice that needs it, or changes a setting at the terminal. Before
+each file is changed for the first time, it's copied to `BepInEx/config/FiringTeamWipePatcher-backups`. The original values
+are also in `original-values.json` there. Uninstalling this mod doesn't change them back. Some of the host's settings are also
+[used in guests' games](#settings-for-guests) while they're in the lobby, but guests' own values are put back.
+
+### Choices
+**Each mod has the exact Thunderstore version we checked, and how we checked it.** All of it was checked with Firing & Team Wipe Patcher, before it became this part: this merged mod hasn't been run (see [Testing](#testing)). Other versions haven't been checked. Every game
+test was automated and had **one player**, with Lethal Company v81 and BepInEx 5.4.23.5. Other versions, mod combinations and
+settings might work differently.
+
+| How we checked it | What it means |
+|---|---|
+| **In game** | We ran it, used every choice we offer for it, and checked what was really left afterward. Its other settings might not be tested |
+| **Partly in game** | We ran it, but only tested some of it. See "What we tested" |
+| **In game (it broke)** | We ran it, and it went wrong. Its choices can't be used |
+| **Installed only** | It was installed and loaded during game tests, but what it does after a team wipe or being fired wasn't tested |
+| **Early tests only** | We only ran it with an early version of this mod, not the current one |
+| **Code and scan** | **We never ran it.** We read some or all of its code, and scanned its patches for game code that's gone. A scan can't show that a mod works |
+| **Code only** | **We never ran it.** We read some or all of its code. The scan didn't find any patches it could check |
+
+The [other mods in the tests](#other-mods-in-the-tests) were only installed. The fixes and separate choices below each say what was
+tested in the game. [Settings for guests](#settings-for-guests) have only been tested with one player.
+
+#### When you team wipe
+| Mod | Version | How we checked it | What you can choose | What we tested |
+|---|---|---|---|---|
+| [NoDeathDespawn](https://thunderstore.io/c/lethal-company/p/RaspberryProgramming/NoDeathDespawn/) | 1.0.0 | **In game** | All scrap is saved | All of these |
+| [KeepScrap](https://thunderstore.io/c/lethal-company/p/Dammsugare/KeepScrap/) by Dammsugare | 1.0.0 | **In game** | All scrap is saved | All of these |
+| [LCNoPropsLost](https://thunderstore.io/c/lethal-company/p/guy7cc/LCNoPropsLost/) | 1.0.0 | **In game** | All scrap is saved | All of these |
+| [DontLoseAllScrap](https://thunderstore.io/c/lethal-company/p/Jacobmpp/DontLoseAllScrap/) (deprecated) | 1.0.0 | **In game** | All scrap is saved | All of these |
+| [Lethal Company Enhancer](https://thunderstore.io/c/lethal-company/p/Mom_Llama/Lethal_Company_Enhancer/) (deprecated) | 1.0.4 | **In game** | All, about half or none of the scrap is saved | All of these |
+| [Save Our Loot](https://thunderstore.io/c/lethal-company/p/MrHydralisk/SaveOurLoot/) | 1.5.4 | **In game** | Scrap: all, none, a chance for each piece, or only the cheapest. You can also have a chance of losing each piece of gear. Its Bug Mafia is left alone | All of these |
+| [ScrapLossBalancer](https://thunderstore.io/c/lethal-company/p/ascendtv/ScrapLossBalancer/) | 1.0.0 | **Partly in game** | Some of the scrap's value is lost, in total or for each player | Its choice to save no scrap hasn't been tested |
+| [SafeSoloScrap](https://thunderstore.io/c/lethal-company/p/ButteryStancakes/SafeSoloScrap/) | 2.1.1 | **In game** | Only scrap from earlier rounds is saved, in small lobbies (solo by default) | All of these |
+| [PreventLoosingScrap](https://thunderstore.io/c/lethal-company/p/neahyu_friends/PreventLoosingScrap/) | 1.0.2 | **Partly in game** | Nothing. Its settings can't be read, but it can be switched off so it doesn't conflict | Only switching it off |
+
+#### When you're fired
+| Mod | Version | How we checked it | What you can choose | What we tested |
+|---|---|---|---|---|
+| [KeepFurniture](https://thunderstore.io/c/lethal-company/p/PixL/KeepFurniture/) by PixL | 1.0.0 | **In game** | Furniture, suits, ship upgrades, scrap and gear are kept (see [Separate choices](#separate-choices)) | All of these |
+| [KeepUnlocks](https://thunderstore.io/c/lethal-company/p/ButteryStancakes/KeepUnlocks/) | 1.0.5 | **In game** | Furniture, suits and ship upgrades, each kept or lost. By default, kept furniture goes in storage | All of these |
+| [PersistentPurchasesRewritten](https://thunderstore.io/c/lethal-company/p/Skydust/PersistentPurchasesRewritten/) (deprecated) | 1.0.0 | **Partly in game** | Keeps most of the base game's furniture, and the green, hazard, pajama and purple suits | Its choice to lose furniture hasn't been tested |
+
+#### Other lines
+These mods have settings in the menu, but don't decide what happens to everything. They keep working whichever mod decides. If it says
+"not tested" in the last column, that part only comes from reading the mod's code or its settings, even if other parts were tested in the game.
+
+| Mod | Version | How we checked it | What's in the menu | What we tested |
+|---|---|---|---|---|
+| [Company R&D](https://thunderstore.io/c/lethal-company/p/9_7_8/CompanyRnD/) | 0.5.3 | **Partly in game** | Fired: research, active gear effects, items stored at the Company, and unfinished research. [Pegasus in a Jar](https://thunderstore.io/c/lethal-company/p/9_7_8/PegasusInAJar/) (0.1.0 is the newest, but none has been tested) also follows its stored items setting | Yes: each setting only changed its own thing |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | 3.14.3 | **Partly in game** | Fired: whether its upgrades are kept. Team wipe: Scrap Keeper | Keeping upgrades: yes, with one upgrade. Scrap Keeper: not tested |
+| [GeneralImprovements](https://thunderstore.io/c/lethal-company/p/ShaosilGaming/GeneralImprovements/) | 1.5.5 | **Partly in game** | Fired: which furniture stays where it was, and remembering suits. Team wipe: extra quota money | Furniture: yes, without a restart. The rest: not tested |
+| [ScienceBird Tweaks](https://thunderstore.io/c/lethal-company/p/ScienceBird/ScienceBird_Tweaks/) | 4.7.5 | **Partly in game** | Fired: the starting moon (the menu shows it, but can't change it yet). Team wipe: scrap worth nothing, and scrap on a list | The moon: yes. The rest: not tested. See the warning below |
+| [LethalWashing](https://thunderstore.io/c/lethal-company/p/Snowlance/LethalWashing/) | 1.4.1 | **Partly in game** | Team wipe: scrap worth nothing | Its default, yes. Changing it: not tested |
+| [Scrap Insurance](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Scrap_Insurance/) | 1.0.3 | **Partly in game** | Team wipe: its price. If the crew has bought it, it still works | It works: yes, but the tests turned it on without buying it. The price: not tested |
+| [Self Sorting Storage](https://thunderstore.io/c/lethal-company/p/Zigzag/SelfSortingStorage/) | 1.5.3 | **Installed only** | Team wipe: whether its smart cupboard keeps its list of items | Not tested |
+| [ShipInventory](https://thunderstore.io/c/lethal-company/p/WarperSan/ShipInventory/) (deprecated) | 1.2.6 | **Code and scan** | What's kept in its storage | Not tested |
+| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | **Code and scan** | What's kept in its storage after a team wipe. It always loses everything in it when you're fired | Not tested |
+| [Remnants](https://thunderstore.io/c/lethal-company/p/KawaiiBone/Remnants/) | 1.4.4 | **Code and scan** | Team wipe: whether the items it adds are lost | Not tested |
+| [NoQuota](https://thunderstore.io/c/lethal-company/p/AlexTheDragonnn/NoQuota/) | 1.0.1 | **Installed only** | Says that missing the quota doesn't get you fired. It has no settings | Installed in the tests, but missing a quota wasn't tested |
+| [CupboardWipeProtection](https://thunderstore.io/c/lethal-company/p/TheWilczur/CupboardWipeProtection/) | 1.2.0 | **Code and scan** | Team wipe: what it protects in the cupboard, and the most that can be worth | **Not supported yet.** Its settings are shown, but it might conflict |
+| [SimpleTeamLives](https://thunderstore.io/c/lethal-company/p/Rudeman/SimpleTeamLives/) | 1.5.1 | **Code only** | Team wipe: team lives, and whether scrap is saved | **Not supported yet.** Its settings are shown, but it might conflict |
+
+**With any other mod that can change this, the host gets a warning if we find one.** Its patches are left alone, and the menu says
+that results might be wrong. We tested this with a small pretend mod. Not every mod can be found, such as ones that
+remove items in an unusual way. Fines aren't included, because the game charges them whenever anyone dies.
+
+### Fixes
+Some mods break each other, or put things in the wrong place. These fixes don't add any rules of their own. **They only work with the exact
+versions listed.** With other versions, choices that need a fix can't be picked. If a known problem affects your mods, the host gets a warning.
+
+| Mods | The problem | The fix | Tested in the game? |
+|---|---|---|---|
+| [LCNoPropsLost](https://thunderstore.io/c/lethal-company/p/guy7cc/LCNoPropsLost/) 1.0.0 and [Scrap Insurance](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Scrap_Insurance/) 1.0.3 (the game shows it as 1.0.2) | Scrap Insurance changes the code LCNoPropsLost looks for, so LCNoPropsLost saves nothing | LCNoPropsLost's patch runs first | Yes: it saves all the scrap. It saves it all with insurance too, so this doesn't show that insurance still works with it |
+| [SafeSoloScrap](https://thunderstore.io/c/lethal-company/p/ButteryStancakes/SafeSoloScrap/) 2.1.1 and [Scrap Insurance](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Scrap_Insurance/) 1.0.3 (the game shows it as 1.0.2) | Scrap Insurance changes the code SafeSoloScrap looks for, so SafeSoloScrap saves nothing | SafeSoloScrap's patch runs first | Yes: it only saves the older scrap, and insurance still saves it all |
+| [Save Our Loot](https://thunderstore.io/c/lethal-company/p/MrHydralisk/SaveOurLoot/) 1.5.4 and [LethalWashing](https://thunderstore.io/c/lethal-company/p/Snowlance/LethalWashing/) 1.4.1 | LethalWashing protects everything worth nothing, and that includes gear. So Save Our Loot can't make you lose any | After a team wipe, LethalWashing only protects scrap if Save Our Loot decides what's lost | Yes: with a 100% chance of losing gear, it was all lost, and LethalWashing still saved scrap worth nothing |
+| [PersistentPurchasesRewritten](https://thunderstore.io/c/lethal-company/p/Skydust/PersistentPurchasesRewritten/) 1.0.0 | When you're fired, kept furniture that you've never moved ends up outside the ship | That furniture stays where the game puts it | Yes: an unmoved TV and table stayed inside the ship, and a TV that had been moved went back to its spot |
+
+#### Warning: ScienceBird Tweaks and Self Sorting Storage
+[ScienceBird Tweaks](https://thunderstore.io/c/lethal-company/p/ScienceBird/ScienceBird_Tweaks/) 4.7.5 can't finish loading with
+[Self Sorting Storage](https://thunderstore.io/c/lethal-company/p/Zigzag/SelfSortingStorage/) 1.5.3 if any of these ScienceBird
+settings are on: Keep Worthless Scrap, Keep Specific Scrap, or SSS Smart Cupboard + Mrov Terminal Stock (with TerminalFormatter).
+**Many of its tweaks stay off, even without this mod.** We don't have a fix, but the host should get a warning (not tested). In our
+tests, it loaded fully after Keep Worthless Scrap and the terminal stock setting were turned off before starting the game. Keep
+Specific Scrap was already off. The main tests were run again with it fully loaded, and they all passed.
+
+### Separate choices
+Some mods decide several things at once. This lets you choose them one at a time, but **you still need the mod that does it.**
+
+| Mod | What you can choose separately | Tested in the game? |
+|---|---|---|
+| [KeepFurniture](https://thunderstore.io/c/lethal-company/p/PixL/KeepFurniture/) by PixL 1.0.0 | Scrap and gear. KeepFurniture, KeepUnlocks, PersistentPurchasesRewritten or the normal game can decide the rest | Yes: 13 combinations, with items on a table |
+| KeepFurniture by PixL 1.0.0, while it decides | Furniture, suits and ship upgrades too. Furniture that comes with the ship always stays | Yes: 9 combinations, including what was saved. The save wasn't reloaded, and furniture and suits from mods weren't tested |
+
+In the game, items on furniture are lost if that furniture is removed. While something is chosen separately, kept items are moved to the
+floor first. Items in Self Sorting Storage's smart cupboard haven't been tested, and one can stand for a whole stack. If our code
+hits an error while deciding whether to keep an item that's about to be removed, the item is kept.
+
+### Settings for guests
+The host decides. **Everyone should have this mod, and the same versions of their other mods.** Most of these mods' settings are only used by the host, or their own
+mod sends them to guests. Every player's game uses its own copy of the settings below, so the host's are sent when someone
+joins and whenever they change. They're only used in that lobby, and guests get their own back when they leave. After
+a crash, they're put back the next time the game opens. If a guest can't use one, they keep their own, and both players should get a warning.
+
+| Mod | Settings |
+|---|---|
+| [GeneralImprovements](https://thunderstore.io/c/lethal-company/p/ShaosilGaming/GeneralImprovements/) 1.5.5 | Which furniture stays where it was when you're fired, and whether players' suits are remembered |
+| [ScienceBird Tweaks](https://thunderstore.io/c/lethal-company/p/ScienceBird/ScienceBird_Tweaks/) 4.7.5 | The moon you start at after being fired. Without this, players could go to different moons |
+
+**None of this has been tested between two players.** With one player, we tested using the settings, refusing bad ones, not saving the host's
+values to the config, and putting the player's own settings back, including after a pretend crash. If we don't know how a
+mod uses a setting, the menu says it might not change for guests.
+
+### Mods that can't be used
+The menu never offers these mods' choices.
+
+| Mod | Version | How we checked it | Why |
+|---|---|---|---|
+| [ConfigurableWipe](https://thunderstore.io/c/lethal-company/p/Exund/ConfigurableWipe/) | 0.1.0 | **In game (it broke)** | Version 0.1.0 uses game code that's gone. In our test, **the round never finished** after everyone died. Any round can get stuck, because its patch runs at the end of all of them. **This mod finds the problem, keeps that patch off and warns the host** (tested). If you turn this mod off, that patch comes back, so we suggest removing ConfigurableWipe |
+| [Keep Scrap](https://thunderstore.io/c/lethal-company/p/Bob123/Keep_Scrap/) (deprecated) and [LethalCompanyKeepScrap](https://thunderstore.io/c/lethal-company/p/Bob123/LethalCompanyKeepScrap/) (deprecated), both by Bob123 | 1.0.1 | **Code and scan** | They use game code that's gone. This should be found, with a warning for the host, but that's only been checked outside the game. They also share a plugin ID with Dammsugare's KeepScrap, so BepInEx only loads one of the three |
+| [SaveShipItemsOnDeath](https://thunderstore.io/c/lethal-company/p/Kirpichyov/SaveShipItemsOnDeath/) | 1.0.2 | **Code and scan** | It might write to the wrong place in the game's memory, so we haven't run it |
+| [LethalUtilities](https://thunderstore.io/c/lethal-company/p/kyxino/LethalUtilities/) (deprecated) | 1.2.21 | **Code and scan** | From reading its code: if it's set to lose nothing, it tells the game that nobody died, and never changes that back. The scan also found game code that's gone in its teleporter patch |
+| [PersistentPurchases](https://thunderstore.io/c/lethal-company/p/TheBeeTeam/PersistentPurchases/) (deprecated) | 1.2.0 | **Early tests only** | It breaks the code that resets your save when the game starts, so other mods' patches on that code can't be switched. We suggest using PersistentPurchasesRewritten or KeepUnlocks instead |
+
+Before a supported mod can decide, this mod checks whether its patches use game code that's gone. If they do, they're kept off.
+For mods it doesn't support, the host only gets a warning (that part isn't tested). It only checks each patch's own code.
+
+### Other mods in the tests
+These were in the firing and team wipes tests (as Firing & Team Wipe Patcher). **Installed only:** we didn't test what these do. Not every test had all of them, and most are only there because other mods need
+them. Being listed doesn't mean we support them.
+
+- [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/) 1.3.3
+- [ButteryFixes](https://thunderstore.io/c/lethal-company/p/ButteryStancakes/ButteryFixes/) 1.17.26
+- [PersistentShipObjects](https://thunderstore.io/c/lethal-company/p/VivianGreen/PersistentShipObjects/) 0.2.1
+- [DestroyItemInSlotFix](https://thunderstore.io/c/lethal-company/p/JacobG5/DestroyItemInSlotFix/) 1.0.0
+- [ConfigurableCompany](https://thunderstore.io/c/lethal-company/p/AMRV/ConfigurableCompany/) 3.7.0
+- [DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/) 0.9.27
+- [LethalLib](https://thunderstore.io/c/lethal-company/p/Evaisa/LethalLib/) 1.2.0
+- [CSync](https://thunderstore.io/c/lethal-company/p/Sigurd/CSync/) 5.0.1
+- [FixPluginTypesSerialization](https://thunderstore.io/c/lethal-company/p/Evaisa/FixPluginTypesSerialization/) 1.1.4
+- [LethalCompany InputUtils](https://thunderstore.io/c/lethal-company/p/Rune580/LethalCompany_InputUtils/) 0.7.14
+- [SnowyLib](https://thunderstore.io/c/lethal-company/p/Snowlance/SnowyLib/) 1.28.0
+- [PathfindingLib](https://thunderstore.io/c/lethal-company/p/Zaggy1024/PathfindingLib/) 2.4.2
+- [MonkeyInjectionLibrary](https://thunderstore.io/c/lethal-company/p/mattymatty/MonkeyInjectionLibrary/) 1.0.3
+- [MonoDetour](https://thunderstore.io/c/lethal-company/p/MonoDetour/MonoDetour/) 0.7.1900
+- [MonoDetour BepInEx 5](https://thunderstore.io/c/lethal-company/p/MonoDetour/MonoDetour_BepInEx_5/) 0.7.1900
+- [HookGenPatcher](https://thunderstore.io/c/lethal-company/p/Evaisa/HookGenPatcher/) 0.0.5
+- [AutoHookGenPatcher](https://thunderstore.io/c/lethal-company/p/Hamunii/AutoHookGenPatcher/) 1.1.1
+- [DetourContext Dispose Fix](https://thunderstore.io/c/lethal-company/p/Hamunii/DetourContext_Dispose_Fix/) 1.0.9
+- [TypeLoadExceptionFixer](https://thunderstore.io/c/lethal-company/p/Hamunii/TypeLoadExceptionFixer/) 1.0.4
+<!-- /part: firing -->
+
+## Kill enemies
+<!-- part: kills -->
+Was [Kill Enemies Harmonizer](https://github.com/9-7-8/LC_KillEnemiesHarmonizer) 0.1.0. It makes mods that change what happens when an enemy dies work together. With fewer than two of the mods below installed, this part doesn't patch anything or add any settings. It adds no items, rewards or rules of its own: it only fixes clashes between those mods, and lets the host choose when several of them pay for the same kill.
+
+### What it fixes
+- **Drops lost under the map.** Enhanced Monsters hides a dead enemy far below the map the moment it dies, so it can be picked up as
+  scrap. MobDrops, EnemyLoot and Huntdown's mission reward then spawn their items where the enemy *is*, and they end up down there too.
+  They now land where the enemy died.
+- **Bodies that never come.** SellBodies spawns its body a few seconds after a kill (4 s by default), from the dead enemy itself.
+  Body Remover (after 3 s) and EverythingCanDie (Blobs, after 0.1 s) remove the enemy first, so the body never comes.
+  EverythingCanDieAlternative waits a fixed 4.5 s when SellBodies is installed, so it only works while SellBodies' delay is shorter.
+  They now wait until the body has spawned, then carry on as usual.
+- **Death animations cut short.** DeathAnimations' animations for the Jester, Old Bird, Barber, Ghost Girl, Hygrodere, Coil-head and
+  Spore Lizard need the dead enemy to stay. The same three mods remove or hide it within a second or so. They now wait until the
+  animation has ended. You no longer need to turn off despawning in EverythingCanDieAlternative by hand.
+
+### Choices for the host
+Some mods pay for the same kill, and some let enemies die without a player. When at least two of your mods do this, the host gets a
+menu, **What happens on a kill**, in this mod's settings (section "Kill enemies - What happens on a kill"; the terminal's `harmonize` page shows it, and LethalConfig shows it in game; changes count straight away, even in a lobby).
+Each line only shows choices your installed mods can give, and the first choice of each line always keeps every mod as it is.
+
+| Line | Shown when | Choices |
+|---|---|---|
+| **What a kill gives** | two or more kinds of item drop from one kill | Everything each mod gives, all together (default) · Only the enemy's body, to sell · Only a Hunter sample · Only a drop from the enemy's loot list · Only a random piece of scrap · Only the enemy's special item |
+| **Which kills pay** | a mod pays for kills, and a mod lets enemies die without a player | Every kill, as now (default) · Only kills by players |
+
+- Credits for a kill (MoneyForKills) aren't items, so "What a kill gives" never stops them. "Which kills pay" does.
+- A player counts as the killer if they hit the enemy in the 5 seconds before it died. Traps, turrets, other enemies and the clean-up of
+  stuck enemies (LostEnemyFix) don't.
+- A choice marked **(not ready)** hasn't passed our game checks with that mod yet. It can't be picked: the line stays on the default.
+- Huntdown's reward is for a mission, not a kill, so neither line changes it.
+
+### Supported mods
+All of these were checked with Kill Enemies Harmonizer 0.1.0, before it became this part: this merged mod hasn't been run (see [Testing](#testing)). How each was checked: **Our game check** = an automated single-player game run of ours with this version, which spawned and killed enemies and checked where everything ended up; **Code only** = we read its code (decompiled), but haven't run it with this mod yet. None of them has been tested by hand (two players over LAN) yet.
+
+| Mod | Version | Checked | What we do with it |
+|---|---|---|---|
+| [SellBodiesFixed](https://thunderstore.io/c/lethal-company/p/Entity378/SellBodiesFixed/) | 1.14.1 | **Our game check** | Removers wait for its body. Its body (and its mask and corpse-hiding for that kill) can be stopped by the menu. |
+| [Enhanced Monsters](https://thunderstore.io/c/lethal-company/p/VELD/Enhanced_Monsters/) | 1.4.0 | **Our game check** | Items other mods spawn at its hidden corpses land where the enemy died. Its sellable corpse can be stopped by the menu. |
+| [Lategame Upgrades (Hunter)](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | 3.14.3 | **Our game check** | Its Hunter sample can be stopped by the menu. (Our check bought no Hunter upgrade, so no sample was due: it showed that LGU's code for the sample was skipped.) |
+| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | **Our game check** | Its loot drop can be stopped by the menu. |
+| [MobDrops](https://thunderstore.io/c/lethal-company/p/MamboDancer/MobDrops/) | 1.3.0 | **Our game check** | Its drops land where the enemy died, not under the map. Its drop can be stopped by the menu. |
+| [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) | 0.3.4 | **Our game check** | Its items land where the enemy died, not under the map. Its item can be stopped by the menu. |
+| [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) | 1.4.4 | **Our game check** | Its credits can be stopped for kills without a player. |
+| [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | **Our game check** | Its mission reward lands where the last target died, not under the map. Not changed by the menu. |
+| [Body Remover](https://thunderstore.io/c/lethal-company/p/Pandemonius/BodyRemover/) | 1.0.1 | **Our game check** | Waits for SellBodies' bodies and DeathAnimations' animations, then removes as usual. |
+| [EverythingCanDieAlternative](https://thunderstore.io/c/lethal-company/p/Lutschlon/EverythingCanDieAlternative/) | 1.1.83 | **Our game check** | Waits for SellBodies' bodies (any Body Spawn Delay) and DeathAnimations' animations, then removes as usual. Its kills without a player count as such. |
+| [EverythingCanDie](https://thunderstore.io/c/lethal-company/p/TheFluff/EverythingCanDie/) | 1.3.1 | **Our game check** | Waits for DeathAnimations' animations before hiding the corpse, and for SellBodies' Hygrodere body before removing a Blob. |
+| [DeathAnimations](https://thunderstore.io/c/lethal-company/p/chillosopher/DeathAnimations/) | 0.1.5 | **Our game check** | Its animations play to the end before a corpse is removed or hidden. |
+| [FairAI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) | 1.6.1 | **Code only** | Its trap kills count as kills without a player. |
+| [Natural Selection](https://thunderstore.io/c/lethal-company/p/Fandovec03/Natural_selection/) | 0.4.19 | **Code only** | Enemies killing enemies count as kills without a player. |
+| [LostEnemyFix](https://thunderstore.io/c/lethal-company/p/JacobG5/LostEnemyFix/) | 1.1.1 | **Code only** | Its clean-up of stuck enemies counts as a kill without a player. |
+
+### Not fixed
+- **Enhanced Monsters and SellBodies can't be used together.** Enhanced Monsters tells BepInEx it's incompatible with SellBodies, so it isn't loaded. Pick one.
+- EnemyLoot's "Drop Mask" setting works the wrong way round (its mask drops only when it's off). That's inside EnemyLoot, and it's left as it is.
+- KillableEnemies kills enemies without the game's usual kill, so no other mod pays for those kills. That's how it works, and it's left as it is.
+- Body Remover 1.0.1 logs an error each time it removes an enemy ("Collection was modified"): it changes its list while going through it. That's inside Body Remover; enemies are still removed, a frame apart.
+- Mods we don't support that change enemy deaths get a warning for the host. Their patches and settings are never changed.
+
+### Planned
+Kill Enemies Harmonizer's plans for its 0.2.0, which now belong to this part. Each needs a test with two players first:
+- GetLootForKills: when a guest's game owns the enemy, its drop only appears for that guest.
+- MobDrops: every guest gets an extra copy of each drop that only they can see.
+- MoneyForKills: each player's game adds the credits by itself, with its own settings, so players can end up with different amounts.
+<!-- /part: kills -->
+
+## Tweaks
+<!-- part: tweaks -->
+Was [Tweaks Harmonizer](https://github.com/9-7-8/LC_TweaksHarmonizer) 0.1.0. **Never run in the game.** It makes small **tweak and fix mods** work together. Many of them can do the same thing — a flashlight hotkey, picking
+items up in order, the dropship item limit — and with two installed, it can happen twice (the flashlight turns on and
+straight off again) or one mod's setting silently does nothing.
+
+For each thing two or more of your installed mods can do, this part gives you **one setting**. You set it once (at the
+ship terminal: `harmonize`, then **Tweaks**, or the old command `tweaks`), it writes the value into every installed mod that has that setting, and lets
+**only one mod do it**, so it never happens twice. You can pick which mod does it.
+
+**It does nothing on its own.** It has no tweaks of its own: a line only appears when two or more supported mods that
+can do it are installed. With one or none, nothing is changed. If you want a tweak, you still need the mod that has it.
+
+### What it changes in your other mods
+- The first time it changes a mod's settings file, a copy is kept in `BepInEx/config/TweaksHarmonizer-backups/`.
+- After that, the terminal's choices are written into those mods' settings, so they stay the same after a restart.
+- Its own settings are in `BepInEx/config/nine78.modpackharmonizer.cfg` (section `Tweaks - Lines`). The first time, each line
+  is taken from what your mods are doing already, so installing it changes as little as possible. If two mods were
+  both doing the same thing, one of them is turned off.
+
+### Lines
+| Line | Mods that can do it | Who sets it |
+|---|---|---|
+| Pick up items into the leftmost free slot | GeneralImprovements, NicheTweaks | each player |
+| Move items left after dropping one | GeneralImprovements, NicheTweaks | each player |
+| Two-handed items go in slot one | GeneralImprovements, NicheTweaks | each player |
+| Invert the inventory scroll direction | GeneralImprovements, NicheTweaks | each player |
+| Time between inventory slot swaps | GeneralImprovements, NicheTweaks | each player |
+| Number keys select inventory slots | GeneralImprovements, NicheTweaks | each player |
+| Flashlight toggle key | GeneralImprovements, NicheTweaks | each player |
+| Walkie-talkie key | GeneralImprovements, NicheTweaks | each player |
+| Only one flashlight on at a time | GeneralImprovements, NicheTweaks | each player |
+| Keys unlock doors from any inventory slot | GeneralImprovements, NicheTweaks | each player |
+| Hide names above players | GeneralImprovements, NicheTweaks | each player |
+| Charge batteries when going into orbit | GeneralImprovements, NicheTweaks | each player |
+| Hide the ship cabinet doors | GeneralImprovements, NicheTweaks | each player |
+| Ship map camera direction | GeneralImprovements, NicheTweaks | each player |
+| Ship speaker plays the intro voice | GeneralImprovements, NicheTweaks | each player |
+| Scan node on the ship light switch | GeneralImprovements, NicheTweaks | each player |
+| Pick up any item before the game starts | GeneralImprovements, NicheTweaks | host |
+| Most items in one dropship order | GeneralImprovements, NicheTweaks | host |
+| No cooldown at the Company desk | GeneralImprovements (always on), NicheTweaks | each player |
+| Teleporter button and glass tooltips | GeneralImprovements (always on), NicheTweaks | each player |
+| Hide empty scan node subtext | GeneralImprovements, NicheTweaks, GoodItemScan | each player |
+| Warn which item lightning is about to hit | GeneralImprovements, NicheTweaks | each player |
+| No value shown for non-scrap items | GeneralImprovements (always on), NicheTweaks | each player |
+| Visor condensation in Flooded weather | ButteryFixes (always on), NicheTweaks | each player |
+| Stop lightning static buzzing indoors | ScienceBird Tweaks, NicheTweaks | each player |
+| Freeze the camera while using the terminal | GeneralImprovements, ButteryFixes | each player |
+| Terminal `scan` result | ButteryFixes, GeneralImprovements, LethalFixes, QualityCompany | host |
+| Sprinting on ladders | ButteryFixes, GeneralImprovements | each player |
+| Radar exit line for players in the mineshaft | ButteryFixes (always on), LCLocalFixes, ScienceBird Tweaks | each player |
+| Remove leftover radar icons of ship loot | LCLocalFixes, Matty's Fixes | each player |
+| Close the ShipWindows shutters on take-off | ScienceBird Tweaks, NicheTweaks (both need ShipWindows) | each player |
+| Centre the signal translator message | GeneralImprovements, LethalHUD | each player |
+| Show your health as a number | GeneralImprovements, LethalHUD | each player |
+| Scrap value on each inventory slot | QualityCompany, LethalHUD | each player |
+| Total value of what you're holding | QualityCompany, LethalHUD | each player |
+| Ping to the host | QualityCompany, LethalHUD | each player |
+| Exploded mines can't be scanned | GeneralImprovements (always on), GoodItemScan | each player |
+| Shotgun's loaded shell count | BetterShotgun, ScienceBird Tweaks | each player |
+| Animation to check the shotgun's shells | BetterShotgun, ScienceBird Tweaks | each player |
+| Ship items don't fall through the floor on load | GeneralImprovements, Matty's Fixes | host |
+| Re-roll bee hive prices | ButteryFixes, Configurable Quota | host |
+| Interior size grows with crew or quota | CustomDeathPenalty, Configurable Quota | host |
+
+"Always on" means that mod does it with no setting to turn it off, so it's the one that does it and the other mods'
+copies are kept off. "Host" lines are the host's choice and are sent to everyone in the lobby.
+
+Some changes work straight away; others need you to rejoin, a new lobby or a restart, because the mod only reads its
+setting then. The terminal tells you which.
+
+It leaves alone everything the other two parts (firing and team wipes, kill enemies) manage (quota rollover penalty,
+what is kept when fired, kill rewards): those stay with them.
+
+### Mod picks (work after a restart)
+Some mods can't both run and have no setting to turn their part off. For these you pick one at the terminal (or in
+LethalConfig); the changes the others make to the game are removed when the game starts.
+
+| Pick | Choices | Default |
+|---|---|---|
+| Who changes how the shotgun works | the game's own shotgun (other mods' shotgun upgrades work), HexiBetterShotgun, BetterShotgun | the game's own |
+| Who handles joining a game late | VeryLateCompany (LobbyControl off, as LobbyControl does itself next to VeryLateCompany), LobbyControl | VeryLateCompany |
+| Nebulaetrix ScanFix (it stops the other terminal scan fixes working) | off, on | off |
+
+### Clashes it can only report
+When two installed mods break each other in a way no setting can fix (for example two mods that both put the shotgun in
+the store), it writes a red error in the BepInEx log naming them. The game carries on.
+
+### Supported mods
+**code only** = we read its code (decompiled), checking every setting and patch the roster names. **None of these mods has been run with this part, or with Tweaks Harmonizer before it** (see [Testing](#testing)).
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [GeneralImprovements](https://thunderstore.io/c/lethal-company/p/ShaosilGaming/GeneralImprovements/) | 1.5.5 | code only |
+| [NicheTweaks](https://thunderstore.io/c/lethal-company/p/mr_hat/NicheTweaks/) | 0.5.8 | code only |
+| [ButteryFixes](https://thunderstore.io/c/lethal-company/p/ButteryStancakes/ButteryFixes/) | 1.17.27 | code only |
+| [ScienceBird Tweaks](https://thunderstore.io/c/lethal-company/p/ScienceBird/ScienceBird_Tweaks/) | 4.7.5 | code only |
+| [LethalFixes](https://thunderstore.io/c/lethal-company/p/Dev1A3/LethalFixes/) | 1.3.3 | code only |
+| [LCLocalFixes](https://thunderstore.io/c/lethal-company/p/SimonTendo/LCLocalFixes/) (deprecated) | 0.0.5 | code only |
+| [Matty's Fixes](https://thunderstore.io/c/lethal-company/p/mattymatty/Matty_Fixes/) | 1.1.41 | code only |
+| [QualityCompany](https://thunderstore.io/c/lethal-company/p/Um_no/QualityCompany/) | 1.5.2 | code only |
+| [LethalHUD](https://thunderstore.io/c/lethal-company/p/s1ckboy/LethalHUD/) | 1.6.3 | code only |
+| [GoodItemScan](https://thunderstore.io/c/lethal-company/p/TestAccount666/GoodItemScan/) | 2.2.0 | code only |
+| [Configurable Quota](https://thunderstore.io/c/lethal-company/p/seechela/Configurable_Quota/) | 2.0.0 | code only |
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) | 1.9.5 | code only |
+| [BetterShotgun](https://thunderstore.io/c/lethal-company/p/Hypick/BetterShotgun/) | 1.4.7 | code only |
+
+The NicheTweaks hotkey lines need [InputUtils](https://thunderstore.io/c/lethal-company/p/Rune580/LethalCompany_InputUtils/), as NicheTweaks itself does.
+<!-- /part: tweaks -->
+
+## Settings
+Everything is in `BepInEx/config/nine78.modpackharmonizer.cfg`. Each part's settings are the same as in its older harmonizer, in
+sections that start with the part's name:
+
+- **Firing and team wipes - General / In charge / Terminal**: turning it on or off, what the terminal chose, and who can make
+  changes at the terminal (host only by default, an optional PIN, or only at the start of a run).
+- **Kill enemies - General / What happens on a kill**: turning it on or off, and the host's choices. Only made when at least two
+  supported kill mods are installed.
+- **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
+  it, and the mod picks.
+
+[LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) is optional: with it, every setting is in its
+in-game menu with its description. Without it, nothing changes.
+
+## Testing
+**Modpack Harmonizer itself has never been run in the game,** not even once, and **nobody has played with it by hand.** It hasn't
+been tested with more than one player. Everything below was done on the three older harmonizers, each on its own, before they were
+put together. The merged mod has only been built (with no warnings) and put through the checks that don't open the game.
+
+| Part | Tested as | What was tested | Not tested |
+|---|---|---|---|
+| Firing and team wipes | Firing & Team Wipe Patcher 0.1.0 and 0.1.1 | 65 automated game runs on 2026-11-30 and one on 2026-12-01, all with **one player**, on Lethal Company v81. Every row above says what was tested for each mod | More than one player, playing by hand, and the 0.1.2 code (the same code without its test code) in the game. Details: [its Testing section](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher#testing) and [TESTING.md](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher/blob/main/TESTING.md) |
+| Kill enemies | Kill Enemies Harmonizer 0.1.0 | Our own automated single-player game runs on 2026-12-02 (v81), for the mods marked **Our game check** | More than one player, playing by hand, the LethalConfig menu, and the mods marked **Code only**. Details: [its README](https://github.com/9-7-8/LC_KillEnemiesHarmonizer#testing) and [TESTING.md](https://github.com/9-7-8/LC_KillEnemiesHarmonizer/blob/master/TESTING.md) |
+| Tweaks | Tweaks Harmonizer 0.1.0 | Only checked against each mod's code (v81, the versions above, 2026-12-02) | **It was never run in the game,** with any number of players |
+
+Both older harmonizers that were run also had automated two-client LAN checks (two copies of the game on one PC, driven by a test
+plugin). Those are our own checks, not human play.
+
+### What was checked for this mod (2026-12-02, without the game)
+- It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`
+  decompiles it and looks).
+- Firing and team wipes: the planner (`tools/firing/plan_test`), the patch order (`tools/firing/order_test`), its roster against
+  the 29 mods' real code (`tools/firing/check_roster.py`), its part of this README (`tools/firing/check_readme.py`), and the scan
+  for game code that's gone (`tools/firing/health_test`).
+- Kill enemies: every name in its roster against the mods' real DLLs (`tools/kills/health_test`), and its part of this README
+  (`tools/kills/check_readme.py`).
+- Tweaks: its roster against the mods' decompiled code (`tools/tweaks/check_roster.py`).
+
+### Not tested
+- **Anything in the game:** starting the merged mod, the `harmonize` menu, the old commands under it, copying the old settings,
+  turning a part off when its older harmonizer is installed, and one part going wrong while the others keep working.
+- **More than one player,** and playing by hand.
+- Everything each part's own tables and notes above mark as not tested.
+
+## What it needs
+[Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/) (tested with 1.3.3).
+
+Optional: [LethalConfig](https://thunderstore.io/c/lethal-company/p/AinaVT/LethalConfig/) (built against 1.4.6, **not tested in the game yet**).
+
+## We'd love to see it in a video!
+**We'd love to see our mods in YouTube videos!** If you use one, please [open an issue on GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new)
+and leave us a comment with the link, so we can watch it.
+
+## Building
+You need the game, plus a mod profile with Interactive Terminal API and LethalConfig. Change the folders in the `.csproj` to match
+yours (`LethalConfigDll` can be set on its own), then run `dotnet build -c Release src/ModpackHarmonizer`. Release builds contain no
+test code: the firing part's game test (`Firing/SelfTest.cs`) is only in Debug builds.
+
+- **`src/ModpackHarmonizer`**: the plugin, the `harmonize` menu, copying old settings, and the shared LethalConfig and missing-code
+  helpers. **`Firing/`, `Kills/` and `Tweaks/`** are the three parts, each with its own `roster.json`.
+- **`tools/firing`**: `fetch_mods.py` downloads the supported mods into `work/` (gitignored) for `check_roster.py` and
+  `health_test`; `plan_test`, `order_test` and `check_readme.py` need nothing else.
+- **`tools/kills`**: `health_test` and `check_readme.py`. **`tools/tweaks`**: `list_settings.py` and `check_roster.py`, which read
+  the decompiled mods in the Tweaks Harmonizer working folder.
+- **`tools/package_release.py`** builds the zip, and refuses if the Release DLL has test code in it.
+
+## Licence
+GPL-3.0. The source code is [on GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer). It contains nothing from the game or other
+mods, and it isn't connected to the game's developer or the makers of the mods listed here. Most of it was made with Claude, an AI by Anthropic.

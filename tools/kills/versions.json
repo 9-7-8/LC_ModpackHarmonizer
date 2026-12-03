@@ -1,0 +1,17 @@
+{
+ "Entity378/SellBodiesFixed": {"version": "1.14.1", "how": "auto", "run": "KEH-Bodyremover 2026-12-02 10:56", "what": "Removers wait for its body. Its body (and its mask and corpse-hiding for that kill) can be stopped by the menu."},
+ "VELD/Enhanced_Monsters": {"version": "1.4.0", "how": "auto", "run": "KEH-Void 2026-12-02 12:05", "what": "Items other mods spawn at its hidden corpses land where the enemy died. Its sellable corpse can be stopped by the menu."},
+ "malco/Lategame_Upgrades": {"version": "3.14.3", "how": "auto", "what": "Its Hunter sample can be stopped by the menu. (Our check bought no Hunter upgrade, so no sample was due: it showed that LGU's code for the sample was skipped.)", "run": "KEH-Rewards 2026-12-02 11:43"},
+ "TheFluff/GetLootForKills": {"version": "1.2.5", "how": "auto", "what": "Its loot drop can be stopped by the menu.", "run": "KEH-Rewards 2026-12-02 11:43"},
+ "MamboDancer/MobDrops": {"version": "1.3.0", "how": "auto", "run": "KEH-Void 2026-12-02 12:05", "what": "Its drops land where the enemy died, not under the map. Its drop can be stopped by the menu."},
+ "N4ghtwolf/EnemyLoot": {"version": "0.3.4", "how": "auto", "run": "KEH-Void 2026-12-02 12:05", "what": "Its items land where the enemy died, not under the map. Its item can be stopped by the menu."},
+ "Plotection/MoneyForKills": {"version": "1.4.4", "how": "auto", "what": "Its credits can be stopped for kills without a player.", "run": "KEH-Rewards 2026-12-02 11:43"},
+ "doggosuki/Huntdown": {"version": "1.6.5", "how": "auto", "run": "KEH-Void 2026-12-02 10:40", "what": "Its mission reward lands where the last target died, not under the map. Not changed by the menu."},
+ "Pandemonius/BodyRemover": {"version": "1.0.1", "how": "auto", "run": "KEH-Bodyremover 2026-12-02 10:56", "what": "Waits for SellBodies' bodies and DeathAnimations' animations, then removes as usual."},
+ "Lutschlon/EverythingCanDieAlternative": {"version": "1.1.83", "how": "auto", "what": "Waits for SellBodies' bodies (any Body Spawn Delay) and DeathAnimations' animations, then removes as usual. Its kills without a player count as such.", "run": "KEH-Ecda 2026-12-02 12:01"},
+ "TheFluff/EverythingCanDie": {"version": "1.3.1", "how": "auto", "what": "Waits for DeathAnimations' animations before hiding the corpse, and for SellBodies' Hygrodere body before removing a Blob.", "run": "KEH-Fluff 2026-12-02 11:57"},
+ "chillosopher/DeathAnimations": {"version": "0.1.5", "how": "auto", "what": "Its animations play to the end before a corpse is removed or hidden.", "run": "KEH-Fluff 2026-12-02 11:57"},
+ "TheFluff/FairAI": {"version": "1.6.1", "how": "code", "what": "Its trap kills count as kills without a player."},
+ "Fandovec03/Natural_selection": {"version": "0.4.19", "how": "code", "what": "Enemies killing enemies count as kills without a player."},
+ "JacobG5/LostEnemyFix": {"version": "1.1.1", "how": "code", "what": "Its clean-up of stuck enemies counts as a kill without a player."}
+}

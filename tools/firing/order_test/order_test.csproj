@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Tests ../../../src/ModpackHarmonizer/Firing/PatchOrder.cs with the packs' own Harmony. It doesn't need the game -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Optimize>false</Optimize>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>none</DebugType>
+    <Core>$(APPDATA)/Thunderstore Mod Manager/DataFolder/LethalCompany/profiles/2026.11.27.01/BepInEx/core</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../src/ModpackHarmonizer/Firing/PatchOrder.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="$(Core)/0Harmony.dll" />
+    <Reference Include="$(Core)/MonoMod.RuntimeDetour.dll" />
+    <Reference Include="$(Core)/MonoMod.Utils.dll" />
+    <Reference Include="$(Core)/Mono.Cecil.dll" />
+  </ItemGroup>
+</Project>
