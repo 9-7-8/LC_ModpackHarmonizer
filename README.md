@@ -630,6 +630,8 @@ sections that start with the part's name:
 in-game menu with its description. Without it, nothing changes.
 
 ## Testing
+**Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
+
 **Nobody has played with Modpack Harmonizer by hand,** alone or together. It has been started in the game only in automated
 two-copy LAN runs (2026-12-03, below), which checked the suits part; the other parts started there with no errors, but nothing they
 do was checked in the game. The older parts' testing below was done on the three older harmonizers, each on its own, before they
