@@ -47,7 +47,7 @@ version = re.search(r'<Version>([0-9.]+)</Version>', read('src', 'ModpackHarmoni
 need(f'Version = "{version}"' in read('src', 'ModpackHarmonizer', 'HarmonizerPlugin.cs'), 'HarmonizerPlugin.cs has another version')
 need(re.search(rf'^## {re.escape(version)}$', read('release', 'CHANGELOG.md'), re.M), 'no changelog entry for ' + version)
 # on by default (her rule: a mod must do something once installed)
-need('c.Bind(Plugin.Section("General"), "Enabled", true,' in read('src', 'ModpackHarmonizer', 'Firing', 'Plugin.cs'), "the firing part is off by default")
+need('c.Bind(Plugin.Section("General"), "Enabled", true,' in read('src', 'ModpackHarmonizer', 'Firing', 'Settings.cs'), "the firing part is off by default")
 need('c.Bind(Plugin.Section("General"), "Enabled", true,' in read('src', 'ModpackHarmonizer', 'Kills', 'Settings.cs'), "the kills part is off by default")
 for check in (('tools', 'firing', 'check_readme.py'), ('tools', 'kills', 'check_readme.py')):
     r = subprocess.run([sys.executable, '-I', at(*check)], capture_output=True, text=True, encoding='utf8')

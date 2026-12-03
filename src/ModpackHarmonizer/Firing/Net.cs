@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using GameNetcodeStuff;
-using HarmonyLib;
 using Unity.Netcode;
 
 namespace ModpackHarmonizer.Firing
@@ -98,7 +96,4 @@ namespace ModpackHarmonizer.Firing
 
         static void Write(string name, object what, ulong to) => JsonMessages.Send(name, what, to);
     }
-
-    [HarmonyPatch(typeof(PlayerControllerB), "ConnectClientToPlayerObject")]
-    internal static class ConnectedPatch { static void Postfix() => Net.Init(); }
 }
