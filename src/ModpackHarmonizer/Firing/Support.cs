@@ -7,12 +7,12 @@ using UnityEngine;
 
 namespace ModpackHarmonizer.Firing
 {
-    /// <summary>Tells the host when mods are being made to work together, and warns about mods we don't support. Unsupported mods' patches and settings
-    /// are never changed, unless someone changes a setting at the terminal. It doesn't blame a mod without proof.</summary>
+    /// <summary>Warns about problems, in the log and on the first page of the terminal menu (the host's). Nothing shows on screen:
+    /// the menu is the only part of this mod a player sees. Unsupported mods' patches and settings are never changed, unless
+    /// someone changes a setting at the terminal. It doesn't blame a mod without proof.</summary>
     internal static class Support
     {
         static readonly List<string> warnings = new List<string>();
-        static readonly Queue<(string text, bool warning)> toShow = new Queue<(string, bool)>();
 
         /// <summary>For the first page of the menu.</summary>
         internal static IEnumerable<string> Warnings => warnings;
@@ -21,49 +21,18 @@ namespace ModpackHarmonizer.Firing
         {
             if (warnings.Contains(text)) return; // once for each lobby
             warnings.Add(text);
-            toShow.Enqueue((text, true));
             Plugin.Log.LogWarning(text);
-        }
-
-        static void Tell(string text)
-        {
-            toShow.Enqueue((text, false));
-            Plugin.Log.LogInfo(text);
         }
 
         internal static void NewLobby()
         {
             warnings.Clear();
-            toShow.Clear();
             if (Safety.Off != null) Warn(Safety.Off);
             else foreach (var owner in Deciders.Failed.Select(f => f.owner).Distinct())
                 Warn($"Some of {NameOf(owner)}'s patches couldn't be switched, so mods might conflict. Restart the game, and check the log.");
         }
 
         static string NameOf(string owner) => Deciders.All.FirstOrDefault(d => d.Owner == owner)?.Name ?? owner;
-
-        /// <summary>Shows messages on this player's screen. Guests only get warnings about their own game. It doesn't use any patches, so it still works if ours couldn't be added.</summary>
-        internal static IEnumerator ShowWarnings()
-        {
-            StartOfRound lobby = null;
-            while (true)
-            {
-                yield return new WaitForSecondsRealtime(2f);
-                var ship = StartOfRound.Instance;
-                if (ship == null || ship.localPlayerController == null || HUDManager.Instance == null) continue;
-                if (ship != lobby) // a new lobby, and the player is in the ship
-                {
-                    lobby = ship;
-                    if (Safety.Off != null) NewLobby(); // our lobby patch isn't there to do this
-                    yield return new WaitForSecondsRealtime(8f); // after the game's own opening messages
-                    continue;
-                }
-                if (toShow.Count == 0 || ship.firingPlayersCutsceneRunning || ship.localPlayerController.isPlayerDead) continue;
-                var (text, warning) = toShow.Dequeue();
-                Tips.Show(Plugin.Name, text, warning);
-                yield return new WaitForSecondsRealtime(8f); // one at a time
-            }
-        }
 
         /// <summary>We've read what these plugins' patches do here. They don't decide what's lost for a whole event, and they don't need a warning.
         /// Add a plugin only after reading it.</summary>
@@ -110,12 +79,12 @@ namespace ModpackHarmonizer.Firing
         static bool UsesMissingCode(PluginInfo mod) => new[] { Deciders.EndOfRound, Deciders.Furniture, Deciders.ResetShip, Deciders.FiredSequence, Deciders.SavedValues, Deciders.Unlockables }
             .SelectMany(m => Deciders.PatchesOn(m)).Any(p => OtherMods.PluginOf(p.patch) == mod && Plugin.Health.Missing(p.patch.PatchMethod) != null);
 
-        /// <summary>Host only, when a lobby starts. By itself, or with nothing to work with, this mod says nothing.</summary>
+        /// <summary>Host only, when a lobby starts.</summary>
         internal static void CheckMods()
         {
             if (Safety.Off != null) return;
             if (Enum.GetValues(typeof(When)).Cast<When>().Any(w => Deciders.SwitchedTo(w) != null))
-                Tell("Your firing and team wipe mods are set to work together. To choose what happens, type firing at the terminal.");
+                Plugin.Log.LogInfo("Your firing and team wipe mods are set to work together. To choose what happens, type firing at the terminal.");
             // if ScienceBird Tweaks finished loading, this patch is always there
             if (OtherMods.Installed("ScienceBird") != null && OtherMods.Setting("ScienceBird", "3. General Tweaks|Starting Moon") is Found moon && !OtherMods.InUse(moon))
                 Warn("ScienceBird Tweaks didn't finish loading, so many of its tweaks are off." + (OtherMods.Installed("SelfSortingStorage") == null ? " See the log."

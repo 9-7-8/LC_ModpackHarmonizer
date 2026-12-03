@@ -40,7 +40,6 @@ namespace ModpackHarmonizer.Firing
             runnerObject = new GameObject("ModpackHarmonizer.Firing.Runner") { hideFlags = HideFlags.HideAndDontSave };
             UnityEngine.Object.DontDestroyOnLoad(runnerObject);
             var runner = runnerObject.AddComponent<Runner>();
-            runner.StartCoroutine(Support.ShowWarnings());
             runner.StartCoroutine(Splitting.Watch());
             runner.StartCoroutine(GuestSettings.Watch());
 #if DEBUG

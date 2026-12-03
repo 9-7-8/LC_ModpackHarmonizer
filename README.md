@@ -36,8 +36,11 @@ It has four parts. The first three are older harmonizers of ours, with their cod
 | [Suits](#suits) | (new, 2026-12-03) | Suit packs loaded by More Suits, with each other and between players; the rack's order |
 
 - **At the ship's terminal, type `harmonize`.** It shows the four parts, and each part's own menu opens under it. The old
-  commands still work: `firing` opens the first part's menu and `tweaks` the third's; `suits` opens the fourth's. The kill enemies part's choices are in
-  LethalConfig or the settings file, as before; its page at the terminal only shows them.
+  commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
+  (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
+  its page at the terminal only shows them.
+- **The terminal menu is the only part of it you see.** It never shows messages on screen, during play or when a lobby starts.
+  Problems and warnings go to the log (`BepInEx/LogOutput.log`) and to the part's page in the `harmonize` menu.
 - **Each part has its own safety switch.** If a part can't start, or goes wrong while starting, only that part turns itself off
   and takes out its own patches. The other parts keep working. It's in the log, and the terminal page says why.
 - Each part only does anything when the mods it supports are installed.
@@ -68,7 +71,7 @@ Was [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePa
 
 - **You don't need to restart for these choices.** They change in your current lobby, but not while you're being fired or the ship is leaving.
 - **No surprises.** If a choice changes anything else in these two sections, the menu lists it and asks first. If the result isn't
-  what it said, it tries to undo it, and tells you if it can't.
+  what it said, it tries to undo it, and says so on the menu if it can't.
 - **It only switches off the patches that get in the way,** and only while the game is running. It never changes other mods' files,
   apart from their settings (see below).
 - **Only choices that have passed a game test can be picked.** The rest say "not ready yet".
@@ -76,7 +79,7 @@ Was [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePa
   only one, it leaves that mod alone.
 - **More settings from your mods** has other settings that might be about this. They're found by their wording, or because their mod patches this
   code, so some might not be related, and some might need a restart.
-- **If it can't start properly, this part turns itself off** and tells you. Your other mods, and the other two parts, keep working as usual, so these mods might conflict.
+- **If it can't start properly, this part turns itself off** and says why in the log and on its menu page. Your other mods, and the other two parts, keep working as usual, so these mods might conflict.
 
 #### Who can make changes
 By default, only the host can, with no PIN. In `BepInEx/config/nine78.modpackharmonizer.cfg` (the sections that start with "Firing and team wipes"), you can let everyone make
@@ -146,13 +149,13 @@ These mods have settings in the menu, but don't decide what happens to everythin
 | [CupboardWipeProtection](https://thunderstore.io/c/lethal-company/p/TheWilczur/CupboardWipeProtection/) | 1.2.0 | **Code and scan** | Team wipe: what it protects in the cupboard, and the most that can be worth | **Not supported yet.** Its settings are shown, but it might conflict |
 | [SimpleTeamLives](https://thunderstore.io/c/lethal-company/p/Rudeman/SimpleTeamLives/) | 1.5.1 | **Code only** | Team wipe: team lives, and whether scrap is saved | **Not supported yet.** Its settings are shown, but it might conflict |
 
-**With any other mod that can change this, the host gets a warning if we find one.** Its patches are left alone, and the menu says
+**With any other mod that can change this, the host gets a warning (in the log and on the menu's first page) if we find one.** Its patches are left alone, and the menu says
 that results might be wrong. We tested this with a small pretend mod. Not every mod can be found, such as ones that
 remove items in an unusual way. Fines aren't included, because the game charges them whenever anyone dies.
 
 ### Fixes
 Some mods break each other, or put things in the wrong place. These fixes don't add any rules of their own. **They only work with the exact
-versions listed.** With other versions, choices that need a fix can't be picked. If a known problem affects your mods, the host gets a warning.
+versions listed.** With other versions, choices that need a fix can't be picked. If a known problem affects your mods, the host gets a warning in the log and on the menu.
 
 | Mods | The problem | The fix | Tested in the game? |
 |---|---|---|---|
@@ -165,7 +168,7 @@ versions listed.** With other versions, choices that need a fix can't be picked.
 [ScienceBird Tweaks](https://thunderstore.io/c/lethal-company/p/ScienceBird/ScienceBird_Tweaks/) 4.7.5 can't finish loading with
 [Self Sorting Storage](https://thunderstore.io/c/lethal-company/p/Zigzag/SelfSortingStorage/) 1.5.3 if any of these ScienceBird
 settings are on: Keep Worthless Scrap, Keep Specific Scrap, or SSS Smart Cupboard + Mrov Terminal Stock (with TerminalFormatter).
-**Many of its tweaks stay off, even without this mod.** We don't have a fix, but the host should get a warning (not tested). In our
+**Many of its tweaks stay off, even without this mod.** We don't have a fix, but the host should get a warning in the log and on the menu (not tested). In our
 tests, it loaded fully after Keep Worthless Scrap and the terminal stock setting were turned off before starting the game. Keep
 Specific Scrap was already off. The main tests were run again with it fully loaded, and they all passed.
 
@@ -185,7 +188,7 @@ hits an error while deciding whether to keep an item that's about to be removed,
 The host decides. **Everyone should have this mod, and the same versions of their other mods.** Most of these mods' settings are only used by the host, or their own
 mod sends them to guests. Every player's game uses its own copy of the settings below, so the host's are sent when someone
 joins and whenever they change. They're only used in that lobby, and guests get their own back when they leave. After
-a crash, they're put back the next time the game opens. If a guest can't use one, they keep their own, and both players should get a warning.
+a crash, they're put back the next time the game opens. If a guest can't use one, they keep their own, and both players should get a warning in the log.
 
 | Mod | Settings |
 |---|---|
@@ -208,7 +211,7 @@ The menu never offers these mods' choices.
 | [PersistentPurchases](https://thunderstore.io/c/lethal-company/p/TheBeeTeam/PersistentPurchases/) (deprecated) | 1.2.0 | **Early tests only** | It breaks the code that resets your save when the game starts, so other mods' patches on that code can't be switched. We suggest using PersistentPurchasesRewritten or KeepUnlocks instead |
 
 Before a supported mod can decide, this mod checks whether its patches use game code that's gone. If they do, they're kept off.
-For mods it doesn't support, the host only gets a warning (that part isn't tested). It only checks each patch's own code.
+For mods it doesn't support, the host only gets a warning in the log and on the menu (that part isn't tested). It only checks each patch's own code.
 
 ### Other mods in the tests
 These were in the firing and team wipes tests (as Firing & Team Wipe Patcher). **Installed only:** we didn't test what these do. Not every test had all of them, and most are only there because other mods need
@@ -293,7 +296,7 @@ All of these were checked with Kill Enemies Harmonizer 0.1.0, before it became t
 - EnemyLoot's "Drop Mask" setting works the wrong way round (its mask drops only when it's off). That's inside EnemyLoot, and it's left as it is.
 - KillableEnemies kills enemies without the game's usual kill, so no other mod pays for those kills. That's how it works, and it's left as it is.
 - Body Remover 1.0.1 logs an error each time it removes an enemy ("Collection was modified"): it changes its list while going through it. That's inside Body Remover; enemies are still removed, a frame apart.
-- Mods we don't support that change enemy deaths get a warning for the host. Their patches and settings are never changed.
+- Mods we don't support that change enemy deaths get a warning in the log and on this part's terminal page. Their patches and settings are never changed.
 
 ### Planned
 Kill Enemies Harmonizer's plans for its 0.2.0, which now belong to this part. Each needs a test with two players first:
@@ -422,7 +425,7 @@ disabled a suit, **the same ID is a different suit for each of them**: a guest s
 one. Two packs with a suit of the same name are loaded as two suits with one name. There's no way to choose where a pack's suits
 hang on the rack.
 
-**What this part does** (only when More Suits is installed; otherwise it's off and says so):
+**What this part does** (only when More Suits is installed; otherwise it's off and its menu page says so):
 - **The same suit IDs for everyone.** When a guest joins, the host sends its names for More Suits' IDs, and the guest moves its own
   suits so each has the host's ID. A suit the host has and the guest doesn't shows as the plain suit with the host's suit's name;
   suits only the guest has are left off the guest's list (the host never hangs them). Players already wearing a suit are redrawn.
@@ -540,7 +543,7 @@ files are only read.
 
 ### Terminal
 `harmonize` opens `HarmonizeMenu`. A part's menu derives from `PartMenu`: opened from `harmonize`, its pages are drawn in the
-`harmonize` app, with an "All parts" line; typed by its old command (`firing`, `tweaks`), it works alone, as before.
+`harmonize` app, with an "All parts" line; typed by its old command (`firing`, `tweaks`), it works alone, as before. The suits and kill enemies pages open only from `harmonize`.
 
 ### Source files
 All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing in one part uses another part's code.
@@ -556,7 +559,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Shared/JsonMessages.cs` | Sending and reading the parts' named messages (one JSON string each) |
 | `Shared/PartPatches.cs` | Finds a part's own `[HarmonyPatch]` classes and guards their methods before they're added |
 | `Shared/PatchHealth.cs`, `Shared/MissingCode.cs` | Finds other mods' patches that use game code that's gone (one `PatchHealth` per part) |
-| `Shared/OtherPlugins.cs`, `Shared/Tips.cs` | The plugin a patch method comes from; showing a HUD tip |
+| `Shared/OtherPlugins.cs` | The plugin a patch method comes from |
 | `Shared/LethalConfigSupport.cs` | Shows the settings in LethalConfig, if it's installed |
 | **Each part** | `Plugin.cs` (start and turn off), `Settings.cs` (its settings), `Safety.cs` (its guard and Off), `Net.cs` (its messages), `Menu.cs` (its terminal pages), `Roster.cs` + `roster.json` (the mods it supports) |
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
@@ -653,7 +656,7 @@ Driven by our LAN test plugin (host hosts, guest joins, they land). Each side th
 
 Logs: [test-logs/2026-12-03-automated-2client-lan-suits/](test-logs/2026-12-03-automated-2client-lan-suits/summary.md). Both sides
 logged the game's own main-menu `NullReferenceException` (guest) and a ragdoll "Invalid Destroy" error, which every session that
-day showed. Not tested: the `suits` terminal menu, `Order = LoadOrder`, a host with more suits than the guest, a guest without this
+day showed. Not tested: the suits terminal page, `Order = LoadOrder`, a host with more suits than the guest, a guest without this
 mod, More Suits' Max Suits differing, buying a shop suit after a match, and people playing.
 
 | Part | Tested as | What was tested | Not tested |

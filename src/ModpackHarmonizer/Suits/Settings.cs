@@ -19,7 +19,7 @@ namespace ModpackHarmonizer.Suits
             Order = c.Bind(Plugin.Section("Rack"), "Order", RackOrder.LoadOrder,
                 "As host: the order of the free suits More Suits adds, on the rack (More Suits and TooManySuits hang suits in ID order). LoadOrder = as More Suits loads them (pack folders, then file names, A to Z). Name = by suit name. The game's own suits and shop suits never move. Works the next time you host.");
             PackOrder = c.Bind(Plugin.Section("Rack"), "PackOrder", "",
-                "As host: suit packs to hang first, in this order, before the rest (comma-separated plugin folder names, as in BepInEx/plugins, for example \"Author-PackName\"). The terminal's \"suits\" menu lists them. Works the next time you host.");
+                "As host: suit packs to hang first, in this order, before the rest (comma-separated plugin folder names, as in BepInEx/plugins, for example \"Author-PackName\"). The terminal's \"harmonize\" menu lists them, under Suits. Works the next time you host.");
         }
     }
 }

@@ -16,9 +16,10 @@ namespace ModpackHarmonizer.Kills
         static string Text()
         {
             if (Safety.Off != null) return Safety.Off;
+            string warnings = Session.IsHost && Support.Warnings.Any() ? string.Join("\n", Support.Warnings.Select(w => "! " + w)) + "\n\n" : "";
             var plan = Plan.Current;
-            if (plan == null) return "There's nothing to do. This part needs two or more mods that change what happens when an enemy dies.";
-            var text = "Working: " + string.Join("; ", plan.Describe()) + ".";
+            if (plan == null) return warnings + "There's nothing to do. This part needs two or more mods that change what happens when an enemy dies.";
+            var text = warnings + "Working: " + string.Join("; ", plan.Describe()) + ".";
             if (plan.Lines.Count == 0) return text;
             text += "\n\n" + string.Join("\n", plan.Lines.Select(l =>
             {
