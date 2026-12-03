@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Reflection;
 using BepInEx.Configuration;
 using HarmonyLib;
@@ -13,8 +12,6 @@ namespace ModpackHarmonizer.Tweaks
         /// <summary>Why this mod is off, or null.</summary>
         internal static string Off;
 
-        const BindingFlags Ours = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public | BindingFlags.DeclaredOnly;
-
         internal static void Setup(Harmony harmony, ConfigFile config)
         {
             var guards = new Harmony(Plugin.Guid + ".guard");
@@ -24,16 +21,8 @@ namespace ModpackHarmonizer.Tweaks
                 doing = "reading its list of shared tweaks";
                 Lines.Load(config);
                 doing = "finding its patches";
-                var classes = AccessTools.GetTypesFromAssembly(typeof(Plugin).Assembly)
-                    // only this part's: the other parts are in the same DLL, and patch on their own
-                    .Where(t => t.Namespace == typeof(Plugin).Namespace && t.GetCustomAttributes(typeof(HarmonyPatch), false).Length > 0).ToList();
-                foreach (var t in classes)
-                    foreach (var m in t.GetMethods(Ours).Where(m => m.Name == "Prefix" || m.Name == "Postfix" || m.Name == "Finalizer"))
-                    {
-                        doing = $"guarding {t.FullName}.{m.Name}";
-                        if (m.ReturnType != typeof(void)) throw new NotSupportedException("only void patches are guarded");
-                        guards.Patch(m, finalizer: new HarmonyMethod(typeof(Safety), nameof(Caught)));
-                    }
+                var classes = PartPatches.Of(typeof(Plugin));
+                PartPatches.Guard(guards, classes, typeof(Safety), nameof(Caught), ref doing);
                 foreach (var t in classes) { doing = "adding " + t.FullName; harmony.CreateClassProcessor(t).Patch(); }
             }
             catch (Exception e)
