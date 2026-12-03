@@ -46,9 +46,9 @@
     <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Newtonsoft.Json"><HintPath>$(GameManaged)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
-  <!-- the Firing part's game test (Firing\SelfTest.cs) is test code: only in Debug builds, never in a release -->
+  <!-- the Firing part's game test (Firing\SelfTest\) is test code: only in Debug builds, never in a release -->
   <ItemGroup Condition="'$(Configuration)' != 'Debug'">
-    <Compile Remove="Firing\SelfTest.cs" />
+    <Compile Remove="Firing\SelfTest\**" />
   </ItemGroup>
   <!-- this never copies itself into a profile -->
 </Project>
