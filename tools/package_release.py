@@ -6,7 +6,7 @@ dotnet build -c Release src/ModpackHarmonizer
 and package the DLL that passed the checks (don't build again after them). The Release DLL must hold no test code: this checks
 its types and decompiled code with ilspycmd. With --check it stops before making the zip.
 
-The page in the zip is README.md, with badges added, so the two always match."""
+The page in the zip is release/README.md (the player page), with badges added. The root README.md is the developer documentation."""
 import glob
 import json
 import os
@@ -54,18 +54,18 @@ for check in (('tools', 'firing', 'check_readme.py'), ('tools', 'kills', 'check_
     need(r.returncode == 0, '/'.join(check) + ' failed:\n' + r.stdout)
 
 readme = read('README.md')
-need(readme.startswith('# Modpack Harmonizer\n\n'), 'the README starts differently')
 need(WARNING in readme[:2500], 'the multiplayer warning has to be near the top of the README')
+# the zip gets the player page, release/README.md; the root README is the developer documentation on GitHub
+store = read('release', 'README.md')
+need(store.startswith('# Modpack Harmonizer\n\n'), 'release/README.md starts differently')
+need("hasn't been tested with more than one player" in store and 'never been run in the game' in store, 'release/README.md needs its honest Testing note')
 style = 'style=flat-square&labelColor=1d1f24'
 badges = '\n'.join((
     f'![Lethal Company: v81](https://img.shields.io/badge/Lethal%20Company-v81-3f9b57?{style})',
     f'![players: not tested by hand yet](https://img.shields.io/badge/players-not%20tested%20by%20hand%20yet-c9822b?{style})',
     f'[![needs: BepInEx 5](https://img.shields.io/badge/needs-BepInEx%205-3f9b57?{style})](https://thunderstore.io/c/lethal-company/p/BepInEx/BepInExPack/)',
     f'[![licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-3f9b57?{style})](https://www.gnu.org/licenses/gpl-3.0.html)'))
-page = readme.replace('# Modpack Harmonizer\n\n', f'# Modpack Harmonizer\n\n{badges}\n\n', 1)
-if '\n## Building\n' in page:  # players don't need to build it
-    start, end = page.index('\n## Building\n'), page.index('\n## Licence\n')
-    page = page[:start] + page[end:]
+page = store.replace('# Modpack Harmonizer\n\n', f'# Modpack Harmonizer\n\n{badges}\n\n', 1)
 
 manifest = {
     'name': NAME,

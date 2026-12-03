@@ -7,6 +7,10 @@ each other's way: mods that change what's lost **when your whole team dies or yo
 **It does nothing on its own.** It has no rules, items, rewards or tweaks of its own. With none of the mods below installed,
 nothing changes. **If you want what another mod does, you still need that mod.**
 
+This page is the developer documentation: what each part does, how it works, every game method and other mod's method it
+patches, and how it was tested. **Players:** the short version is [release/README.md](release/README.md) (the page that goes
+in the release zip).
+
 > ## ⚠️ Read this first
 > **This hasn't been tested with more than one player.** And **this merged mod has never been run in the game.** It's the code of
 > three older harmonizers put together (see [Testing](#testing)). Each of them was checked on its own, as far as its own README
@@ -405,6 +409,136 @@ the store), it writes a red error in the BepInEx log naming them. The game carri
 The NicheTweaks hotkey lines need [InputUtils](https://thunderstore.io/c/lethal-company/p/Rune580/LethalCompany_InputUtils/), as NicheTweaks itself does.
 <!-- /part: tweaks -->
 
+## How it works
+### One plugin, three parts
+- `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
+  they've loaded and patched before it starts), on LethalConfig, and on the three older harmonizers' GUIDs (so it can see them).
+  Its only hard dependency is Interactive Terminal API.
+- Each part lives in its own namespace (`ModpackHarmonizer.Firing`, `.Kills`, `.Tweaks`) with the older harmonizer's code, changed as
+  little as possible. Each has its own `Plugin` class with `Start` (the old `Awake`) and `TurnOff`, its own log source
+  (`Modpack Harmonizer/Firing` etc.), its own embedded roster (`Firing.roster.json`, `Kills.roster.json`, `Tweaks.roster.json`)
+  and its own Harmony names, all starting with `nine78.modpackharmonizer.<part>`.
+- **Safety switch per part** (`Part.cs`): each part starts inside its own try/catch. If it throws, that part's `Safety.Off` is set,
+  its coroutine host is destroyed, and every patch whose Harmony owner starts with that part's name is taken out. The other parts
+  are untouched. Inside a part, the old safety code still works as before: every patch method has a finalizer guard that logs its
+  error and lets the game carry on (a true/false prefix that fails answers "run the original"), and a part whose patches can't all
+  be added takes all of its own out again.
+- **Older harmonizer installed too:** the part sees its GUID in BepInEx's plugin list, logs a red error (LogError) saying to remove
+  it, and stays off: no patches, no settings, no terminal alias. The old mod keeps working.
+- Patches that belong to "us" are recognised by the `nine78.modpackharmonizer` prefix, so no part warns about another part's patches
+  as if they were an unsupported mod's.
+
+### Rosters: other mods are only found by exact names
+Each part's `roster.json` lists the mods it supports, their plugin IDs, and the exact types, methods, fields and settings of theirs it
+uses. Nothing guesses a name: a name that's missing in an installed mod turns off only what needs it, with a warning saying the
+version isn't the one it was made for. The tools check these names against the real mods (see [Testing](#testing)).
+
+### Firing and team wipes: deciders, connections, splitting
+- **Deciders.** Each supported mod that decides what's lost has its patches on a few game methods (see the table below). When the host
+  picks a choice, the part takes the other deciders' patches **out** of those methods (with each mod's own Harmony name) and puts
+  them back, in their original order (`PatchOrder.cs`), when they're needed again. A choice is turned into "which mod decides, with
+  which of its settings" by `Planner.cs`, from the roster.
+- **Other mods' settings.** When a choice needs another mod's setting changed, the setting file is backed up first
+  (`BepInEx/config/FiringTeamWipePatcher-backups`, plus `original-values.json`), and the value is set through BepInEx. Settings read
+  only by a transpiler are applied by adding and removing an empty prefix, which makes HarmonyX rebuild the method and re-run the
+  transpilers.
+- **Connections** (`Connections.cs`) fix the known clashes listed under [Fixes](#fixes): reordering two mods' transpilers,
+  narrowing LethalWashing's check to scrap, and keeping PersistentPurchasesRewritten's unmoved furniture in the ship. Each only
+  works with the exact versions it was made for.
+- **Splitting** (`Splitting.cs`) lets scrap and gear (and, with KeepFurniture, furniture, suits and upgrades) be chosen one at a time.
+- **Health** (`Health.cs` + `MissingCode.cs`) reads each supported mod's patch methods from its DLL and looks for game code that's
+  gone. A decider with broken patches is kept off.
+
+### Kill enemies: watching kills, holding bodies, stopping rewards
+- `Patches.cs` records who hit each enemy and when it died (prefixes that only record, first in line).
+- `VoidFix.cs` moves items that would spawn at Enhanced Monsters' hidden corpse back to where the enemy died.
+- `Holds.cs` makes Body Remover, EverythingCanDie and EverythingCanDieAlternative wait for SellBodies' body and DeathAnimations'
+  animation before they remove or hide a dead enemy.
+- `Rewards.cs` puts a prefix on each installed reward mod's paying method. It answers "run it" unless the host's choice says this kill
+  shouldn't pay that mod, and gives one answer per enemy and mod.
+
+### Tweaks: lines, ways, picks and clashes
+- **Lines** (`Lines.cs`): one setting per thing two or more installed mods can do. Found at the main menu, when every mod has loaded.
+- **Ways** (`Ways.cs`): how each mod is switched for a line: its own setting (written through BepInEx, its file backed up first in
+  `BepInEx/config/TweaksHarmonizer-backups`), an InputUtils key, a cached key to refresh, or (NicheTweaks) its patch classes,
+  patched or unpatched live with **NicheTweaks' own Harmony instance**. Only one mod does each line.
+- **Picks** (`Picks.cs`): mods that can't both run and have no setting for it. Once, when the main menu first opens, the patches of
+  the mods not picked are removed (by their Harmony owner, and LobbyControl's MonoMod hooks are disposed). So a pick works after a
+  restart.
+- **Clashes** (`Clashes.cs`): pairs of installed mods that break each other in a way no setting can fix. They're only reported, as a
+  red error in the log.
+
+### Host and guests
+The host decides; guests follow while they're in the host's lobby, and get their own choices back when they leave. Each part has
+its own named messages, all starting with `ModpackHarmonizer.`:
+
+| Part | Messages | What they carry |
+|---|---|---|
+| Firing and team wipes | `ModpackHarmonizer.Firing.Hello`, `.Choices`, `.Options`, `.Ask`, `.Answer`, `.Move`, `.Settings`, `.Refused` | Which mod decides each event, the menu as the host sees it, a guest's change request and the host's answer, what's chosen separately, the other mods' settings every game reads, and settings a guest couldn't use |
+| Kill enemies | `ModpackHarmonizer.Kills.Hello`, `.Choices` | On or off, and each menu line's choice |
+| Tweaks | `ModpackHarmonizer.Tweaks.Hello`, `.HostLines` | The host lines' values and which mod does them (each player's own lines are never sent) |
+
+Settings CSync already sends are never sent again.
+
+### Settings and the first run
+One file, `nine78.modpackharmonizer.cfg`. Each part's sections are its old ones with the part's name in front ("Kill enemies -
+General"), because LethalConfig treats two settings with the same section and key in one mod as the same one. On the first run
+(no file yet), `Migration.cs` reads the older harmonizers' files, writes their values under the new section names, and reloads
+the file; each part then picks its values up as it binds its settings. Every copied value is logged (except the PIN); the old
+files are only read.
+
+### Terminal
+`harmonize` opens `HarmonizeMenu`. A part's menu derives from `PartMenu`: opened from `harmonize`, its pages are drawn in the
+`harmonize` app, with an "All parts" line; typed by its old command (`firing`, `tweaks`), it works alone, as before.
+
+## Every method it patches
+From the built Release DLL (its `[HarmonyPatch]` classes, read with a patch inventory tool) and its `Harmony.Patch` calls, which
+patch only when the mods named in that row are installed and the part needs it. "Ours" means the patch method is in this DLL.
+
+### Game methods
+| Method | Kind | Part | When | Why |
+|---|---|---|---|---|
+| `MenuManager::Start` | Postfix | Firing | always | Every mod has loaded: puts guest settings back after a crash, and applies the deciders |
+| `MenuManager::Start` | Postfix | Tweaks | always | Applies the picks (once), reports clashes, finds the lines and applies them |
+| `StartOfRound::Awake` | Postfix | Firing | always | A new lobby: remembers the game's starting moon, resets the menu and warnings |
+| `StartOfRound::Start` | Postfix (last) | Firing | always | Host: applies the deciders again (some mods patch as a lobby starts), warns about unsupported mods, watches settings |
+| `StartOfRound::Start` | Postfix (last) | Kills | 2+ supported mods | Starts a new day's records; host warns about unsupported mods |
+| `PlayerControllerB::ConnectClientToPlayerObject` | Postfix | Firing, Kills, Tweaks | Firing and Tweaks always; Kills when it has menu lines | Registers each part's messages once this player is in a lobby |
+| `PlayerControllerB::ConnectClientToPlayerObject` | Postfix (last) | Tweaks | always | Sets key lines again (GeneralImprovements reads its keys as the player connects) |
+| `EnemyAI::KillEnemy` | Prefix (first) | Kills | 2+ supported mods | Records where and when an enemy died. Changes nothing |
+| `EnemyAI::HitEnemy`, `EnemyAI::HitEnemyOnLocalClient` | Prefix (first) | Kills | 2+ supported mods | Records who hit it. Changes nothing |
+| `NetworkObject::Spawn(bool)` | Prefix (first) | Kills | Enhanced Monsters + an item-dropping mod | Moves an item spawning at a hidden corpse to where the enemy died |
+| `NetworkObject::Despawn(bool)` | Prefix | Firing | something is chosen separately when fired | Keeps the kind of item (scrap or gear) the host chose to keep from being removed |
+| `StartOfRound::ResetShipFurniture` | Prefix (first), Postfix (last), Finalizer | Firing | something is chosen separately when fired | Moves kept items to the floor, removes the kind chosen to be lost, and keeps or loses furniture, suits and upgrades one at a time |
+| `GameNetworkManager::ResetSavedGameValues`, `StartOfRound::ResetShipFurniture`, `UnlockableSuit::SwitchSuitClientRpc` | Empty prefix, added then removed | Firing | a setting read in a transpiler is changed | Makes HarmonyX rebuild the method, so other mods' transpilers read the new setting |
+
+### The supported mods' patches it switches
+It doesn't patch these game methods itself: it takes the deciders' own patches out, puts them back, or changes their order, with each
+mod's own Harmony name.
+
+| Game method | Whose patches | What it does |
+|---|---|---|
+| `RoundManager::DespawnPropsAtEndOfRound` | NoDeathDespawn, KeepScrap, LCNoPropsLost, DontLoseAllScrap, ConfigurableWipe, ScrapLossBalancer, Save Our Loot, SafeSoloScrap, PreventLoosingScrap, Lethal Company Enhancer | Only the mod that decides a team wipe keeps its patches. LCNoPropsLost's and SafeSoloScrap's transpilers are moved before Scrap Insurance's |
+| `StartOfRound::ResetShipFurniture`, `GameNetworkManager::ResetUnlockablesListValues`, `ES3::DeleteKey(string, string)` | KeepFurniture (PixL) | Kept or taken out when it decides being fired |
+| `StartOfRound::playersFiredGameOver`, `StartOfRound::ResetShip` | PersistentPurchasesRewritten | Kept or taken out |
+| `GameNetworkManager::ResetSavedGameValues`, `StartOfRound::ResetShip` | KeepUnlocks | Kept or taken out |
+| (any) | Hypick.BetterShotgun, HexiBetterShotgun (on `ShotgunItem`), VeryLateCompany, ScanFix (all their patches), LobbyControl's MonoMod hooks | Tweaks' picks: the mods not picked lose these at the first main menu |
+| NicheTweaks' own patch classes | NicheTweaks | Tweaks: patched or unpatched with NicheTweaks' own Harmony instance, one line at a time |
+
+### Other mods' methods
+| Method | Kind | Part | Why |
+|---|---|---|---|
+| PersistentPurchasesRewritten's patch that saves owned furniture (on `playersFiredGameOver`) | Postfix | Firing | Furniture never moved stays where the game puts it (1.0.0 only) |
+| LethalWashing's prefix on `NetworkObject::Despawn` | Postfix | Firing | While Save Our Loot decides a team wipe, it only protects scrap, not gear (1.4.1 only) |
+| `SellBodies.Patches.KillEnemyServerRpcPatcher:SpawnScrapBody` | Postfix | Kills | Notes when SellBodies' body is due, so removers wait |
+| `EverythingCanDieAlternative.HealthManager:WaitForDeathAnimationAndDespawn`, `EverythingCanDieAlternative.Patches:HandleSpikeKillCleanup` | Postfix | Kills | Holds its despawn until the body and the animation are done |
+| `EverythingCanDieAlternative.HealthManager:ProcessHit`, `:ProcessDamageDirectly` | Prefix (first) | Kills | Records the hit (it can kill before the game's own `HitEnemy`) |
+| `EverythingCanDie.Patches:MoveBody` | Postfix | Kills | Holds hiding the corpse until the animation (and a Blob's body) is done |
+| `CleanEnemies.Patches.UpdateListLoop:CheckIfDespawn` (Body Remover) | Prefix | Kills | Skips an enemy until its body and animation are done |
+| `Huntdown.Patches.RoundManagerPatch:SpawnMissionReward` | Prefix | Kills | Its reward lands where the last target died |
+| SellBodies (`SpawnScrapBody`, `MoveBody`, `DropMaskOnDeath`), Enhanced Monsters (`EnemyAI_Patches:KillEnemy`), Lategame Upgrades (`EnemyAIPatcher:SpawnSample`), GetLootForKills (`KillPatch:PatchKillEnemyOnOwnerClient`), MobDrops (each `Patch…Drop:instantiateDrop`), EnemyLoot (each `…Drop:Patch`), MoneyForKills (`MoneyPatch:KillEnemyPatch`) | Prefix (first) | Kills | Only when the host has menu lines: skips that mod's reward for a kill the host's choice excludes |
+| Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
+
 ## Settings
 Everything is in `BepInEx/config/nine78.modpackharmonizer.cfg`. Each part's settings are the same as in its older harmonizer, in
 sections that start with the part's name:
@@ -442,6 +576,20 @@ plugin). Those are our own checks, not human play.
 - Kill enemies: every name in its roster against the mods' real DLLs (`tools/kills/health_test`), and its part of this README
   (`tools/kills/check_readme.py`).
 - Tweaks: its roster against the mods' decompiled code (`tools/tweaks/check_roster.py`).
+
+### Every check run (2026-12-02, version 0.1.0, Windows, no game)
+| Check | Inputs | Result |
+|---|---|---|
+| `dotnet build -c Debug` and `-c Release` (no incremental build) | 2026.11.27.01 profile, LethalConfig 1.4.6, Interactive Terminal API | 0 warnings, 0 errors, both |
+| `tools/firing/plan_test` | the firing roster | ALL PASSED (78) |
+| `tools/firing/order_test` | the profile's HarmonyX | ALL PASSED (79) |
+| `tools/firing/check_roster.py` | Thunderstore's package list, no config files, the 29 mods' decompiled code and asset bundles | ALL GOOD (106 setting names checked against code) |
+| `tools/firing/health_test` | the game's DLLs and the 29 mods | 706 patches in 29 mods scanned; game code that's gone only in ConfigurableWipe 0.1.0 and LethalUtilities 1.2.21, as expected (exit 0) |
+| `tools/firing/check_readme.py` | this README, Thunderstore's package list | ALL GOOD (76 links) |
+| `tools/kills/health_test` | the game's DLLs and the 15 kill mods | ALL NAMES FOUND (43 names, 266 patches scanned) |
+| `tools/kills/check_readme.py` | this README | ALL GOOD |
+| `tools/tweaks/list_settings.py` + `check_roster.py` | the decompiled tweak mods | 42 lines, 3 picks and 22 clashes checked, 0 problems |
+| `tools/package_release.py --check` | the Release DLL | No test code (298 classes). Given the Debug DLL instead, it refused (SelfTest found), so the check can fail |
 
 ### Not tested
 - **Anything in the game:** starting the merged mod, the `harmonize` menu, the old commands under it, copying the old settings,
