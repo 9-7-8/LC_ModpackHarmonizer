@@ -7,49 +7,20 @@ using UnityEngine;
 
 namespace ModpackHarmonizer.Kills
 {
-    /// <summary>Tells the host what's being made to work together, warns about supported mods that use game code that's gone, and about
-    /// mods we don't support that change enemy deaths. Unsupported mods' patches and settings are never changed.</summary>
+    /// <summary>Warns about supported mods that use game code that's gone, and about mods we don't support that change enemy deaths:
+    /// in the log and on this part's terminal page. Nothing shows on screen. Unsupported mods' patches and settings are never changed.</summary>
     internal static class Support
     {
         static readonly List<string> said = new List<string>();
-        static readonly Queue<(string text, bool warning)> toShow = new Queue<(string, bool)>();
+
+        /// <summary>For this part's terminal page.</summary>
+        internal static IEnumerable<string> Warnings => said;
 
         internal static void Warn(string text)
         {
             if (said.Contains(text)) return; // once each game
             said.Add(text);
-            toShow.Enqueue((text, true));
             Plugin.Log.LogWarning(text);
-        }
-
-        static void Tell(string text)
-        {
-            if (said.Contains(text)) return;
-            said.Add(text);
-            toShow.Enqueue((text, false));
-            Plugin.Log.LogInfo(text);
-        }
-
-        /// <summary>Shows messages on this player's screen, one at a time, once they're in the ship.</summary>
-        internal static IEnumerator ShowMessages()
-        {
-            StartOfRound lobby = null;
-            while (true)
-            {
-                yield return new WaitForSecondsRealtime(2f);
-                var ship = StartOfRound.Instance;
-                if (ship == null || ship.localPlayerController == null || HUDManager.Instance == null) continue;
-                if (ship != lobby)
-                {
-                    lobby = ship;
-                    yield return new WaitForSecondsRealtime(10f); // after the game's own opening messages
-                    continue;
-                }
-                if (toShow.Count == 0 || ship.localPlayerController.isPlayerDead) continue;
-                var (text, warning) = toShow.Dequeue();
-                Tips.Show(Plugin.Name, text, warning);
-                yield return new WaitForSecondsRealtime(8f);
-            }
         }
 
         /// <summary>Mods we've read that patch enemy deaths, but don't need anything from us.</summary>
@@ -74,7 +45,7 @@ namespace ModpackHarmonizer.Kills
         {
             if (Safety.Off != null || !Settings.On) return;
             var plan = Plan.Current;
-            Tell("Your kill mods are set to work together." + (plan.Lines.Count > 0 ? " To choose what a kill gives, see \"" + Settings.Menu + "\" in this mod's settings (LethalConfig)." : ""));
+            Plugin.Log.LogInfo("Your kill mods are set to work together." + (plan.Lines.Count > 0 ? " To choose what a kill gives, see \"" + Settings.Menu + "\" in this mod's settings (LethalConfig)." : ""));
 
             var supported = new HashSet<Assembly>(Roster.InstalledMods.Select(m => Roster.Info(m).Instance.GetType().Assembly));
             var broken = new HashSet<string>();

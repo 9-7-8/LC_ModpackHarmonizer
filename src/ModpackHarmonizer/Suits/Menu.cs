@@ -4,13 +4,10 @@ using InteractiveTerminalAPI.UI;
 
 namespace ModpackHarmonizer.Suits
 {
-    /// <summary>The "suits" command at the ship's terminal: what was found and matched, and the host's rack order.</summary>
+    /// <summary>The suits page of the "harmonize" terminal menu: what was found and matched, and the host's rack order. It has no
+    /// command of its own, so it can't take a word another mod uses.</summary>
     internal class Menu : PartMenu
     {
-        internal const string Command = "suits";
-
-        internal static void Register() => InteractiveTerminalManager.RegisterApplication<Menu>(Command, false);
-
         public override void Initialization() => Main();
 
         static bool CanChange => !Session.InLobby || Session.IsHost;

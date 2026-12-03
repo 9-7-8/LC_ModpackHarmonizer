@@ -4,6 +4,9 @@
 under the map. Corpse removers delete the body before SellBodies can spawn it. Your flashlight key turns the light on and
 straight off again because two mods both handle it. Modpack Harmonizer makes these mods **work together** instead.
 
+**Install it and play.** There's nothing to set up: it picks sensible settings for the mods you have, and nothing pops up on
+screen. If you want more control, type `harmonize` at the ship terminal.
+
 **It does nothing on its own.** It adds no items, rewards or tweaks. It only steps in between the mods you already have.
 
 ## What it fixes

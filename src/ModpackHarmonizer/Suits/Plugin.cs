@@ -28,7 +28,6 @@ namespace ModpackHarmonizer.Suits
         {
             Config = config;
             Settings.Bind(config);
-            Menu.Register();
             LethalConfigSupport.TryRegister(config, null, Log);
             if (!MoreSuits) { Safety.Off = "More Suits isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: More Suits isn't installed, nothing to do"); return; }
             Safety.Setup(new Harmony(Guid));
