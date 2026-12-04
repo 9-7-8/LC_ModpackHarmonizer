@@ -1,0 +1,53 @@
+Blame Finder 0.1.0 report
+Written 2026-12-04 13:44:37, 3 min 51 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 9.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+  CreepyBrackens (J_Mods-CreepyBrackens 1.0.0): 1 distinct error, 1 time
+  In total: 2 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 9 DLLs in 0.1 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  Bad data (terminal): 'route random' leads to a page with no text (node 'routeRandom', displayText is null); Blame Finder couldn't tell which mod added it. Mods that read every terminal keyword can throw a NullReferenceException on it. (found in orbit)
+  Bad data (terminal): 'route randomfilterweather' leads to a page with no text (node 'routeRandomFilterWeather', displayText is null); Blame Finder couldn't tell which mod added it. Mods that read every terminal keyword can throw a NullReferenceException on it. (found in orbit)
+
+ERRORS BY MOD
+
+=== Modpack Builder smoke test (ModpackBuilderSmokeTest): 1 distinct error, 1 time
+[1] Scan node is missing for item!: goldencheese(Clone) in GrabbableObject.SetScrapValue: 1 time, first seen on the moon (41 Experimentation) at 13:43:24
+    Error from Unity's log: Scan node is missing for item!: goldencheese(Clone)
+    Why: most likely Modpack Builder smoke test: first mod code in the stack when it was logged
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      GrabbableObject.SetScrapValue (captured)
+      ModpackBuilderSmokeTest.SmokeTest+Driver+<ItemStep>d__0.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+
+=== CreepyBrackens (J_Mods-CreepyBrackens 1.0.0): 1 distinct error, 1 time
+[2] InvalidOperationException: 1 time, first seen on the moon (41 Experimentation) at 13:43:26
+    Exception from Unity's log: InvalidOperationException: HTTP/1.1 404 Not Found
+    Why: most likely CreepyBrackens: first mod code in the stack
+    Stack:
+      UnityEngine.Networking.DownloadHandler.GetCheckedDownloader[T] (UnityEngine.Networking.UnityWebRequest www) (at <02ebdcb1eaaf44baa02f2b03b42d7124>:0)
+      UnityEngine.Networking.DownloadHandlerAudioClip.GetContent (UnityEngine.Networking.UnityWebRequest www) (at <3561fa4ec760464695139141ed763a4a>:0)
+      CreepyBrackens.Patches.BrackenUpdatePatch.UpdatePatch (FlowermanAI __instance) (at <c81bb8cde7894ae2b95df05951fb59e4>:0)
+      System.Runtime.CompilerServices.AsyncMethodBuilderCore+<>c.<ThrowAsync>b__7_0 (System.Object state) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+      UnityEngine.UnitySynchronizationContext+WorkRequest.Invoke () (at <c39a522eee05469b8171a6cfeb646c59>:0)
+      UnityEngine.UnitySynchronizationContext.Exec () (at <c39a522eee05469b8171a6cfeb646c59>:0)
+      UnityEngine.UnitySynchronizationContext.ExecuteTasks () (at <c39a522eee05469b8171a6cfeb646c59>:0)
+
+PLUGINS (9)
+  Blame Finder 0.1.0 (nine78.blamefinder) from BlameFinderTest
+  CreepyBrackens 1.0.0 (ColtG5.CreepyBrackens) from J_Mods-CreepyBrackens 1.0.0
+  FasterItemDropship 1.3.1 (FlipMods.FasterItemDropship) from FlipMods-FasterItemDropship 1.3.1
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.2 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.2
+  RouteRandomRedexed 1.6.2 (Index154.RouteRandomRedexed) from Index154-RouteRandomRedexed 1.7.0

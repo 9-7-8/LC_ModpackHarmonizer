@@ -14,10 +14,14 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 
 | Mod | What was broken | What it does now | Checked |
 |---|---|---|---|
+| [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) 1.0.0 | Its creepy Bracken sound never played ("404 Not Found": it looked in an old folder name) | Plays it from the folder it's installed in | Automated |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
+| [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) 1.3.1 | In some big packs, an error every frame on a moon and no faster dropship | Gives it the ship's terminal when it has lost it | Code only |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Empty terminal page; with DawnLib, an error every time the terminal starts | Gives the soundboard its info page | Automated |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 | "Releasing render texture" error, e.g. with MoreCompany cosmetics | Fixed | Automated |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) 2.0.55 | Error when you quit from a lobby (reported to its author) | Fixed | Automated |
+| [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) 1.7.0 | Its `route random` pages have no text, which mods that read every terminal page can crash on | Gives them an empty text; you see no change, and it steps aside once the mod fixes it | Automated |
+| [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) 1.7.0 | **Golden Cheese can't be scanned**, and an error each time one spawns | It gets a scan node like the other Tokucade toys: name and value | Automated |
 
 Not tested by hand or with two players yet. If you used our MemeSoundboard v81 Patch or MirrorDecor v81 Patch, **remove them**:
 this does the same.
@@ -54,8 +58,12 @@ this does the same.
 - **Big modpack, splash screens not skipped?** FastStartup now waits until the game has really finished loading, instead of
   giving up after 15 seconds while your mods are still loading.
 
-**Small v81 fixes** (MemeSoundboard, MirrorDecor)
+**Small v81 fixes** (MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed)
 - No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
+- **Golden Cheese not showing up on your scanner?** Tokucade Scrap's cheese can be scanned now, with its value, like the rest.
+- **CreepyBrackens silent?** Its creepy sound plays again: it was looking for itself in a folder that no longer exists.
+- **FasterItemDropship spamming errors on every moon?** It gets back the terminal it lost, so the dropship is faster again.
+- RouteRandomRedexed's `route random` pages no longer have empty text that other terminal mods can trip over.
 
 ## How to use it
 At the ship terminal, type **`harmonize`**. The host makes the choices; guests follow. If you used our older Firing & Team Wipe
@@ -71,5 +79,18 @@ Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/Whit
 our three older harmonizers put together, plus the new suits part and the small fixes above (each checked in our automated one-player runs). Two of them passed our own automated single-player game checks; the tweaks part was only
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
+
+<details><summary>Test runs for the 0.1.3 fixes (automated, one player)</summary>
+
+| Run | Mods | Result |
+|---|---|---|
+| before (0.1.2) | Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed | Golden Cheese error, CreepyBrackens 404, two empty route random pages flagged |
+| after, first build | the same | CreepyBrackens and RouteRandomRedexed fixed; the cheese wasn't matched yet |
+| full pack copy (0.1.3) | ~125 mods | Couldn't host a lobby in that pack copy (cause not found; the same parts hosted fine in the small runs); not counted |
+| after (0.1.3) | the same four | **0 errors**; the cheese has its scan node; route random still picks a moon; dropship arrives in 10 s |
+
+Full details: [Testing on GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer#testing).
+
+</details>
 
 GPL-3.0.

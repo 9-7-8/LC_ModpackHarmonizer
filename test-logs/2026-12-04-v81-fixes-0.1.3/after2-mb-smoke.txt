@@ -1,0 +1,26 @@
+DONE
+0 exceptions, 0 errors
+
+   14.9 s  OK   reached the main menu
+   38.6 s  OK   new save, in the ship
+   82.5 s  OK   landed on 41 Experimentation (interior built: True)
+  180.6 s  OK   kill tests: 1 kills, 0 didn't die
+  183.6 s  OK   died
+  215.1 s  OK   ship took off, back in orbit
+  235.1 s  OK   alive again in orbit
+
+--- kill tests ---
+BUY Shovel: ordered (store index 2); dropship timer 0.0, first order: True
+    delivery started after 10.0 s, landed after 16.3 s, doors open after never (watched 60 s)
+ITEM Golden Cheese (Tokucade, no scan node): Golden Cheese (goldencheese) spawned at (0.7, -219.5, 64.3), scrap value 77; prefab has a scan node: False; spawned one has scan node "Golden Cheese" / "Value: $77", type 2, range 1-20, line of sight True, layer ScanNode, collider True, value 77
+ITEM Bnuuy Plush (Tokucade, has one): Bnuuy Plush (bunny) spawned at (-3.9, -219.5, 78.4), scrap value 55; prefab has a scan node: True; spawned one has scan node "Bnuuy Plush" / "Value: $55", type 2, range 1-20, line of sight True, layer ScanNode, collider True, value 55
+PLAYER near: on
+PLAYER put inside at (-7.0, -219.2, 37.4), 5.9 m from the enemy, in sight of it
+KILL Bracken near the player: Flowerman by player: died at (-3.7, -219.6, 40.0)
+    enemy: still there at the end, at (-3.7, -219.6, 40.0)
+    credits: 60 -> 60
+    no items
+TERMINAL "route random": page 56route, routes to 56 Vow (buyRerouteToMoon 2), text: The cost to route to 56-Vow is [totalCost]. It is  currently [currentPlanetTime] on this m...
+TERMINAL "route randomfilterweather": no page
+
+--- errors and exceptions ---
