@@ -34,6 +34,9 @@ screen. If you want more control, type `harmonize` at the ship terminal.
 - **Choose the rack's order:** as loaded or A to Z, with your favourite packs hung first. Shop suits stay buyable.
 - Warns about two packs with a suit of the same name.
 
+**Quitting the game** (ReservedItemSlotCore)
+- No more error when you quit from a lobby with the reserved item slots installed.
+
 ## How to use it
 At the ship terminal, type **`harmonize`**. The host makes the choices; guests follow. If you used our older Firing & Team Wipe
 Patcher, Kill Enemies Harmonizer or Tweaks Harmonizer, **remove them**: your settings are copied over the first time.

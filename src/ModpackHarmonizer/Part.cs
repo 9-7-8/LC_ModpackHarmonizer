@@ -39,6 +39,8 @@ namespace ModpackHarmonizer
                 Begin = Tweaks.Plugin.Start, TurnOff = Tweaks.Plugin.TurnOff, Off = () => Tweaks.Safety.Off, Menu = () => new Tweaks.Menu() },
             new Part { Title = Suits.Plugin.Title, Guid = Suits.Plugin.Guid,   // added 2026-12-03: no older mod
                 Begin = Suits.Plugin.Start, TurnOff = Suits.Plugin.TurnOff, Off = () => Suits.Safety.Off, Menu = () => new Suits.Menu() },
+            new Part { Title = Saving.Plugin.Title, Guid = Saving.Plugin.Guid,   // added 2026-12-04: no older mod
+                Begin = Saving.Plugin.Start, TurnOff = Saving.Plugin.TurnOff, Off = () => Saving.Safety.Off, Menu = () => new Saving.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
