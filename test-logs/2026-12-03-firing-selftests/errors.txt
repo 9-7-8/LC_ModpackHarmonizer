@@ -1,0 +1,35 @@
+ALL PASSED (27) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  a mod we don't know: the host is warned about it by name
+pass  a mod we don't know: it's the only warning
+pass  a mod we don't know: the menu says results might be wrong
+pass  a mod we don't know: its patch is left alone, and the supported mods are still switched
+NOTE  wipe.scrap = none: "All of it is lost, like the normal game", Decided by: Save Our Loot.
+Not supported, so this might not be right: Pretend Bad Mod.
+pass  pick wipe.scrap = none
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  with a mod we don't know: landed
+pass  with a mod we don't know: everyone really died
+pass  with a mod we don't know: the round finished, and the player is alive in orbit
+NOTE  with a mod we don't know: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 70611805
+pass  with a mod we don't know: 0 scrap and 10 gear are left
+pass  a mod we don't know: its own patch still ran, and is still on
+NOTE  fired.gear = lost: "All of it is lost, like the normal game", Decided by: the normal game, separately from the rest.
+Not supported, so this might not be right: Pretend Bad Mod.
+pass  pick fired.gear = lost
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  with an error in our own code: being fired has started
+pass  with an error in our own code: nothing can be changed now
+pass  with an error in our own code: it's over, and the quotas are reset
+NOTE  with an error in our own code: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  an error in our own code: no items are lost, even ones that should have been
+pass  an error in our own code: the host is warned
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  after the error is gone: being fired has started
+pass  after the error is gone: nothing can be changed now
+pass  after the error is gone: it's over, and the quotas are reset
+NOTE  after the error is gone: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  after the error is gone, the choices work again: 10 scrap and 0 gear are left
+pass  nothing failed to switch
+pass  no exceptions from this mod

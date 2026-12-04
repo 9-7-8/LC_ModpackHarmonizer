@@ -1,0 +1,203 @@
+ALL PASSED (97)
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+NOTE  EveryoneDied: NoDeathDespawn: can be in charge
+NOTE  EveryoneDied: KeepScrap (Dammsugare): can be in charge
+NOTE  EveryoneDied: LCNoPropsLost: can be in charge
+NOTE  EveryoneDied: DontLoseAllScrap: not installed
+NOTE  EveryoneDied: ConfigurableWipe: not installed
+NOTE  EveryoneDied: ScrapLossBalancer: can be in charge
+NOTE  EveryoneDied: Save Our Loot: can be in charge
+NOTE  EveryoneDied: Safe Solo Scrap: can be in charge
+NOTE  EveryoneDied: PreventLoosingScrap: can be in charge
+NOTE  EveryoneDied: Lethal Company Enhancer: not installed
+NOTE  Fired: KeepFurniture (PixL): can be in charge
+NOTE  Fired: PersistentPurchasesRewritten: can be in charge
+NOTE  Fired: KeepUnlocks: can be in charge
+pass  nothing failed to switch at the start
+pass  EveryoneDied: before anyone picks, the first mod on the list is in charge
+pass  Fired: before anyone picks, the first mod on the list is in charge
+pass  there's no backup folder, because no settings have changed
+NOTE  found: Scrap Loss Balancer: Enabled = true
+NOTE  found: Scrap Loss Balancer: Scrap Penalty (%) = 12.5
+NOTE  found: Scrap Loss Balancer: Calculation Type = PerPlayer
+NOTE  found: GeneralImprovements: QuotaRolloverSquadWipePenalty = 0
+NOTE  found: GeneralImprovements: SavePlayerSuits = true
+NOTE  found: GeneralImprovements: SaveShipFurniturePlaces = StartingFurniture
+NOTE  found: Buttery Fixes: PatchLadders = true
+NOTE  found: Buttery Fixes: BodiesCollectSelf = true
+NOTE  found: Buttery Fixes: MakeConductive = true
+NOTE  found: Buttery Fixes: FixJumpCheese = true
+NOTE  found: Buttery Fixes: FixSurfacePrices = true
+NOTE  found: Buttery Fixes: RestoreFilmGrain = None
+NOTE  found: Buttery Fixes: ShowApparatusValue = false
+NOTE  found: Buttery Fixes: PlayermodelPatches = true
+NOTE  found: Buttery Fixes: ScanImprovements = true
+NOTE  found: Buttery Fixes: LockInTerminal = false
+NOTE  found: Buttery Fixes: FilterDecor = true
+NOTE  found: Buttery Fixes: TypeGordion = false
+NOTE  found: Buttery Fixes: AdjustCooldowns = true
+NOTE  found: Buttery Fixes: NoBodyNoSignal = false
+NOTE  found: Buttery Fixes: TheGoldenGoblet = false
+NOTE  found: Buttery Fixes: ChemistryFlasks = false
+NOTE  found: Buttery Fixes: CharredBodies = true
+NOTE  found: Buttery Fixes: CadaverHUD = false
+NOTE  found: Keep Unlocks: KeepSuits = true
+NOTE  found: Keep Unlocks: KeepFurniture = false
+NOTE  found: Keep Unlocks: KeepUpgrades = false
+NOTE  found: Keep Unlocks: AutoStore = true
+NOTE  found: Safe Solo Scrap: MaxPlayers = 1
+NOTE  found: Scrap Insurance: Price of Scrap Insurance = 400
+NOTE  found: More Ship Upgrades: Keep upgrades after quota failure = false
+NOTE  found: More Ship Upgrades: Enable Scrap Keeper Upgrade = true
+NOTE  found: More Ship Upgrades: Only Keep Previous Items = false
+NOTE  found: More Ship Upgrades: Initial Keep Scrap Chance Increase = 25
+NOTE  found: More Ship Upgrades: Incremental Keep Scrap Chance Increase = 25
+NOTE  found: Save Our Loot: SaveAllChance = 0.25
+NOTE  found: Save Our Loot: SaveEachChance = 0.5
+NOTE  found: Save Our Loot: ScrapLossMax = 2147483647
+NOTE  found: Save Our Loot: ValueSaveEnabled = false
+NOTE  found: Save Our Loot: ValueSavePercent = 0.25
+NOTE  found: Save Our Loot: EquipmentLossEnabled = false
+NOTE  found: Save Our Loot: EquipmentLossChance = 0.1
+NOTE  found: Save Our Loot: EquipmentLossMax = 2147483647
+NOTE  found: Save Our Loot: HoardingBugInfestationEnabled = false
+NOTE  found: Save Our Loot: HoardingBugInfestationChance = 1
+NOTE  found: Save Our Loot: HoardingBugInfestationLossEachChance = 0.1
+NOTE  found: Save Our Loot: HoardingBugInfestationLossMax = 2147483647
+NOTE  found: Save Our Loot: HoardingBugInfestationValueLossEnabled = true
+NOTE  found: Save Our Loot: HoardingBugInfestationValueLossPercent = 0.1
+NOTE  found: Save Our Loot: HoardingBugInfestationEquipmentLossEnabled = true
+NOTE  found: Save Our Loot: HoardingBugInfestationEquipmentLossChance = 0.05
+NOTE  found: Save Our Loot: HoardingBugInfestationEquipmentLossMax = 2147483647
+NOTE  found: Company R&D: KeepGear = true
+NOTE  found: Company R&D: KeepScrap = true
+NOTE  found: Company R&D: KeepUpgrades = true
+NOTE  found: Company R&D: ResearchInProgress = Keep
+NOTE  found: SelfSortingStorage: Prevent memory reset on death = false
+NOTE  found: SelfSortingStorage: Reset Button = false
+NOTE  found: ScienceBirdTweaks: Starting Moon = Experimentation
+NOTE  found: ScienceBirdTweaks: Keep Worthless Scrap = false
+NOTE  found: ScienceBirdTweaks: Keep Specific Scrap = false
+NOTE  found: ScienceBirdTweaks: Scrap To Keep = Shotgun
+NOTE  found: ScienceBirdTweaks: Zero Kept Scrap = true
+NOTE  found: PersistentPurchasesRewritten: KeepPlacement = true
+NOTE  found: LethalWashing: Enabled = true
+NOTE  found: LethalWashing: Washing Machine | Allow Editing Config = false
+NOTE  found: LethalWashing: Washing Machine | Cost = 0
+NOTE  found: LethalWashing: Washing Machine | Disable Unlock Requirements = false
+NOTE  found: LethalWashing: Washing Machine | Disable Pricing Strategy = false
+NOTE  found: LethalWashing: Blacklist = 
+NOTE  found: LethalWashing: Prevent Despawn On Team Wipe = true
+NOTE  found: LethalWashing: Team Wipe Blacklist = 
+NOTE  found: LethalWashing: Wash Time = 10
+NOTE  found: LethalWashing: Usable Only On Company Day = false
+NOTE  found: LethalWashing: Combine Coin Values = false
+NOTE  found: LethalWashing: Coins To Spawn = 5
+NOTE  found: LethalWashing: Coin | Allow Editing Config = false
+NOTE  found: LethalWashing: Coin | Value = 0,0
+pass  NoDeathDespawn: it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  NoDeathDespawn: landed
+pass  NoDeathDespawn: everyone really died
+pass  NoDeathDespawn: the round finished, and the player is alive in orbit
+NOTE  NoDeathDespawn: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 35123974
+pass  NoDeathDespawn in charge: its own rule decided what was left
+pass  NoDeathDespawn: it was still the only one on afterwards
+pass  KeepScrap (Dammsugare): it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  KeepScrap (Dammsugare): landed
+pass  KeepScrap (Dammsugare): everyone really died
+pass  KeepScrap (Dammsugare): the round finished, and the player is alive in orbit
+NOTE  KeepScrap (Dammsugare): 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 41242772
+pass  KeepScrap (Dammsugare) in charge: its own rule decided what was left
+pass  KeepScrap (Dammsugare): it was still the only one on afterwards
+pass  LCNoPropsLost: it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  LCNoPropsLost: landed
+pass  LCNoPropsLost: everyone really died
+pass  LCNoPropsLost: the round finished, and the player is alive in orbit
+NOTE  LCNoPropsLost: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 63057120
+pass  LCNoPropsLost in charge: its own rule decided what was left
+pass  LCNoPropsLost: it was still the only one on afterwards
+pass  ScrapLossBalancer: it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  ScrapLossBalancer: landed
+pass  ScrapLossBalancer: everyone really died
+pass  ScrapLossBalancer: the round finished, and the player is alive in orbit
+NOTE  ScrapLossBalancer: 10 scrap, 10 gear before, 9 scrap, 10 gear after. Seed 8640482
+pass  ScrapLossBalancer in charge: its own rule decided what was left
+pass  ScrapLossBalancer: it was still the only one on afterwards
+pass  Save Our Loot: it's the only one on
+pass  change SaveAllChance to 0 in this lobby
+pass  change SaveEachChance to 0 in this lobby
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Save Our Loot, SaveEachChance 0: landed
+pass  Save Our Loot, SaveEachChance 0: everyone really died
+pass  Save Our Loot, SaveEachChance 0: the round finished, and the player is alive in orbit
+NOTE  Save Our Loot, SaveEachChance 0: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 10814430
+pass  Save Our Loot in charge, with SaveEachChance changed to 0 in this lobby
+pass  change SaveAllChance to 0 in this lobby
+pass  change SaveEachChance to 1 in this lobby
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Save Our Loot, SaveEachChance 1: landed
+pass  Save Our Loot, SaveEachChance 1: everyone really died
+pass  Save Our Loot, SaveEachChance 1: the round finished, and the player is alive in orbit
+NOTE  Save Our Loot, SaveEachChance 1: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 73049132
+pass  Save Our Loot in charge, with SaveEachChance changed to 1 in this lobby
+pass  Safe Solo Scrap: it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Safe Solo Scrap: landed
+pass  Safe Solo Scrap: everyone really died
+pass  Safe Solo Scrap: the round finished, and the player is alive in orbit
+NOTE  Safe Solo Scrap: 10 scrap, 10 gear before, 5 scrap, 10 gear after. Seed 43152157
+pass  Safe Solo Scrap in charge: its own rule decided what was left
+pass  Safe Solo Scrap: it was still the only one on afterwards
+pass  PreventLoosingScrap: it's the only one on
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  PreventLoosingScrap: landed
+pass  PreventLoosingScrap: everyone really died
+pass  PreventLoosingScrap: the round finished, and the player is alive in orbit
+NOTE  PreventLoosingScrap: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 3864467
+pass  PreventLoosingScrap in charge: its own rule decided what was left
+pass  PreventLoosingScrap: it was still the only one on afterwards
+pass  find the television and the hazard suit
+pass  KeepFurniture (PixL): it's the only one on
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  KeepFurniture (PixL): being fired has started
+pass  KeepFurniture (PixL): nothing can be changed now
+pass  KeepFurniture (PixL): it's over, and the quotas are reset
+NOTE  KeepFurniture (PixL): 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  KeepFurniture (PixL): 1 televisions, 1 hazard suits
+pass  KeepFurniture (PixL) in charge: its own rule decided what was left, with nothing doubled
+pass  KeepFurniture (PixL): it was still the only one on afterwards
+pass  PersistentPurchasesRewritten: it's the only one on
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  PersistentPurchasesRewritten: being fired has started
+pass  PersistentPurchasesRewritten: nothing can be changed now
+pass  PersistentPurchasesRewritten: it's over, and the quotas are reset
+NOTE  PersistentPurchasesRewritten: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+NOTE  PersistentPurchasesRewritten: 1 televisions, 1 hazard suits
+pass  PersistentPurchasesRewritten in charge: its own rule decided what was left, with nothing doubled
+pass  PersistentPurchasesRewritten: it was still the only one on afterwards
+pass  KeepUnlocks: it's the only one on
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  KeepUnlocks: being fired has started
+pass  KeepUnlocks: nothing can be changed now
+pass  KeepUnlocks: it's over, and the quotas are reset
+NOTE  KeepUnlocks: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+NOTE  KeepUnlocks: 0 televisions, 1 hazard suits
+pass  KeepUnlocks in charge: its own rule decided what was left, with nothing doubled
+pass  KeepUnlocks: it was still the only one on afterwards
+pass  turning it off puts every patch back
+pass  and they're all in their original order
+pass  EveryoneDied: turning it on again leaves only the mod in charge on
+pass  Fired: turning it on again leaves only the mod in charge on
+pass  nothing failed to switch during the test
+pass  no exceptions from this mod

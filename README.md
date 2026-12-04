@@ -638,8 +638,8 @@ in-game menu with its description. Without it, nothing changes.
 **Help test it with two players:** [how to test](test-logs/HOW-TO-TEST.html) (download it and open it in a browser) gives the mods to install, who does what, and where to send the logs.
 
 **Nobody has played with Modpack Harmonizer by hand,** alone or together. It has been started in the game only in automated
-two-copy LAN runs (2026-12-03, below), which checked the suits part; the other parts started there with no errors, but nothing they
-do was checked in the game. The older parts' testing below was done on the three older harmonizers, each on its own, before they
+two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
+below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
 
 ### Alone (2026-12-03, automated smoke run, one player)
@@ -647,6 +647,39 @@ The Release build after "nothing on screen but the terminal menu", with only Int
 LethalConfig: main menu, new save, land on Experimentation, die (a team wipe), take off, alive again in orbit. All four parts
 started (Firing, Kills and Tweaks on with nothing to harmonize, Suits off without More Suits) and every setting showed in
 LethalConfig; no errors or warnings of its own. The terminal menu wasn't used. [Summary and log](test-logs/2026-12-03-smoke-alone/summary.md).
+
+### Firing part (2026-12-03, automated game tests, one player)
+Firing & Team Wipe Patcher's 17 game tests, brought over to this mod (`tools/firing/selftest.sh`; all in a row with
+`tools/firing/run_all.sh`), on the Debug build of the current code: **all 17 passed, 1,348 checks**, with the same options as
+Firing & Team Wipe Patcher's 0.1.0 release (strict where it was). The test profiles were rebuilt the same way: FTWP-All has 13 of the
+firing mods (their downloads checked file by file against the copies read before), Lethal Company Enhancer, ConfigurableWipe and
+DontLoseAllScrap only in FTWP-More, and the partner mods (Company R&D 0.5.4, Lategame Upgrades, GeneralImprovements, ScienceBird
+Tweaks, Self Sorting Storage, Buttery Fixes). Each test copies the game's whole save folder first and puts back what changed; after
+every test all 101 files matched. [Results](test-logs/2026-12-03-firing-selftests/summary.md).
+
+| Test | Profile | Result |
+|---|---|---|
+| alone | FTWP-Alone (only this mod and Interactive Terminal API) | 18/18 |
+| control | FTWP-All, our patches off | 12/12 |
+| each | FTWP-All, each mod in charge in turn | 97/97 |
+| noinsurance | FTWP-All without Scrap Insurance | 29/29 |
+| connect | FTWP-All, before and after buying insurance | 48/48 |
+| menu-wipe | FTWP-All | 88/88, strict |
+| menu-fired | FTWP-All | 164/164, strict |
+| menu-split | FTWP-All | 308/308, strict |
+| owned | FTWP-One | 229/229, strict |
+| one | FTWP-One (NoDeathDespawn, KeepFurniture) | 69/69, strict |
+| two | FTWP-Two (NoDeathDespawn, Lethal Company Enhancer, KeepUnlocks) | 52/52, strict |
+| more | FTWP-More | 41/41, strict |
+| extras | FTWP-All (Company R&D's and Lategame Upgrades' fired settings) | 64/64, strict |
+| guest | FTWP-All, a made-up guest | 37/37, strict |
+| terminal | FTWP-All, the real ship terminal | 47/47, strict |
+| errors | FTWP-All plus a small pretend mod | 27/27, strict |
+| broken | FTWP-All, our startup failing partway | 18/18, strict |
+
+The logs' warnings from this mod were all expected: the Tweaks part's report of a real clash (Buttery Fixes and Lategame Upgrades'
+Stronger Beacon on Mineshaft), ConfigurableWipe switched off (it uses game code that's gone), and the bad values and errors the
+`guest`, `errors` and `broken` tests cause on purpose. Still one player only: the guest test fakes the guest.
 
 ### Suits part (2026-12-03, automated, two copies of the game on one PC)
 Lethal Company v81. Mods: Modpack Harmonizer 0.1.0 (Debug build: adds only `Suits/SelfTest`, run with `--mh-suits-test`),

@@ -1,0 +1,65 @@
+== control  (18:49)
+all 101 of the player's files match the snapshot (0 put back)
+ALL PASSED (12) [control: our patches are off]
+exit 0
+== each  (18:53)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (97)
+exit 0
+== noinsurance  (19:08)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (29)
+exit 0
+== connect  (19:12)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (48)
+exit 0
+== menu-wipe strict (19:19)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (88) [strict]
+exit 0
+== menu-fired strict (19:36)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (164) [strict]
+exit 0
+== menu-split strict (19:49)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (308) [strict]
+exit 0
+== owned strict (20:04)
+all 101 of the player's files match the snapshot (2 put back)
+ALL PASSED (229) [strict]
+exit 0
+== one strict (20:16)
+all 101 of the player's files match the snapshot (2 put back)
+ALL PASSED (69) [strict]
+exit 0
+== two strict (20:25)
+all 101 of the player's files match the snapshot (2 put back)
+ALL PASSED (52) [strict]
+exit 0
+== more strict (20:35)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (41) [strict]
+exit 0
+== extras strict (20:41)
+all 101 of the player's files match the snapshot (4 put back)
+ALL PASSED (64) [strict]
+exit 0
+== guest strict (20:48)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (37) [strict]
+exit 0
+== terminal strict (20:51)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (47) [strict]
+exit 0
+== errors strict (20:52)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (27) [strict]
+exit 0
+== broken strict (20:57)
+all 101 of the player's files match the snapshot (3 put back)
+ALL PASSED (18) [strict]
+exit 0
+DONE

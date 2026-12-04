@@ -1,0 +1,21 @@
+ALL PASSED (18) [strict]
+pass  in the ship as host, on the test save
+pass  this mod couldn't be set up, on purpose
+pass  broken: none of our patches are left
+pass  broken: no other mod is switched off
+pass  broken: no settings were changed
+pass  broken: the host is told that it's off
+pass  broken: the menu says it's off, and has nothing to pick
+pass  broken: nothing can be changed
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  broken, everyone dies: landed
+pass  broken, everyone dies: everyone really died
+pass  broken, everyone dies: the round finished, and the player is alive in orbit
+NOTE  broken, everyone dies: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 6413855
+pass  broken: the same as the mods without our patches (run 31): 10 scrap and 10 gear are left
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  broken, fired: being fired has started
+pass  broken, fired: it's over, and the quotas are reset
+NOTE  broken, fired: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  broken, fired: the same as the mods without our patches (run 31): 10 scrap and 10 gear are left
+pass  no exceptions from this mod

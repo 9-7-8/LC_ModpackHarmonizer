@@ -1,0 +1,212 @@
+ALL PASSED (69) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  EveryoneDied: one mod is on, and nothing is being switched
+pass  Fired: one mod is on, and nothing is being switched
+pass  nothing is switched off, no settings have changed, and there are no warnings
+pass  only the lines these two mods affect are shown
+pass  scrap after a team death: what can be picked
+pass  scrap when fired: what can be picked
+NOTE  building the menu took 1 ms, then 1 ms, for 6 lines. Looking for unsupported mods took 0 ms, and finding settings took 0 ms
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════╗
+╭╢ Modpack Harmonizer: firing and team wipes ╟────╮
+│╚═══════════════════════════════════════════╝    │
+│ Choose what happens. Changes are made in this   │
+│ lobby.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>What happens when you team wipe</color></mark>               │
+│   What happens when you're fired                │
+│   Enter the PIN                                 │
+│   Leave                                         │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════════╗
+╭╢ What happens when you team wipe ╟──────────────╮
+│╚═════════════════════════════════╝              │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Scrap on the ship: All of it is saved</color></mark>         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ What happens when you're fired ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Furniture: Kept</color></mark>                               │
+│   Suits: Kept                                   │
+│   Ship upgrades, such as the teleporter:        │
+│   Kept                                          │
+│   Scrap on the ship: All of it is kept          │
+│   Gear on the ship: All of it is kept           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap on the ship ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: All of it is saved                         │
+│ Decided by: NoDeathDespawn.                     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is saved  (now)</color></mark>                     │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Furniture ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════╗
+╭╢ Suits ╟────────────────────────────────────────╮
+│╚═══════╝                                        │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════╗
+╭╢ Ship upgrades, such as the teleporter ╟────────╮
+│╚═══════════════════════════════════════╝        │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap on the ship ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: All of it is kept                          │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is kept  (now)</color></mark>                      │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ Gear on the ship ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: All of it is kept                          │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is kept  (now)</color></mark>                      │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  9 pages
+pass  every page of the real menu can be opened and read
+pass  reading the menu changed nothing
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  before anyone picks: landed
+pass  before anyone picks: everyone really died
+pass  before anyone picks: the round finished, and the player is alive in orbit
+NOTE  before anyone picks: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 74820759
+pass  before anyone picks, NoDeathDespawn saves it all: 10 scrap and 10 gear are left
+NOTE  wipe.scrap = none: "All of it is lost, like the normal game", Decided by: the normal game.
+pass  pick wipe.scrap = none
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = none: landed
+pass  scrap = none: everyone really died
+pass  scrap = none: the round finished, and the player is alive in orbit
+NOTE  scrap = none: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 93048334
+pass  scrap = none: 0 scrap and 10 gear are left
+NOTE  wipe.scrap = all: "All of it is saved", Decided by: NoDeathDespawn.
+pass  pick wipe.scrap = all
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = all: landed
+pass  scrap = all: everyone really died
+pass  scrap = all: the round finished, and the player is alive in orbit
+NOTE  scrap = all: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 52708573
+pass  scrap = all: 10 scrap and 10 gear are left
+pass  find the television and the hazard suit
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  before anyone picks: being fired has started
+pass  before anyone picks: nothing can be changed now
+pass  before anyone picks: it's over, and the quotas are reset
+NOTE  before anyone picks: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  before anyone picks: 10 scrap and 10 gear are left
+pass  before anyone picks: Television kept
+pass  before anyone picks: Hazard suit kept
+NOTE  fired.gear = lost: "All of it is lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.gear = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.gear = lost: being fired has started
+pass  fired.gear = lost: nothing can be changed now
+pass  fired.gear = lost: it's over, and the quotas are reset
+NOTE  fired.gear = lost: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.gear = lost: 10 scrap and 0 gear are left
+pass  fired.gear = lost: Television kept
+pass  fired.gear = lost: Hazard suit kept
+NOTE  fired.furniture = lost: "Lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.furniture = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = lost: being fired has started
+pass  fired.furniture = lost: nothing can be changed now
+pass  fired.furniture = lost: it's over, and the quotas are reset
+NOTE  fired.furniture = lost: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.furniture = lost: 10 scrap and 0 gear are left
+pass  fired.furniture = lost: Television lost
+pass  fired.furniture = lost: Hazard suit kept
+NOTE  fired.gear = kept: "All of it is kept", Decided by: KeepFurniture (PixL).
+pass  pick fired.gear = kept
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.gear = kept: being fired has started
+pass  fired.gear = kept: nothing can be changed now
+pass  fired.gear = kept: it's over, and the quotas are reset
+NOTE  fired.gear = kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.gear = kept: 10 scrap and 10 gear are left
+pass  fired.gear = kept: Television lost
+pass  fired.gear = kept: Hazard suit kept
+pass  nothing failed to switch
+pass  no exceptions from this mod

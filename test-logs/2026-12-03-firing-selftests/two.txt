@@ -1,0 +1,524 @@
+ALL PASSED (52) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  no warnings
+pass  team deaths: only one of the two is on
+pass  only the lines these mods affect are shown
+pass  scrap after a team death: what can be picked
+pass  the choices say what happens, without naming a mod
+NOTE  building the menu took 4 ms, then 1 ms, for 20 lines. Looking for unsupported mods took 0 ms, and finding settings took 0 ms
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════╗
+╭╢ Modpack Harmonizer: firing and team wipes ╟────╮
+│╚═══════════════════════════════════════════╝    │
+│ Choose what happens. Changes are made in this   │
+│ lobby.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>What happens when you team wipe</color></mark>               │
+│   What happens when you're fired                │
+│   More settings from your mods                  │
+│   Enter the PIN                                 │
+│   Leave                                         │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════════╗
+╭╢ What happens when you team wipe ╟──────────────╮
+│╚═════════════════════════════════╝              │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Scrap on the ship: All of it is saved</color></mark>         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ What happens when you're fired ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Furniture: Lost, like the normal game</color></mark>         │
+│   Suits: Kept                                   │
+│   Ship upgrades, such as the teleporter:        │
+│   Lost, like the normal game                    │
+│   Where kept furniture goes: Put it in          │
+│   storage: Yes                                  │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════╗
+╭╢ More settings from your mods ╟─────────────────╮
+│╚══════════════════════════════╝                 │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep Unlocks: 3 settings</color></mark>                      │
+│   Lethal_Company_Enhancer: 9 settings           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap on the ship ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: All of it is saved                         │
+│ Decided by: NoDeathDespawn.                     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is saved  (now)</color></mark>                     │
+│   Each piece has about a 50% chance of being    │
+│   saved                                         │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Furniture ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Lost, like the normal game                 │
+│ Decided by: KeepUnlocks.                        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept, and put in storage</color></mark>                      │
+│   Lost, like the normal game  (now)             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════╗
+╭╢ Suits ╟────────────────────────────────────────╮
+│╚═══════╝                                        │
+│ Now: Kept                                       │
+│ Decided by: KeepUnlocks.                        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════╗
+╭╢ Ship upgrades, such as the teleporter ╟────────╮
+│╚═══════════════════════════════════════╝        │
+│ Now: Lost, like the normal game                 │
+│ Decided by: KeepUnlocks.                        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept</color></mark>                                          │
+│   Lost, like the normal game  (now)             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════╗
+╭╢ Where kept furniture goes ╟────────────────────╮
+│╚═══════════════════════════╝                    │
+│ Now: Put it in storage: Yes                     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Put it in storage: Yes</color></mark>                        │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ Keep Unlocks ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: 3 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>KeepSuits: Yes</color></mark>                                │
+│   KeepFurniture: No                             │
+│   KeepUpgrades: No                              │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════╗
+╭╢ Lethal_Company_Enhancer ╟──────────────────────╮
+│╚═════════════════════════╝                      │
+│ Now: 9 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>bEnabled: Yes</color></mark>                                 │
+│   bAlwaysShowTerminal: Yes                      │
+│   bUseRandomPrices: No                          │
+│   fTimeScale: 1.5                               │
+│   fMinCompanyBuyPCT: 0                          │
+│   fDoorTimer: 30                                │
+│   iQuotaDays: 3                                 │
+│   eThreatScannerType: 0                         │
+│   More                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Put it in storage ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: Yes                                        │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart.          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ KeepSuits ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Yes                                        │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│ * = also changes other things. You'll be asked  │
+│ first.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No *                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ KeepFurniture ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: No                                         │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│ * = also changes other things. You'll be asked  │
+│ first.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes *</color></mark>                                         │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ KeepUpgrades ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: No                                         │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│ * = also changes other things. You'll be asked  │
+│ first.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes *</color></mark>                                         │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════╗
+╭╢ bEnabled ╟─────────────────────────────────────╮
+│╚══════════╝                                     │
+│ Now: Yes                                        │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ bAlwaysShowTerminal ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: Yes                                        │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ bUseRandomPrices ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: No                                         │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════╗
+╭╢ fTimeScale ╟───────────────────────────────────╮
+│╚════════════╝                                   │
+│ Now: 1.5                                        │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-8.5</color></mark>                                          │
+│   0.5                                           │
+│   1.4                                           │
+│   1.5  (now)                                    │
+│   1.6                                           │
+│   2.5                                           │
+│   11.5                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ fMinCompanyBuyPCT ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: 0                                          │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-10</color></mark>                                           │
+│   -1                                            │
+│   -0.1                                          │
+│   0  (now)                                      │
+│   0.1                                           │
+│   1                                             │
+│   10                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════╗
+╭╢ fDoorTimer ╟───────────────────────────────────╮
+│╚════════════╝                                   │
+│ Now: 30                                         │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>20</color></mark>                                            │
+│   29                                            │
+│   29.9                                          │
+│   30  (now)                                     │
+│   30.1                                          │
+│   31                                            │
+│   40                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════╗
+╭╢ iQuotaDays ╟───────────────────────────────────╮
+│╚════════════╝                                   │
+│ Now: 3                                          │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-97</color></mark>                                           │
+│   -7                                            │
+│   2                                             │
+│   3  (now)                                      │
+│   4                                             │
+│   13                                            │
+│   103                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════╗
+╭╢ eThreatScannerType ╟───────────────────────────╮
+│╚════════════════════╝                           │
+│ Now: 0                                          │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-100</color></mark>                                          │
+│   -10                                           │
+│   -1                                            │
+│   0  (now)                                      │
+│   1                                             │
+│   10                                            │
+│   100                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════╗
+╭╢ Lethal_Company_Enhancer ╟──────────────────────╮
+│╚═════════════════════════╝                      │
+│ Now: 9 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>eScrapProtection: SAVE_NONE</color></mark>                   │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ KeepSuits ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ No                                              │
+│ This would also change:                         │
+│ - Suits: Lost, like the normal game             │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Don't change anything</color></mark>                         │
+│   Change them all                               │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ KeepFurniture ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Yes                                             │
+│ This would also change:                         │
+│ - Furniture: Kept, and put in storage           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Don't change anything</color></mark>                         │
+│   Change them all                               │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ KeepUpgrades ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Yes                                             │
+│ This would also change:                         │
+│ - Ship upgrades, such as the teleporter: Kept   │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Don't change anything</color></mark>                         │
+│   Change them all                               │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ eScrapProtection ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: SAVE_NONE                                  │
+│ From Lethal_Company_Enhancer. It's not          │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>SAVE_NONE  (now)</color></mark>                              │
+│   SAVE_ALL                                      │
+│   SAVE_COINFLIP                                 │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  28 pages
+pass  every page of the real menu can be opened and read
+pass  reading the menu changed nothing
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  before anyone picks: landed
+pass  before anyone picks: everyone really died
+pass  before anyone picks: the round finished, and the player is alive in orbit
+NOTE  before anyone picks: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 39916912
+pass  before anyone picks: 10 scrap and 10 gear are left
+NOTE  wipe.scrap = half: "Each piece has about a 50% chance of being saved", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = half
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = half: landed
+pass  scrap = half: everyone really died
+pass  scrap = half: the round finished, and the player is alive in orbit
+NOTE  scrap = half: 10 scrap, 10 gear before, 6 scrap, 10 gear after. Seed 73317618
+pass  scrap = half: the same number are left as its random numbers save
+NOTE  wipe.scrap = all: "All of it is saved", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = all
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = all: landed
+pass  scrap = all: everyone really died
+pass  scrap = all: the round finished, and the player is alive in orbit
+NOTE  scrap = all: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 17435159
+pass  scrap = all: 10 scrap and 10 gear are left
+NOTE  wipe.scrap = none: "All of it is lost, like the normal game", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = none
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = none: landed
+pass  scrap = none: everyone really died
+pass  scrap = none: the round finished, and the player is alive in orbit
+NOTE  scrap = none: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 51945663
+pass  scrap = none: 0 scrap and 10 gear are left
+NOTE  wipe.scrap = half: "Each piece has about a 50% chance of being saved", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = half
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  scrap = half: landed
+pass  scrap = half: everyone really died
+pass  scrap = half: the round finished, and the player is alive in orbit
+NOTE  scrap = half: 10 scrap, 10 gear before, 8 scrap, 10 gear after. Seed 86324884
+pass  scrap = half: the same number are left as its random numbers save
+NOTE  fired.suits = kept: "Kept", Decided by: KeepUnlocks.
+pass  pick fired.suits = kept
+pass  set up: one Hazard suit, unlocked
+pass  suits kept: being fired has started
+pass  suits kept: nothing can be changed now
+pass  suits kept: it's over, and the quotas are reset
+NOTE  suits kept: 8 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  suits are kept
+NOTE  fired.suits = lost: "Lost, like the normal game", Decided by: KeepUnlocks.
+pass  pick fired.suits = lost
+pass  set up: one Hazard suit, unlocked
+pass  suits lost: being fired has started
+pass  suits lost: nothing can be changed now
+pass  suits lost: it's over, and the quotas are reset
+NOTE  suits lost: 0 scrap, 0 gear before, 0 scrap, 0 gear after
+pass  suits are lost
+pass  nothing failed to switch
+pass  no exceptions from this mod

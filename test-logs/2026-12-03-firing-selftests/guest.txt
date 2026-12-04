@@ -1,0 +1,45 @@
+ALL PASSED (37) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+NOTE  sent to guests: GeneralImprovements 1.5.5, Ship|SaveShipFurniturePlaces = StartingFurniture
+NOTE  sent to guests: ScienceBird 4.7.5, 3. General Tweaks|Starting Moon = Experimentation
+NOTE  sent to guests: GeneralImprovements 1.5.5, Mechanics|SavePlayerSuits = true
+pass  it sends the three settings that need it, and no others
+pass  the settings start at their defaults
+pass  ScienceBird Tweaks finished loading
+pass  find the cupboard and Assurance
+pass  a guest turns down another version of the mod, and nothing changes
+pass  a guest turns down a value it can't be, and nothing changes
+pass  a guest turns down no value, and nothing changes
+pass  a guest turns down a setting that isn't on the list, and nothing changes
+pass  a guest turns down a setting that isn't a real one, and nothing changes
+pass  a guest uses the host's values
+pass  the host's values aren't in the guest's config files
+pass  the guest's own values are saved first
+pass  the starting moon changes in this lobby
+pass  Fired: every supported mod is off
+pass  with the host's values: the cupboard has been moved
+pass  with the host's values: being fired has started
+pass  with the host's values: nothing can be changed now
+pass  with the host's values: it's over, and the quotas are reset
+NOTE  with the host's values: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+NOTE  with the host's values: the cupboard was at (-3.10, 1.67, -12.58), was moved to (-1.66, 1.67, -12.98), and is now at (-3.10, 1.67, -12.58). The ship is at 220 Assurance
+pass  with the host's values: the cupboard is back where it started
+pass  with the host's values: the ship is at 220 Assurance
+pass  leaving puts everything back
+pass  the config files still haven't changed, and nothing is left in our file
+pass  the starting moon is the game's own again
+pass  with the guest's own values: the cupboard has been moved
+pass  with the guest's own values: being fired has started
+pass  with the guest's own values: nothing can be changed now
+pass  with the guest's own values: it's over, and the quotas are reset
+NOTE  with the guest's own values: 0 scrap, 0 gear before, 0 scrap, 0 gear after
+NOTE  with the guest's own values: the cupboard was at (-3.10, 1.67, -12.58), was moved to (-1.66, 1.67, -12.98), and is now at (-1.66, 1.67, -12.98). The ship is at 41 Experimentation
+pass  with the guest's own values: the cupboard is still where it was moved to
+pass  with the guest's own values: the ship is at 41 Experimentation
+pass  after a crash, even if the host's value was saved, the guest's own value comes back
+pass  if the host changes it twice, the guest's first value still comes back
+pass  a change the player makes themselves is kept
+pass  on the host, a change made outside our menu works straight away, and can be changed back
+pass  no warnings
+pass  no exceptions from this mod

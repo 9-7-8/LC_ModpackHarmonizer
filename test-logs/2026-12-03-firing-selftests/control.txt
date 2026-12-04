@@ -1,0 +1,27 @@
+ALL PASSED (12) [control: our patches are off]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+NOTE  installed: NoDeathDespawn (EveryoneDied), all its patches are there: True
+NOTE  installed: KeepScrap (Dammsugare) (EveryoneDied), all its patches are there: True
+NOTE  installed: LCNoPropsLost (EveryoneDied), all its patches are there: True
+NOTE  installed: ScrapLossBalancer (EveryoneDied), all its patches are there: True
+NOTE  installed: Save Our Loot (EveryoneDied), all its patches are there: True
+NOTE  installed: Safe Solo Scrap (EveryoneDied), all its patches are there: True
+NOTE  installed: PreventLoosingScrap (EveryoneDied), all its patches are there: True
+NOTE  installed: KeepFurniture (PixL) (Fired), all its patches are there: True
+NOTE  installed: PersistentPurchasesRewritten (Fired), all its patches are there: True
+NOTE  installed: KeepUnlocks (Fired), all its patches are there: True
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  control, everyone dies: landed
+pass  control, everyone dies: everyone really died
+pass  control, everyone dies: the round finished, and the player is alive in orbit
+NOTE  control, everyone dies: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 94076863
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  control, fired: being fired has started
+pass  control, fired: it's over, and the quotas are reset
+NOTE  control, fired: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  control, fired: 1 televisions and 1 hazard suits left
+NOTE  the normal game leaves 0 scrap and 10 gear after a team death, and nothing after being fired. Anything else is another mod's doing
+pass  no exceptions from this mod

@@ -1,0 +1,4 @@
+putting back: Configurable Company\FTWP-All\FiringTeamWipeSelfTest.ccfg (changed)
+putting back: FiringTeamWipeSelfTest (changed)
+putting back: LCGeneralSaveData (changed)
+all 101 of the player's files match the snapshot (3 put back)
