@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
+- New **saving** part: quitting the game from a lobby no longer logs an error from ReservedItemSlotCore (its save hook ran after the game's network manager was gone; it's now skipped only then). No settings
 - Nothing shows on screen any more: the terminal menu is the only part you see. Warnings (unsupported mods, settings a guest couldn't use, a part that turned off) go to the log and to the part's page in the `harmonize` menu. The kill enemies page now lists its warnings too
 - The suits page opens only from `harmonize` (no `suits` command, so it can't take a word another mod uses)
 

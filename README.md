@@ -26,7 +26,7 @@ in the release zip).
 >   and tell us your mods and how many players you had. It really helps.
 
 ## What's in it
-It has four parts. The first three are older harmonizers of ours, with their code changed as little as possible; the fourth is new:
+It has five parts. The first three are older harmonizers of ours, with their code changed as little as possible; the last two are new:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -34,8 +34,9 @@ It has four parts. The first three are older harmonizers of ours, with their cod
 | [Kill enemies](#kill-enemies) | [Kill Enemies Harmonizer](https://github.com/9-7-8/LC_KillEnemiesHarmonizer) 0.1.0 | Mods that change what happens when an enemy dies (drops, bodies, corpse removers, death animations) |
 | [Tweaks](#tweaks) | [Tweaks Harmonizer](https://github.com/9-7-8/LC_TweaksHarmonizer) 0.1.0 | Small tweak and fix mods that can do the same thing |
 | [Suits](#suits) | (new, 2026-12-03) | Suit packs loaded by More Suits, with each other and between players; the rack's order |
+| [Saving](#saving) | (new, 2026-12-04) | Other mods' save hooks with the game quitting (ReservedItemSlotCore) |
 
-- **At the ship's terminal, type `harmonize`.** It shows the four parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the five parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -465,8 +466,33 @@ mid-lobby waits for the next time you host (the rack's IDs are already given out
 aren't handled.
 <!-- /part: suits -->
 
+## Saving
+<!-- part: saving -->
+**The problem.** When you quit the game while in a lobby, the game saves once more (`GameNetworkManager.OnApplicationQuit` ->
+`Disconnect` -> `SaveGame` -> `SaveGameValues`), after Unity has already destroyed the `NetworkManager`.
+[ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) 2.0.55 has a postfix there
+(`ReservedItemSlotCore.SessionManager.OnSaveGameValues`) that reads `NetworkManager.Singleton.IsHost`, so every quit from a lobby
+logged `Error while disconnecting: System.NullReferenceException` (found with the Modpack Builder smoke test, 2026-12-04: it
+happens with ReservedItemSlotCore and one slot mod alone).
+
+**What this part does** (only when ReservedItemSlotCore is installed; otherwise it's off and its menu page says so): a prefix on
+that hook skips it only when `NetworkManager.Singleton` is null. Then the lobby is being torn down and the game's own save of the
+round has already happened; ReservedItemSlotCore's own check would only save for a host in orbit anyway. Every other save runs
+its hook as before. It has no settings; its page under `harmonize` shows how many times it skipped the hook this session.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | Its code, and the Modpack Builder smoke test (one player, quit from a lobby) |
+
+**How it works.** `AccessTools.Method("ReservedItemSlotCore.SessionManager:OnSaveGameValues")`, patched with a prefix
+(`Saving.Safety.SkipWhenQuitting`). If the method isn't found (another version), the part turns off and logs why. Files:
+`src/ModpackHarmonizer/Saving/` (Plugin, Safety, Menu).
+<!-- /part: saving -->
+
 ## How it works
-### One plugin, three parts
+### One plugin, five parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
   they've loaded and patched before it starts), on LethalConfig, and on the three older harmonizers' GUIDs (so it can see them).
   Its only hard dependency is Interactive Terminal API.
@@ -616,6 +642,7 @@ mod's own Harmony name.
 | `Huntdown.Patches.RoundManagerPatch:SpawnMissionReward` | Prefix | Kills | Its reward lands where the last target died |
 | SellBodies (`SpawnScrapBody`, `MoveBody`, `DropMaskOnDeath`), Enhanced Monsters (`EnemyAI_Patches:KillEnemy`), Lategame Upgrades (`EnemyAIPatcher:SpawnSample`), GetLootForKills (`KillPatch:PatchKillEnemyOnOwnerClient`), MobDrops (each `Patch…Drop:instantiateDrop`), EnemyLoot (each `…Drop:Patch`), MoneyForKills (`MoneyPatch:KillEnemyPatch`) | Prefix (first) | Kills | Only when the host has menu lines: skips that mod's reward for a kill the host's choice excludes |
 | `MoreSuits.MoreSuitsMod+StartOfRoundPatch:StartPatch` (More Suits) | Prefix, Postfix | Suits | Notes the list length before More Suits adds suits; afterwards records its IDs, restores them, applies the host's order and fixes shop pages |
+| `ReservedItemSlotCore.SessionManager:OnSaveGameValues` (ReservedItemSlotCore) | Prefix | Saving | Skips it only while the game quits (no `NetworkManager` left), where it threw |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
