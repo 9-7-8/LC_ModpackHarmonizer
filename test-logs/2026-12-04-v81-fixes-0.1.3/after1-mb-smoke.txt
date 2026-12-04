@@ -1,0 +1,30 @@
+DONE
+0 exceptions, 2 errors
+
+   15.1 s  OK   reached the main menu
+   39.3 s  OK   new save, in the ship
+   84.4 s  OK   landed on 41 Experimentation (interior built: True)
+  182.7 s  OK   kill tests: 1 kills, 0 didn't die
+  185.8 s  OK   died
+  217.5 s  OK   ship took off, back in orbit
+  237.5 s  OK   alive again in orbit
+
+--- kill tests ---
+BUY Shovel: ordered (store index 2); dropship timer 0.0, first order: True
+    delivery started after 10.0 s, landed after 16.0 s, doors open after never (watched 60 s)
+ITEM Golden Cheese (Tokucade, no scan node): Golden Cheese (goldencheese) spawned at (-21.6, -219.5, 73.3), scrap value 77; prefab has a scan node: False; spawned one has NO scan node
+ITEM Bnuuy Plush (Tokucade, has one): Bnuuy Plush (bunny) spawned at (-15.9, -182.1, 70.4), scrap value 55; prefab has a scan node: True; spawned one has scan node "Bnuuy Plush" / "Value: $55", type 2, range 1-20, line of sight True, layer ScanNode, collider True, value 55
+PLAYER near: on
+PLAYER put inside at (-13.8, -219.5, 53.0), 7.0 m from the enemy, in sight of it
+KILL Bracken near the player: Flowerman by player: died at (-13.6, -219.6, 57.4)
+    enemy: still there at the end, at (-13.6, -219.6, 57.4)
+    credits: 60 -> 60
+    no items
+TERMINAL "route random": page 220route, routes to 220 Assurance (buyRerouteToMoon 1), text: The cost to route to 220-Assurance is [totalCost]. It is  currently [currentPlanetTime] on...
+TERMINAL "route randomfilterweather": no page
+
+--- errors and exceptions ---
+[landing] Error: Scan node is missing for item!: goldencheese(Clone)
+    
+[kill tests] Error: Scan node is missing for item!: goldencheese(Clone)
+    

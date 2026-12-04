@@ -1,0 +1,7 @@
+buy|Shovel|60
+item|goldencheese|77|Golden Cheese (Tokucade, no scan node)
+item|Bnuuy Plush|55|Bnuuy Plush (Tokucade, has one)
+player|near|on
+kill|Flowerman|player|12|Bracken near the player
+terminal|route random
+terminal|route randomfilterweather

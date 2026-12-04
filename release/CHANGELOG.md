@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.3
+
+- New **Tokucade Scrap** part: its Golden Cheese gets a scan node like the other Tokucade items, so it can be scanned and the game no longer logs "Scan node is missing for item!: goldencheese(Clone)" when one spawns
+- New **CreepyBrackens** part: its creepy Bracken sound is loaded from the folder the mod is installed in (it looked in an old folder name, so it never played and logged "HTTP/1.1 404 Not Found")
+- New **FasterItemDropship** part: when FasterItemDropship has no copy of the ship's terminal, it gets the one the dropship uses, instead of throwing an error every frame on a moon
+- New **RouteRandomRedexed** part: its `route random` and `route randomfilterweather` pages get an empty text instead of none, so mods that read every terminal page can't throw on them. Players don't see any change; it turns itself off once RouteRandomRedexed fills them in itself
+- Each new part has an on/off setting (on by default) and does nothing when its mod isn't installed
+
 ## 0.1.2
 
 - New **startup** part: FastStartup no longer gives up skipping the splash screens in a big modpack ("Failed to remove splash screen: 15 seconds has passed since startup!"). It counted its 15 seconds from when the game started, so they had often run out before it even loaded; now they count from when the game has finished loading (its first scene; or 2 minutes after the mods have loaded, if that never comes). Its own settings aren't changed. This part comes with a small preloader file (BepInEx/patchers) that changes no game file

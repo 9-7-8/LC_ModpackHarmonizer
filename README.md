@@ -33,10 +33,14 @@ checked any of these by hand or with two players yet.**
 
 | Mod | Version | Author | What was broken | What Modpack Harmonizer does | Turn it off | How it was checked |
 |---|---|---|---|---|---|---|
+| [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
+| [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
+| [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) | 1.7.0 | Index154 | Its `route random` and `route randomfilterweather` terminal pages have no text (`displayText` null). Players never see them, but mods that read every page's text can throw on them (as DawnLib did on MemeSoundboard's). Actively maintained: a bug report to its author is being drafted | Gives those two pages an empty text (`""`); turns itself off when a RouteRandomRedexed version gives them text | [RouteRandomRedexed](#routerandomredexed) - General / Enabled | Automated: Blame Finder's two "page with no text" lines with 0.1.2, gone with 0.1.3; `route random` still picks a moon |
+| [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) | 1.7.0 | Caigan | Its Golden Cheese has no scan node: `Scan node is missing for item!: goldencheese(Clone)` when one spawns, and it can't be scanned | Gives each spawned Tokucade item that has no scan node one like its siblings' (their range and layer; its own name, its value, scrap type) | [Tokucade Scrap](#tokucade-scrap) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3; the spawned cheese has a scan node like the Bnuuy Plush's. Scanning it by hand not tried |
 
 **Not fixed here:** [Voodoo Enemy](https://thunderstore.io/c/lethal-company/p/Cantan/VoodooEnemy/) 2.1.0 (Cantan) and [Vile Vending Machine](https://thunderstore.io/c/lethal-company/p/MeatBallDemon/VileVendingMachine/)
 1.1.2 (MeatBallDemon). Both call game code v81 changed (7 game members between them: `EnemyAI.TargetClosestPlayer` and
@@ -48,7 +52,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has twelve parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -60,8 +64,12 @@ It has eight parts. The first three are older harmonizers of ours, with their co
 | [Startup](#startup) | (new, 2026-12-04) | FastStartup's splash skipping with a big modpack's loading time |
 | [MemeSoundboard](#memesoundboard) | MemeSoundboard v81 Patch 81.0.0 (2026-12-04) | MemeSoundboard's empty terminal page with DawnLib |
 | [MirrorDecor](#mirrordecor) | MirrorDecor v81 Patch 81.0.0 (2026-12-04) | MirrorDecor's mirror picture with the game's cameras (MoreCompany cosmetics) |
+| [Tokucade Scrap](#tokucade-scrap) | (new, 0.1.3) | Tokucade Scrap's Golden Cheese with the game's scanner |
+| [CreepyBrackens](#creepybrackens) | (new, 0.1.3) | CreepyBrackens' sound with the folder mod managers install it in |
+| [FasterItemDropship](#fasteritemdropship) | (new, 0.1.3) | FasterItemDropship with the ship's terminal |
+| [RouteRandomRedexed](#routerandomredexed) | (new, 0.1.3) | RouteRandomRedexed's route random pages with mods that read every terminal page |
 
-- **At the ship's terminal, type `harmonize`.** It shows the eight parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the twelve parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -609,8 +617,100 @@ Files: `src/ModpackHarmonizer/Mirror/`.
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) (`quackandcheese.mirrordecor`) | 1.3.3 | Its code and asset bundle; the smoke test with MoreCompany and SimpleHats, with and without this part |
 <!-- /part: mirrordecor -->
 
+## Tokucade Scrap
+<!-- part: tokucade -->
+**The problem.** [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) 1.7.0 (Caigan; a
+LethalLevelLoader bundle, `tokucade_scrap.lethalbundle`, with no DLL of its own) ships its **Golden Cheese** (prefab `goldencheese`)
+without a `ScanNodeProperties`. When one spawns, the game's `GrabbableObject.SetScrapValue` logs
+`Scan node is missing for item!: goldencheese(Clone)`, and the cheese can't be scanned. Its other items have one.
+
+**What this part does** (only when LethalLevelLoader is loaded and `tokucade_scrap.lethalbundle` is in the plugins folder): a prefix
+on `GrabbableObject.SetScrapValue(int)`. The first time it runs after LethalLevelLoader has loaded the bundle, it reads
+`LethalLevelLoader.PatchedContent.ExtendedItems` (by name) for the items of the mod `tokucade_scrap` (its ExtendedMod asset; its ModName is "Tokucade Scrap") whose prefab has no scan
+node, and takes a scan node of a sibling Tokucade item as the model. From then on, a spawned Tokucade item in that list gets a
+`ScanNode` child before the game looks for it: the model's layer (`ScanNode`), collider, `minRange`/`maxRange` and
+`requiresLineOfSight`; its own item name as the header, `Value: ` as the subtext and node type 2 (scrap), as the game's scrap has.
+The game's `SetScrapValue` then writes the value as usual. Prefabs aren't changed, and any other item is left alone. It runs on the
+host and on every guest (the game calls `SetScrapValue` on each, for new scrap and for scrap loaded from a save).
+Files: `src/ModpackHarmonizer/Tokucade/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) (bundle `tokucade_scrap.lethalbundle`, mod name `tokucade_scrap`) | 1.7.0 | LethalLevelLoader 1.3.10's code; the smoke test spawning a Golden Cheese and a Bnuuy Plush, with and without this part (see [Testing](#tokucade-scrap-creepybrackens-fasteritemdropship-and-routerandomredexed-2026-12-04-automated-smoke-runs-one-player)) |
+<!-- /part: tokucade -->
+
+## CreepyBrackens
+<!-- part: creepybrackens -->
+**The problem.** [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) 1.0.0 (J_Mods; plugin
+`ColtG5.CreepyBrackens`) plays a creepy sound when a Bracken is near. Its `BrackenUpdatePatch.UpdatePatch` (a prefix on
+`FlowermanAI.Update`) loads it from `"file://" + Paths.PluginPath + "\ColtG5-CreepyBrackens\creepy-bracken-sound.mp3"`, but mod
+managers install it as `J_Mods-CreepyBrackens`. So the sound never plays, and `DownloadHandlerAudioClip.GetContent` throws
+`InvalidOperationException: HTTP/1.1 404 Not Found` the first time a Bracken comes near.
+
+**What this part does** (only when CreepyBrackens is installed and `creepy-bracken-sound.mp3` is next to its DLL): a transpiler on
+`UpdatePatch`'s state machine (`MoveNext`; it's an `async` method). Right after the address is built (the `string.Concat` after the
+`ColtG5-CreepyBrackens` constant), it goes through `RealAddress`: if that file exists (someone installed it by hand in the old
+folder), it's used unchanged; otherwise the address becomes the sound next to `CreepyBrackens.dll`, as a `file:///` URI. Nothing
+else in the mod changes. If that constant or the `Concat` isn't found (another version), the part turns itself off.
+Files: `src/ModpackHarmonizer/Brackens/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) (`ColtG5.CreepyBrackens`) | 1.0.0 | Its decompiled code; the smoke test with a Bracken spawned near the player, with and without this part |
+<!-- /part: creepybrackens -->
+
+## FasterItemDropship
+<!-- part: fasteritemdropship -->
+**The problem.** [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) 1.3.1 (FlipMods,
+last updated 2024-08-25) keeps two static copies: the ship's `Terminal` (taken in its prefix on `Terminal.Start`) and the
+dropship's `itemsToDeliver` (taken in its prefix on `ItemDropship.Start`). Its prefix and postfix on `ItemDropship.Update` read the
+terminal every frame. When its copy is missing, they throw a `NullReferenceException` every frame on a moon (the dropship is in
+every moon scene), and the dropship isn't faster. In a ~125-mod pack that was 3,541 errors in one run; alone it doesn't happen.
+Its prefix reads nothing else that can be null there, so the missing copy is the terminal; what kept its `Terminal.Start` prefix
+from running in that pack wasn't found (read from the code; the run that showed it had no saved log).
+
+**What this part does** (only when FasterItemDropship is installed): a prefix on `ItemDropship.Update` that runs before theirs
+(`Priority.First`). If FasterItemDropship's terminal copy is missing (null, or a destroyed object), it gets the one the dropship
+itself uses (`ItemDropship.terminalScript`, which the game sets in `ItemDropship.Start`); the same for its delivery list. When both
+are there, it does nothing. FasterItemDropship's own timings and settings are untouched.
+Files: `src/ModpackHarmonizer/Dropship/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) (`FlipMods.FasterItemDropship`) | 1.3.1 | Its decompiled code and the game's `ItemDropship`; the smoke test buying a shovel, alone and in a copy of the ~125-mod pack |
+<!-- /part: fasteritemdropship -->
+
+## RouteRandomRedexed
+<!-- part: routerandomredexed -->
+**The problem.** [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) 1.7.0 (Index154,
+actively maintained, MIT) adds `route random` and `route randomfilterweather`. Its `TerminalPatch.AddNewTerminalWords` (a postfix
+on `Terminal.Awake`) makes their two pages, `routeRandom` and `routeRandomFilterWeather`, without setting `displayText`, so it's
+null. Players never see these pages: its `ParsePlayerSentence` postfix always swaps them for the moon it picks (or its own "No
+suitable planets found" page). But mods that read every page's text, as DawnLib did with MemeSoundboard's empty page (see
+[MemeSoundboard](#memesoundboard)), can throw on them. Blame Finder flags both. A bug report to its author is being drafted.
+
+**What this part does** (only when RouteRandomRedexed is installed): a postfix on `Terminal.Awake` that runs after
+RouteRandomRedexed's (`HarmonyAfter` its Harmony ID, `Priority.Last`). It reads the two pages from its static
+`routeRandomCompatibleNoun` and `routeRandomFilterWeatherCompatibleNoun` and sets `displayText = ""` on each one whose text is
+null. The pages' names, which RouteRandomRedexed matches on, aren't touched. If both pages already have text (a newer
+RouteRandomRedexed), it does nothing and the part's page says so: it checks the text each time, not a version number.
+Files: `src/ModpackHarmonizer/RouteRandom/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) (`Index154.RouteRandomRedexed`) | 1.7.0 | Its decompiled code; Blame Finder's terminal check and the smoke test typing `route random` at the terminal, with and without this part |
+<!-- /part: routerandomredexed -->
+
 ## How it works
-### One plugin (and one preloader), eight parts
+### One plugin (and one preloader), twelve parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
   they've loaded and patched before it starts), on LethalConfig, and on the three older harmonizers' GUIDs (so it can see them).
   Its only hard dependency is Interactive Terminal API.
@@ -715,7 +815,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The startup part's preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and `StartupFix` |
 
 ## Every method it patches
@@ -739,6 +839,9 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `NetworkObject::Despawn(bool)` | Prefix | Firing | something is chosen separately when fired | Keeps the kind of item (scrap or gear) the host chose to keep from being removed |
 | `StartOfRound::ResetShipFurniture` | Prefix (first), Postfix (last), Finalizer | Firing | something is chosen separately when fired | Moves kept items to the floor, removes the kind chosen to be lost, and keeps or loses furniture, suits and upgrades one at a time |
 | `GameNetworkManager::ResetSavedGameValues`, `StartOfRound::ResetShipFurniture`, `UnlockableSuit::SwitchSuitClientRpc` | Empty prefix, added then removed | Firing | a setting read in a transpiler is changed | Makes HarmonyX rebuild the method, so other mods' transpilers read the new setting |
+| `GrabbableObject::SetScrapValue(int)` | Prefix | Tokucade Scrap | with Tokucade Scrap | A spawned Tokucade item with no scan node gets one just before the game looks for it. Any other item: nothing |
+| `ItemDropship::Update` | Prefix (first) | FasterItemDropship | with FasterItemDropship | Fills FasterItemDropship's missing terminal / delivery list from the dropship's own. When both are there: nothing |
+| `Terminal::Awake` | Postfix (last, after RouteRandomRedexed) | RouteRandomRedexed | with RouteRandomRedexed | Its two route random pages get `""` if their text is null |
 
 ### The supported mods' patches it switches
 It doesn't patch these game methods itself: it takes the deciders' own patches out, puts them back, or changes their order, with each
@@ -769,6 +872,7 @@ mod's own Harmony name.
 | `ReservedItemSlotCore.SessionManager:OnSaveGameValues` (ReservedItemSlotCore) | Prefix | Saving | Skips it only while the game quits (no `NetworkManager` left), where it threw |
 | The splash loop in `FastStartup.TimeSavers.SplashSaver` (its compiler-made lambda `<>c.<Start>b__…`, found by what it calls) | Transpiler (from the preloader, as FastStartup's DLL loads) | Startup | Its one `Time.realtimeSinceStartup` call becomes `StartupFix.SecondsSinceGameLoaded` |
 | `MirrorDecor.Plugin:Resize(RenderTexture, int, int)` (MirrorDecor) | Prefix (replaces it) | MirrorDecor | Never releases the mirror's texture while a camera uses it |
+| `CreepyBrackens.Patches.BrackenUpdatePatch:UpdatePatch` (CreepyBrackens; an async method, so its state machine's `MoveNext`) | Transpiler | CreepyBrackens | The sound's address, once built, goes through `Brackens.Safety.RealAddress`: unchanged if that file exists, otherwise the sound next to CreepyBrackens.dll |
 | Not patched, changed once at start: MemeSoundboard's shop item info `TerminalNode` (via LethalLib's `Items.shopItems`), MirrorDecor's prefab camera (`targetTexture` cleared, `MirrorCameraTarget` added) | Data | MemeSoundboard, MirrorDecor | See those parts |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
@@ -782,7 +886,8 @@ sections that start with the part's name:
   supported kill mods are installed.
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
-- **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**: `Enabled` (on by default) for each fix; each works
+- **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
@@ -881,6 +986,39 @@ alive again in orbit. All steps passed in every run. Logs in [test-logs/2026-12-
 Not checked: whether the splash screen visibly ends sooner (nobody watched), `info soundboard` at the terminal, buying the
 soundboard or a mirror, and two players.
 
+### Tokucade Scrap, CreepyBrackens, FasterItemDropship and RouteRandomRedexed (2026-12-04, automated smoke runs, one player)
+The Modpack Builder smoke test with Blame Finder 0.1.0/0.1.1 in a throwaway profile: Tokucade Scrap 1.7.0 (+ LethalLevelLoader 1.7.13),
+CreepyBrackens 1.0.0, FasterItemDropship 1.3.1, RouteRandomRedexed 1.7.0, Interactive Terminal API 1.3.3 and InputUtils. Main menu, new
+save, land on Experimentation, then the test steps in [mb-kill.txt](test-logs/2026-12-04-v81-fixes-0.1.3/mb-kill.txt): order a
+shovel and time the dropship, spawn a Golden Cheese and a Bnuuy Plush the way the game spawns scrap, put the player inside near a
+Bracken and kill it after 12 s, and type `route random` and `route randomfilterweather` at the terminal (parsed as on Enter, page
+not loaded). Then die, take off, alive again in orbit: all steps passed in every small run. Logs in
+[test-logs/2026-12-04-v81-fixes-0.1.3/](test-logs/2026-12-04-v81-fixes-0.1.3/) (user folder replaced).
+
+| | Before (0.1.2) | After, first build | After (0.1.3) |
+|---|---|---|---|
+| Errors in the whole run (Blame Finder) | 2 | 2 | **0** |
+| Golden Cheese | `Scan node is missing for item!: goldencheese(Clone)`; spawned with no scan node | Same error, twice (one also spawned on its own): the part looked for the mod name `tokucade_scrap`, but the bundle's `ModName` is "Tokucade Scrap" | Spawned with a scan node "Golden Cheese" / "Value: $77", type 2, range 1-20, layer ScanNode, the same as the Bnuuy Plush's own |
+| CreepyBrackens | `InvalidOperationException: HTTP/1.1 404 Not Found` when the Bracken came near | No error; "CreepyBrackens asked for ...\ColtG5-CreepyBrackens\creepy-bracken-sound.mp3, which isn't there; it gets ...\J_Mods-CreepyBrackens\creepy-bracken-sound.mp3 instead" | The same |
+| RouteRandomRedexed | Blame Finder's BAD DATA: `route random` and `route randomfilterweather` lead to pages with no text | BAD DATA: none. "Gave 2 RouteRandomRedexed terminal page(s) an empty text" | The same; `route random` still picked a moon (56 Vow) |
+| FasterItemDropship | No error (it only happens in a big pack); the first order started delivering after 10.0 s (the game alone: 20 s) | The same | The same: 10.0 s, no error; the part had nothing to fill in |
+
+<details><summary>Every run (4)</summary>
+
+| Run | Profile | Modpack Harmonizer | Result |
+|---|---|---|---|
+| before | the small profile above | 0.1.2 | 2 errors (Golden Cheese, CreepyBrackens 404) and 2 BAD DATA lines (RouteRandomRedexed); dropship 10.0 s |
+| after1 | the same | 0.1.3, first build | 2 errors (Golden Cheese: mod name not matched); CreepyBrackens and RouteRandomRedexed fixed |
+| full | a copy of the ~125-mod friends pack (as it was on 2026-12-04 afternoon, with FasterItemDropship put back) | 0.1.3, final | **Couldn't host**: `NetworkManager.StartHost` failed at once (`TypeInitializationException` in `Unity.Multiplayer.Tools.NetStats.MetricIdTypeLibrary`, a `FileNotFoundException` while reading some loaded assembly's attributes), then 110,138 `NullReferenceException`s from Dissonance and Netcode every frame. All twelve parts had started and patched without errors; the same parts hosted fine in the small runs. Not looked into further here (the pack had many mods added since it last ran) |
+| after2 | the small profile | 0.1.3, final | 0 errors, 0 BAD DATA; every row above |
+
+</details>
+
+Not checked: hearing the Bracken's sound (only that it loads without an error), scanning the cheese with the scanner by hand,
+FasterItemDropship's fix where its error really happens (the big pack couldn't host, so its cause there, a missing copy of the
+terminal, is read from its code, not seen), routing to the moon `route random` picked, `route randomfilterweather` (the parse found
+no page in both versions, so it isn't a change), and two players.
+
 ### What was checked for this mod (2026-12-02, without the game)
 - It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`
   decompiles it and looks).
@@ -908,6 +1046,7 @@ soundboard or a mirror, and two players.
 ### Not tested
 - **Anything in the game but the suits part's run above:** what the other parts do once started, the `harmonize` menu, the old commands under it, copying the old settings,
   turning a part off when its older harmonizer is installed (done only for the MemeSoundboard and MirrorDecor v81 Patches, run D),
+  turning off a 0.1.3 part in the settings, RouteRandomRedexed's part switching itself off on a version with text (no such version yet),
   and one part going wrong while the others keep working.
 - **More than one player,** and playing by hand.
 - Everything each part's own tables and notes above mark as not tested.

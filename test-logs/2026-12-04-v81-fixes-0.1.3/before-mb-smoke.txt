@@ -1,0 +1,35 @@
+DONE
+1 exceptions, 1 errors
+
+   15.2 s  OK   reached the main menu
+   39.7 s  OK   new save, in the ship
+   84.0 s  OK   landed on 41 Experimentation (interior built: True)
+  182.2 s  OK   kill tests: 1 kills, 0 didn't die
+  185.3 s  OK   died
+  217.0 s  OK   ship took off, back in orbit
+  237.0 s  OK   alive again in orbit
+
+--- kill tests ---
+BUY Shovel: ordered (store index 2); dropship timer 0.0, first order: True
+    delivery started after 10.0 s, landed after 16.0 s, doors open after never (watched 60 s)
+ITEM Golden Cheese (Tokucade, no scan node): Golden Cheese (goldencheese) spawned at (-6.8, -219.4, 67.8), scrap value 77; prefab has a scan node: False; spawned one has NO scan node
+ITEM Bnuuy Plush (Tokucade, has one): Bnuuy Plush (bunny) spawned at (19.6, -219.5, 69.5), scrap value 55; prefab has a scan node: True; spawned one has scan node "Bnuuy Plush" / "Value: $55", type 2, range 1-20, line of sight True, layer ScanNode, collider True, value 55
+PLAYER near: on
+PLAYER put inside at (11.0, -219.5, 63.7), 5.4 m from the enemy, in sight of it
+KILL Bracken near the player: Flowerman by player: died at (9.6, -219.6, 58.5)
+    enemy: still there at the end, at (9.6, -219.6, 58.5)
+    credits: 60 -> 60
+    no items
+TERMINAL "route random": page 56route, routes to 56 Vow (buyRerouteToMoon 2), text: The cost to route to 56-Vow is [totalCost]. It is  currently [currentPlanetTime] on this m...
+TERMINAL "route randomfilterweather": no page
+
+--- errors and exceptions ---
+[kill tests] Error: Scan node is missing for item!: goldencheese(Clone)
+    
+[kill tests] Exception: InvalidOperationException: HTTP/1.1 404 Not Found
+    UnityEngine.Networking.DownloadHandler.GetCheckedDownloader[T] (UnityEngine.Networking.UnityWebRequest www) (at <02ebdcb1eaaf44baa02f2b03b42d7124>:0)
+    UnityEngine.Networking.DownloadHandlerAudioClip.GetContent (UnityEngine.Networking.UnityWebRequest www) (at <3561fa4ec760464695139141ed763a4a>:0)
+    CreepyBrackens.Patches.BrackenUpdatePatch.UpdatePatch (FlowermanAI __instance) (at <c81bb8cde7894ae2b95df05951fb59e4>:0)
+    System.Runtime.CompilerServices.AsyncMethodBuilderCore+<>c.<ThrowAsync>b__7_0 (System.Object state) (at <1071a2cb0cb3433aae80a793c277a048>:0)
+    UnityEngine.UnitySynchronizationContext+WorkRequest.Invoke () (at <c39a522eee05469b8171a6cfeb646c59>:0)
+    UnityEngine.UnitySynchronizationContext.Exec () (at <c39a522eee05469b8171a6cfeb646c59>:0)
