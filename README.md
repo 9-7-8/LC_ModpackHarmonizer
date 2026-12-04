@@ -25,8 +25,30 @@ in the release zip).
 > - **If something goes wrong,** or everything works, please [open an issue](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new)
 >   and tell us your mods and how many players you had. It really helps.
 
+## Mods it makes work on v81
+Mods that were broken on Lethal Company v81 (or in a big pack) in a way a small patch can fix. Each fix only gives the mod back
+what it was meant to do; nothing new is added. Every fix has its own `Enabled` setting (on by default), and does nothing when its
+mod isn't installed. "Automated" means our Modpack Builder smoke test on one PC, one player (see [Testing](#testing)); **nobody has
+checked any of these by hand or with two players yet.**
+
+| Mod | Version | Author | What was broken | What Modpack Harmonizer does | Turn it off | How it was checked |
+|---|---|---|---|---|---|---|
+| [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
+| [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
+| [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
+| [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
+
+**Not fixed here:** [Voodoo Enemy](https://thunderstore.io/c/lethal-company/p/Cantan/VoodooEnemy/) 2.1.0 (Cantan) and [Vile Vending Machine](https://thunderstore.io/c/lethal-company/p/MeatBallDemon/VileVendingMachine/)
+1.1.2 (MeatBallDemon). Both call game code v81 changed (7 game members between them: `EnemyAI.TargetClosestPlayer` and
+`EnemyAI.EnableEnemyMesh` gained parameters, so did `PlayerControllerB.HasLineOfSightToPosition`, `PlayerControllerB.KillPlayer` and
+`RoundManager.PlayRandomClip`; `PlayerControllerB.DropAllHeldItemsAndSync()` and the field `EntranceTeleport.exitPoint` are gone),
+so their AI stops with `MissingMethodException`. A patch from here can't reach that code reliably: rewriting their methods while
+the game runs fails (Harmony and MonoMod first copy the original method, and that copy can't be made while it points at code
+that isn't there; tried, 2026-12-04), and adding the old methods back to the game would break other mods' patches that name
+`KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
+
 ## What's in it
-It has five parts. The first three are older harmonizers of ours, with their code changed as little as possible; the last two are new:
+It has eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -35,8 +57,11 @@ It has five parts. The first three are older harmonizers of ours, with their cod
 | [Tweaks](#tweaks) | [Tweaks Harmonizer](https://github.com/9-7-8/LC_TweaksHarmonizer) 0.1.0 | Small tweak and fix mods that can do the same thing |
 | [Suits](#suits) | (new, 2026-12-03) | Suit packs loaded by More Suits, with each other and between players; the rack's order |
 | [Saving](#saving) | (new, 2026-12-04) | Other mods' save hooks with the game quitting (ReservedItemSlotCore) |
+| [Startup](#startup) | (new, 2026-12-04) | FastStartup's splash skipping with a big modpack's loading time |
+| [MemeSoundboard](#memesoundboard) | MemeSoundboard v81 Patch 81.0.0 (2026-12-04) | MemeSoundboard's empty terminal page with DawnLib |
+| [MirrorDecor](#mirrordecor) | MirrorDecor v81 Patch 81.0.0 (2026-12-04) | MirrorDecor's mirror picture with the game's cameras (MoreCompany cosmetics) |
 
-- **At the ship's terminal, type `harmonize`.** It shows the five parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the eight parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -491,8 +516,101 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
 `src/ModpackHarmonizer/Saving/` (Plugin, Safety, Menu).
 <!-- /part: saving -->
 
+## Startup
+<!-- part: startup -->
+**The problem.** [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 skips the splash
+screens: in its `Awake` it starts a loop on a background thread that calls `SplashScreen.Stop` until the game reaches its launch
+screen (`PreInitSceneScript.SkipToFinalSetting`), and gives up after its `Splashes / Duration` setting ("Duration in seconds of how
+long the loop runs for before cancelling", 15 by default). But the loop compares `Time.realtimeSinceStartup`, the seconds since
+**the game** started, with that Duration. Its `Awake` only runs when BepInEx reaches it in the load order, and in a big modpack
+more than 15 seconds have passed by then. So the loop gave up on its first turn, logged
+`[Error  :FastStartup.Savers.Splash] Failed to remove splash screen: 15 seconds has passed since startup!` (seen in the friends
+pack, ~125 mods, 2026-12-04, straight after "Trying to stop splash screen. Cancelling after 15 seconds."), and the splash screens
+weren't skipped. Raising Duration in FastStartup's settings only hid this for packs that load faster than the new number.
+Counting from when BepInEx has finished loading mods isn't enough either (tried first, run B below): in that pack the game then
+loads for a long while more (LethalLevelLoader's moon bundles, then its first scene) before the launch screen, and the loop gave
+up again.
+
+**What this part does** (only when FastStartup is installed): in that one loop, the clock it reads stays at 0 while the game is
+still loading (BepInEx loading mods, then the game loading its first scene, the launch screen's) and counts from the moment that
+first scene has loaded. So the loop keeps stopping the splash screen while the game is genuinely loading, and still gives up
+Duration seconds later if the launch screen never comes (what its timeout is for: with FastStartup's own `LaunchMode / Enabled`
+off, nothing ever ends the loop). FastStartup's settings, its settings file and the rest of its code are not changed.
+
+**How it works.** FastStartup starts the loop in its own `Awake`, long before Modpack Harmonizer loads (Modpack Harmonizer waits for
+every mod it supports), so a normal plugin can't reach it in time. The zip has a small preloader, `BepInEx/patchers/ModpackHarmonizer/ModpackHarmonizer.Preloader.dll`
+(`src/ModpackHarmonizer.Preloader`). It **changes no game file** (its `TargetDLLs` is empty). In `Finish` it reads this part's
+`Enabled` line from `nine78.modpackharmonizer.cfg` and, if it's on, waits for FastStartup's DLL to load (`AppDomain.AssemblyLoad`;
+it also checks the DLLs already loaded), which happens before FastStartup's `Awake`. Then it finds the method in
+`FastStartup.TimeSavers.SplashSaver`'s compiler-made nested class that calls both `SplashScreen.Stop` and
+`Time.get_realtimeSinceStartup` exactly once (the loop's lambda) and adds a Harmony transpiler that swaps that one call for
+`StartupFix.SecondsSinceGameLoaded`. That returns 0 until BepInEx's `Chainloader` has loaded every plugin and the plugin's
+`Startup` part has said the first scene has loaded (`SceneManager.sceneLoaded`, first time; it calls `StartupFix.FirstSceneLoaded`),
+then the seconds since. If that signal never comes (the plugin missing or broken), the clock starts 2 minutes after the mods have
+loaded, so the loop still ends. If the loop method isn't found (another FastStartup version), nothing is patched and it says so.
+The plugin's `Startup` part binds the setting, shows it in LethalConfig, and logs what the preloader did (the preloader's own log
+line, written while FastStartup's DLL loads, didn't reach `LogOutput.log` in our runs) and shows it on its `harmonize` page. If the
+preloader file is missing, the part says so and is off. Files: `src/ModpackHarmonizer.Preloader/Patcher.cs`,
+`src/ModpackHarmonizer/Startup/` (Plugin, Settings, Safety, Menu).
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) (`dev.flero.lethal.FastStartup`) | 1.1.2 | Its decompiled code, and the smoke test in a ~125-mod pack with its default settings, with and without this part (see [Testing](#startup-memesoundboard-and-mirrordecor-2026-12-04-automated-smoke-runs-one-player)) |
+<!-- /part: startup -->
+
+## MemeSoundboard
+<!-- part: memesoundboard -->
+This part was our **MemeSoundboard v81 Patch** 81.0.0 (in [LC_ModForks](https://github.com/9-7-8/LC_ModForks)), moved here
+unchanged except that MemeSoundboard's and LethalLib's types are found by name. That patch's LethalConfig sliders for
+MemeSoundboard's own settings were not brought over: they were something new, not a fix.
+
+**The problem.** [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 registers its shop item
+with LethalLib together with a new, empty `TerminalNode` as its info page (no name, `displayText` null). LethalLib only makes a
+default page when it gets no node at all, so `info soundboard` has no text, and code that reads every info page when the terminal
+starts ([DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/)'s `TerminalCommandRegistration.AssignTerminalPriorites`,
+on `Terminal.Start`) threw a `NullReferenceException` on every host.
+
+**What this part does** (only when MemeSoundboard is installed): once, as the game starts (after MemeSoundboard has registered its
+item, long before any terminal exists), it fills in that same node: a name in LethalLib's style (`Soundboard-InfoNode`), and a
+short info page written like the game's own (what it is, R/Q to change the sound, use to play it). Nothing in the game is patched.
+If the page already has text, or MemeSoundboard registered no page, it does nothing. Files: `src/ModpackHarmonizer/Soundboard/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) (`florianbutz.memesoundboard`) | 1.1.2 | Its code, LethalLib 1.2.0's code and its asset bundle; the smoke test with DawnLib, with and without this part |
+<!-- /part: memesoundboard -->
+
+## MirrorDecor
+<!-- part: mirrordecor -->
+This part was our **MirrorDecor v81 Patch** 81.0.0 (in [LC_ModForks](https://github.com/9-7-8/LC_ModForks)), moved here unchanged.
+
+**The problem.** [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 logs
+`Releasing render texture that is set as Camera.targetTexture!`. Its mirror prefab (in its asset bundle) has a camera whose
+`targetTexture` is the mirror's render texture, so the texture is "in use" even when no mirror exists; and its `Plugin.Resize`
+(called when its resolution slider is built) releases the texture while a camera still draws into it. It showed after going back to
+the main menu with MoreCompany and its cosmetics (SimpleHats).
+
+**What this part does** (only when MirrorDecor is installed):
+1. As the game starts (after MirrorDecor has loaded its bundle), it takes the render texture off the prefab's camera and adds a
+   small component (`MirrorCameraTarget`) that gives it back only to a live mirror in a scene, and takes it away when that mirror
+   is disabled or destroyed.
+2. A prefix on `MirrorDecor.Plugin:Resize(RenderTexture, int, int)` replaces it: nothing to do if the size is the same; otherwise it
+   takes the texture off every camera using it, releases and resizes it, and gives it back.
+Files: `src/ModpackHarmonizer/Mirror/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) (`quackandcheese.mirrordecor`) | 1.3.3 | Its code and asset bundle; the smoke test with MoreCompany and SimpleHats, with and without this part |
+<!-- /part: mirrordecor -->
+
 ## How it works
-### One plugin, five parts
+### One plugin (and one preloader), eight parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
   they've loaded and patched before it starts), on LethalConfig, and on the three older harmonizers' GUIDs (so it can see them).
   Its only hard dependency is Interactive Terminal API.
@@ -505,8 +623,12 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
   are untouched. Inside a part, the old safety code still works as before: every patch method has a finalizer guard that logs its
   error and lets the game carry on (a true/false prefix that fails answers "run the original"), and a part whose patches can't all
   be added takes all of its own out again.
+- **The startup part's preloader** (`ModpackHarmonizer.Preloader.dll`, in `BepInEx/patchers`) is the only other file. It changes
+  no game file; it's there because FastStartup's loop starts before any normal plugin of ours could patch it (see [Startup](#startup)).
 - **Older harmonizer installed too:** the part sees its GUID in BepInEx's plugin list, logs a red error (LogError) saying to remove
-  it, and stays off: no patches, no settings, no terminal alias. The old mod keeps working.
+  it, and stays off: no patches, no settings, no terminal alias. The old mod keeps working. The same goes for our MemeSoundboard v81
+  Patch (`nine78.memesoundboard_v81_patch`) and MirrorDecor v81 Patch (`nine78.mirrordecor_v81_patch`): the matching part stays
+  off, so nothing is done twice. Modpack Harmonizer soft-depends on both GUIDs, so they load first and are seen.
 - Patches that belong to "us" are recognised by the `nine78.modpackharmonizer` prefix, so no part warns about another part's patches
   as if they were an unsupported mod's.
 
@@ -593,6 +715,8 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
+| `../ModpackHarmonizer.Preloader/Patcher.cs` | The startup part's preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and `StartupFix` |
 
 ## Every method it patches
 From the built Release DLL (its `[HarmonyPatch]` classes, read with a patch inventory tool) and its `Harmony.Patch` calls, which
@@ -643,6 +767,9 @@ mod's own Harmony name.
 | SellBodies (`SpawnScrapBody`, `MoveBody`, `DropMaskOnDeath`), Enhanced Monsters (`EnemyAI_Patches:KillEnemy`), Lategame Upgrades (`EnemyAIPatcher:SpawnSample`), GetLootForKills (`KillPatch:PatchKillEnemyOnOwnerClient`), MobDrops (each `Patch…Drop:instantiateDrop`), EnemyLoot (each `…Drop:Patch`), MoneyForKills (`MoneyPatch:KillEnemyPatch`) | Prefix (first) | Kills | Only when the host has menu lines: skips that mod's reward for a kill the host's choice excludes |
 | `MoreSuits.MoreSuitsMod+StartOfRoundPatch:StartPatch` (More Suits) | Prefix, Postfix | Suits | Notes the list length before More Suits adds suits; afterwards records its IDs, restores them, applies the host's order and fixes shop pages |
 | `ReservedItemSlotCore.SessionManager:OnSaveGameValues` (ReservedItemSlotCore) | Prefix | Saving | Skips it only while the game quits (no `NetworkManager` left), where it threw |
+| The splash loop in `FastStartup.TimeSavers.SplashSaver` (its compiler-made lambda `<>c.<Start>b__…`, found by what it calls) | Transpiler (from the preloader, as FastStartup's DLL loads) | Startup | Its one `Time.realtimeSinceStartup` call becomes `StartupFix.SecondsSinceGameLoaded` |
+| `MirrorDecor.Plugin:Resize(RenderTexture, int, int)` (MirrorDecor) | Prefix (replaces it) | MirrorDecor | Never releases the mirror's texture while a camera uses it |
+| Not patched, changed once at start: MemeSoundboard's shop item info `TerminalNode` (via LethalLib's `Items.shopItems`), MirrorDecor's prefab camera (`targetTexture` cleared, `MirrorCameraTarget` added) | Data | MemeSoundboard, MirrorDecor | See those parts |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
@@ -655,6 +782,8 @@ sections that start with the part's name:
   supported kill mods are installed.
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
+- **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**: `Enabled` (on by default) for each fix; each works
+  from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
 
@@ -736,6 +865,22 @@ mod, More Suits' Max Suits differing, buying a shop suit after a match, and peop
 Both older harmonizers that were run also had automated two-client LAN checks (two copies of the game on one PC, driven by a test
 plugin). Those are our own checks, not human play.
 
+### Startup, MemeSoundboard and MirrorDecor (2026-12-04, automated smoke runs, one player)
+The Modpack Builder smoke test in throwaway test profiles: main menu, new save, land on Experimentation, die, the ship takes off,
+alive again in orbit. All steps passed in every run. Logs in [test-logs/2026-12-04-v81-fixes/](test-logs/2026-12-04-v81-fixes/)
+(`<run>-LogOutput.log` and `<run>-mb-smoke.txt`; the user folder, Steam IDs and player names are replaced).
+
+| Run | Profile | Modpack Harmonizer | Result |
+|---|---|---|---|
+| A | A copy of the ~125-mod friends pack, FastStartup back to its default `Duration = 15` | 0.1.1 (no startup part) | FastStartup's error right after its loop started: `Failed to remove splash screen: 15 seconds has passed since startup!` |
+| B | The same, our old MemeSoundboard and MirrorDecor v81 Patches removed | 0.1.2, first build (its clock started when mods had loaded) | The MemeSoundboard and MirrorDecor parts logged their fixes; no DawnLib or render texture error. FastStartup's error still came, later: after mod loading, the game loaded LethalLevelLoader's moon bundles for a long while before the launch screen. So the clock was changed to start at the first scene |
+| E | Small: MirrorDecor, MoreCompany, SimpleHats, MemeSoundboard, DawnLib, LethalConfig, FastStartup (and their dependencies) | none | Both errors: DawnLib's `NullReferenceException` in `TerminalCommandRegistration.AssignTerminalPriorites`, and `Releasing render texture that is set as Camera.targetTexture!`. No FastStartup error (a small pack loads fast) |
+| C | The same small profile | 0.1.2 (before the first-scene clock) | 0 errors, 0 exceptions: "Gave the Soundboard its terminal info page", "Mirror prefab: 1 camera(s) now take the mirror texture only while a mirror is in the ship", "Patched MirrorDecor.Plugin:Resize" |
+| D | The ~125-mod copy, with our two old v81 Patches put back | 0.1.2, final | No FastStartup error: "The game's first scene (InitSceneLaunchOptions) has loaded", then FastStartup skipped the launch options. Both old patches did their fix; the MemeSoundboard and MirrorDecor parts stayed off with their "is installed too. Remove it" errors (the designed message), so nothing was done twice; no DawnLib or render texture error. Those two lines were the run's only errors |
+
+Not checked: whether the splash screen visibly ends sooner (nobody watched), `info soundboard` at the terminal, buying the
+soundboard or a mirror, and two players.
+
 ### What was checked for this mod (2026-12-02, without the game)
 - It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`
   decompiles it and looks).
@@ -762,7 +907,8 @@ plugin). Those are our own checks, not human play.
 
 ### Not tested
 - **Anything in the game but the suits part's run above:** what the other parts do once started, the `harmonize` menu, the old commands under it, copying the old settings,
-  turning a part off when its older harmonizer is installed, and one part going wrong while the others keep working.
+  turning a part off when its older harmonizer is installed (done only for the MemeSoundboard and MirrorDecor v81 Patches, run D),
+  and one part going wrong while the others keep working.
 - **More than one player,** and playing by hand.
 - Everything each part's own tables and notes above mark as not tested.
 
@@ -777,7 +923,8 @@ and leave us a comment with the link, so we can watch it.
 
 ## Building
 You need the game, plus a mod profile with Interactive Terminal API and LethalConfig. Change the folders in the `.csproj` to match
-yours (`LethalConfigDll` can be set on its own), then run `dotnet build -c Release src/ModpackHarmonizer`. Release builds contain no
+yours (`LethalConfigDll` can be set on its own), then run `dotnet build -c Release src/ModpackHarmonizer` and `dotnet build -c Release src/ModpackHarmonizer.Preloader` (the startup
+part's preloader; it needs only BepInEx's own DLLs). Release builds contain no
 test code: the firing part's game test (`Firing/SelfTest/`) is only in Debug builds.
 
 - **`src/ModpackHarmonizer`**: the plugin, its parts, and copying old settings; `Terminal/` has the menus and `Shared/` the plumbing
@@ -787,7 +934,8 @@ test code: the firing part's game test (`Firing/SelfTest/`) is only in Debug bui
   `health_test`; `plan_test`, `order_test` and `check_readme.py` need nothing else.
 - **`tools/kills`**: `health_test` and `check_readme.py`. **`tools/tweaks`**: `list_settings.py` and `check_roster.py`, which read
   the decompiled mods in the Tweaks Harmonizer working folder.
-- **`tools/package_release.py`** builds the zip, and refuses if the Release DLL has test code in it.
+- **`tools/package_release.py`** builds the zip (the plugin in `BepInEx/plugins`, the preloader in `BepInEx/patchers`), and refuses if
+  either Release DLL has test code in it, or the two versions differ.
 
 ## Licence
 GPL-3.0. The source code is [on GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer). It contains nothing from the game or other

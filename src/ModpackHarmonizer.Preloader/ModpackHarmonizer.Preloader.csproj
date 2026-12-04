@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The startup part's preloader (BepInEx/patchers). It patches no game file: it only waits for FastStartup's DLL to load,
+       because FastStartup starts its splash loop in its own Awake, long before Modpack Harmonizer itself loads. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ModpackHarmonizer.Preloader</AssemblyName>
+    <RootNamespace>ModpackHarmonizer.Preloader</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>0.1.2</Version>
+    <!-- no debug file: it would put this PC's folder path inside the DLL -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01</Profile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(Profile)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(Profile)\BepInEx\core\Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(Profile)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <!-- this never copies itself into a profile -->
+</Project>

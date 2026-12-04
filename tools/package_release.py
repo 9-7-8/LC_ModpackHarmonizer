@@ -1,8 +1,10 @@
 """python -I tools/package_release.py [--check]
-Builds release/Modpack_Harmonizer-<version>.zip, laid out like a Thunderstore package so mod managers can import it.
+Builds release/Modpack_Harmonizer-<version>.zip, laid out like a Thunderstore package so mod managers can import it. It holds the
+plugin (BepInEx/plugins) and the startup part's preloader (BepInEx/patchers), which must be the same version.
 It's only for a GitHub release (the owner's decision, 2026-12-02: "Merge, GitHub only"; nothing goes to Thunderstore). It never
 posts anything. Build the mod first:
 dotnet build -c Release src/ModpackHarmonizer
+dotnet build -c Release src/ModpackHarmonizer.Preloader
 and package the DLL that passed the checks (don't build again after them). The Release DLL must hold no test code: this checks
 its types and decompiled code with ilspycmd. With --check it stops before making the zip.
 
@@ -84,6 +86,12 @@ if given:
     dll = sys.argv[sys.argv.index('--dll') + 1]
     need('--check' in sys.argv, '--dll only works with --check')
 need(os.path.exists(dll), 'build it first: dotnet build -c Release src/ModpackHarmonizer')
+pre_src = at('src', 'ModpackHarmonizer.Preloader')
+pre_dll = os.path.join(pre_src, 'bin', 'Release', 'netstandard2.1', 'ModpackHarmonizer.Preloader.dll')
+need(f'<Version>{version}</Version>' in read('src', 'ModpackHarmonizer.Preloader', 'ModpackHarmonizer.Preloader.csproj'), 'the preloader has another version')
+need(given or os.path.exists(pre_dll), 'build it first: dotnet build -c Release src/ModpackHarmonizer.Preloader')
+for f in ([] if given else glob.glob(os.path.join(pre_src, '*.cs')) + [os.path.join(pre_src, 'ModpackHarmonizer.Preloader.csproj')]):
+    need(os.path.getmtime(pre_dll) >= os.path.getmtime(f), f'build the preloader again: {os.path.basename(f)} is newer than its DLL')
 for f in ([] if given else glob.glob(os.path.join(src, '**', '*.cs'), recursive=True) + glob.glob(os.path.join(src, '**', '*.json'), recursive=True) + [os.path.join(src, 'ModpackHarmonizer.csproj')]):
     if os.sep + 'bin' + os.sep in f or os.sep + 'obj' + os.sep in f:
         continue
@@ -100,12 +108,18 @@ code = subprocess.run(['ilspycmd', dll], capture_output=True, text=True, encodin
 need(code.returncode == 0 and 'class HarmonizerPlugin' in code.stdout, 'ilspycmd could not decompile the DLL: ' + code.stderr[-300:])
 found = sorted(set(re.findall(TEST_CODE, code.stdout)))
 need(not found, 'test code in the release DLL: ' + ', '.join(found))
+if not given:
+    pre = subprocess.run(['ilspycmd', pre_dll], capture_output=True, text=True, encoding='utf8')
+    need(pre.returncode == 0 and 'class StartupFix' in pre.stdout, 'ilspycmd could not decompile the preloader: ' + pre.stderr[-300:])
+    found = sorted(set(re.findall(TEST_CLASSES + '|' + TEST_CODE, pre.stdout)))
+    need(not found, 'test code in the preloader DLL: ' + ', '.join(found))
 print(f'  {len(classes)} classes in the DLL, none for tests, and no test code in its decompiled code')
 if '--check' in sys.argv:  # stop before making the zip
     sys.exit(0)
 
 out = at('release', f'{NAME}-{version}.zip')
 inside = 'BepInEx/plugins/ModpackHarmonizer/ModpackHarmonizer.dll'
+inside_pre = 'BepInEx/patchers/ModpackHarmonizer/ModpackHarmonizer.Preloader.dll'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('manifest.json', json.dumps(manifest, indent=2))
     z.writestr('README.md', page)
@@ -113,9 +127,10 @@ with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.write(at('release', 'CHANGELOG.md'), 'CHANGELOG.md')
     z.write(at('LICENSE'), 'LICENSE')
     z.write(dll, inside)
+    z.write(pre_dll, inside_pre)
 problems = []
 with zipfile.ZipFile(out) as z:
-    if set(z.namelist()) != {'manifest.json', 'README.md', 'icon.png', 'CHANGELOG.md', 'LICENSE', inside}:
+    if set(z.namelist()) != {'manifest.json', 'README.md', 'icon.png', 'CHANGELOG.md', 'LICENSE', inside, inside_pre}:
         problems.append(f'the wrong files are in it: {z.namelist()}')  # nothing from the game or other mods
     for i in z.infolist():
         data = z.read(i).lower()

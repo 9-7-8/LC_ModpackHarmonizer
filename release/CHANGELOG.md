@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2
+
+- New **startup** part: FastStartup no longer gives up skipping the splash screens in a big modpack ("Failed to remove splash screen: 15 seconds has passed since startup!"). It counted its 15 seconds from when the game started, so they had often run out before it even loaded; now they count from when all mods have loaded. Its own settings aren't changed. This part comes with a small preloader file (BepInEx/patchers) that changes no game file
+- New **MemeSoundboard** part (was our MemeSoundboard v81 Patch): the soundboard gets the terminal info page MemeSoundboard 1.1.2 left empty, which made DawnLib throw an error when the terminal starts
+- New **MirrorDecor** part (was our MirrorDecor v81 Patch): MirrorDecor 1.3.3 no longer logs "Releasing render texture that is set as Camera.targetTexture!"
+- If MemeSoundboard v81 Patch or MirrorDecor v81 Patch is still installed, that part stays off and the old patch keeps working; remove the old patch
+- Each new part has an on/off setting (on by default) and does nothing when its mod isn't installed
+
 ## 0.1.1
 
 - New **saving** part: quitting the game from a lobby no longer logs an error from ReservedItemSlotCore (its save hook ran after the game's network manager was gone; it's now skipped only then). No settings
