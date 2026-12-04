@@ -5,7 +5,7 @@ using InteractiveTerminalAPI.UI.Screen;
 
 namespace ModpackHarmonizer
 {
-    /// <summary>The "harmonize" command at the ship's terminal: a page with the three parts. Each part's own menu opens under it.</summary>
+    /// <summary>The "harmonize" command at the ship's terminal: a page with every part (eight lines plus "Leave"). Each part's own menu opens under it.</summary>
     internal class HarmonizeMenu : TerminalMenu
     {
         internal const string Command = "harmonize";

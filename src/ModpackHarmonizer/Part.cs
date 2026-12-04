@@ -41,6 +41,13 @@ namespace ModpackHarmonizer
                 Begin = Suits.Plugin.Start, TurnOff = Suits.Plugin.TurnOff, Off = () => Suits.Safety.Off, Menu = () => new Suits.Menu() },
             new Part { Title = Saving.Plugin.Title, Guid = Saving.Plugin.Guid,   // added 2026-12-04: no older mod
                 Begin = Saving.Plugin.Start, TurnOff = Saving.Plugin.TurnOff, Off = () => Saving.Safety.Off, Menu = () => new Saving.Menu() },
+            new Part { Title = Startup.Plugin.Title, Guid = Startup.Plugin.Guid,   // added 2026-12-04: no older mod
+                Begin = Startup.Plugin.Start, TurnOff = Startup.Plugin.TurnOff, Off = () => Startup.Safety.Off, Menu = () => new Startup.Menu() },
+            // added 2026-12-04: our MemeSoundboard and MirrorDecor v81 Patches, moved in (her say); if one is still installed, it does the fix instead
+            new Part { Title = Soundboard.Plugin.Title, Guid = Soundboard.Plugin.Guid, OldGuid = Soundboard.Plugin.OldGuid, OldName = Soundboard.Plugin.OldName,
+                Begin = Soundboard.Plugin.Start, TurnOff = Soundboard.Plugin.TurnOff, Off = () => Soundboard.Safety.Off, Menu = () => new Soundboard.Menu() },
+            new Part { Title = Mirror.Plugin.Title, Guid = Mirror.Plugin.Guid, OldGuid = Mirror.Plugin.OldGuid, OldName = Mirror.Plugin.OldName,
+                Begin = Mirror.Plugin.Start, TurnOff = Mirror.Plugin.TurnOff, Off = () => Mirror.Safety.Off, Menu = () => new Mirror.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);

@@ -9,6 +9,19 @@ screen. If you want more control, type `harmonize` at the ship terminal.
 
 **It does nothing on its own.** It adds no items, rewards or tweaks. It only steps in between the mods you already have.
 
+## Mods it makes work on v81
+Each fix only gives the mod back what it was meant to do, and can be turned off on its own (LethalConfig or the settings file).
+
+| Mod | What was broken | What it does now | Checked |
+|---|---|---|---|
+| [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
+| [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Empty terminal page; with DawnLib, an error every time the terminal starts | Gives the soundboard its info page | Automated |
+| [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 | "Releasing render texture" error, e.g. with MoreCompany cosmetics | Fixed | Automated |
+| [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) 2.0.55 | Error when you quit from a lobby (reported to its author) | Fixed | Automated |
+
+Not tested by hand or with two players yet. If you used our MemeSoundboard v81 Patch or MirrorDecor v81 Patch, **remove them**:
+this does the same.
+
 ## What it fixes
 **Team wipes and getting fired** (scrap, gear, furniture, suits and upgrades you keep or lose)
 - Several "keep scrap" mods installed? Choose **what happens** at the ship terminal ("all scrap is saved", "about half", "the
@@ -37,6 +50,13 @@ screen. If you want more control, type `harmonize` at the ship terminal.
 **Quitting the game** (ReservedItemSlotCore)
 - No more error when you quit from a lobby with the reserved item slots installed.
 
+**Starting the game** (FastStartup)
+- **Big modpack, splash screens not skipped?** FastStartup now waits until the game has really finished loading, instead of
+  giving up after 15 seconds while your mods are still loading.
+
+**Small v81 fixes** (MemeSoundboard, MirrorDecor)
+- No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
+
 ## How to use it
 At the ship terminal, type **`harmonize`**. The host makes the choices; guests follow. If you used our older Firing & Team Wipe
 Patcher, Kill Enemies Harmonizer or Tweaks Harmonizer, **remove them**: your settings are copied over the first time.
@@ -48,7 +68,7 @@ Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/Whit
 
 ## Testing
 **This hasn't been tested with more than one player** (only our automated two-copy runs on one PC, which checked the suits part). It's the code of
-our three older harmonizers put together, plus the new suits part. Two of them passed our own automated single-player game checks; the tweaks part was only
+our three older harmonizers put together, plus the new suits part and the small fixes above (each checked in our automated one-player runs). Two of them passed our own automated single-player game checks; the tweaks part was only
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
