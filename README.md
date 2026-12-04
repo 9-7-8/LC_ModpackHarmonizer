@@ -152,6 +152,8 @@ These mods have settings in the menu, but don't decide what happens to everythin
 **With any other mod that can change this, the host gets a warning (in the log and on the menu's first page) if we find one.** Its patches are left alone, and the menu says
 that results might be wrong. We tested this with a small pretend mod. Not every mod can be found, such as ones that
 remove items in an unusual way. Fines aren't included, because the game charges them whenever anyone dies.
+Mods whose code we read and found can't change what's lost get no warning; one of them is LethalLevelLoader 1.7.13 (it only
+clears its own save data and saves each moon's mold under the moon's name).
 
 ### Fixes
 Some mods break each other, or put things in the wrong place. These fixes don't add any rules of their own. **They only work with the exact
