@@ -1,0 +1,5 @@
+putting back: CompanyRnD\FiringTeamWipeSelfTest.json (changed)
+putting back: DawnLib\ContractFiringTeamWipeSelfTest (changed)
+putting back: FiringTeamWipeSelfTest (changed)
+putting back: LCGeneralSaveData (changed)
+all 101 of the player's files match the snapshot (4 put back)

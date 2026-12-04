@@ -1,0 +1,250 @@
+ALL PASSED (229) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  find everything it needs
+pass  KeepFurniture is the only mod for being fired
+pass  fired.furniture = lost: it wouldn't change anything else
+NOTE  fired.furniture = lost: "Lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.furniture = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.furniture = lost, before: Television is inside the ship
+pass  fired.furniture = lost, before: Teleporter is inside the ship
+pass  fired.furniture = lost, before: Table is inside the ship
+pass  fired.furniture = lost: a Television that was lost and bought again isn't where it was moved to
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = lost: being fired has started
+pass  fired.furniture = lost: nothing can be changed now
+pass  fired.furniture = lost: it's over, and the quotas are reset
+NOTE  fired.furniture = lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.furniture = lost: 10 scrap and 10 gear are left
+pass  fired.furniture = lost: everything that's kept is inside the ship
+pass  fired.furniture = lost: Teleporter is inside the ship
+pass  fired.furniture = lost: Television lost
+pass  fired.furniture = lost: Table lost
+pass  fired.furniture = lost: Hazard suit kept
+pass  fired.furniture = lost: Teleporter kept
+pass  fired.furniture = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.furniture = lost: the player is wearing the hazard suit
+pass  fired.furniture = lost: the save has the same things
+pass  fired.suits = lost: it wouldn't change anything else
+NOTE  fired.suits = lost: "Lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.suits = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.suits = lost, before: Television is inside the ship
+pass  fired.suits = lost, before: Teleporter is inside the ship
+pass  fired.suits = lost, before: Table is inside the ship
+pass  fired.suits = lost: a Television that was lost and bought again isn't where it was moved to
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.suits = lost: being fired has started
+pass  fired.suits = lost: nothing can be changed now
+pass  fired.suits = lost: it's over, and the quotas are reset
+NOTE  fired.suits = lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.suits = lost: 10 scrap and 10 gear are left
+pass  fired.suits = lost: everything that's kept is inside the ship
+pass  fired.suits = lost: Teleporter is inside the ship
+pass  fired.suits = lost: Television lost
+pass  fired.suits = lost: Table lost
+pass  fired.suits = lost: Hazard suit lost
+pass  fired.suits = lost: Teleporter kept
+pass  fired.suits = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.suits = lost: the player is wearing the first suit
+pass  fired.suits = lost: the save has the same things
+pass  fired.furniture = kept: it wouldn't change anything else
+NOTE  fired.furniture = kept: "Kept", Decided by: KeepFurniture (PixL).
+pass  pick fired.furniture = kept
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.furniture = kept, before: Television is inside the ship
+pass  fired.furniture = kept, before: Teleporter is inside the ship
+pass  fired.furniture = kept, before: Table is inside the ship
+pass  fired.furniture = kept: a Television that was lost and bought again isn't where it was moved to
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = kept: being fired has started
+pass  fired.furniture = kept: nothing can be changed now
+pass  fired.furniture = kept: it's over, and the quotas are reset
+NOTE  fired.furniture = kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.furniture = kept: 10 scrap and 10 gear are left
+pass  fired.furniture = kept: everything that's kept is inside the ship
+pass  fired.furniture = kept: Television is inside the ship
+pass  fired.furniture = kept: Teleporter is inside the ship
+pass  fired.furniture = kept: Table is inside the ship
+pass  fired.furniture = kept: Television kept
+pass  fired.furniture = kept: Table kept
+pass  fired.furniture = kept: Hazard suit lost
+pass  fired.furniture = kept: Teleporter kept
+pass  fired.furniture = kept: the Cupboard, which comes with the ship, is still there
+pass  fired.furniture = kept: the player is wearing the first suit
+pass  fired.furniture = kept: the save has the same things
+pass  fired.upgrades = lost: it wouldn't change anything else
+NOTE  fired.upgrades = lost: "Lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.upgrades = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.upgrades = lost, before: Television is inside the ship
+pass  fired.upgrades = lost, before: Teleporter is inside the ship
+pass  fired.upgrades = lost, before: Table is inside the ship
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.upgrades = lost: being fired has started
+pass  fired.upgrades = lost: nothing can be changed now
+pass  fired.upgrades = lost: it's over, and the quotas are reset
+NOTE  fired.upgrades = lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.upgrades = lost: 10 scrap and 10 gear are left
+pass  fired.upgrades = lost: everything that's kept is inside the ship
+pass  fired.upgrades = lost: Television is inside the ship
+pass  fired.upgrades = lost: Table is inside the ship
+pass  fired.upgrades = lost: Television kept
+pass  fired.upgrades = lost: Table kept
+pass  fired.upgrades = lost: Hazard suit lost
+pass  fired.upgrades = lost: Teleporter lost
+pass  fired.upgrades = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.upgrades = lost: the player is wearing the first suit
+pass  fired.upgrades = lost: the save has the same things
+pass  fired.suits = kept: it wouldn't change anything else
+NOTE  fired.suits = kept: "Kept", Decided by: KeepFurniture (PixL).
+pass  pick fired.suits = kept
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.suits = kept, before: Television is inside the ship
+pass  fired.suits = kept, before: Teleporter is inside the ship
+pass  fired.suits = kept, before: Table is inside the ship
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.suits = kept: being fired has started
+pass  fired.suits = kept: nothing can be changed now
+pass  fired.suits = kept: it's over, and the quotas are reset
+NOTE  fired.suits = kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  fired.suits = kept: 10 scrap and 10 gear are left
+pass  fired.suits = kept: everything that's kept is inside the ship
+pass  fired.suits = kept: Television is inside the ship
+pass  fired.suits = kept: Table is inside the ship
+pass  fired.suits = kept: Television kept
+pass  fired.suits = kept: Table kept
+pass  fired.suits = kept: Hazard suit kept
+pass  fired.suits = kept: Teleporter lost
+pass  fired.suits = kept: the Cupboard, which comes with the ship, is still there
+pass  fired.suits = kept: the player is wearing the hazard suit
+pass  fired.suits = kept: the save has the same things
+pass  fired.gear = lost: it wouldn't change anything else
+NOTE  fired.gear = lost: "All of it is lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.gear = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.gear = lost, before: Television is inside the ship
+pass  fired.gear = lost, before: Teleporter is inside the ship
+pass  fired.gear = lost, before: Table is inside the ship
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.gear = lost: being fired has started
+pass  fired.gear = lost: nothing can be changed now
+pass  fired.gear = lost: it's over, and the quotas are reset
+NOTE  fired.gear = lost: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.gear = lost: 10 scrap and 0 gear are left
+pass  fired.gear = lost: everything that's kept is inside the ship
+pass  fired.gear = lost: Television is inside the ship
+pass  fired.gear = lost: Table is inside the ship
+pass  fired.gear = lost: Television kept
+pass  fired.gear = lost: Table kept
+pass  fired.gear = lost: Hazard suit kept
+pass  fired.gear = lost: Teleporter lost
+pass  fired.gear = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.gear = lost: the player is wearing the hazard suit
+pass  fired.gear = lost: the save has the same things
+pass  fired.furniture = lost: it wouldn't change anything else
+NOTE  fired.furniture = lost: "Lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.furniture = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.furniture = lost, before: Television is inside the ship
+pass  fired.furniture = lost, before: Teleporter is inside the ship
+pass  fired.furniture = lost, before: Table is inside the ship
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = lost: being fired has started
+pass  fired.furniture = lost: nothing can be changed now
+pass  fired.furniture = lost: it's over, and the quotas are reset
+NOTE  fired.furniture = lost: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.furniture = lost: 10 scrap and 0 gear are left
+pass  fired.furniture = lost: everything that's kept is inside the ship
+pass  fired.furniture = lost: Television lost
+pass  fired.furniture = lost: Table lost
+pass  fired.furniture = lost: Hazard suit kept
+pass  fired.furniture = lost: Teleporter lost
+pass  fired.furniture = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.furniture = lost: the player is wearing the hazard suit
+pass  fired.furniture = lost: the save has the same things
+pass  fired.suits = lost: it wouldn't change anything else
+NOTE  fired.suits = lost: "Lost, like the normal game", Decided by: the normal game.
+pass  pick fired.suits = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.suits = lost, before: Television is inside the ship
+pass  fired.suits = lost, before: Teleporter is inside the ship
+pass  fired.suits = lost, before: Table is inside the ship
+pass  fired.suits = lost: a Television that was lost and bought again isn't where it was moved to
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.suits = lost: being fired has started
+pass  fired.suits = lost: nothing can be changed now
+pass  fired.suits = lost: it's over, and the quotas are reset
+NOTE  fired.suits = lost: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.suits = lost: 10 scrap and 0 gear are left
+pass  fired.suits = lost: everything that's kept is inside the ship
+pass  fired.suits = lost: Television lost
+pass  fired.suits = lost: Table lost
+pass  fired.suits = lost: Hazard suit lost
+pass  fired.suits = lost: Teleporter lost
+pass  fired.suits = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.suits = lost: the player is wearing the first suit
+pass  fired.suits = lost: the save has the same things
+pass  fired.scrap = lost: it wouldn't change anything else
+NOTE  fired.scrap = lost: "All of it is lost, like the normal game", Decided by: the normal game.
+pass  pick fired.scrap = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: one Table, unlocked
+pass  fired.scrap = lost, before: Television is inside the ship
+pass  fired.scrap = lost, before: Teleporter is inside the ship
+pass  fired.scrap = lost, before: Table is inside the ship
+pass  fired.scrap = lost: a Television that was lost and bought again isn't where it was moved to
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.scrap = lost: being fired has started
+pass  fired.scrap = lost: nothing can be changed now
+pass  fired.scrap = lost: it's over, and the quotas are reset
+NOTE  fired.scrap = lost: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.scrap = lost: 0 scrap and 0 gear are left
+pass  fired.scrap = lost: everything that's kept is inside the ship
+pass  fired.scrap = lost: Television lost
+pass  fired.scrap = lost: Table lost
+pass  fired.scrap = lost: Hazard suit lost
+pass  fired.scrap = lost: Teleporter lost
+pass  fired.scrap = lost: the Cupboard, which comes with the ship, is still there
+pass  fired.scrap = lost: the player is wearing the first suit
+pass  fired.scrap = lost: the save has the same things
+NOTE  Orange suit: owned False, moved True, in storage False, comes with the ship True
+pass  the only thing left is lost: KeepFurniture decides, and only furniture is lost
+pass  set up: one Television, unlocked
+pass  the only thing left is lost: set up: the save's list only has the Television
+pass  the only thing left is lost: being fired has started
+pass  the only thing left is lost: nothing can be changed now
+pass  the only thing left is lost: it's over, and the quotas are reset
+NOTE  the only thing left is lost: 0 scrap, 0 gear before, 0 scrap, 0 gear after
+pass  the only thing left is lost: the Television is gone, and wouldn't come back after a reload
+pass  the only thing left is lost: the list really was empty, so it was deleted
+pass  with nothing chosen separately, none of those patches are on
+pass  no warnings, and nothing failed to switch
+pass  no exceptions from this mod

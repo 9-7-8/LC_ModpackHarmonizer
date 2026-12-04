@@ -1,0 +1,50 @@
+ALL PASSED (41) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  all three are installed, with every patch we expect
+pass  at the start, they're switched off, and one other mod decides
+pass  ScienceBird Tweaks finished loading, so these results include its patches
+pass  ConfigurableWipe uses game code that's gone, and none of the other mods do
+pass  the host is warned about it, and that's the only warning
+pass  it stays off, even if it's the mod chosen in our config
+pass  the menu doesn't offer anything that only it can do
+NOTE  wipe.scrap = all: "All of it is saved", Decided by: DontLoseAllScrap.
+pass  pick wipe.scrap = all
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  DontLoseAllScrap, scrap = all: landed
+pass  DontLoseAllScrap, scrap = all: everyone really died
+pass  DontLoseAllScrap, scrap = all: the round finished, and the player is alive in orbit
+NOTE  DontLoseAllScrap, scrap = all: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 92166147
+pass  DontLoseAllScrap, scrap = all: 10 scrap and 10 gear are left
+pass  DontLoseAllScrap, scrap = all: it's still the only one on
+NOTE  wipe.scrap = all: "All of it is saved", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = all
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Lethal Company Enhancer, scrap = all: landed
+pass  Lethal Company Enhancer, scrap = all: everyone really died
+pass  Lethal Company Enhancer, scrap = all: the round finished, and the player is alive in orbit
+NOTE  Lethal Company Enhancer, scrap = all: 10 scrap, 10 gear before, 10 scrap, 10 gear after. Seed 16547859
+pass  Lethal Company Enhancer, scrap = all: 10 scrap and 10 gear are left
+pass  Lethal Company Enhancer, scrap = all: it's still the only one on
+NOTE  wipe.scrap = half: "Each piece has about a 50% chance of being saved", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = half
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Lethal Company Enhancer, scrap = half: landed
+pass  Lethal Company Enhancer, scrap = half: everyone really died
+pass  Lethal Company Enhancer, scrap = half: the round finished, and the player is alive in orbit
+NOTE  Lethal Company Enhancer, scrap = half: 10 scrap, 10 gear before, 6 scrap, 10 gear after. Seed 5766858
+pass  Lethal Company Enhancer, scrap = half: the same number are left as its random numbers save
+pass  Lethal Company Enhancer, scrap = half: it's still the only one on
+NOTE  wipe.scrap = none: "All of it is lost, like the normal game", Decided by: Lethal Company Enhancer.
+pass  pick wipe.scrap = none
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  Lethal Company Enhancer, scrap = none: landed
+pass  Lethal Company Enhancer, scrap = none: everyone really died
+pass  Lethal Company Enhancer, scrap = none: the round finished, and the player is alive in orbit
+NOTE  Lethal Company Enhancer, scrap = none: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 908793
+pass  Lethal Company Enhancer, scrap = none: 0 scrap and 10 gear are left
+pass  Lethal Company Enhancer, scrap = none: it's still the only one on
+pass  turned off, all three are back on, and every patch is in its original order
+pass  turned on again, only one is on, and it isn't ConfigurableWipe
+pass  nothing failed to switch
+pass  no exceptions from this mod

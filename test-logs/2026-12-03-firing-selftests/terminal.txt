@@ -1,0 +1,64 @@
+ALL PASSED (47) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  find Company R&D's KeepGear
+pass  who can make changes: by default, only the host, with no PIN, at any time in the run
+pass  who can make changes: host only: the host
+pass  who can make changes: host only: a guest
+pass  who can make changes: off: the host
+pass  who can make changes: off: a guest
+pass  who can make changes: everyone: a guest
+pass  who can make changes: PIN: none
+pass  who can make changes: PIN: the host needs it too
+pass  who can make changes: PIN: wrong
+pass  who can make changes: PIN: the default, 0000
+pass  who can make changes: PIN: the old one, after it's changed
+pass  who can make changes: PIN: the new one. It also resets the wrong tries
+pass  who can make changes: PIN: wrong try 1
+pass  who can make changes: PIN: wrong try 2
+pass  who can make changes: PIN: wrong try 3
+pass  who can make changes: PIN: wrong try 4
+pass  who can make changes: PIN: wrong try 5
+pass  who can make changes: PIN: after 5 wrong tries, even the right one
+pass  who can make changes: PIN: that doesn't lock out anyone else
+pass  who can make changes: PIN: a new lobby unlocks it
+pass  who can make changes: PIN: host only comes first, so a guest can't use it to guess the PIN
+pass  who can make changes: start of a run: at the start
+pass  who can make changes: start of a run: after the first day
+pass  who can make changes: start of a run: after meeting a quota
+pass  the PIN isn't in anything that's sent to guests
+pass  turned off in its config, choices can't be picked
+pass  change KeepGear to true in this lobby
+pass  terminal: it's open
+pass  terminal: the game sees "firing" typed
+pass  terminal: submitting it opens our menu
+pass  terminal: the first page is on the screen
+NOTE  the terminal shows:
+
+
+ ╔═══════════════════════════════════════════╗
+╭╢ Modpack Harmonizer: firing and team wipes ╟────╮
+│╚═══════════════════════════════════════════╝    │
+│ Choose what happens. Changes are made in this   │
+│ lobby.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>What happens when you team wipe</color></mark>               │
+│   What happens when you're fired                │
+│   More settings from your mods                  │
+│   Enter the PIN                                 │
+│   Leave                                         │
+╰─────────────────────────────────────────────────╯
+
+pass  terminal: Company R&D's page is on the screen
+pass  terminal: without the PIN, it says it's needed
+pass  terminal: without the PIN, nothing changed
+pass  terminal: the PIN is hidden as it's entered
+pass  terminal: with the PIN, it says what it's now
+pass  terminal: with the PIN, it really changed, and was backed up
+pass  terminal: a choice that changes other things says which ones first
+pass  terminal: "Don't change anything" changes nothing
+pass  terminal: "Leave" closes the menu
+pass  terminal: the player can leave it
+pass  change KeepGear to true in this lobby
+pass  no warnings
+pass  no exceptions from this mod

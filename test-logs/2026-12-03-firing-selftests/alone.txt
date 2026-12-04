@@ -1,0 +1,21 @@
+ALL PASSED (18) [alone]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  alone: no mods that can be in charge, and nothing switched off
+pass  alone: none of our patches are on the methods that decide what's lost
+pass  alone: no warnings, nothing in the menu, and no backup folder
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  alone, everyone dies: landed
+pass  alone, everyone dies: everyone really died
+pass  alone, everyone dies: the round finished, and the player is alive in orbit
+NOTE  alone, everyone dies: 10 scrap, 10 gear before, 0 scrap, 10 gear after. Seed 98818865
+pass  alone: a team death loses all the scrap and keeps the gear, as in the normal game
+pass  find the television and the hazard suit
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  alone, fired: being fired has started
+pass  alone, fired: it's over, and the quotas are reset
+NOTE  alone, fired: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  alone: being fired loses everything, as in the normal game
+pass  no exceptions from this mod

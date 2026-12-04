@@ -1,0 +1,2259 @@
+ALL PASSED (164) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+NOTE  menu: What happens when you team wipe > Scrap on the ship: All of it is saved
+NOTE      (now) All of it is saved
+NOTE      Each piece has a 50% chance of being saved, and there's a 25% chance that everything is saved
+NOTE      The cheapest pieces are saved, worth less than 25% of the total, and there's a 25% chance that everything is saved
+NOTE      About 12.5% of its value is lost
+NOTE      About 12.5% of its value is lost for each player
+NOTE      Only scrap from earlier rounds is saved, if there are 1 or fewer players
+NOTE      All of it is lost, like the normal game
+NOTE  menu: What happens when you team wipe > Gear on the ship: All of it is kept, like the normal game
+NOTE      (now) All of it is kept, like the normal game
+NOTE      Each piece has a 10% chance of being lost, but there's a 25% chance that everything is saved
+NOTE  menu: What happens when you team wipe > Scrap worth nothing: 3 settings
+NOTE  menu: What happens when you team wipe > line|wipe.worthless > Keep it (ScienceBirdTweaks): No
+NOTE  menu: What happens when you team wipe > line|wipe.worthless > Keep it (LethalWashing): Yes
+NOTE  menu: What happens when you team wipe > line|wipe.worthless > Items it doesn't keep (LethalWashing): 
+NOTE  menu: What happens when you team wipe > Scrap on a list of names: 3 settings
+NOTE  menu: What happens when you team wipe > line|wipe.named > Keep items on the list: No
+NOTE  menu: What happens when you team wipe > line|wipe.named > The list: Shotgun
+NOTE  menu: What happens when you team wipe > line|wipe.named > Make kept items worth nothing: Yes
+NOTE  menu: What happens when you team wipe > Scrap Keeper upgrade (LGU): 4 settings
+NOTE  menu: What happens when you team wipe > line|wipe.scrapkeeper > Sell the upgrade: Yes
+NOTE  menu: What happens when you team wipe > line|wipe.scrapkeeper > First level's chance: 25
+NOTE  menu: What happens when you team wipe > line|wipe.scrapkeeper > Extra chance for each level: 25
+NOTE  menu: What happens when you team wipe > line|wipe.scrapkeeper > Only scrap from earlier rounds: No
+NOTE  menu: What happens when you team wipe > Scrap Insurance: Price: 400
+NOTE  menu: What happens when you team wipe > line|wipe.insurance > Price: 400
+NOTE  menu: What happens when you team wipe > Smart Cupboard's storage: Keep its list of items: No
+NOTE  menu: What happens when you team wipe > line|wipe.smartcupboard > Keep its list of items: No
+NOTE  menu: What happens when you team wipe > Extra quota money carried over: Percent lost: 0
+NOTE  menu: What happens when you team wipe > line|wipe.rollover > Percent lost: 0
+NOTE  menu: What happens when you're fired > Whether you can be fired: Missing the quota doesn't get you fired (NoQuota)
+NOTE  menu: What happens when you're fired > Furniture: Kept
+NOTE      (now) Kept
+NOTE      Most of the base game's furniture is kept [also changes Suits: Only the green, hazard, pajama and purple suits are kept; Ship upgrades, such as the teleporter: Lost, like the normal game]
+NOTE      Lost, like the normal game
+NOTE  menu: What happens when you're fired > Suits: Kept
+NOTE      (now) Kept
+NOTE      Only the green, hazard, pajama and purple suits are kept [also changes Furniture: Most of the base game's furniture is kept; Ship upgrades, such as the teleporter: Lost, like the normal game]
+NOTE      Lost, like the normal game
+NOTE  menu: What happens when you're fired > Ship upgrades, such as the teleporter: Kept
+NOTE      (now) Kept
+NOTE      Lost, like the normal game
+NOTE  menu: What happens when you're fired > Where kept furniture goes: Which furniture stays where it was (GeneralImprovements): StartingFurniture
+NOTE  menu: What happens when you're fired > line|fired.placement > Which furniture stays where it was (GeneralImprovements): StartingFurniture
+NOTE  menu: What happens when you're fired > Scrap on the ship: All of it is kept
+NOTE      (now) All of it is kept
+NOTE      All of it is lost, like the normal game
+NOTE  menu: What happens when you're fired > Gear on the ship: All of it is kept
+NOTE      (now) All of it is kept
+NOTE      All of it is lost, like the normal game
+NOTE  menu: What happens when you're fired > Lategame Upgrades' upgrades: Keep them: No
+NOTE  menu: What happens when you're fired > line|fired.lgu > Keep them: No
+NOTE  menu: What happens when you're fired > Company R&D: 4 settings
+NOTE  menu: What happens when you're fired > line|fired.crd > Keep research: Yes
+NOTE  menu: What happens when you're fired > line|fired.crd > Keep active gear effects: Yes
+NOTE  menu: What happens when you're fired > line|fired.crd > Keep items stored at the Company: Yes
+NOTE  menu: What happens when you're fired > line|fired.crd > Unfinished research: Keep
+NOTE  menu: What happens when you're fired > The moon you start at: Moon: Experimentation
+NOTE  menu: What happens when you're fired > line|fired.startingmoon > Moon: Experimentation
+NOTE  menu: What happens when you're fired > The suit each player is wearing: Remember it: Yes
+NOTE  menu: What happens when you're fired > line|fired.lastsuit > Remember it: Yes
+NOTE  menu: More settings from your mods > Buttery Fixes: 18 settings
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > PatchLadders: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > BodiesCollectSelf: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > MakeConductive: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > FixJumpCheese: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > FixSurfacePrices: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > RestoreFilmGrain: None
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > ShowApparatusValue: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > PlayermodelPatches: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > ScanImprovements: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > LockInTerminal: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > FilterDecor: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > TypeGordion: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > AdjustCooldowns: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > NoBodyNoSignal: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > TheGoldenGoblet: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > ChemistryFlasks: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > CharredBodies: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.butteryfixes > CadaverHUD: No
+NOTE  menu: More settings from your mods > Keep Unlocks: 4 settings
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.keepunlocks > KeepSuits: Yes
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.keepunlocks > KeepFurniture: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.keepunlocks > KeepUpgrades: No
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.keepunlocks > AutoStore: Yes
+NOTE  menu: More settings from your mods > LethalWashing: 12 settings
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Enabled: Yes
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Washing Machine | Allow Editing Config: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Washing Machine | Cost: 0
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Washing Machine | Disable Unlock Requirements: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Washing Machine | Disable Pricing Strategy: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Blacklist: 
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Wash Time: 10
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Usable Only On Company Day: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Combine Coin Values: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Coins To Spawn: 5
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Coin | Allow Editing Config: No
+NOTE  menu: More settings from your mods > mod|Snowlance.LethalWashing > Coin | Value: 0,0
+NOTE  menu: More settings from your mods > PersistentPurchasesRewritten: 1 setting
+NOTE  menu: More settings from your mods > mod|PersistentPurchasesRewritten > KeepPlacement: Yes
+NOTE  menu: More settings from your mods > Safe Solo Scrap: 1 setting
+NOTE  menu: More settings from your mods > mod|butterystancakes.lethalcompany.safesoloscrap > MaxPlayers: 1
+NOTE  menu: More settings from your mods > Save Our Loot: 17 settings
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > SaveAllChance: 0.25
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > SaveEachChance: 0.5
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > ScrapLossMax: 2147483647
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > ValueSaveEnabled: No
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > ValueSavePercent: 0.25
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > EquipmentLossEnabled: No
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > EquipmentLossChance: 0.1
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > EquipmentLossMax: 2147483647
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationEnabled: No
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationChance: 1
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationLossEachChance: 0.1
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationLossMax: 2147483647
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationValueLossEnabled: Yes
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationValueLossPercent: 0.1
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationEquipmentLossEnabled: Yes
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationEquipmentLossChance: 0.05
+NOTE  menu: More settings from your mods > mod|MrHydralisk.SaveOurLoot > HoardingBugInfestationEquipmentLossMax: 2147483647
+NOTE  menu: More settings from your mods > Scrap Loss Balancer: 3 settings
+NOTE  menu: More settings from your mods > mod|ascendtv.lethal.ScrapLossBalancer > Enabled: Yes
+NOTE  menu: More settings from your mods > mod|ascendtv.lethal.ScrapLossBalancer > Scrap Penalty (%): 12.5
+NOTE  menu: More settings from your mods > mod|ascendtv.lethal.ScrapLossBalancer > Calculation Type: PerPlayer
+NOTE  menu: More settings from your mods > SelfSortingStorage: 1 setting
+NOTE  menu: More settings from your mods > mod|zigzag.SelfSortingStorage > Reset Button: No
+pass  ScienceBird Tweaks finished loading, so these results include its patches
+pass  the menu has a line for everything an installed mod affects, and no others
+NOTE  building the menu took 57 ms, then 57 ms, for 105 lines. Looking for unsupported mods took 0 ms, and finding settings took 26 ms
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════╗
+╭╢ Modpack Harmonizer: firing and team wipes ╟────╮
+│╚═══════════════════════════════════════════╝    │
+│ Choose what happens. Changes are made in this   │
+│ lobby.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>What happens when you team wipe</color></mark>               │
+│   What happens when you're fired                │
+│   More settings from your mods                  │
+│   Enter the PIN                                 │
+│   Leave                                         │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════════╗
+╭╢ What happens when you team wipe ╟──────────────╮
+│╚═════════════════════════════════╝              │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Scrap on the ship: All of it is saved</color></mark>         │
+│   Gear on the ship: All of it is kept, like     │
+│   the normal game                               │
+│   Scrap worth nothing: 3 settings               │
+│   Scrap on a list of names: 3 settings          │
+│   Scrap Keeper upgrade (LGU): 4 settings        │
+│   Scrap Insurance: Price: 400                   │
+│   Smart Cupboard's storage: Keep its list of    │
+│   items: No                                     │
+│   Extra quota money carried over: Percent       │
+│   lost: 0                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ What happens when you're fired ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Whether you can be fired: Missing the         │
+│   quota doesn't get you fired (NoQuota)</color></mark>         │
+│   Furniture: Kept                               │
+│   Suits: Kept                                   │
+│   Ship upgrades, such as the teleporter:        │
+│   Kept                                          │
+│   Where kept furniture goes: Which furniture    │
+│   stays where it was (GeneralImprovements):     │
+│   StartingFurniture                             │
+│   Scrap on the ship: All of it is kept          │
+│   Gear on the ship: All of it is kept           │
+│   Lategame Upgrades' upgrades: Keep them: No    │
+│   More                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════╗
+╭╢ More settings from your mods ╟─────────────────╮
+│╚══════════════════════════════╝                 │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Buttery Fixes: 18 settings</color></mark>                    │
+│   Keep Unlocks: 4 settings                      │
+│   LethalWashing: 12 settings                    │
+│   PersistentPurchasesRewritten: 1 setting       │
+│   Safe Solo Scrap: 1 setting                    │
+│   Save Our Loot: 17 settings                    │
+│   Scrap Loss Balancer: 3 settings               │
+│   SelfSortingStorage: 1 setting                 │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap on the ship ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: All of it is saved                         │
+│ Decided by: NoDeathDespawn.                     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is saved  (now)</color></mark>                     │
+│   Each piece has a 50% chance of being          │
+│   saved, and there's a 25% chance that          │
+│   everything is saved                           │
+│   The cheapest pieces are saved, worth less     │
+│   than 25% of the total, and there's a 25%      │
+│   chance that everything is saved               │
+│   About 12.5% of its value is lost              │
+│   About 12.5% of its value is lost for each     │
+│   player                                        │
+│   Only scrap from earlier rounds is saved,      │
+│   if there are 1 or fewer players               │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ Gear on the ship ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: All of it is kept, like the normal game    │
+│ Decided by: NoDeathDespawn.                     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is kept, like the normal game       │
+│   (now)</color></mark>                                         │
+│   Each piece has a 10% chance of being lost,    │
+│   but there's a 25% chance that everything      │
+│   is saved                                      │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ Scrap worth nothing ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: 3 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep it (ScienceBirdTweaks): No</color></mark>               │
+│   Keep it (LethalWashing): Yes                  │
+│   Items it doesn't keep (LethalWashing):        │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════╗
+╭╢ Scrap on a list of names ╟─────────────────────╮
+│╚══════════════════════════╝                     │
+│ Now: 3 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep items on the list: No</color></mark>                    │
+│   The list: Shotgun                             │
+│   Make kept items worth nothing: Yes            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════╗
+╭╢ Scrap Keeper upgrade (LGU) ╟───────────────────╮
+│╚════════════════════════════╝                   │
+│ Now: 4 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Sell the upgrade: Yes</color></mark>                         │
+│   First level's chance: 25                      │
+│   Extra chance for each level: 25               │
+│   Only scrap from earlier rounds: No            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════╗
+╭╢ Scrap Insurance ╟──────────────────────────────╮
+│╚═════════════════╝                              │
+│ Now: Price: 400                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Price: 400</color></mark>                                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════╗
+╭╢ Smart Cupboard's storage ╟─────────────────────╮
+│╚══════════════════════════╝                     │
+│ Now: Keep its list of items: No                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep its list of items: No</color></mark>                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ Extra quota money carried over ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Now: Percent lost: 0                            │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Percent lost: 0</color></mark>                               │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════╗
+╭╢ Whether you can be fired ╟─────────────────────╮
+│╚══════════════════════════╝                     │
+│ Missing the quota doesn't get you fired         │
+│ (NoQuota)                                       │
+│ Missing the quota doesn't get you fired         │
+│ (NoQuota)                                       │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Furniture ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│ * = also changes other things. You'll be asked  │
+│ first.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Most of the base game's furniture is kept     │
+│   *                                             │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════╗
+╭╢ Suits ╟────────────────────────────────────────╮
+│╚═══════╝                                        │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│ * = also changes other things. You'll be asked  │
+│ first.                                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Only the green, hazard, pajama and purple     │
+│   suits are kept *                              │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════╗
+╭╢ Ship upgrades, such as the teleporter ╟────────╮
+│╚═══════════════════════════════════════╝        │
+│ Now: Kept                                       │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Kept  (now)</color></mark>                                   │
+│   Lost, like the normal game                    │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════╗
+╭╢ Where kept furniture goes ╟────────────────────╮
+│╚═══════════════════════════╝                    │
+│ Now: Which furniture stays where it was         │
+│ (GeneralImprovements): StartingFurniture        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Which furniture stays where it was            │
+│   (GeneralImprovements): StartingFurniture</color></mark>      │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap on the ship ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: All of it is kept                          │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is kept  (now)</color></mark>                      │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ Gear on the ship ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: All of it is kept                          │
+│ Decided by: KeepFurniture (PixL).               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>All of it is kept  (now)</color></mark>                      │
+│   All of it is lost, like the normal game       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════╗
+╭╢ Lategame Upgrades' upgrades ╟──────────────────╮
+│╚═════════════════════════════╝                  │
+│ Now: Keep them: No                              │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep them: No</color></mark>                                 │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ What happens when you're fired ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Pick a line to change it or see more.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Company R&D: 4 settings</color></mark>                       │
+│   The moon you start at: Moon:                  │
+│   Experimentation                               │
+│   The suit each player is wearing: Remember     │
+│   it: Yes                                       │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Buttery Fixes ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 18 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>PatchLadders: Yes</color></mark>                             │
+│   BodiesCollectSelf: Yes                        │
+│   MakeConductive: Yes                           │
+│   FixJumpCheese: Yes                            │
+│   FixSurfacePrices: Yes                         │
+│   RestoreFilmGrain: None                        │
+│   ShowApparatusValue: No                        │
+│   PlayermodelPatches: Yes                       │
+│   More                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ Keep Unlocks ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: 4 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>KeepSuits: Yes</color></mark>                                │
+│   KeepFurniture: No                             │
+│   KeepUpgrades: No                              │
+│   AutoStore: Yes                                │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ LethalWashing ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 12 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Enabled: Yes</color></mark>                                  │
+│   Washing Machine | Allow Editing Config: No    │
+│   Washing Machine | Cost: 0                     │
+│   Washing Machine | Disable Unlock              │
+│   Requirements: No                              │
+│   Washing Machine | Disable Pricing             │
+│   Strategy: No                                  │
+│   Blacklist:                                    │
+│   Wash Time: 10                                 │
+│   Usable Only On Company Day: No                │
+│   More                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════╗
+╭╢ PersistentPurchasesRewritten ╟─────────────────╮
+│╚══════════════════════════════╝                 │
+│ Now: 1 setting                                  │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>KeepPlacement: Yes</color></mark>                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════╗
+╭╢ Safe Solo Scrap ╟──────────────────────────────╮
+│╚═════════════════╝                              │
+│ Now: 1 setting                                  │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>MaxPlayers: 1</color></mark>                                 │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Save Our Loot ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 17 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>SaveAllChance: 0.25</color></mark>                           │
+│   SaveEachChance: 0.5                           │
+│   ScrapLossMax: 2147483647                      │
+│   ValueSaveEnabled: No                          │
+│   ValueSavePercent: 0.25                        │
+│   EquipmentLossEnabled: No                      │
+│   EquipmentLossChance: 0.1                      │
+│   EquipmentLossMax: 2147483647                  │
+│   More                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ Scrap Loss Balancer ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: 3 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Enabled: Yes</color></mark>                                  │
+│   Scrap Penalty (%): 12.5                       │
+│   Calculation Type: PerPlayer                   │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════╗
+╭╢ SelfSortingStorage ╟───────────────────────────╮
+│╚════════════════════╝                           │
+│ Now: 1 setting                                  │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Reset Button: No</color></mark>                              │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════╗
+╭╢ Keep it (ScienceBirdTweaks) ╟──────────────────╮
+│╚═════════════════════════════╝                  │
+│ Now: No                                         │
+│ From ScienceBirdTweaks. Changes should work     │
+│ right away. But with Self Sorting Storage       │
+│ 1.5.3, if this is on when the game starts,      │
+│ ScienceBird Tweaks can't finish loading.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════╗
+╭╢ Keep it (LethalWashing) ╟──────────────────────╮
+│╚═════════════════════════╝                      │
+│ Now: Yes                                        │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart.          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════╗
+╭╢ Items it doesn't keep (LethalWashing) ╟────────╮
+│╚═══════════════════════════════════════╝        │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart.          │
+│ This can only be changed in its config file.    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════╗
+╭╢ Keep items on the list ╟───────────────────────╮
+│╚════════════════════════╝                       │
+│ Now: No                                         │
+│ From ScienceBirdTweaks. Changes should work     │
+│ right away. But with Self Sorting Storage       │
+│ 1.5.3, if this is on when the game starts,      │
+│ ScienceBird Tweaks can't finish loading.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════╗
+╭╢ The list ╟─────────────────────────────────────╮
+│╚══════════╝                                     │
+│ Shotgun                                         │
+│ From ScienceBirdTweaks. A change to this needs  │
+│ a game restart.                                 │
+│ This can only be changed in its config file.    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════╗
+╭╢ Make kept items worth nothing ╟────────────────╮
+│╚═══════════════════════════════╝                │
+│ Now: Yes                                        │
+│ From ScienceBirdTweaks. It's not confirmed      │
+│ that changing this works without a restart.     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ Sell the upgrade ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: Yes                                        │
+│ From More Ship Upgrades. A change to this       │
+│ might need a game restart.                      │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════╗
+╭╢ First level's chance ╟─────────────────────────╮
+│╚══════════════════════╝                         │
+│ Now: 25                                         │
+│ From More Ship Upgrades. It's not confirmed     │
+│ that changing this works without a restart.     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-75</color></mark>                                           │
+│   15                                            │
+│   24                                            │
+│   25  (now)                                     │
+│   26                                            │
+│   35                                            │
+│   125                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════╗
+╭╢ Extra chance for each level ╟──────────────────╮
+│╚═════════════════════════════╝                  │
+│ Now: 25                                         │
+│ From More Ship Upgrades. It's not confirmed     │
+│ that changing this works without a restart.     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-75</color></mark>                                           │
+│   15                                            │
+│   24                                            │
+│   25  (now)                                     │
+│   26                                            │
+│   35                                            │
+│   125                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════╗
+╭╢ Only scrap from earlier rounds ╟───────────────╮
+│╚════════════════════════════════╝               │
+│ Now: No                                         │
+│ From More Ship Upgrades. It's not confirmed     │
+│ that changing this works without a restart.     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════╗
+╭╢ Price ╟────────────────────────────────────────╮
+│╚═══════╝                                        │
+│ Now: 400                                        │
+│ From Scrap Insurance. It's not confirmed that   │
+│ changing this works without a restart.          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>300</color></mark>                                           │
+│   390                                           │
+│   399                                           │
+│   400  (now)                                    │
+│   401                                           │
+│   410                                           │
+│   500                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════╗
+╭╢ Keep its list of items ╟───────────────────────╮
+│╚════════════════════════╝                       │
+│ Now: No                                         │
+│ From SelfSortingStorage. From reading its       │
+│ code, changes should work right away.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ Percent lost ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: 0                                          │
+│ From GeneralImprovements. It's not confirmed    │
+│ that changing this works without a restart.     │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>0  (now)</color></mark>                                      │
+│   1                                             │
+│   10                                            │
+│   100                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Furniture ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Most of the base game's furniture is kept       │
+│ This would also change:                         │
+│ - Suits: Only the green, hazard, pajama and     │
+│ purple suits are kept                           │
+│ - Ship upgrades, such as the teleporter: Lost,  │
+│ like the normal game                            │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Don't change anything</color></mark>                         │
+│   Change them all                               │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════╗
+╭╢ Suits ╟────────────────────────────────────────╮
+│╚═══════╝                                        │
+│ Only the green, hazard, pajama and purple       │
+│ suits are kept                                  │
+│ This would also change:                         │
+│ - Furniture: Most of the base game's furniture  │
+│ is kept                                         │
+│ - Ship upgrades, such as the teleporter: Lost,  │
+│ like the normal game                            │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Don't change anything</color></mark>                         │
+│   Change them all                               │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════════╗
+╭╢ Which furniture stays where it was (GeneralIm ╟╮
+│╚═══════════════════════════════════════════════╝│
+│ Now: StartingFurniture                          │
+│ From GeneralImprovements. From reading its      │
+│ code, changes should work right away. We send   │
+│ it to guests too.                               │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>None</color></mark>                                          │
+│   StartingFurniture  (now)                      │
+│   All                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Keep them ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: No                                         │
+│ From More Ship Upgrades. From reading its       │
+│ code, changes should work right away.           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════╗
+╭╢ Company R&D ╟──────────────────────────────────╮
+│╚═════════════╝                                  │
+│ Now: 4 settings                                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep research: Yes</color></mark>                            │
+│   Keep active gear effects: Yes                 │
+│   Keep items stored at the Company: Yes         │
+│   Unfinished research: Keep                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════╗
+╭╢ The moon you start at ╟────────────────────────╮
+│╚═══════════════════════╝                        │
+│ Now: Moon: Experimentation                      │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Moon: Experimentation</color></mark>                         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════════╗
+╭╢ The suit each player is wearing ╟──────────────╮
+│╚═════════════════════════════════╝              │
+│ Now: Remember it: Yes                           │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Remember it: Yes</color></mark>                              │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ PatchLadders ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ BodiesCollectSelf ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════╗
+╭╢ MakeConductive ╟───────────────────────────────╮
+│╚════════════════╝                               │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ FixJumpCheese ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ FixSurfacePrices ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ RestoreFilmGrain ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: None                                       │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>MenusOnly</color></mark>                                     │
+│   Full                                          │
+│   None  (now)                                   │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════╗
+╭╢ ShowApparatusValue ╟───────────────────────────╮
+│╚════════════════════╝                           │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════╗
+╭╢ PlayermodelPatches ╟───────────────────────────╮
+│╚════════════════════╝                           │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Buttery Fixes ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 18 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>ScanImprovements: Yes</color></mark>                         │
+│   LockInTerminal: No                            │
+│   FilterDecor: Yes                              │
+│   TypeGordion: No                               │
+│   AdjustCooldowns: Yes                          │
+│   NoBodyNoSignal: No                            │
+│   TheGoldenGoblet: No                           │
+│   ChemistryFlasks: No                           │
+│   More                                          │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ KeepSuits ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Yes                                        │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ KeepFurniture ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: No                                         │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ KeepUpgrades ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: No                                         │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ AutoStore ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: Yes                                        │
+│ From Keep Unlocks. It's not confirmed that      │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════╗
+╭╢ Enabled ╟──────────────────────────────────────╮
+│╚═════════╝                                      │
+│ Now: Yes                                        │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════╗
+╭╢ Washing Machine | Allow Editing Config ╟───────╮
+│╚════════════════════════════════════════╝       │
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════╗
+╭╢ Washing Machine | Cost ╟───────────────────────╮
+│╚════════════════════════╝                       │
+│ Now: 0                                          │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-100</color></mark>                                          │
+│   -10                                           │
+│   -1                                            │
+│   0  (now)                                      │
+│   1                                             │
+│   10                                            │
+│   100                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════════╗
+╭╢ Washing Machine | Disable Unlock Requirements ╟╮
+│╚═══════════════════════════════════════════════╝│
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════════╗
+╭╢ Washing Machine | Disable Pricing Strategy ╟───╮
+│╚════════════════════════════════════════════╝   │
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Blacklist ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│ This can only be changed in its config file.    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════╗
+╭╢ Wash Time ╟────────────────────────────────────╮
+│╚═══════════╝                                    │
+│ Now: 10                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>0</color></mark>                                             │
+│   9                                             │
+│   9.9                                           │
+│   10  (now)                                     │
+│   10.1                                          │
+│   11                                            │
+│   20                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════╗
+╭╢ Usable Only On Company Day ╟───────────────────╮
+│╚════════════════════════════╝                   │
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ LethalWashing ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 12 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Combine Coin Values: No</color></mark>                       │
+│   Coins To Spawn: 5                             │
+│   Coin | Allow Editing Config: No               │
+│   Coin | Value: 0,0                             │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ KeepPlacement ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: Yes                                        │
+│ From PersistentPurchasesRewritten. It's not     │
+│ confirmed that changing this works without a    │
+│ restart. It might not change for guests.        │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════╗
+╭╢ MaxPlayers ╟───────────────────────────────────╮
+│╚════════════╝                                   │
+│ Now: 1                                          │
+│ From Safe Solo Scrap. It's not confirmed that   │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>1  (now)</color></mark>                                      │
+│   2                                             │
+│   11                                            │
+│   50                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ SaveAllChance ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 0.25                                       │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.75</color></mark>                                         │
+│   -0.75                                         │
+│   0.15                                          │
+│   0.25  (now)                                   │
+│   0.35                                          │
+│   1.25                                          │
+│   10.25                                         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════╗
+╭╢ SaveEachChance ╟───────────────────────────────╮
+│╚════════════════╝                               │
+│ Now: 0.5                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.5</color></mark>                                          │
+│   -0.5                                          │
+│   0.4                                           │
+│   0.5  (now)                                    │
+│   0.6                                           │
+│   1.5                                           │
+│   10.5                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ ScrapLossMax ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: 2147483647                                 │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>2147483547</color></mark>                                    │
+│   2147483637                                    │
+│   2147483646                                    │
+│   2147483647  (now)                             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ ValueSaveEnabled ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: No                                         │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ ValueSavePercent ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: 0.25                                       │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.75</color></mark>                                         │
+│   -0.75                                         │
+│   0.15                                          │
+│   0.25  (now)                                   │
+│   0.35                                          │
+│   1.25                                          │
+│   10.25                                         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════╗
+╭╢ EquipmentLossEnabled ╟─────────────────────────╮
+│╚══════════════════════╝                         │
+│ Now: No                                         │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ EquipmentLossChance ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: 0.1                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.9</color></mark>                                          │
+│   -0.9                                          │
+│   0                                             │
+│   0.1  (now)                                    │
+│   0.2                                           │
+│   1.1                                           │
+│   10.1                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ EquipmentLossMax ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: 2147483647                                 │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>2147483547</color></mark>                                    │
+│   2147483637                                    │
+│   2147483646                                    │
+│   2147483647  (now)                             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Save Our Loot ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 17 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>HoardingBugInfestationEnabled: No</color></mark>             │
+│   HoardingBugInfestationChance: 1               │
+│   HoardingBugInfestationLossEachChance: 0.1     │
+│   HoardingBugInfestationLossMax: 2147483647     │
+│   HoardingBugInfestationValueLossEnabled:       │
+│   Yes                                           │
+│   HoardingBugInfestationValueLossPercent:       │
+│   0.1                                           │
+│   HoardingBugInfestationEquipmentLossEnabled:   │
+│    Yes                                          │
+│   HoardingBugInfestationEquipmentLossChance:    │
+│   0.05                                          │
+│   More                                          │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════╗
+╭╢ Enabled ╟──────────────────────────────────────╮
+│╚═════════╝                                      │
+│ Now: Yes                                        │
+│ From Scrap Loss Balancer. It's not confirmed    │
+│ that changing this works without a restart. It  │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════╗
+╭╢ Scrap Penalty (%) ╟────────────────────────────╮
+│╚═══════════════════╝                            │
+│ Now: 12.5                                       │
+│ From Scrap Loss Balancer. It's not confirmed    │
+│ that changing this works without a restart. It  │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>2.5</color></mark>                                           │
+│   11.5                                          │
+│   12.4                                          │
+│   12.5  (now)                                   │
+│   12.6                                          │
+│   13.5                                          │
+│   22.5                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ Calculation Type ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: PerPlayer                                  │
+│ From Scrap Loss Balancer. It's not confirmed    │
+│ that changing this works without a restart. It  │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>PerPlayer  (now)</color></mark>                              │
+│   TotalPercent                                  │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ Reset Button ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ Now: No                                         │
+│ From SelfSortingStorage. It's not confirmed     │
+│ that changing this works without a restart. It  │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Keep research ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: Yes                                        │
+│ From Company R&D. From reading its code,        │
+│ changes should work right away.                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════╗
+╭╢ Keep active gear effects ╟─────────────────────╮
+│╚══════════════════════════╝                     │
+│ Now: Yes                                        │
+│ From Company R&D. From reading its code,        │
+│ changes should work right away.                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════════╗
+╭╢ Keep items stored at the Company ╟─────────────╮
+│╚══════════════════════════════════╝             │
+│ Now: Yes                                        │
+│ From Company R&D. From reading its code,        │
+│ changes should work right away.                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ Unfinished research ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: Keep                                       │
+│ From Company R&D. From reading its code,        │
+│ changes should work right away.                 │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Keep  (now)</color></mark>                                   │
+│   Restart                                       │
+│   Delete                                        │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════╗
+╭╢ Moon ╟─────────────────────────────────────────╮
+│╚══════╝                                         │
+│ Experimentation                                 │
+│ From ScienceBirdTweaks. It's not confirmed      │
+│ that changing this works without a restart. We  │
+│ send it to guests too.                          │
+│ This can only be changed in its config file.    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════╗
+╭╢ Remember it ╟──────────────────────────────────╮
+│╚═════════════╝                                  │
+│ Now: Yes                                        │
+│ From GeneralImprovements. It's not confirmed    │
+│ that changing this works without a restart. We  │
+│ send it to guests too.                          │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════╗
+╭╢ ScanImprovements ╟─────────────────────────────╮
+│╚══════════════════╝                             │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════╗
+╭╢ LockInTerminal ╟───────────────────────────────╮
+│╚════════════════╝                               │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════╗
+╭╢ FilterDecor ╟──────────────────────────────────╮
+│╚═════════════╝                                  │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════╗
+╭╢ TypeGordion ╟──────────────────────────────────╮
+│╚═════════════╝                                  │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════╗
+╭╢ AdjustCooldowns ╟──────────────────────────────╮
+│╚═════════════════╝                              │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════╗
+╭╢ NoBodyNoSignal ╟───────────────────────────────╮
+│╚════════════════╝                               │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════╗
+╭╢ TheGoldenGoblet ╟──────────────────────────────╮
+│╚═════════════════╝                              │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════╗
+╭╢ ChemistryFlasks ╟──────────────────────────────╮
+│╚═════════════════╝                              │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Buttery Fixes ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 18 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>CharredBodies: Yes</color></mark>                            │
+│   CadaverHUD: No                                │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════╗
+╭╢ Combine Coin Values ╟──────────────────────────╮
+│╚═════════════════════╝                          │
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════╗
+╭╢ Coins To Spawn ╟───────────────────────────────╮
+│╚════════════════╝                               │
+│ Now: 5                                          │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-95</color></mark>                                           │
+│   -5                                            │
+│   4                                             │
+│   5  (now)                                      │
+│   6                                             │
+│   15                                            │
+│   105                                           │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═════════════════════════════╗
+╭╢ Coin | Allow Editing Config ╟──────────────────╮
+│╚═════════════════════════════╝                  │
+│ Now: No                                         │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════╗
+╭╢ Coin | Value ╟─────────────────────────────────╮
+│╚══════════════╝                                 │
+│ 0,0                                             │
+│ From LethalWashing. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│ This can only be changed in its config file.    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Back</color></mark>                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════╗
+╭╢ HoardingBugInfestationEnabled ╟────────────────╮
+│╚═══════════════════════════════╝                │
+│ Now: No                                         │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════╗
+╭╢ HoardingBugInfestationChance ╟─────────────────╮
+│╚══════════════════════════════╝                 │
+│ Now: 1                                          │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9</color></mark>                                            │
+│   0                                             │
+│   0.9                                           │
+│   1  (now)                                      │
+│   1.1                                           │
+│   2                                             │
+│   11                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔══════════════════════════════════════╗
+╭╢ HoardingBugInfestationLossEachChance ╟─────────╮
+│╚══════════════════════════════════════╝         │
+│ Now: 0.1                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.9</color></mark>                                          │
+│   -0.9                                          │
+│   0                                             │
+│   0.1  (now)                                    │
+│   0.2                                           │
+│   1.1                                           │
+│   10.1                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════╗
+╭╢ HoardingBugInfestationLossMax ╟────────────────╮
+│╚═══════════════════════════════╝                │
+│ Now: 2147483647                                 │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>2147483547</color></mark>                                    │
+│   2147483637                                    │
+│   2147483646                                    │
+│   2147483647  (now)                             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════╗
+╭╢ HoardingBugInfestationValueLossEnabled ╟───────╮
+│╚════════════════════════════════════════╝       │
+│ Now: Yes                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════╗
+╭╢ HoardingBugInfestationValueLossPercent ╟───────╮
+│╚════════════════════════════════════════╝       │
+│ Now: 0.1                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.9</color></mark>                                          │
+│   -0.9                                          │
+│   0                                             │
+│   0.1  (now)                                    │
+│   0.2                                           │
+│   1.1                                           │
+│   10.1                                          │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════════╗
+╭╢ HoardingBugInfestationEquipmentLossEnabled ╟───╮
+│╚════════════════════════════════════════════╝   │
+│ Now: Yes                                        │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════════════════════════════════╗
+╭╢ HoardingBugInfestationEquipmentLossChance ╟────╮
+│╚═══════════════════════════════════════════╝    │
+│ Now: 0.05                                       │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>-9.95</color></mark>                                         │
+│   -0.95                                         │
+│   -0.05                                         │
+│   0.05  (now)                                   │
+│   0.15                                          │
+│   1.05                                          │
+│   10.05                                         │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ Save Our Loot ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: 17 settings                                │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>HoardingBugInfestationEquipmentLossMax:       │
+│   2147483647</color></mark>                                    │
+│   Earlier                                       │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔═══════════════╗
+╭╢ CharredBodies ╟────────────────────────────────╮
+│╚═══════════════╝                                │
+│ Now: Yes                                        │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes  (now)</color></mark>                                    │
+│   No                                            │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════╗
+╭╢ CadaverHUD ╟───────────────────────────────────╮
+│╚════════════╝                                   │
+│ Now: No                                         │
+│ From Buttery Fixes. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>Yes</color></mark>                                           │
+│   No  (now)                                     │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  page:
+
+
+ ╔════════════════════════════════════════╗
+╭╢ HoardingBugInfestationEquipmentLossMax ╟───────╮
+│╚════════════════════════════════════════╝       │
+│ Now: 2147483647                                 │
+│ From Save Our Loot. It's not confirmed that     │
+│ changing this works without a restart. It       │
+│ might not change for guests.                    │
+│                                                 │
+│ > <mark=#00FF0066><color=#FFFFFFFF>2147483547</color></mark>                                    │
+│   2147483637                                    │
+│   2147483646                                    │
+│   2147483647  (now)                             │
+│   Back                                          │
+╰─────────────────────────────────────────────────╯
+
+NOTE  117 pages
+pass  every page of the real menu can be opened and read
+pass  reading the menu changed nothing
+pass  find the television, hazard suit and teleporter
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  what's used before anyone picks: being fired has started
+pass  what's used before anyone picks: nothing can be changed now
+pass  what's used before anyone picks: it's over, and the quotas are reset
+NOTE  what's used before anyone picks: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+pass  what's used before anyone picks: 10 scrap and 10 gear are left
+pass  what's used before anyone picks: Television is inside the ship
+pass  what's used before anyone picks: Teleporter is inside the ship
+pass  what's used before anyone picks: Television kept
+pass  what's used before anyone picks: Hazard suit kept
+pass  what's used before anyone picks: Teleporter kept
+NOTE  fired.scrap = lost: "All of it is lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.scrap = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.scrap = lost: being fired has started
+pass  fired.scrap = lost: nothing can be changed now
+pass  fired.scrap = lost: it's over, and the quotas are reset
+NOTE  fired.scrap = lost: 10 scrap, 10 gear before, 0 scrap, 10 gear after
+pass  fired.scrap = lost: 0 scrap and 10 gear are left
+pass  fired.scrap = lost: Television is inside the ship
+pass  fired.scrap = lost: Teleporter is inside the ship
+pass  fired.scrap = lost: Television kept
+pass  fired.scrap = lost: Hazard suit kept
+pass  fired.scrap = lost: Teleporter kept
+pass  fired.scrap = lost: the menu still says the same
+NOTE  fired.gear = lost: "All of it is lost, like the normal game", Decided by: the normal game, separately from the rest.
+pass  pick fired.gear = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.gear = lost: being fired has started
+pass  fired.gear = lost: nothing can be changed now
+pass  fired.gear = lost: it's over, and the quotas are reset
+NOTE  fired.gear = lost: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.gear = lost: 0 scrap and 0 gear are left
+pass  fired.gear = lost: Television is inside the ship
+pass  fired.gear = lost: Teleporter is inside the ship
+pass  fired.gear = lost: Television kept
+pass  fired.gear = lost: Hazard suit kept
+pass  fired.gear = lost: Teleporter kept
+pass  fired.gear = lost: the menu still says the same
+NOTE  fired.furniture = lost: "Lost, like the normal game", Decided by: KeepUnlocks.
+pass  pick fired.furniture = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = lost: being fired has started
+pass  fired.furniture = lost: nothing can be changed now
+pass  fired.furniture = lost: it's over, and the quotas are reset
+NOTE  fired.furniture = lost: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.furniture = lost: 0 scrap and 0 gear are left
+pass  fired.furniture = lost: Teleporter is inside the ship
+pass  fired.furniture = lost: Television lost
+pass  fired.furniture = lost: Hazard suit kept
+pass  fired.furniture = lost: Teleporter kept
+pass  fired.furniture = lost: the menu still says the same
+NOTE  fired.upgrades = lost: "Lost, like the normal game", Decided by: KeepUnlocks.
+pass  pick fired.upgrades = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.upgrades = lost: being fired has started
+pass  fired.upgrades = lost: nothing can be changed now
+pass  fired.upgrades = lost: it's over, and the quotas are reset
+NOTE  fired.upgrades = lost: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.upgrades = lost: 0 scrap and 0 gear are left
+pass  fired.upgrades = lost: Television lost
+pass  fired.upgrades = lost: Hazard suit kept
+pass  fired.upgrades = lost: Teleporter lost
+pass  fired.upgrades = lost: the menu still says the same
+NOTE  fired.suits = lost: "Lost, like the normal game", Decided by: KeepUnlocks.
+pass  pick fired.suits = lost
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.suits = lost: being fired has started
+pass  fired.suits = lost: nothing can be changed now
+pass  fired.suits = lost: it's over, and the quotas are reset
+NOTE  fired.suits = lost: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.suits = lost: 0 scrap and 0 gear are left
+pass  fired.suits = lost: Television lost
+pass  fired.suits = lost: Hazard suit lost
+pass  fired.suits = lost: Teleporter lost
+pass  fired.suits = lost: the menu still says the same
+NOTE  fired.furniture = listed: "Most of the base game's furniture is kept", Decided by: PersistentPurchasesRewritten.
+pass  pick fired.furniture = listed
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = listed: being fired has started
+pass  fired.furniture = listed: nothing can be changed now
+pass  fired.furniture = listed: it's over, and the quotas are reset
+NOTE  fired.furniture = listed: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.furniture = listed: 0 scrap and 0 gear are left
+pass  fired.furniture = listed: Television is inside the ship
+pass  fired.furniture = listed: Television kept
+pass  fired.furniture = listed: Hazard suit lost
+pass  fired.furniture = listed: Teleporter lost
+pass  fired.furniture = listed: the menu still says the same
+NOTE  fired.suits = listed: "Only the green, hazard, pajama and purple suits are kept", Decided by: PersistentPurchasesRewritten.
+pass  pick fired.suits = listed
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.suits = listed: the Television hadn't been moved before
+pass  fired.suits = listed: the Television has been moved, and is inside the ship
+pass  fired.suits = listed: being fired has started
+pass  fired.suits = listed: nothing can be changed now
+pass  fired.suits = listed: it's over, and the quotas are reset
+NOTE  fired.suits = listed: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.suits = listed: 0 scrap and 0 gear are left
+pass  fired.suits = listed: Television is inside the ship
+pass  fired.suits = listed: the Television is back where it was moved to
+pass  fired.suits = listed: Television kept
+pass  fired.suits = listed: Hazard suit kept
+pass  fired.suits = listed: Teleporter lost
+pass  fired.suits = listed: the menu still says the same
+NOTE  fired.furniture = kept also changes Suits: Lost, like the normal game
+NOTE  fired.furniture = kept: "Kept, and put in storage", Decided by: KeepUnlocks.
+pass  pick fired.furniture = kept
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.furniture = kept: being fired has started
+pass  fired.furniture = kept: nothing can be changed now
+pass  fired.furniture = kept: it's over, and the quotas are reset
+NOTE  fired.furniture = kept: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  fired.furniture = kept: 0 scrap and 0 gear are left
+pass  fired.furniture = kept: Television kept
+pass  fired.furniture = kept: Hazard suit lost
+pass  fired.furniture = kept: Teleporter lost
+pass  fired.furniture = kept: the menu says it goes in storage
+pass  fired.furniture = kept: the Television is in storage, as the menu says
+pass  fired.furniture = kept: the menu still says the same
+NOTE  fired.scrap = kept: "All of it is kept", Decided by: KeepFurniture (PixL), separately from the rest.
+pass  pick fired.scrap = kept
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  fired.scrap = kept: being fired has started
+pass  fired.scrap = kept: nothing can be changed now
+pass  fired.scrap = kept: it's over, and the quotas are reset
+NOTE  fired.scrap = kept: 10 scrap, 10 gear before, 10 scrap, 0 gear after
+pass  fired.scrap = kept: 10 scrap and 0 gear are left
+pass  fired.scrap = kept: Television kept
+pass  fired.scrap = kept: Hazard suit lost
+pass  fired.scrap = kept: Teleporter lost
+pass  fired.scrap = kept: the Television is in storage, as the menu says
+pass  fired.scrap = kept: the menu still says the same
+pass  Fired: every supported mod is off
+pass  set up: one Television, unlocked
+pass  set up: one Hazard suit, unlocked
+pass  set up: one Teleporter, unlocked
+pass  set up: 10 scrap and 10 gear in the ship, of the right kinds
+pass  the normal game: being fired has started
+pass  the normal game: nothing can be changed now
+pass  the normal game: it's over, and the quotas are reset
+NOTE  the normal game: 10 scrap, 10 gear before, 0 scrap, 0 gear after
+pass  the normal game: 0 scrap and 0 gear are left
+pass  the normal game: Television lost
+pass  the normal game: Hazard suit lost
+pass  the normal game: Teleporter lost
+pass  nothing failed to switch during the test
+pass  no exceptions from this mod

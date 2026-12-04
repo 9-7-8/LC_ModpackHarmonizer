@@ -1,0 +1,77 @@
+ALL PASSED (64) [strict]
+pass  in the ship as host, on the test save
+pass  this mod could be set up
+pass  Company R&D and Lategame Upgrades are both in the menu, under being fired
+pass  find Lategame Upgrades' Bigger Lungs
+pass  change Keep upgrades after quota failure to false in this lobby
+pass  Company R&D's defaults, upgrades lost: set up
+pass  Company R&D's defaults, upgrades lost: Bigger Lungs is active
+pass  Company R&D's defaults, upgrades lost: being fired has started
+pass  Company R&D's defaults, upgrades lost: nothing can be changed now
+pass  Company R&D's defaults, upgrades lost: it's over, and the quotas are reset
+NOTE  Company R&D's defaults, upgrades lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  Company R&D's defaults, upgrades lost: left "research, gear, stored, unfinished 50", and Bigger Lungs is gone
+pass  Company R&D's defaults, upgrades lost: Company R&D keeps exactly this: research, gear, stored, unfinished 50
+pass  Company R&D's defaults, upgrades lost: Bigger Lungs is lost
+pass  change KeepUpgrades to false in this lobby
+pass  change Keep upgrades after quota failure to true in this lobby
+pass  KeepUpgrades = false, upgrades kept: set up
+pass  KeepUpgrades = false, upgrades kept: Bigger Lungs is active
+pass  KeepUpgrades = false, upgrades kept: being fired has started
+pass  KeepUpgrades = false, upgrades kept: nothing can be changed now
+pass  KeepUpgrades = false, upgrades kept: it's over, and the quotas are reset
+NOTE  KeepUpgrades = false, upgrades kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  KeepUpgrades = false, upgrades kept: left "gear, stored, unfinished 50", and Bigger Lungs is active
+pass  KeepUpgrades = false, upgrades kept: Company R&D keeps exactly this: gear, stored, unfinished 50
+pass  KeepUpgrades = false, upgrades kept: Bigger Lungs is kept
+pass  change KeepUpgrades to true in this lobby
+pass  change KeepGear to false in this lobby
+pass  change Keep upgrades after quota failure to false in this lobby
+pass  KeepGear = false, upgrades lost: set up
+pass  KeepGear = false, upgrades lost: Bigger Lungs is active
+pass  KeepGear = false, upgrades lost: being fired has started
+pass  KeepGear = false, upgrades lost: nothing can be changed now
+pass  KeepGear = false, upgrades lost: it's over, and the quotas are reset
+NOTE  KeepGear = false, upgrades lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  KeepGear = false, upgrades lost: left "research, stored, unfinished 50", and Bigger Lungs is gone
+pass  KeepGear = false, upgrades lost: Company R&D keeps exactly this: research, stored, unfinished 50
+pass  KeepGear = false, upgrades lost: Bigger Lungs is lost
+pass  change KeepGear to true in this lobby
+pass  change KeepScrap to false in this lobby
+pass  change Keep upgrades after quota failure to true in this lobby
+pass  KeepScrap = false, upgrades kept: set up
+pass  KeepScrap = false, upgrades kept: Bigger Lungs is active
+pass  KeepScrap = false, upgrades kept: being fired has started
+pass  KeepScrap = false, upgrades kept: nothing can be changed now
+pass  KeepScrap = false, upgrades kept: it's over, and the quotas are reset
+NOTE  KeepScrap = false, upgrades kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  KeepScrap = false, upgrades kept: left "research, gear, unfinished 50", and Bigger Lungs is active
+pass  KeepScrap = false, upgrades kept: Company R&D keeps exactly this: research, gear, unfinished 50
+pass  KeepScrap = false, upgrades kept: Bigger Lungs is kept
+pass  change KeepScrap to true in this lobby
+pass  change ResearchInProgress to Restart in this lobby
+pass  change Keep upgrades after quota failure to false in this lobby
+pass  ResearchInProgress = Restart, upgrades lost: set up
+pass  ResearchInProgress = Restart, upgrades lost: Bigger Lungs is active
+pass  ResearchInProgress = Restart, upgrades lost: being fired has started
+pass  ResearchInProgress = Restart, upgrades lost: nothing can be changed now
+pass  ResearchInProgress = Restart, upgrades lost: it's over, and the quotas are reset
+NOTE  ResearchInProgress = Restart, upgrades lost: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  ResearchInProgress = Restart, upgrades lost: left "research, gear, stored, unfinished 0", and Bigger Lungs is gone
+pass  ResearchInProgress = Restart, upgrades lost: Company R&D keeps exactly this: research, gear, stored, unfinished 0
+pass  ResearchInProgress = Restart, upgrades lost: Bigger Lungs is lost
+pass  change ResearchInProgress to Keep in this lobby
+pass  change ResearchInProgress to Delete in this lobby
+pass  change Keep upgrades after quota failure to true in this lobby
+pass  ResearchInProgress = Delete, upgrades kept: set up
+pass  ResearchInProgress = Delete, upgrades kept: Bigger Lungs is active
+pass  ResearchInProgress = Delete, upgrades kept: being fired has started
+pass  ResearchInProgress = Delete, upgrades kept: nothing can be changed now
+pass  ResearchInProgress = Delete, upgrades kept: it's over, and the quotas are reset
+NOTE  ResearchInProgress = Delete, upgrades kept: 10 scrap, 10 gear before, 10 scrap, 10 gear after
+NOTE  ResearchInProgress = Delete, upgrades kept: left "research, gear, stored", and Bigger Lungs is active
+pass  ResearchInProgress = Delete, upgrades kept: Company R&D keeps exactly this: research, gear, stored
+pass  ResearchInProgress = Delete, upgrades kept: Bigger Lungs is kept
+pass  change ResearchInProgress to Keep in this lobby
+pass  no warnings
+pass  no exceptions from this mod
