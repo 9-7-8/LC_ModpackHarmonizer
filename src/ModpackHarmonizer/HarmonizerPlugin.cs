@@ -59,15 +59,19 @@ namespace ModpackHarmonizer
     [BepInDependency(Startup.Plugin.FastStartupGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Soundboard.Plugin.MemeSoundboardGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Mirror.Plugin.MirrorDecorGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Tokucade.Plugin.LethalLevelLoaderGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Brackens.Plugin.CreepyBrackensGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Dropship.Plugin.FasterItemDropshipGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(RouteRandom.Plugin.RouteRandomGuid, BepInDependency.DependencyFlags.SoftDependency)]
     // our old v81 Patches of those two: if one is installed too, it loads first, so the matching part sees it and stays off
     [BepInDependency(Soundboard.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Mirror.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class HarmonizerPlugin : BaseUnityPlugin
     {
-        public const string Guid = "nine78.modpackharmonizer", Name = "Modpack Harmonizer", Version = "0.1.2";
+        public const string Guid = "nine78.modpackharmonizer", Name = "Modpack Harmonizer", Version = "0.1.3";
         /// <summary>Every network message's name starts with this, then the part's name.</summary>
         internal const string NetPrefix = "ModpackHarmonizer.";
-        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, tweaks several mods share, suit packs (the same suit IDs for everyone, and the rack order), save hooks that fail while the game quits, FastStartup in big packs, and small v81 fixes for MemeSoundboard and MirrorDecor. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
+        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, tweaks several mods share, suit packs (the same suit IDs for everyone, and the rack order), save hooks that fail while the game quits, FastStartup in big packs, and small v81 fixes for MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship and RouteRandomRedexed. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
         internal static ManualLogSource Log;
 
         void Awake()

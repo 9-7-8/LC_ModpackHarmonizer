@@ -48,6 +48,15 @@ namespace ModpackHarmonizer
                 Begin = Soundboard.Plugin.Start, TurnOff = Soundboard.Plugin.TurnOff, Off = () => Soundboard.Safety.Off, Menu = () => new Soundboard.Menu() },
             new Part { Title = Mirror.Plugin.Title, Guid = Mirror.Plugin.Guid, OldGuid = Mirror.Plugin.OldGuid, OldName = Mirror.Plugin.OldName,
                 Begin = Mirror.Plugin.Start, TurnOff = Mirror.Plugin.TurnOff, Off = () => Mirror.Safety.Off, Menu = () => new Mirror.Menu() },
+            // added 2026-12-04 (0.1.3): small v81 fixes for single mods (her yes); no older mod
+            new Part { Title = Tokucade.Plugin.Title, Guid = Tokucade.Plugin.Guid,
+                Begin = Tokucade.Plugin.Start, TurnOff = Tokucade.Plugin.TurnOff, Off = () => Tokucade.Safety.Off, Menu = () => new Tokucade.Menu() },
+            new Part { Title = Brackens.Plugin.Title, Guid = Brackens.Plugin.Guid,
+                Begin = Brackens.Plugin.Start, TurnOff = Brackens.Plugin.TurnOff, Off = () => Brackens.Safety.Off, Menu = () => new Brackens.Menu() },
+            new Part { Title = Dropship.Plugin.Title, Guid = Dropship.Plugin.Guid,
+                Begin = Dropship.Plugin.Start, TurnOff = Dropship.Plugin.TurnOff, Off = () => Dropship.Safety.Off, Menu = () => new Dropship.Menu() },
+            new Part { Title = RouteRandom.Plugin.Title, Guid = RouteRandom.Plugin.Guid,
+                Begin = RouteRandom.Plugin.Start, TurnOff = RouteRandom.Plugin.TurnOff, Off = () => RouteRandom.Safety.Off, Menu = () => new RouteRandom.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
