@@ -1,0 +1,14 @@
+DONE
+1 exceptions, 0 errors
+
+   13.0 s  OK   reached the main menu
+   36.9 s  OK   new save, in the ship
+   79.2 s  OK   landed on 41 Experimentation (interior built: True)
+  102.2 s  OK   died
+  133.8 s  OK   ship took off, back in orbit
+  153.8 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)

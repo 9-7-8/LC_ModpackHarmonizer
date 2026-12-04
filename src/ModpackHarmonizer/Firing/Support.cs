@@ -55,6 +55,8 @@ namespace ModpackHarmonizer.Firing
             "Junypai.GamblersMod", "BlobyBlob.GamblersMod", "Hamm3rhart.GamblersMod", "PaLaS0.InsanityRemastered",
             "Sculas.BrutalCompanyAdditions", "windblownleaves.problematicpilotry", "WarpWorld.CrowdControl", "LethalVibrations",
             "33mamaster.LifetimeCruiserWarranty", // a fine for leaving the Cruiser behind
+            // 1.7.13: clears its own save data, and saves each moon's mold under the moon's name instead of its number
+            "imabatby.lethallevelloader",
         };
 
         /// <summary>Mods we don't support that could change what's lost. Any kind of patch counts on the two methods that remove
