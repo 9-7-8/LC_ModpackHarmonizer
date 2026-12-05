@@ -1,0 +1,943 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.AutoHookGenPatcher 1.1.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [Hamunii.DetourContext.Dispose_Fix 1.0.9.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [com.github.Hamunii.TypeLoadExceptionFixer 1.0.4.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [LethalLevelLoader.Patcher 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [MonkeyInjectionLibrary 1.0.3.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BlameFinder.Preloader 0.2.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [HoarderBugUseItemsV81Patch 81.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [LazyMoons 0.1.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [ModpackHarmonizer.Preloader 0.1.5.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [SkullEnemyV81Fork.Preloader 81.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [VoodooEnemyV81Patch 81.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [CoronerFix 1.0.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [SCP3166Fix 1.0.1.0]
+[Info   :   BepInEx] 17 patcher plugins loaded
+[Info   :HookGenPatcher] Previous MMHOOK location found. Using that location to save instead.
+[Info   :HookGenPatcher] Already ran for this version, reusing that file.
+[Info   :CoronerFix] Preloader initialized. Scanning for Coroner.dll...
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Warning:HoarderBugUseItems v81 Patch] HoarderBugUseItems isn't installed; nothing to do.
+[Info   : LazyMoons] Added 0 new or updated moon files to LLL's list without loading them (0 left to LLL, 6 ms).
+[Info   :     Trace] [LethalLevelLoader.Patcher] Initializing...
+[Info   :InjectionLibrary] Preloader Started
+[Info   :SCP3166Fix] Preloader initialized. Scanning for ProjectSCP.SCP3166.dll...
+[Warning:VoodooEnemy v81 Patch] VoodooEnemy isn't installed; nothing to do.
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :   BepInEx] Patching [Unity.InputSystem] with [TypeLoadExceptionFixer.Patcher]
+[Info   :InjectionLibrary] Searching assemblies with injections
+[Warning:InjectionLibrary] Assembly "TeamXiaolan-DawnLib\DawnLib\com.github.teamxiaolan.dawnlib.interfaces.dll" does not have a InjectionIdentifierAttribute, this is deprecated behavior and will be removed in a future release.
+[Info   :InjectionLibrary] Extracting injections
+[Info   :InjectionLibrary] Found 1 assemblies that require Injections
+[Info   :   BepInEx] Patching [Assembly-CSharp] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching Assembly-CSharp.dll
+[Info   :   BepInEx] Patching [DunGen] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching DunGen.dll
+[Info   :     Trace] [LethalLevelLoader.Patcher] Patching...
+[Info   :     Trace] [LethalLevelLoader.Patcher] Done!
+[Info   :InjectionLibrary] Preloader Finished
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Info   :     Trace] [LethalLevelLoader.Patcher] Found Method 'HarmonyLib.Internal.Patching.ILManipulator+<>c__DisplayClass14_0/<ReadBody>g__ReadInstruction|0'!
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 28 plugins to load
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [Terminal Api 1.5.6]
+[Info   :Terminal Api] Plugin TerminalApi is loaded!
+[Info   :   BepInEx] Loading [Starlancer AI Fix 3.13.2]
+[Info   :Starlancer AI Fix] Starlancer AI Fix Online.
+[Info   :   BepInEx] Loading [PathfindingLib 2.4.2]
+[Info   :   BepInEx] Loading [DawnLib 0.9.27]
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'BoundedRange'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'AnimationCurve'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'NamespacedKey'
+[Info   :   BepInEx] Loading [DawnLib.Compatibility 0.9.27]
+[Info   :DawnLib.Compatibility] com.github.teamxiaolan.dawnlib.compatibility v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [DawnLib.DuskMod 0.9.27]
+[Info   :DawnLib.DuskMod] Doing patches
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceAudioClips', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceItemProperties', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Done 'DynamicallyReplaceAudioClips' patching!
+[Info   :DawnLib.DuskMod] Loading assets
+[Info   :DawnLib.DuskMod] Registering auto DuskMods!
+[Info   :DawnLib.DuskMod] com.github.teamxiaolan.dawnlib.dusk v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [Custom Item Behaviour Library 1.2.11]
+[Info   :Custom Item Behaviour Library] Patched relevant components for correct item behaviours...
+[Info   :Custom Item Behaviour Library] Custom Item Behaviour Library 1.2.11 has been loaded successfully.
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [CSync 5.0.1]
+[Info   :     CSync] CSync successfully applied patches.
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [LethalLevelLoader 1.7.13]
+[Info   :LethalLevelLoader] Config Level Set As: User
+[Info   :LethalLevelLoader] LethalBundleManager: Starting!
+[Info   :LethalLevelLoader] LethalBundleManger: Now Loading Bundles!
+[Info   :LethalLevelLoader] No Bundles Found!
+[Info   :LethalLevelLoader] LethalLevelLoader loaded!!
+[Info   :   BepInEx] Loading [More Ship Upgrades 3.14.3]
+[Info   :More Ship Upgrades] Registed sample for the enemy "centipede"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "bunker spider"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "hoarding bug"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "flowerman"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "mouthdog"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "baboon hawk"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "crawler"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "forestgiant"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "manticoil"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "tulip snake"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "bush wolf"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "puffer"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "maneater"...
+[Info   :More Ship Upgrades] Registed sample for the enemy "giantkiwi"...
+[Info   :More Ship Upgrades] Items have been setup
+[Info   :More Ship Upgrades] Commands have been setup
+[Info   :More Ship Upgrades] Upgrades have been setup
+[Info   :More Ship Upgrades] Enemies have been patched
+[Info   :More Ship Upgrades] HUD has been patched
+[Info   :More Ship Upgrades] Interactables have been patched
+[Info   :More Ship Upgrades] Items have been patched
+[Info   :More Ship Upgrades] Game managers have been patched
+[Info   :More Ship Upgrades] Weathers have been patched
+[Info   :More Ship Upgrades] More Ship Upgrades 3.14.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [BrutalCompanyMinus 0.13.22]
+[Info   :BrutalCompanyMinus] Patched Section     PlayerControllerB.BeginGrabObject()
+[Info   :BrutalCompanyMinus] 0: ldarg.0, , 
+[Info   :BrutalCompanyMinus] 1: ldarg.0, , 
+[Info   :BrutalCompanyMinus] 2: ldfld, UnityEngine.Camera gameplayCamera, 
+[Info   :BrutalCompanyMinus] 3: callvirt, UnityEngine.Transform get_transform(), 
+[Info   :BrutalCompanyMinus] 4: callvirt, UnityEngine.Vector3 get_position(), 
+[Info   :BrutalCompanyMinus] 5: ldarg.0, , 
+[Info   :BrutalCompanyMinus] 6: ldfld, UnityEngine.Camera gameplayCamera, 
+[Info   :BrutalCompanyMinus] 7: callvirt, UnityEngine.Transform get_transform(), 
+[Info   :BrutalCompanyMinus] 8: callvirt, UnityEngine.Vector3 get_forward(), 
+[Info   :BrutalCompanyMinus] 9: newobj, Void .ctor(UnityEngine.Vector3, UnityEngine.Vector3), 
+[Info   :BrutalCompanyMinus] 10: stfld, UnityEngine.Ray interactRay, 
+[Info   :BrutalCompanyMinus] -> 11: call, Boolean <OnBeginGrabIL>b__0_0(), 
+[Info   :BrutalCompanyMinus] -> 12: brtrue, System.Reflection.Emit.Label, 
+[Info   :BrutalCompanyMinus] 13: ldarg.0, , 
+[Info   :BrutalCompanyMinus] 14: ldfld, UnityEngine.Ray interactRay, 
+[Info   :BrutalCompanyMinus] BrutalCompanyMinus 0.13.22 is done patching.
+[Info   :   BepInEx] Loading [CustomDeathPenalty 1.9.5]
+[Info   :   BepInEx] Loading [Buyable Knives 1.0.0]
+[Info   :Buyable Knives] Plugin Buyable Knives is loaded with version 1.0.0!
+[Info   :   BepInEx] Loading [MH Diag 0.0.1]
+[Info   :   BepInEx] Loading [Buyable Shotgun 1.3.0]
+[Info   :Buyable Shotgun] Plugin Buyable Shotgun is loaded with version 1.3.0!
+[Info   :   BepInEx] Loading [Buyable Shotgun Shells 1.3.0]
+[Info   :Buyable Shotgun Shells] Plugin Buyable Shotgun Shells is loaded with version 1.3.0!
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Blame Finder 0.1.1]
+[Info   :Blame Finder] Blame Finder 0.1.1 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Company R&D 0.5.5]
+[Info   :Company R&D] Item settings: 64 on/off, 111 upgrade paths; off here: nothing
+[Info   :Company R&D] Robot paint shop ready: 164 colours
+[Info   :Company R&D] Asset bundle loaded: station=True, 164 robot colours
+[Info   :Company R&D] Broken robot scrap registered
+[Info   :Company R&D] Company R&D 0.5.5 loaded
+[Info   :   BepInEx] Loading [Solid's Library 1.2.1]
+[Info   :Solid's Library] Initializing Library
+[Info   :Solid's Library] [Registry] Initializing GameObject registry holder
+[Info   :Solid's Library] [Registry] Initializing AudioClip registry holder
+[Info   :Solid's Library] [Registry] Initializing Material registry holder
+[Info   :Solid's Library] [Registry] Initializing Item registry holder
+[Info   :Solid's Library] [Registry] Initializing EnemyType registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableOutsideObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableMapObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalNode registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalKeyword registry holder
+[Info   :   BepInEx] Loading [Surfaced 1.7.1]
+[Info   :  Surfaced] Surfaced Enemies is loaded!!
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.5]
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.5 loaded
+[Info   :Modpack Harmonizer/Kills] Installed: LGU. They don't need anything from it, so it does nothing.
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.5 loaded
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits: More Suits isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving: nothing to do
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Clownfish] Patched 8 clownfish effect coroutines, Surfaced.NemoAI.OnDisable and StartOfRound.ReviveDeadPlayers: clownfish effects can no longer stay for good.
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish 0.1.5 loaded
+[Error  :Modpack Harmonizer/MoonPage] The moon page part couldn't be set up, so it's off. The moons page is as before: System.MissingFieldException: BrutalCompanyMinus.Configuration.useWeatherMultipliers / enableTerminalText (a Brutal Company Minus version this part doesn't know)
+  at ModpackHarmonizer.MoonPage.Safety.Setup (HarmonyLib.Harmony harmony) [0x00076] in <61955695ba0f4141b2d942b417d29e12>:IL_0076 
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page 0.1.5 loaded
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.5 loaded
+[Info   :Modpack Harmonizer/OutsideHold] Patched RoundManager.SpawnRandomOutsideEnemy and EnemyAI.Start: dangerous monsters wait for their hour outside.
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold 0.1.5 loaded
+[Info   :Modpack Harmonizer/CallFix] Modpack Harmonizer: v81 call fixer: None of the mods it fixes is installed, so there's nothing to do.
+[Info   :Modpack Harmonizer/Insurance] Death fines: CustomDeathPenalty sets the fine; Lategame Upgrades' Life Insurance came after it and is now applied by the rule below: no Life Insurance = CustomDeathPenalty's fine; with it, the lower of fine x (1 - cut) and fine - 20% x cut, never below 0.
+[Info   :Modpack Harmonizer/Insurance] Modpack Harmonizer: Death fines 0.1.5 loaded
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199: SCP-3199 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966: SCP-966 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer: Observer isn't installed, nothing to do
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666: SCP-4666 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino: Lethal Casino isn't installed, nothing to do
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: on; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: off; Death fines: on; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: off
+[Info   :   BepInEx] Loading [Scopophobia 1.3.5]
+[Info   :Scopophobia] Scopophobia | SCP-096 has entered the facility. All remaining personnel proceed with caution.
+[Info   :   BepInEx] Loading [TerminalConflictFix 1.2.2]
+[Info   :TerminalConflictFix] Plugin TerminalConflictFix is loaded!
+[Message:   BepInEx] Chainloader startup complete
+[Info   :LethalLevelLoader] Patching TimeOfDay speed multipliers!
+[Info   :LethalLevelLoader] DawnLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] LethalLib found! Enabling compatibility patches...
+[Info   :LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+[Info   :BrutalCompanyMinus] Scopophobia is present. Shy Guy and NoShyGuy event will now occur.
+[Info   :Blame Finder] Indexed 28 plugins in 35 ms on the main thread.
+[Warning:Blame Finder] MissingFieldException (first seen starting up): most likely Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.4), first mod code in the stack. Full list: BepInEx/BlameFinder-report.txt
+[Info   :Blame Finder] Missing method scan: 29 DLLs checked in 0.35 s on a background thread, 0 problem(s).
+[Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
+[Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
+[Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
+[Info   :LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+[Info   :LethalLevelLoader] Registering Bundle Content!
+[Info   :LethalLevelLoader] Skipped Registering 0 NetworkObjects As They Were Already Registered.
+[Warning:Buyable Knives] Game network manager start
+[Info   :Buyable Knives] Knife added to Shop for 5 credits
+[Warning:Buyable Shotgun] Game network manager start
+[Info   :Buyable Shotgun] Shotgun added to Shop for 700 credits
+[Warning:Buyable Shotgun Shells] Game network manager start
+[Info   :Buyable Shotgun Shells] Shotgun Shell added to Shop for 20 credits
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :More Ship Upgrades] [LguStore] No save file found for slot 1. Creating new.
+[Info   :More Ship Upgrades] Random upgrades seed wasn't set, calculating a new seed..
+[Info   :More Ship Upgrades] [LguStore] SteamID is not available yet, waiting...
+[Info   :More Ship Upgrades] Registering key item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering flashlight item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering walkie-talkie item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering shovel item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering pro-flashlight item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering belt bag item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] Registering radar-booster item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] [Hunter] Hoarding Bug set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Snare Flea set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Spore Lizard set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Bunker Spider set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Baboon Hawk set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Tulip Snake set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Kidnapper Fox set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Giant Kiwi set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Bracken set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Eyeless Dog set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Half/Thumper set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Manticoil set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Maneater set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Forest Giant set to be harvestable at level 4
+[Info   :More Ship Upgrades] [UpgradeBus] Successfully reconstructed with hosts config.
+[Info   :More Ship Upgrades] [LguStore] Successfully spawned 63 upgrade objects.
+[Info   :LethalLevelLoader] LethalLevelLoaderNetworkManager Spawned.
+[Info   :LethalLevelLoader] LethalLevelLoader Loaded The Following ExtendedLevels:
+1. 41 Experimentation (Vanilla)
+2. 220 Assurance (Vanilla)
+3. 56 Vow (Vanilla)
+4. 71 Gordion (Vanilla)
+5. 61 March (Vanilla)
+6. 20 Adamance (Vanilla)
+7. 85 Rend (Vanilla)
+8. 7 Dine (Vanilla)
+9. 21 Offense (Vanilla)
+10. 8 Titan (Vanilla)
+11. 68 Artifice (Vanilla)
+12. 44 Liquidation (Vanilla)
+13. 5 Embrion (Vanilla)
+LethalLevelLoader Loaded The Following ExtendedDungeonFlows:
+1. Facility (Level1Flow) (Vanilla)
+2. Haunted Mansion (Level2Flow) (Vanilla)
+3. FacilityExtraLarge (Level1FlowExtraLarge) (Vanilla)
+4. Facility3Exits (Level1Flow3Exits) (Vanilla)
+5. Mineshaft (Level3Flow) (Vanilla)
+
+[Info   :LethalLevelLoader] Initialized LLL Save File, Current Level Was: (Empty), Current Vanilla Save Is: MBSmokeTest
+[Info   :LethalLevelLoader] LethalLevelLoader Has Finished Initializing.
+[Info   :LethalLevelLoader] NetworkBundleManager Initializing.
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 5 items to terminal
+[Info   :BrutalCompanyMinus] Generating 'EnemyList'
+[Warning:BrutalCompanyMinus] Enemy:'Stingray', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'Puma', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'GiantKiwi', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'ClaySurgeon', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'CaveDweller', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'CadaverGrowths', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'CadaverBloom', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'ButlerBees', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'BushWolf', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'ShyGuyDef', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'UrchinAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'MantisAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'ScaryAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'HorseAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'NemoAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'BruceAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'BellCrabAsset', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'AntiCoilHead', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'KamikazieBug', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Enemy:'NutSlayer', isn't matched with enum, this may cause issues...
+[Info   :BrutalCompanyMinus] Finished generating 'EnemyList', Count:43
+[Info   :BrutalCompanyMinus] Generating 'ItemList'
+[Warning:BrutalCompanyMinus] Item:CardboardBox, prefab is null, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:StickyNote, prefab is null, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:Clipboard, prefab is null, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_BrokenRobotItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_BrokenteleportercoreItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_CrackedjetpackthrusterItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_RecallBeaconItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_RelayBeaconItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_LIDARPulseItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_TrapJammerItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_ScareHornItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_StimShotItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_FlarePackItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_TurretSMGItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_ArcRifleItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_ShrinkRayItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_FreezeRayItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_SpecimenJarItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_SporeBombItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_SlimeTrapItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_CeilingHookItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_ShadeCloakItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_StasisMineItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_MusicBoxDecoyItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_HoardingbugspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_SporelizardspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_HygroderespecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_SnarefleaspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_BrackenspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_Coil-headspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_JesterspecimenItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_EarthLeviathantissuesampleItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_ForestKeepertissuesampleItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_OldBirdtissuesampleItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_EyelessdogtissuesampleItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_DisarmedturretItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_DisarmedlandmineItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_hammerItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_fragItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_mineItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_FeatherfallkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_PlatingkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_HushedStepskitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_LowProfilekitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_HeadlampkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_WayfinderkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_FogVisionkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_HoardingExoskeletonkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CompanyRnD_FloatVestkitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BuyableKnife', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BuyableShotgun', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BuyableGunAmmo', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CardboardBox', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ZapGun', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'WeedKillerBottle', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'WalkieTalkie', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'TZPInhalant', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'StunGrenade', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'StickyNote', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SprayPaint', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Shovel', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Shotgun', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Zeddog', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ToyTrain', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ToiletPaperRolls', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SoccerBall', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredTongue', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredThigh', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredHeart', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredHand', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredFoot', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredEar', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredBoneRib', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SeveredBone', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'RedLocustHive', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'PlasticCup', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Knife', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'GarbageLid', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ControlPad', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Clock', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'CaveDwellerBaby', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BabyKiwiEgg', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Ragdoll', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'RadarBooster', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ProFlashlight', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'MapDevice', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'LungApparatus', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'LockPicker', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Key', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Jetpack', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'GunAmmo', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Flashlight', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ExtensionLadder', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Clipboard', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Boombox', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Binoculars', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BeltBag', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ShyGuyPainting', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'RodrigoItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'PickleStickItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BlahuceItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BellCrabItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'GrabbableTurret', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'GrabbableLandmine', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SlayerShotgun', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ManeaterSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'PentagramItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'TulipSnakeSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BaboonHawkSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SporeLizardSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ScavItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'GiantSapsuckerSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'HoardingBugSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'EyelessDogSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BombItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'DiscItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'KidnapperFoxSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Bones', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ThumperSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'DataPCItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ExorcLootItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Crucifix', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ManticoilSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Teddy Bear', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BunkerSpiderSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'SnareFleaSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'HoardingEggItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'MedKitItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'EggLootItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'BrackenSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'ForestKeeperSample', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'MedKitMapItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'Heart', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'candelabraItem', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Item:'NightVisionItem', isn't matched with enum, this may cause issues...
+[Info   :BrutalCompanyMinus] Finished generating 'ItemList', Count:180
+[Info   :BrutalCompanyMinus] Generating 'ObjectList'
+[Warning:BrutalCompanyMinus] Object:'MedKitMap', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'ScavExtract', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'HoardingBugEggs', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'DataPC', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Heart', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Crucifix', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'candelabra', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Teddy Bear', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Bones', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Pentagram', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'Bomb', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'LargeRock1Grey', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'LargeRock2Grey', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'LargeRock3Grey', isn't matched with enum, this may cause issues...
+[Warning:BrutalCompanyMinus] Object:'LargeRock4Grey', isn't matched with enum, this may cause issues...
+[Info   :BrutalCompanyMinus] Finished generating 'ObjectList', Count:29
+[Info   :BrutalCompanyMinus] Map Count:0
+[Info   :BrutalCompanyMinus] Generating configuration
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
+[Info   :BrutalCompanyMinus] Set eventType weight for Bad to 1718
+[Info   :BrutalCompanyMinus] Set eventType weight for Neutral to 1145
+[Info   :BrutalCompanyMinus] Set eventType weight for Good to 1482
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryGood to 441
+[Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
+[Info   :BrutalCompanyMinus] 
+
+Total Events:99,   Disabled Events:3,   Total Events - Remove Count:77
+Very Bad:21
+Bad:24
+Neutral:9
+Good:16
+Very Good:7
+Remove:22
+
+[Info   :MB terminal check] before Terminal.Start: checked 202 keywords
+[Info   :Scopophobia] Scopophobia disabled Audio Spacializer errors!
+[Info   : LethalLib] Found 13 prefabs to fix
+[Info   :BrutalCompanyMinus] Executing OnGameStart for all events()
+[Warning:   DawnLib] Duplicate item found in level 220 Assurance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 56 Vow with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 20 Adamance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Item Kitchen knife is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Warning:   DawnLib] Item Shotgun is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Warning:   DawnLib] Item Heart is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Warning:   DawnLib] Enemy Spring is already registered by the same creator to LethalContent. This is likely to cause issues.
+[Info   :LethalLevelLoader] Refeshing Loaded Bundles Status!
+[Info   :LethalLevelLoader] Sending LoadedStatus: True To Server!
+[Info   :LethalLevelLoader] LoadedStatus Is Currently: (1 / 1)
+[Info   :LethalLevelLoader] Saving Current SelectableLevel: 41 Experimentation
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelacti doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelblue doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelcyan doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelgreen doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelinvert doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskellime doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskellunxara doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskellyra doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelmagenta doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelorange doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelpink doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelred doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelviolet doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelwhite doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowskelyellow doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:dclass doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:angryspacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cluelessspacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:spacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:angryspacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:avacado doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:bonnie doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:chica doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cluelessspacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:facility_guard doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:fluffed_up doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:freddy doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glizzy doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:hauntedspud doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:homer_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:lollie doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:mermaid doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:nasa doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:nemz_swat doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:nocturnalnemz doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:pikachu doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:purple doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:rainbow doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:ranger doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:rocker_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:santa_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:singskater doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:spacepajama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:spiderman doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:spidermantwozeroninenine doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:storm_trooper doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:symbiotespiderman doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:ultimatespiderman doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:vault_boy doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:wacky_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:waluigi doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:rgb doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:brian_griffin doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:carti_foxy doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:foxy doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:hopelord doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:joe_biden doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:josh_hutcherson doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:mega_knight doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:obama doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:patrick_bateman_sigma doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:peter_griffin doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:slenderman doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:soylord doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:trump doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_chaos_insurgency_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_classd_personnel_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_operative_captain_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_reseach_personnel_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_security_personnel_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:illusionist doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:lib‚llule doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:pajamas doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:arrows doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:tie doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scientist doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_containment_specialist doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_dclass_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_janitor_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_scientist_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:scp_security_suit doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowblue doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowgreen doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowhazmat doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:gloworange doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowpink doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowpurple doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowred doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowreverse doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowwhite doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:glowyellow doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:blueimposter doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:breakingbad doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:bryanmeme doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:checker doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cleanblack doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cleanblue doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cleancyan doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cleangray doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:cleangreen doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:tailored_suit doesn't exist anymore (mod removed?); skipping.
+[Info   :More Ship Upgrades] Registering key item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering flashlight item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering walkie-talkie item under level 0 of Fusion Matter
+[Info   :More Ship Upgrades] Registering shovel item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering pro-flashlight item under level 1 of Fusion Matter
+[Info   :More Ship Upgrades] Registering belt bag item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] Registering radar-booster item under level 2 of Fusion Matter
+[Info   :More Ship Upgrades] [Hunter] Hoarding Bug set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Snare Flea set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Spore Lizard set to be harvestable at level 1
+[Info   :More Ship Upgrades] [Hunter] Bunker Spider set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Baboon Hawk set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Tulip Snake set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Kidnapper Fox set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Giant Kiwi set to be harvestable at level 2
+[Info   :More Ship Upgrades] [Hunter] Bracken set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Eyeless Dog set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Half/Thumper set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Manticoil set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Maneater set to be harvestable at level 3
+[Info   :More Ship Upgrades] [Hunter] Forest Giant set to be harvestable at level 4
+[Info   :More Ship Upgrades] [UpgradeBus] Successfully reconstructed with hosts config.
+[Info   :Company R&D] Material Bench0: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Bench1: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ArcRifle: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_BreachingHammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FlarePack: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FragGrenade: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_FreezeRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GearKit: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleClaw: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_GrappleHook: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_JetThruster: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_LidarDevice: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_MusicBox: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_PortableMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RecallBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_RelayBeacon: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SampleVial: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ScareHorn: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShadeCloak: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_ShrinkRay: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SlimeTrap: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SpecimenJar: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_SporeBomb: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StasisMine: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_StimShot: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TeleporterCore: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Prop_TrapJammer: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Material Robot_factory: shader 'HDRP/Lit' (supported=True) -> game copy found=True, supported=True
+[Info   :Company R&D] Broken robot held like the Cash register: offset (-0.35, 0.10, -0.10), rotation (-34.40, -167.80, -245.00), anim HoldLung
+[Info   :Company R&D] Loaded R&D save from %USERPROFILE%/AppData/LocalLow/ZeekerssRBLX/Lethal Company\CompanyRnD\MBSmokeTest.json
+[Info   :Company R&D] Scrap items in this game: Apparatus | Magic 7 ball | Airhorn | Bell | Big bolt | Bottles | Brush | Candy | Cash register | Chemical jug | Clown horn | Large axle | Teeth | Dust pan | Egg beater | V-type engine | Golden cup | Fancy lamp | Painting | Plastic fish | Laser pointer | Gold bar | Hairdryer | Magnifying glass | Metal sheet | Cookie pan | Mug | Perfume bottle | Old phone | Jar of pickles | Pill bottle | Remote | Ring | Toy robot | Rubber Ducky | Red soda | Steering wheel | Stop sign | Tea kettle | Toothpaste | Toy cube | Hive | Yield sign | Shotgun | Homemade flashbang | Gift | Flask | Tragedy | Comedy | Whoopie cushion | Kitchen knife | Easter egg | Soccer ball | Control pad | Garbage lid | Plastic cup | Toilet paper | Clock | Toy train | Zed Dog | Egg | Hand | Bone | Ribcage | Ear | Foot | Knee | Heart | Tongue | Bell Crab | Blahuce | Rodriguez | Broken robot | Broken teleporter core | Cracked jetpack thruster | ShyGuyPainting | Snare Flea Sample | Bunker Spider Sample | Hoarding Bug Sample | Bracken Sample | Eyeless Dog Sample | Baboon Hawk Sample | Thumper Sample | Forest Keeper Sample | Manticoil Sample | Tulip Snake Sample | Kidnapper Fox Sample | Spore Lizard Sample | Maneater Sample | Giant Sapsucker Sample | Lost Scavenger | Hoarder Bug Egg | Data Disc | Demonic Tome | Bomb | Hoarding bug specimen | Spore lizard specimen | Hygrodere specimen | Snare flea specimen | Bracken specimen | Coil-head specimen | Jester specimen | Earth Leviathan tissue sample | Forest Keeper tissue sample | Old Bird tissue sample | Eyeless dog tissue sample | Disarmed turret | Disarmed landmine | SlayerShotgun | Grabbable Turret | Grabbable Landmine
+[Warning:DawnLib.DuskMod] Unlockable: Light switch doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Bunkbeds doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: File Cabinet doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Cupboard doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Terminal doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Info   :Buyable Knives] Started hosting, using local settings
+[Info   :Buyable Knives] Knife price updated to 5 credits
+[Info   :Buyable Shotgun] Started hosting, using local settings
+[Info   :Buyable Shotgun] Shotgun price updated to 700 credits
+[Info   :Buyable Shotgun Shells] Started hosting, using local settings
+[Info   :Buyable Shotgun Shells] Shotgun Shell price updated to 20 credits
+[Info   :More Ship Upgrades] [LguStore] LAN detected, loading under ID 0
+[Info   :More Ship Upgrades] [LguStore] 0 Was not found in save dictionary! Creating new save for ID.
+[Info   :Solid's Library] Created SolidLibUtils. Scene is: 'SampleSceneRelay'
+[Warning:MB terminal check] after Terminal.Start: 'shy guy' compatibleNouns[0]: no noun (result '')
+[Info   :MB terminal check] after Terminal.Start: checked 203 keywords
+[Warning:Blame Finder] Bad data (terminal): 'shy guy' has a noun entry with no noun (result ''); added by LethalLib (Evaisa-LethalLib 1.2.0) (through LethalLib). Mods that read every terminal keyword can throw a NullReferenceException on it.
+[Info   :More Ship Upgrades] [LguStore] Applying loaded upgrades...
+[Info   :   MH Diag] DIAG buyableItemsList:
+  [0] 'Walkie-talkie' asset 'WalkieTalkie' $10 lethal_company:walkietalkie shop=True infoItem=self
+  [1] 'Flashlight' asset 'Flashlight' $15 lethal_company:flashlight shop=True infoItem=self
+  [2] 'Shovel' asset 'Shovel' $30 lethal_company:shovel shop=True infoItem=self
+  [3] 'Lockpicker' asset 'LockPicker' $20 lethal_company:lockpicker shop=True infoItem=self
+  [4] 'Pro-flashlight' asset 'ProFlashlight' $28 lethal_company:proflashlight shop=True infoItem=self
+  [5] 'Stun grenade' asset 'StunGrenade' $30 lethal_company:stun_grenade shop=True infoItem=self
+  [6] 'Boombox' asset 'Boombox' $60 lethal_company:boombox shop=True infoItem=self
+  [7] 'TZP-Inhalant' asset 'TZPInhalant' $80 lethal_company:tzpinhalant shop=True infoItem=self
+  [8] 'Zap gun' asset 'ZapGun' $400 lethal_company:zap_gun shop=True infoItem=self
+  [9] 'Jetpack' asset 'Jetpack' $900 lethal_company:jetpack shop=True infoItem=self
+  [10] 'Extension ladder' asset 'ExtensionLadder' $60 lethal_company:extension_ladder shop=True infoItem=self
+  [11] 'Radar-booster' asset 'RadarBooster' $60 lethal_company:radarbooster shop=True infoItem=self
+  [12] 'Spray paint' asset 'SprayPaint' $50 lethal_company:spray_paint shop=True infoItem=self
+  [13] 'Weed killer' asset 'WeedKillerBottle' $20 lethal_company:weed_killer shop=True infoItem=self
+  [14] 'Belt bag' asset 'BeltBag' $45 lethal_company:belt_bag shop=True infoItem=self
+  [15] 'Medic Bag' asset 'MedKitItem' $300 moreshipupgrades:medic_bag shop=True infoItem=self
+  [16] 'Night Vision Goggles' asset 'NightVisionItem' $380 moreshipupgrades:night_vision_goggles shop=True infoItem=self
+  [17] 'Kitchen knife' asset 'BuyableKnife' $5 lethal_company:kitchen_knife shop=False infoItem=Knife
+  [18] 'Shotgun' asset 'BuyableShotgun' $700 lethal_company:shotgun shop=False infoItem=Shotgun
+  [19] 'Shells' asset 'BuyableGunAmmo' $20 buyableshotgunshells:shells shop=True infoItem=self
+  [20] 'Pickle On A Stick' asset 'PickleStickItem' $400 surfaced:pickle_on_a_stick shop=True infoItem=self
+
+[Info   :   MH Diag] DIAG same itemName 'Shotgun': Shotgun lethal_company:shotgun shop=False infoItem=self | BuyableShotgun lethal_company:shotgun shop=False infoItem=Shotgun
+[Info   :   MH Diag] DIAG same itemName 'Kitchen knife': Knife lethal_company:kitchen_knife shop=False infoItem=self | BuyableKnife lethal_company:kitchen_knife shop=False infoItem=Knife
+[Info   :   MH Diag] DIAG same itemName 'Heart': SeveredHeart lethal_company:heart shop=False infoItem=self | Heart lethal_company:heart shop=False infoItem=SeveredHeart
+[Info   :   MH Diag] DIAG store page:
+Welcome to the Company store. 
+Use words BUY and INFO on any item. 
+Order tools in bulk by typing a number.
+____________________________
+
+
+* Walkie-talkie  //  Price: $10
+* Flashlight  //  Price: $15
+* Shovel  //  Price: $30
+* Lockpicker  //  Price: $20
+* Pro-flashlight  //  Price: $28
+* Stun grenade  //  Price: $30
+* Boombox  //  Price: $60
+* TZP-Inhalant  //  Price: $80
+* Zap gun  //  Price: $400
+* Jetpack  //  Price: $900
+* Extension ladder  //  Price: $60
+* Radar-booster  //  Price: $60
+* Spray paint  //  Price: $50
+* Weed killer  //  Price: $20
+* Belt bag  //  Price: $45
+* Medic Bag  //  Price: $300
+* Night Vision Goggles  //  Price: $380
+* Kitchen knife  //  Price: $5
+* Shotgun  //  Price: $700
+* Shells  //  Price: $20
+* Pickle On A Stick  //  Price: $400
+
+* Cruiser  //  Price: $370
+
+SHIP UPGRADES:
+* Inverse Teleporter    //    Price: $425
+* Loud horn    //    Price: $100
+* Signal translator    //    Price: $255
+* Teleporter    //    Price: $375
+The selection of ship decor rotates per-quota. Be sure to check back next week:
+------------------------------
+
+Record player  //  Price: $120
+Electric chair  //  Price: $140
+Purple suit  //  Price: $70
+Hazard suit  //  Price: $90
+Shower  //  Price: $180
+
+
+[Info   :   MH Diag] DIAG HOURS numberOfHours=18 lengthOfHours=60 batch=2
+[Info   :   MH Diag] DIAG ENEMY 'Baboon hawk' (BaboonHawk) outsideFlag=True daytimeFlag=False power=0.5 max=15 falloff=True lists: outside 6 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'BellCrab' (BellCrabAsset) outsideFlag=False daytimeFlag=False power=0.5 max=5 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,1) (0.43,0.91) (0.51,0.1) (1,0.1) | perHour 1 1 1 1 1 1 1 1 0.91 0.91 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1
+[Info   :   MH Diag] DIAG ENEMY 'Blob' (Blob) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (0.59,1) (1,0.96) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 0.99 0.99 0.98 0.97 0.96 0.96
+[Info   :   MH Diag] DIAG ENEMY 'Bruce' (BruceAsset) outsideFlag=True daytimeFlag=False power=3 max=1 falloff=False lists: outside 13 inside 0 daytime 0 | curve (0,0.2) (0.5,1) (1,0.8) | perHour 0.2 0.3 0.41 0.53 0.64 0.75 0.85 0.93 0.98 1 0.99 0.98 0.96 0.94 0.91 0.88 0.85 0.82 0.8
+[Info   :   MH Diag] DIAG ENEMY 'Bunker Spider' (SandSpider) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Bush Wolf' (BushWolf) outsideFlag=True daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.19,1) (1,0) | perHour 1 1 1 1 1 1 0.99 0.97 0.95 0.92 0.88 0.82 0.76 0.68 0.58 0.46 0.33 0.17 0
+[Info   :   MH Diag] DIAG ENEMY 'Butler' (Butler) outsideFlag=False daytimeFlag=False power=2 max=7 falloff=False lists: outside 0 inside 3 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Butler Bees' (ButlerBees) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Bloom' (CadaverBloom) outsideFlag=False daytimeFlag=False power=3 max=8 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Growths' (CadaverGrowths) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 4 daytime 0 | curve (0,1) (0.84,0.71) (1,0) | perHour 1 1 1 1 1 1 0.99 0.98 0.97 0.95 0.93 0.9 0.87 0.82 0.77 0.71 0.57 0.29 0
+[Info   :   MH Diag] DIAG ENEMY 'Centipede' (Centipede) outsideFlag=False daytimeFlag=False power=1 max=4 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Clay Surgeon' (ClaySurgeon) outsideFlag=False daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,0) | perHour 1 0.89 0.79 0.7 0.61 0.53 0.45 0.38 0.32 0.26 0.21 0.16 0.12 0.09 0.06 0.03 0.02 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Crawler' (Crawler) outsideFlag=False daytimeFlag=False power=3 max=4 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,0.97) (1,1) | perHour 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Docile Locust Bees' (DocileLocustBees) outsideFlag=True daytimeFlag=True power=1 max=5 falloff=True lists: outside 0 inside 0 daytime 6 | curve (0,0.53) (0.52,1.01) (1,0) | perHour 0.53 0.58 0.65 0.71 0.78 0.84 0.9 0.95 0.99 1.01 1 0.94 0.84 0.7 0.54 0.38 0.22 0.09 0
+[Info   :   MH Diag] DIAG ENEMY 'Earth Leviathan' (SandWorm) outsideFlag=True daytimeFlag=False power=2 max=3 falloff=False lists: outside 10 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Feiopar' (Puma) outsideFlag=True daytimeFlag=False power=2 max=6 falloff=True lists: outside 2 inside 0 daytime 0 | curve (0,1.15) (0.8,1.03) (1,0.8) | perHour 1.15 1.14 1.13 1.12 1.12 1.11 1.1 1.09 1.08 1.07 1.07 1.06 1.05 1.04 1.03 1.02 0.96 0.88 0.8
+[Info   :   MH Diag] DIAG ENEMY 'Flowerman' (Flowerman) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,0.46) (0.24,0.56) (0.57,0.94) (1,1) | perHour 0.46 0.47 0.48 0.51 0.54 0.6 0.68 0.76 0.84 0.9 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'ForestGiant' (ForestGiant) outsideFlag=True daytimeFlag=False power=3 max=3 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,0.5) (0.1,0.68) (0.17,1) (1,1) | perHour 0.5 0.6 0.73 0.97 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'GiantKiwi' (GiantKiwi) outsideFlag=True daytimeFlag=True power=4 max=1 falloff=False lists: outside 0 inside 0 daytime 3 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Girl' (DressGirl) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 8 daytime 0 | curve (0,0.98) (0.22,1) (1,1) | perHour 0.98 0.98 0.99 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Hoarding bug' (HoarderBug) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Horse' (HorseAsset) outsideFlag=True daytimeFlag=True power=0.1 max=7 falloff=False lists: outside 0 inside 0 daytime 13 | curve (0,1) (1,0.5) | perHour 1 1 0.98 0.96 0.94 0.91 0.87 0.83 0.79 0.75 0.71 0.67 0.63 0.59 0.56 0.54 0.52 0.5 0.5
+[Info   :   MH Diag] DIAG ENEMY 'Horse' (HorseAsset) outsideFlag=True daytimeFlag=True power=0.1 max=7 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,0.5) | perHour 1 1 0.98 0.96 0.94 0.91 0.87 0.83 0.79 0.75 0.71 0.67 0.63 0.59 0.56 0.54 0.52 0.5 0.5
+[Info   :   MH Diag] DIAG ENEMY 'Jester' (Jester) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,0.81) (1,1) | perHour 0.81 0.84 0.87 0.89 0.9 0.92 0.93 0.94 0.95 0.95 0.96 0.96 0.96 0.97 0.97 0.98 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'Kamikazie Bug' (KamikazieBug) outsideFlag=False daytimeFlag=False power=1 max=5 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Lasso' (LassoMan) outsideFlag=False daytimeFlag=False power=2 max=2 falloff=False lists: outside 0 inside 6 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Maneater' (CaveDweller) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Manticoil' (Doublewing) outsideFlag=True daytimeFlag=True power=1 max=16 falloff=False lists: outside 0 inside 0 daytime 7 | curve (0,1) (0.5,1.01) (0.76,0.72) (1,0) | perHour 1 1 1 1 1 1 1 1 1.01 1.01 0.93 0.88 0.84 0.78 0.69 0.58 0.44 0.26 0
+[Info   :   MH Diag] DIAG ENEMY 'Mantis Shrimp' (MantisAsset) outsideFlag=False daytimeFlag=False power=1 max=8 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,0.5) (0.5,1) (1,0) | perHour 0.5 0.6 0.7 0.78 0.85 0.9 0.94 0.97 0.99 1 0.97 0.88 0.74 0.59 0.42 0.26 0.13 0.04 0
+[Info   :   MH Diag] DIAG ENEMY 'Masked' (MaskedPlayerEnemy) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 5 daytime 0 | curve (0,0.96) (1,0.99) | perHour 0.96 0.97 0.97 0.98 0.98 0.99 0.99 0.99 0.99 0.99 1 1 0.99 0.99 0.99 0.99 0.99 0.99 0.99
+[Info   :   MH Diag] DIAG ENEMY 'MouthDog' (MouthDog) outsideFlag=True daytimeFlag=False power=2 max=8 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Nemo' (NemoAsset) outsideFlag=True daytimeFlag=True power=1 max=1 falloff=False lists: outside 0 inside 0 daytime 13 | curve (0,1) (1,0) | perHour 1 0.94 0.89 0.83 0.78 0.72 0.67 0.61 0.56 0.5 0.44 0.39 0.33 0.28 0.22 0.17 0.11 0.06 0
+[Info   :   MH Diag] DIAG ENEMY 'Nutcracker' (Nutcracker) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'NutSlayer' (NutSlayer) outsideFlag=False daytimeFlag=False power=8 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Puffer' (Puffer) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'RadMech' (RadMech) outsideFlag=True daytimeFlag=False power=3 max=20 falloff=False lists: outside 8 inside 0 daytime 0 | curve (0,0.24) (1,1.18) | perHour 0.24 0.25 0.28 0.32 0.37 0.43 0.5 0.57 0.64 0.72 0.79 0.87 0.94 1 1.06 1.11 1.15 1.17 1.18
+[Info   :   MH Diag] DIAG ENEMY 'Red Locust Bees' (RedLocustBees) outsideFlag=True daytimeFlag=True power=1 max=6 falloff=False lists: outside 0 inside 0 daytime 6 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Red pill' (RedPillEnemyType) outsideFlag=False daytimeFlag=False power=2 max=0 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.11,0.67) (0.99,0) | perHour 1 0.81 0.66 0.57 0.48 0.42 0.36 0.31 0.27 0.24 0.22 0.19 0.17 0.15 0.13 0.1 0.07 0.04 0
+[Info   :   MH Diag] DIAG ENEMY 'Scary' (ScaryAsset) outsideFlag=False daytimeFlag=False power=0 max=1 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,0) (0.35,0.78) (1,1) | perHour 0 0.12 0.26 0.4 0.54 0.66 0.76 0.82 0.88 0.92 0.95 0.97 0.99 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Shy guy' (ShyGuyDef) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,0.2) | perHour 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2 0.2
+[Info   :   MH Diag] DIAG ENEMY 'Spring' (AntiCoilHead) outsideFlag=False daytimeFlag=False power=2 max=2 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Spring' (SpringMan) outsideFlag=False daytimeFlag=False power=1 max=5 falloff=False lists: outside 0 inside 10 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Stingray' (Stingray) outsideFlag=False daytimeFlag=False power=0.5 max=6 falloff=True lists: outside 0 inside 10 daytime 0 | curve (0,1) (0.24,1) (0.83,0.87) (1,0.62) | perHour 1 1 1 1 1 1 1 0.99 0.99 0.98 0.98 0.96 0.95 0.92 0.9 0.86 0.82 0.74 0.62
+[Info   :   MH Diag] DIAG ENEMY 'Tulip Snake' (FlowerSnake) outsideFlag=True daytimeFlag=True power=0.5 max=12 falloff=True lists: outside 0 inside 0 daytime 5 | curve (0,0.49) (0.29,0.85) (1,1) | perHour 0.49 0.57 0.65 0.73 0.8 0.84 0.87 0.9 0.92 0.94 0.95 0.96 0.97 0.98 0.99 0.99 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Urchin' (UrchinAsset) outsideFlag=True daytimeFlag=True power=0 max=50 falloff=False lists: outside 0 inside 0 daytime 13 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG LEVEL '41 Experimentation' outsideChance (0,-3) (0.71,-0.66) (1.01,5.36) | perHour -3 -2.97 -2.92 -2.85 -2.76 -2.66 -2.53 -2.37 -2.19 -1.97 -1.71 -1.4 -1.02 -0.55 -0.01 0.58 1.28 2.27 4.6 | daytimeChance (0,2.27) (0.39,-0.01) (0.68,-7.02) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:75, ForestGiant:1, Earth Leviathan:56, RadMech:3, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '220 Assurance' outsideChance (0,-2.89) (0.29,-1.18) (0.76,0.77) (1.01,5.36) | perHour -2.89 -2.65 -2.25 -1.85 -1.51 -1.24 -1.07 -0.94 -0.83 -0.71 -0.56 -0.36 -0.07 0.36 1.07 2.04 3.19 4.37 5.29 | daytimeChance (0,3.08) (0.56,-5.01) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:78, ForestGiant:1, Earth Leviathan:95, Baboon hawk:20, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '56 Vow' outsideChance (0,-2.67) (0.44,-1.05) (0.6,0.75) (0.81,1.78) (1.01,5.36) | perHour -2.67 -2.65 -2.55 -2.41 -2.22 -2 -1.73 -1.41 -1.03 -0.48 0.23 0.87 1.26 1.48 1.65 1.98 2.64 3.72 5.2 | daytimeChance (0,2.68) (0.2,3.75) (0.56,-2.5) (1,-14.82) | maxOutsidePower 6 | outside: ForestGiant:100, MouthDog:3, Earth Leviathan:7, Baboon hawk:22, Feiopar:100, RadMech:1, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '71 Gordion' outsideChance (0,-3) (0.15,-2.9) (0.87,4.18) (1,15) | perHour -3 -3 -3 -2.83 -2.6 -2.29 -1.91 -1.47 -0.97 -0.41 0.19 0.84 1.52 2.23 2.96 3.71 4.72 8.34 15 | daytimeChance  | maxOutsidePower 0 | outside: Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '61 March' outsideChance (0,-3.07) (0.54,-0.65) (0.83,3.23) (1.01,5.36) | perHour -3.07 -3.03 -2.91 -2.74 -2.54 -2.31 -2.04 -1.73 -1.38 -0.96 -0.46 0.19 0.97 1.85 2.72 3.24 3.45 3.91 5.14 | daytimeChance (0,1.3) (0.13,5) (0.56,-2.5) (1,-14.82) | maxOutsidePower 12 | outside: ForestGiant:64, MouthDog:49, Earth Leviathan:10, Baboon hawk:35, Feiopar:28, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '20 Adamance' outsideChance (0,-3.29) (0.38,-2.43) (0.59,-0.19) (1,3.79) | perHour -3.29 -3.25 -3.2 -3.12 -3 -2.84 -2.64 -2.4 -1.97 -1.32 -0.6 0.03 0.63 1.25 1.9 2.56 3.13 3.51 3.79 | daytimeChance (0,5.41) (0.88,-0.01) (0.99,0.04) | maxOutsidePower 11 | outside: ForestGiant:14, MouthDog:19, Earth Leviathan:6, RadMech:3, Baboon hawk:52, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '85 Rend' outsideChance (0,-2.89) (0.63,-0.25) (1.01,5.36) | perHour -2.89 -2.84 -2.73 -2.55 -2.29 -1.96 -1.6 -1.24 -0.93 -0.66 -0.46 -0.3 -0.14 0.21 0.83 1.78 3.12 4.55 5.34 | daytimeChance (0,1) (1,1) | maxOutsidePower 6 | outside: ForestGiant:60, MouthDog:74, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '7 Dine' outsideChance (0,-4.32) (0.2,-2.42) (0.51,-0.75) (0.89,6.56) (1,8.4) | perHour -4.32 -3.92 -3.3 -2.71 -2.3 -2.01 -1.71 -1.41 -1.11 -0.82 -0.51 -0.11 0.43 1.21 2.38 4.2 6.62 7.51 8.4 | daytimeChance (0,4) (1,1) | maxOutsidePower 9 | outside: ForestGiant:100, MouthDog:19, RadMech:3, Earth Leviathan:10, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '21 Offense' outsideChance (0,-2.89) (0.42,-1.07) (1.01,5.39) | perHour -2.89 -2.84 -2.75 -2.62 -2.44 -2.22 -1.91 -1.47 -0.73 -0.13 0.28 0.59 0.87 1.13 1.42 1.78 2.29 3.1 4.97 | daytimeChance (0,-8.73) (0.48,-7.94) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:100, ForestGiant:9, Earth Leviathan:37, Baboon hawk:60, RadMech:5, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '8 Titan' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 7 | outside: ForestGiant:32, MouthDog:80, Earth Leviathan:4, RadMech:7, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '68 Artifice' outsideChance (0,-2.89) (0.32,-0.47) (0.79,5.16) (1,2.41) | perHour -2.89 -2.73 -2.39 -1.95 -1.46 -0.92 -0.35 0.38 1.38 2.57 3.58 4.26 4.69 4.96 5.13 4.88 4.05 3.16 2.41 | daytimeChance (0,2.28) (0.2,1.27) (0.54,-4.37) (1,-14.82) | maxOutsidePower 13 | outside: ForestGiant:23, MouthDog:19, Earth Leviathan:6, RadMech:45, Baboon hawk:7, Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '44 Liquidation' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 13 | outside: Bruce:0
+[Info   :   MH Diag] DIAG LEVEL '5 Embrion' outsideChance (0,-2.89) (0.41,-0.42) (0.7,8.44) (1,-3.17) | perHour -2.89 -2.8 -2.63 -2.39 -2.08 -1.72 -1.27 -0.68 0.52 2.62 4.86 6.75 8.02 8.44 7.05 3.99 0.32 -2.44 -3.18 | daytimeChance (0,4) (1,1) | maxOutsidePower 70 | outside: MouthDog:3, ForestGiant:3, Earth Leviathan:9, RadMech:100, Bruce:0
+[Info   :BrutalCompanyMinus] Text dosen't contain '[planetTime]' modifying terminal text using ModifyTextNonVanilla()
+[Info   :   MH Diag] DIAG moons page:
+
+
+Welcome to the exomoons catalogue.
+To route the autopilot to a moon, use the word ROUTE.
+To learn about any moon, use INFO.
+Format: (xScrapValue, xScrapAmount)
+____________________________
+
+* The Company building //  Buying at 30%.
+
+* Experimentation( x1.00, x1.00) 
+
+* Assurance( x1.00, x1.00) 
+
+* Vow (Foggy) (x1.15, x1.10)
+
+* March( x1.00, x1.00) 
+
+* Adamance( x1.00, x1.00) 
+
+* Offense (Rainy) (x1.10, x1.00)
+
+* Rend (Eclipsed) (x1.35, x1.20)
+
+* Dine (Flooded) (x1.25, x1.15)
+
+* Titan( x1.00, x1.00) 
+
+
+[Info   :   MH Diag] DIAG 'buy shotgun' -> ShotgunBuyNode1 buyItemIndex=18 item='Shotgun/BuyableShotgun' text='You have requested to order Shotgun. Amount: [variableAmount]. Total cost of ite'
+[Info   :   MH Diag] DIAG 'info shotgun' -> ShotgunInfoNode buyItemIndex=-1 item='-' text='Nutcracker's Shotgun. Can hold 2 shells. Recommended to keep safety on while not'
+[Info   :   MH Diag] DIAG 'buy kitchen knife' -> Kitchen-knifeBuyNode1 buyItemIndex=17 item='Kitchen knife/BuyableKnife' text='You have requested to order Kitchen knife. Amount: [variableAmount]. Total cost '
+[Info   :   MH Diag] DIAG 'buy knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+[Info   :   MH Diag] DIAG 'buy shotgun shell' -> ShotgunBuyNode1 buyItemIndex=18 item='Shotgun/BuyableShotgun' text='You have requested to order Shotgun. Amount: [variableAmount]. Total cost of ite'
+[Info   :   MH Diag] DIAG buy noun[51] noun='kitchen-knife' (kitchen-knife) result='Kitchen-knifeBuyNode1'
+[Info   :   MH Diag] DIAG buy noun[52] noun='shotgun' (shotgun) result='ShotgunBuyNode1'
+[Info   :   MH Diag] DIAG info noun[66] noun='kitchen-knife' (kitchen-knife) result='KnifeInfoNode'
+[Info   :   MH Diag] DIAG info noun[67] noun='shotgun' (shotgun) result='ShotgunInfoNode'
+[Info   :   MH Diag] DIAG info noun[72] noun='shy guy' (ShyGuyKeyword) result='ShyGuyTerminal'
+[Info   :   MH Diag] DIAG keyword 'shy guy' (ShyGuyKeyword) isVerb=False defaultVerb=info special=
+[Warning:MB terminal check] before Terminal.Start: 'shy guy' compatibleNouns[0]: no noun (result '')
+[Info   :MB terminal check] before Terminal.Start: checked 203 keywords
+[Info   :Scopophobia] Scopophobia disabled Audio Spacializer errors!
+[Warning:MB terminal check] after Terminal.Start: 'shy guy' compatibleNouns[0]: no noun (result '')
+[Info   :MB terminal check] after Terminal.Start: checked 203 keywords
+[Info   :BrutalCompanyMinus] Executing OnShipLeave for all events()
+[Error  :BrutalCompanyMinus] Failed to destroy network objects.
+[Error  :BrutalCompanyMinus] Failed to destroy network objects.
+[Info   :BrutalCompanyMinus] Storing un-modified level paramaters on level:ExperimentationLevel
+[Info   :BrutalCompanyMinus] Resetting level values before changing.
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
+[Info   :BrutalCompanyMinus] Set eventType weight for Bad to 1718
+[Info   :BrutalCompanyMinus] Set eventType weight for Neutral to 1145
+[Info   :BrutalCompanyMinus] Set eventType weight for Good to 1482
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryGood to 441
+[Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
+[Info   :BrutalCompanyMinus] Event chosen: GrabbableLandmines
+[Info   :BrutalCompanyMinus] Event chosen: Butlers
+[Info   :BrutalCompanyMinus] Event chosen: SmallDelivery
+[Info   :BrutalCompanyMinus] MapMultipliers = [scrapValueMultiplier: 1,     scrapAmountMultiplier: 1,     currentLevel.factorySizeMultiplier:1]
+[Info   :BrutalCompanyMinus] Inside Spawn Curve
+[Info   :BrutalCompanyMinus] Time:-0.0003826756 + $Value:-3
+[Info   :BrutalCompanyMinus] Time:0.4575331 + $Value:4.796203
+[Info   :BrutalCompanyMinus] Time:0.7593884 + $Value:4.973001
+[Info   :BrutalCompanyMinus] Time:1 + $Value:15
+[Info   :BrutalCompanyMinus] Outside Spawn Curve
+[Info   :BrutalCompanyMinus] Time:-7.736962E-07 + $Value:-2.997
+[Info   :BrutalCompanyMinus] Time:0.7105482 + $Value:-0.6555822
+[Info   :BrutalCompanyMinus] Time:1.005263 + $Value:5.359401
+[Info   :BrutalCompanyMinus] Daytime Spawn Curve
+[Info   :BrutalCompanyMinus] Time:0 + $Value:2.270657
+[Info   :BrutalCompanyMinus] Time:0.3850782 + $Value:-0.006410897
+[Info   :BrutalCompanyMinus] Time:0.6767025 + $Value:-7.021658
+[Info   :BrutalCompanyMinus] Time:0.9998173 + $Value:-14.8181
+[Warning:Blame Finder] Failed to destroy network objects. in RoundManager.LoadNewLevel (first seen in orbit): most likely BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22), first mod code in the stack when it was logged; mods patching RoundManager.LoadNewLevel: BrutalCompanyMinus (prefix), Scopophobia (postfix). Full list: BepInEx/BlameFinder-report.txt
+[Info   :LethalLevelLoader] Getting Random DungeonFlows!
+[Info   :LethalLevelLoader] ExtendedLevel <-> ExtendedDungeonFlow Dynamic Matching Report.
+
+Info For ExtendedLevel: ExperimentationExtendedLevel | Planet Name: Experimentation | Content Tags: Vanilla, Vanilla, Free, Wasteland | Route Price: 0 | Current Weather: None
+Unviable ExtendedDungeonFlows: FacilityExtraLarge, Facility3Exits
+Viable ExtendedDungeonFlows: Facility (300), Mineshaft (3), Haunted Mansion (1)
+
+[Info   :LethalLevelLoader] Setting Random DungeonFlows!
+[Info   :impulse.CustomDeathPenalty] Dynamic Size is disabled.
+[Info   :LethalLevelLoader] CurrentLevel: Experimentation DungeonSize Is: 1 | Leaving DungeonSize As: 1.5
+[Info   :LethalLevelLoader] Fire Exit Patch Report, Details Below;
+
+EntranceTeleports Found, Experimentation Contains 2 Entrances! (1 Fire Escapes)
+Main Entrance: EntranceTeleportB (Entrance ID: 1)
+Alternate Entrance: EntranceTeleportB (Entrance ID: 1)
+Found Fire Escape GlobalProp: (ID: 1231), Modifying Spawn rate Count From (1,1) To (1,1)
+
+
+[Info   :LethalLevelLoader] Created New Day History Log! PlanetName: Experimentation ,Facility ,Quota: 0 , Day: 1 , Weather: None
+[Info   :impulse.CustomDeathPenalty] EnemyFactor: 1
+[Info   :impulse.CustomDeathPenalty] Dynamic Scrap is either disabled or you are on the Company Moon.
+[Info   :Company R&D] No broken robot on this moon: added one ($69)
+[Info   :   MH Diag] DIAG SPAWN 'Butler' at y=-220 t=0.00 by Spawn.DoSpawnInsideEnemies < Manager.OnRefreshEnemyVents < RoundManager.DMD<RoundManager::RefreshEnemyVents> < <LoadNewLevelWait>d__167.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :Company R&D] Robot colour 'azure-crimson-apricot' ready (upload 68 ms)
+[Info   :   MH Diag] DIAG clownfish fix installed: True
+[Info   :   MH Diag] DIAG === WITHOUT the fix ===
+[Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T1 before speed 4.6 jump 13 grab 3 | with speed+jump buffs speed 12.6 jump 21 grab 3
+[Info   :   MH Diag] DIAG T1 fish destroyed during speed+jump buffs: speed 12.6 jump 21 grab 3  (should equal before)
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T2 before speed 12.6 jump 21 grab 3 | with death boost speed 22.6 jump 29 grab 3
+[Info   :   MH Diag] DIAG T2 fish destroyed during death boost: speed 22.6 jump 29 grab 3  (should equal before)
+[Info   :   MH Diag] DIAG resetting to the start values by hand after the run without the fix (was speed 22.6 jump 29 grab 3)
+[Info   :Modpack Harmonizer/Clownfish] Patched 8 clownfish effect coroutines, Surfaced.NemoAI.OnDisable and StartOfRound.ReviveDeadPlayers: clownfish effects can no longer stay for good.
+[Info   :   MH Diag] DIAG === WITH the fix ===
+[Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T1 before speed 4.6 jump 13 grab 3 | with speed+jump buffs speed 12.6 jump 21 grab 3
+[Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseMovementSpeed from Player #0 (its clownfish went away before the effect ended): speed -8, jump 0, reach 0
+[Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseJumpHeight from Player #0 (its clownfish went away before the effect ended): speed 0, jump -8, reach 0
+[Info   :   MH Diag] DIAG T1 fish destroyed during speed+jump buffs: speed 4.6 jump 13 grab 3  (should equal before)
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T2 before speed 4.6 jump 13 grab 3 | with death boost speed 14.6 jump 21 grab 3
+[Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoFishDeathBoost from Player #0 (its clownfish went away before the effect ended): speed -10, jump -8, reach 0
+[Info   :   MH Diag] DIAG T2 fish destroyed during death boost: speed 4.6 jump 13 grab 3  (should equal before)
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T3 reach effect with its coroutine stopped (fish stays): speed 4.6 jump 13 grab 10  (reach stays +7 until the round ends)
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG T4 moved fish up 6 m: agent enabled True, on navmesh True, moveTowardsDestination True
+[Info   :   MH Diag] DIAG T4 after 3 s: on navmesh True, height above start 0.0
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
+[Info   :BrutalCompanyMinus] Set eventType weight for Bad to 1718
+[Info   :BrutalCompanyMinus] Set eventType weight for Neutral to 1145
+[Info   :BrutalCompanyMinus] Set eventType weight for Good to 1482
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryGood to 441
+[Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
+[Info   :BrutalCompanyMinus] Executing OnShipLeave for all events()
+[Error  :BrutalCompanyMinus] Failed to destroy network objects.
+[Error  :BrutalCompanyMinus] Failed to destroy network objects.
+[Info   :BrutalCompanyMinus] Restoring un-modified level enemy spawns on current level.
+[Info   :   MH Diag] DIAG after death: speed 4.6 jump 13 grab 10
+[Info   :impulse.CustomDeathPenalty] On Company moon, no quota multiplier applied
+[Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseReach from Player #0 (its clownfish went away before the effect ended): speed 0, jump 0, reach -7
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
+[Info   :BrutalCompanyMinus] Set eventType weight for Bad to 1718
+[Info   :BrutalCompanyMinus] Set eventType weight for Neutral to 1145
+[Info   :BrutalCompanyMinus] Set eventType weight for Good to 1482
+[Info   :BrutalCompanyMinus] Set eventType weight for VeryGood to 441
+[Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
+[Info   :   MH Diag] DIAG start values were speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG in orbit, alive: speed 4.6 jump 13 grab 3
