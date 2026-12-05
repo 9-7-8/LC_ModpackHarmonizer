@@ -1,0 +1,2553 @@
+Mono path[0] = 'C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/Managed'
+Mono config path = 'C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/MonoBleedingEdge/etc'
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/MonoBleedingEdge/data-000001FE0C2FE080.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/MonoBleedingEdge/data-000001FE0CE090B0.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/MonoBleedingEdge/data-000001FE1197C040.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/MonoBleedingEdge/data-000001FE0DCB3020.dll
+Fallback handler could not load library C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/MonoBleedingEdge/data-000001FE12CFD040.dll
+Input System module state changed to: Initialized.
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+Initialize engine version: 2022.3.62f2 (7670c08855a9)
+Failed to load '', expected x64 architecture, but was Unknown architecture. You must recompile your plugin for x64 architecture.
+[Subsystems] Discovering subsystems at path C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/UnitySubsystems
+[Subsystems] No descriptors matched for  examples in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+[Subsystems] 1 'inputs' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] 1 'displays' descriptors matched in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json
+[Subsystems] No descriptors matched for  meshings in UnitySubsystems/UnityOpenXR/UnitySubsystemsManifest.json.
+GfxDevice: creating device client; threaded=1; jobified=1
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Ti Laptop GPU (ID=0x2563)
+    Vendor:   NVIDIA
+    VRAM:     3962 MB
+    Driver:   32.0.16.2124
+Begin MonoManager ReloadAssembly
+- Loaded All Assemblies, in  0.407 seconds
+- Finished resetting the current domain, in  0.001 seconds
+XRGeneral Settings awakening...
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.AutoHookGenPatcher 1.1.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [MonkeyInjectionLibrary 1.0.3.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [ModpackHarmonizer.Preloader 0.1.5.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 7 patcher plugins loaded
+[Info   :HookGenPatcher] Previous MMHOOK location found. Using that location to save instead.
+[Info   :HookGenPatcher] Already ran for this version, reusing that file.
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Info   :Modpack Harmonizer/v81 call fixer] Scary Coil Head: loading its v81-fixed copy from cache (3 × EnemyAI.PlayerIsTargetable, 2 × PlayerControllerB.HasLineOfSightToPosition).
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): loading its v81-fixed copy from cache (1 × DunGen.CoroutineHelper moved to DunGen.dll, 1 × patch retargeted to GrabbableObject.ActivateItemRpc, 1 × host use no longer skipped every other time, 1 × transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument, 1 × RPC list registered the v81 way).
+[Info   :Modpack Harmonizer/v81 call fixer] Anomalous Ducks: loading its v81-fixed copy from cache (6 × EnemyAI.PlayerIsTargetable, 8 × PlayerControllerB.HasLineOfSightToPosition, 6 × EnemyAI.TargetClosestPlayer, 1 × RPC list registered the v81 way).
+[Info   :InjectionLibrary] Preloader Started
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :InjectionLibrary] Searching assemblies with injections
+[Warning:InjectionLibrary] Assembly "TeamXiaolan-DawnLib\DawnLib\com.github.teamxiaolan.dawnlib.interfaces.dll" does not have a InjectionIdentifierAttribute, this is deprecated behavior and will be removed in a future release.
+[Info   :InjectionLibrary] Extracting injections
+[Info   :InjectionLibrary] Found 1 assemblies that require Injections
+[Info   :   BepInEx] Patching [Assembly-CSharp] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching Assembly-CSharp.dll
+[Info   :   BepInEx] Patching [DunGen] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching DunGen.dll
+[Info   :InjectionLibrary] Preloader Finished
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 25 plugins to load
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/SectionsDefaultClosed"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/General/HideSearchBars"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Step Slider"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Bool Checkbox"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Enum Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Multiline Text Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Text Input Dropdown"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Hex Color Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Int Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig/Example/Float Input"
+[Debug  :ainavt.lc.lethalconfig] Registered config "LethalConfig.ConfigItems.GenericButtonConfigItem"
+[Debug  :ainavt.lc.lethalconfig] Finished loading assets.
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [PathfindingLib 2.4.2]
+[Info   :   BepInEx] Loading [DawnLib 0.9.27]
+[Debug  :   DawnLib] no DebugLogSource for ReplaceThis.
+[Debug  :   DawnLib] no DebugLogSource for Configs.
+[Debug  :   DawnLib] no DebugLogSource for EntityReplacements.
+[Debug  :   DawnLib] no DebugLogSource for Sounds.
+[Debug  :   DawnLib] no DebugLogSource for Weathers.
+[Debug  :   DawnLib] no DebugLogSource for Enemies.
+[Debug  :   DawnLib] no DebugLogSource for Moons.
+[Debug  :   DawnLib] no DebugLogSource for Items.
+[Debug  :   DawnLib] no DebugLogSource for MapObjects.
+[Debug  :   DawnLib] no DebugLogSource for Unlockables.
+[Debug  :   DawnLib] no DebugLogSource for AssetLoading.
+[Debug  :   DawnLib] no DebugLogSource for Weights.
+[Debug  :   DawnLib] no DebugLogSource for Achievements.
+[Debug  :   DawnLib] no DebugLogSource for Dusk.
+[Debug  :   DawnLib] no DebugLogSource for Progressive.
+[Debug  :   DawnLib] no DebugLogSource for ExtendedTOML.
+[Debug  :   DawnLib] no DebugLogSource for LethalConfig.
+[Debug  :   DawnLib] no DebugLogSource for Pathfinding.
+[Debug  :   DawnLib] no DebugLogSource for Tags.
+[Debug  :   DawnLib] no DebugLogSource for Dungeons.
+[Debug  :   DawnLib] no DebugLogSource for Patching.
+[Debug  :   DawnLib] no DebugLogSource for PersistentDataContainer.
+[Debug  :   DawnLib] no DebugLogSource for SceneManager.
+[Debug  :   DawnLib] no DebugLogSource for SaveManager.
+[Debug  :   DawnLib] no DebugLogSource for NamespacedKeys.
+[Debug  :   DawnLib] no DebugLogSource for StoryLogs.
+[Debug  :   DawnLib] no DebugLogSource for Terminal.
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'BoundedRange'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'AnimationCurve'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'NamespacedKey'
+[Debug  :   DawnLib] transpiling Terminal::TextPostProcess with UseFailedNameResults. instructions: 821
+[Info   :   BepInEx] Loading [DawnLib.Compatibility 0.9.27]
+[Info   :DawnLib.Compatibility] com.github.teamxiaolan.dawnlib.compatibility v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [DawnLib.DuskMod 0.9.27]
+[Info   :DawnLib.DuskMod] Doing patches
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceAudioClips', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceItemProperties', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Done 'DynamicallyReplaceAudioClips' patching!
+[Info   :DawnLib.DuskMod] Loading assets
+[Info   :DawnLib.DuskMod] Registering auto DuskMods!
+[Info   :DawnLib.DuskMod] com.github.teamxiaolan.dawnlib.dusk v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Lethal Company Input Utils/General/Locale"
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [CSync 5.0.1]
+[Info   :     CSync] CSync successfully applied patches.
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [Stealthy Masks 2.1.4]
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): its loop checks use v81's loop counters.
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): its loop checks use v81's loop counters.
+[Info   :Stealthy Masks] Plugin DramaMask (2.1.4) is loading...
+[Debug  :     CSync] Successfully registered config instance InstanceKey { Guid = DramaMask, AssemblyQualifiedName = DramaMask.Config.ConfigValues, DramaMask, Version=2.1.4.0, Culture=neutral, PublicKeyToken=null }.
+[Debug  :Stealthy Masks] Registered spawn rate for level type AssuranceLevel to 3
+[Debug  :Stealthy Masks] Registered spawn rate for level type VowLevel to 0
+[Info   :Stealthy Masks] Registered enemy [HoarderBugAI] to not be hidden from
+[Info   :Stealthy Masks] Registered enemy [ForestGiantAI] to be hidden from
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/All Masks Hide"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Enemies Hidden From"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Enemy Hiding Overrides"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Enemies Without Collision Event"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Min Hiding Time to start ignoring Collisions"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Increased Custom Enemy Compatibility"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Hiding Targets/Attached Masks Can Possess"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask Spawning/Base Drama Mask Spawn Chance"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask Spawning/Drama Mask Moon Spawn Chances"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Use Stealth Meter"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Max Stealth Time"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Exhaustion Penalty Delay"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Stealth Recharge Delay"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Attached Stealth Multiplier"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter/Remove On Depletion"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter HUD/Sync Stealth Meter Visibility"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter HUD/Stealth Meter Visibility"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter HUD/Meter Offset"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter HUD/Accurate Meter"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Stealth Meter HUD/Bar Colour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask View/Sync Mask View"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask View/Attached Mask View"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask View/Held Mask View"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Mask View/Instant Client Local Mask Actions"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Stealthy Masks/Misc/Ignore Custom Keybinds"
+[Debug  :Stealthy Masks] Loaded InputUtils for DramaMask
+[Info   :Stealthy Masks] Loading assets...
+[Debug  :Stealthy Masks] Loading embedded resource data [DramaMask.Assets.dramamask]...
+[Debug  :Stealthy Masks] Bundle [DramaMask.Assets.dramamask] accessible!
+[Debug  :Stealthy Masks] Loaded asset: dramaMask
+[Debug  :Stealthy Masks] Loading embedded resource data [DramaMask.Assets.maskview]...
+[Debug  :Stealthy Masks] Bundle [DramaMask.Assets.maskview] accessible!
+[Debug  :Stealthy Masks] Loaded asset: maskOutline
+[Debug  :Stealthy Masks] Loaded asset: transMaskMat
+[Info   :Stealthy Masks] Loading assets complete!
+[Info   :Stealthy Masks] Patching...
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): a loop check's counter for v81: ldloc.s 4 -> ldloc.s System.Int32 (5)
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): a loop check's counter for v81: ldloc.1  -> ldloc.2 
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): a loop check's counter for v81: ldloc.s 5 -> ldloc.s System.Int32 (5)
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): a loop check's counter for v81: ldloc.s 6 -> ldloc.s System.Int32 (5)
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask): a loop check's counter for v81: ldloc.s 4 -> ldloc.s System.Int32 (4)
+[Info   :Stealthy Masks] Patching complete!
+[Info   :Stealthy Masks] Plugin DramaMask (2.1.4) is loaded!
+[Info   :   BepInEx] Loading [Scary Coil Head 1.0.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Scary Coil Head/General/Can Attack"
+[Warning:ainavt.lc.lethalconfig] Ignoring duplicated config "Scary Coil Head/General/Can Attack"
+[Info   :Goobius.ScaryCoilHead] Scary Spring Man is ALIVE :)
+[Info   :   BepInEx] Loading [MH Diag 0.0.1]
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [LethalCasino 1.1.3]
+[Info   :mrgrm7.LethalCasino] Using master config difficulty=FUN
+[Info   :mrgrm7.LethalCasino] Asset bundle loaded successfully
+[Debug  :LethalCasino] Patching...
+[Debug  :LethalCasino] Finished Patching!
+[Info   :LethalCasino] mrgrm7.LethalCasino v1.1.3 has loaded!
+[Info   :   BepInEx] Loading [Blame Finder 0.1.1]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Blame errors"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Missing method scan"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Parts/Bad data checks"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Log lines"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Report file"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Blame Finder/Report/Stack lines"
+[Info   :Blame Finder] Blame Finder 0.1.1 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [SCP3199 1.0.3]
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SCP3199's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Info   :   SCP3199] Plugin ProjectSCP.SCP3199 is loaded!
+[Info   :   BepInEx] Loading [SCP966 1.1.7]
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Scp966's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Info   :    SCP966] Plugin ProjectSCP.SCP966 is loaded!
+[Info   :   BepInEx] Loading [Observer 2.1.0]
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ObserverChaser's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Info   :  Observer] Plugin Observer is loaded!
+[Info   :   BepInEx] Loading [SnowyLib 1.28.0]
+[Info   :  SnowyLib] Snowlance.SnowyLib v1.28.0 has loaded!
+[Info   :   BepInEx] Loading [PSCPLibrary 0.1.1]
+[Info   :PSCPLibrary] ProjectSCP.PSCPLibrary v0.1.1 has loaded!
+[Info   :   BepInEx] Loading [SCP4666 1.2.0]
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent EvilFleshDoll's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SCP4666's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent FleshDoll's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :   SCP4666] Finished initializing network behaviours
+[Info   :   SCP4666] ProjectSCP.SCP4666 v1.2.0 has loaded!
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.5]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenEveryoneDies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFired"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFiredSeparately"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Access"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/RequirePin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Pin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/OnlyAtStartOfRun"
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.5 loaded
+[Info   :Modpack Harmonizer/Kills] None of the mods it supports are installed, so it does nothing.
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tweaks - General/TerminalAccess"
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - IDs/MatchHostSuitIds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/Order"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/PackOrder"
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits: More Suits isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving: nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Startup - General/Enabled"
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MemeSoundboard - General/Enabled"
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MirrorDecor - General/Enabled"
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tokucade Scrap - General/Enabled"
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/CreepyBrackens - General/Enabled"
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/FasterItemDropship - General/Enabled"
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/RouteRandomRedexed - General/Enabled"
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Enabled"
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Kill money - General/Enabled"
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Surfaced clownfish - General/Enabled"
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish: Surfaced isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon page - General/Enabled"
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Enemies off the navmesh - General/Enabled"
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Hold until hour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Also hold"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Never hold"
+[Info   :Modpack Harmonizer/OutsideHold] Patched RoundManager.SpawnRandomOutsideEnemy and EnemyAI.Start: dangerous monsters wait for their hour outside.
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/v81 call fixer - General/Enabled"
+[Info   :Modpack Harmonizer/CallFix] Scary Coil Head: loads its v81-fixed copy (3 × EnemyAI.PlayerIsTargetable, 2 × PlayerControllerB.HasLineOfSightToPosition)
+[Info   :Modpack Harmonizer/CallFix] Stealthy Masks (DramaMask): loads its v81-fixed copy (1 × DunGen.CoroutineHelper moved to DunGen.dll, 1 × patch retargeted to GrabbableObject.ActivateItemRpc, 1 × host use no longer skipped every other time, 1 × transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument, 1 × RPC list registered the v81 way)
+[Info   :Modpack Harmonizer/CallFix] Anomalous Ducks: loads its v81-fixed copy (6 × EnemyAI.PlayerIsTargetable, 8 × PlayerControllerB.HasLineOfSightToPosition, 6 × EnemyAI.TargetClosestPlayer, 1 × RPC list registered the v81 way)
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-3199 - General/Enabled"
+[Info   :Modpack Harmonizer/scp3199] Patched SCP3199AI.Start: no undefined "treat" tag.
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-966 - General/Enabled"
+[Info   :Modpack Harmonizer/scp966] Patched Scp966.DoAIInterval, SendIfTargetHasLowStamServerRpc and HitEnemy: no attack without a target.
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Observer - General/Enabled"
+[Info   :Modpack Harmonizer/observer] Patched ObserversAI.PlayAtmosphereClientRpc: every chaser has the Observer's sound source.
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-4666 - General/Enabled"
+[Info   :Modpack Harmonizer/scp4666] Patched SCP-4666's KillPlayer postfix: it calls SnowyLib's ChangePlayerSizeRpc the 1.28.0 way.
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666 0.1.5 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Lethal Casino - General/Enabled"
+[Info   :Modpack Harmonizer/casino] Patched Lethal Casino's main-menu check and roulette bet list for v81.
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino 0.1.5 loaded
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: off; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: on; SCP-3199: on; SCP-966: on; Observer: on; SCP-4666: on; Lethal Casino: on
+[Info   :   BepInEx] Loading [PSCPLibrary.IT 1.0.0]
+[Info   :PSCPLibrary.IT] ProjectSCP.PSCPLibrary.IT v1.0.0 has loaded!
+[Info   :   BepInEx] Loading [AnomalousDucks 2.1.7]
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DuckyEnemyPrefab's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Info   :AnomalousDucks] Plugin AnomalousDucks is loaded!
+[Info   :   BepInEx] Loading [Solid's Library 1.2.1]
+[Info   :Solid's Library] Initializing Library
+[Info   :Solid's Library] [Registry] Initializing GameObject registry holder
+[Info   :Solid's Library] [Registry] Initializing AudioClip registry holder
+[Info   :Solid's Library] [Registry] Initializing Material registry holder
+[Info   :Solid's Library] [Registry] Initializing Item registry holder
+[Info   :Solid's Library] [Registry] Initializing EnemyType registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableOutsideObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableMapObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalNode registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalKeyword registry holder
+[Message:   BepInEx] Chainloader startup complete
+<RI> Initializing input.
+Using Windows.Gaming.Input
+<RI> Initialized touch support.
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+UnloadTime: 1.187300 ms
+[Info   :Blame Finder] Indexed 25 plugins in 20 ms on the main thread.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) calls MenuManager.DisplayMenuNotification(string, string), which this game version doesn't have (used in MenuManagerPatch.CheckModConflicts). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) uses HUDManager.loadingDarkenScreen (field), which this game version doesn't have (used in Roulette.UpdateLocalPlayerBetHUD). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] SCP4666 (ProjectSCP-SCP4666-1.2.0 1.2.0) calls NetworkHandler.ChangePlayerSizeRpc(ulong, float), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in ChildSackBehavior.OnPlayerDeath). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] SCP4666 (ProjectSCP-SCP4666-1.2.0 1.2.0) calls Utils.SpawnItem(NamespacedKey<DawnItemInfo>, Vector3, Quaternion, Transform, bool), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in <<Activate>g__ActivateCoroutine|13_0>d.MoveNext, SCP4666AI.KillEnemy). If that code runs, it fails; the mod needs an update.
+[Info   :Blame Finder] Missing method scan checked these as the game loaded them, not as they are on disk: ScarySpringMan.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/ScarySpringMan/EB73B6E4041AEA57/ScarySpringMan.dll), DramaMask.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/DramaMask/13044549491F241E/DramaMask.dll), AnomalousDucks.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/AnomalousDucks/D53996D8CDBBDC5C/AnomalousDucks.dll).
+[Info   :Blame Finder] Missing method scan: 26 DLLs checked in 0.33 s on a background thread, 4 problem(s).
+Saving changed settings
+Unloading 7 Unused Serialized files (Serialized files now loaded: 17)
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DoublewingedBird's area mask from 0x000020EF to 0x020020EF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent RedLocustBees's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CadaverGrowthMasterAI's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BushWolfEnemy's area mask from 0x0000215F to 0x0200215F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BaboonHawkEnemy's area mask from 0x00002BFD to 0x02002BFD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent PufferEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ClaySurgeon's area mask from 0x000027FD to 0x020027FD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Centipede's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent JesterEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CadaverBloomBurstEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Crawler's area mask from 0x0000267F to 0x0200267F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ButlerEnemy's area mask from 0x000027DD to 0x020027DD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SandSpider's area mask from 0x0000227F to 0x0200227F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent FlowerSnakeEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent MouthDog's area mask from 0x00002B5F to 0x02002B5F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent HoarderBug's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DressGirl's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent StingrayEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SandWorm's area mask from 0x0000320B to 0x0200320B to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Blob's area mask from 0x0000227B to 0x0200227B to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent MaskedPlayerEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent CaveDwellerEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent BaboonHawkEnemy's area mask from 0x00002BFD to 0x02002BFD to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent GiantKiwi's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent Flowerman's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ForestGiant's area mask from 0x00002B1F to 0x02002B1F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent ButlerBees's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent LassoMan's area mask from 0x0000265F to 0x0200265F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent TestCapsuleEnemy's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent DocileLocustBees's area mask from 0x000000EF to 0x020000EF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent SpringMan's area mask from 0x0000261F to 0x0200261F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent RadMechEnemy's area mask from 0x00002B9F to 0x02002B9F to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent NutcrackerEnemy's area mask from 0x000026DF to 0x020026DF to allow traversal of non-smart off-mesh links.
+[Debug  :PathfindingLib] Changed prefabbed NavMeshAgent PumaEnemy's area mask from 0x00002FFF to 0x02002FFF to allow traversal of non-smart off-mesh links.
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+UnloadTime: 6.413300 ms
+Unloading 87 unused Assets to reduce memory usage. Loaded Objects now: 34709.
+Total: 31.291900 ms (FindLiveObjects: 1.332000 ms CreateObjectMapping: 2.007700 ms MarkObjects: 27.616800 ms  DeleteObjects: 0.335000 ms)
+
+Facepunch transport is disabled.
+[Info   :mrgrm7.LethalCasino] Adding slot machine to network prefab
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+Unloading 4 Unused Serialized files (Serialized files now loaded: 17)
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+UnloadTime: 1.183200 ms
+Unloading 1366 unused Assets to reduce memory usage. Loaded Objects now: 35532.
+Total: 28.682000 ms (FindLiveObjects: 1.498100 ms CreateObjectMapping: 1.921300 ms MarkObjects: 24.517600 ms  DeleteObjects: 0.744500 ms)
+
+Returning week num: 155
+week num: 155
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+[Debug  :ainavt.lc.lethalconfig] 25 mods loaded: ainavt.lc.lethalconfig;Zaggy1024.PathfindingLib;com.github.teamxiaolan.dawnlib;com.github.teamxiaolan.dawnlib.compatibility;com.github.teamxiaolan.dawnlib.dusk;com.rune580.LethalCompanyInputUtils;com.sigurd.csync;evaisa.lethallib;DramaMask;Goobius.ScaryCoilHead;local.mhdiag;modpackbuilder.smoketest;mrgrm7.LethalCasino;nine78.blamefinder;WhiteSpike.InteractiveTerminalAPI;ProjectSCP.SCP3199;ProjectSCP.SCP966;Reiko888.Observer;Snowlance.SnowyLib;ProjectSCP.PSCPLibrary;ProjectSCP.SCP4666;nine78.modpackharmonizer;ProjectSCP.PSCPLibrary.IT;sconeys.AnomalousDucks;solidlib
+[Debug  :ainavt.lc.lethalconfig] ainavt.lc.lethalconfig : LethalConfig : 1.4.6
+[Debug  :ainavt.lc.lethalconfig] Zaggy1024.PathfindingLib : PathfindingLib : 2.4.2
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib : DawnLib : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib.compatibility : DawnLib.Compatibility : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.github.teamxiaolan.dawnlib.dusk : DawnLib.DuskMod : 0.9.27
+[Debug  :ainavt.lc.lethalconfig] com.rune580.LethalCompanyInputUtils : Lethal Company Input Utils : 0.7.14
+[Debug  :ainavt.lc.lethalconfig] com.sigurd.csync : CSync : 5.0.1
+[Debug  :ainavt.lc.lethalconfig] evaisa.lethallib : LethalLib : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] DramaMask : Stealthy Masks : 2.1.4
+[Debug  :ainavt.lc.lethalconfig] Goobius.ScaryCoilHead : Scary Coil Head : 1.0.1
+[Debug  :ainavt.lc.lethalconfig] local.mhdiag : MH Diag : 0.0.1
+[Debug  :ainavt.lc.lethalconfig] modpackbuilder.smoketest : Modpack Builder smoke test : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] mrgrm7.LethalCasino : LethalCasino : 1.1.3
+[Debug  :ainavt.lc.lethalconfig] nine78.blamefinder : Blame Finder : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] WhiteSpike.InteractiveTerminalAPI : Interactive Terminal API : 1.3.3
+[Debug  :ainavt.lc.lethalconfig] ProjectSCP.SCP3199 : SCP3199 : 1.0.3
+[Debug  :ainavt.lc.lethalconfig] ProjectSCP.SCP966 : SCP966 : 1.1.7
+[Debug  :ainavt.lc.lethalconfig] Reiko888.Observer : Observer : 2.1.0
+[Debug  :ainavt.lc.lethalconfig] Snowlance.SnowyLib : SnowyLib : 1.28.0
+[Debug  :ainavt.lc.lethalconfig] ProjectSCP.PSCPLibrary : PSCPLibrary : 0.1.1
+[Debug  :ainavt.lc.lethalconfig] ProjectSCP.SCP4666 : SCP4666 : 1.2.0
+[Debug  :ainavt.lc.lethalconfig] nine78.modpackharmonizer : Modpack Harmonizer : 0.1.5
+[Debug  :ainavt.lc.lethalconfig] ProjectSCP.PSCPLibrary.IT : PSCPLibrary.IT : 1.0.0
+[Debug  :ainavt.lc.lethalconfig] sconeys.AnomalousDucks : AnomalousDucks : 2.1.7
+[Debug  :ainavt.lc.lethalconfig] solidlib : Solid's Library : 1.2.1
+[Debug  :ainavt.lc.lethalconfig] Generated 10 mod entries.
+[Debug  :ainavt.lc.lethalconfig] Generated 185 configs, of which 103 were missing and registered.
+Displaying menu message
+Connection approval callback! Game version of client request: 
+Joining client id: 0; Local/host client id: 0
+Stopped connection approval callback, as the client in question was the host!
+[Netcode] You cannot decline the host connection. The connection was automatically approved.
+started host!
+are we in a server?: True
+The referenced script on this Behaviour (Game Object 'ControlDesk') is missing!
+The referenced script on this Behaviour (Game Object 'Audio') is missing!
+The referenced script on this Behaviour (Game Object 'Trigger') is missing!
+The referenced script on this Behaviour (Game Object 'LampSqueakAudio') is missing!
+The referenced script on this Behaviour (Game Object 'AmbienceSource') is missing!
+The referenced script on this Behaviour (Game Object 'HangarShip') is missing!
+Unloading 7 Unused Serialized files (Serialized files now loaded: 17)
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+UnloadTime: 28.254800 ms
+[Debug  :   DawnLib] Registry 'Surfaces' (DawnSurfaceInfo) contains '14' entries.
+[Debug  :   DawnLib] lethal_company:concrete -> Concrete
+[Debug  :   DawnLib] lethal_company:gravel -> Gravel
+[Debug  :   DawnLib] lethal_company:catwalk -> Catwalk
+[Debug  :   DawnLib] lethal_company:aluminum -> Aluminum
+[Debug  :   DawnLib] lethal_company:grass -> Grass
+[Debug  :   DawnLib] lethal_company:rock -> Rock
+[Debug  :   DawnLib] lethal_company:puddle -> Puddle
+[Debug  :   DawnLib] lethal_company:tiles -> Tiles
+[Debug  :   DawnLib] lethal_company:snow -> Snow
+[Debug  :   DawnLib] lethal_company:carpet -> Carpet
+[Debug  :   DawnLib] lethal_company:untagged -> Untagged
+[Debug  :   DawnLib] lethal_company:wood -> Wood
+[Debug  :   DawnLib] lethal_company:slime -> Slime
+[Debug  :   DawnLib] lethal_company:tree -> Tree
+[Debug  :  SnowyLib] NetworkHandler spawned
+Enabling connection callbacks in StartOfRound
+Began listening to SceneManager_OnLoadComplete1 on this client
+[Debug  :   DawnLib] Registry 'Terminal Commands' (DawnTerminalCommandInfo) contains '88' entries.
+[Debug  :   DawnLib] dawn_lib:simulate_command -> DawnLibSimulate
+[Debug  :   DawnLib] dawn_lib:filter_command -> DawnLibFilter
+[Debug  :   DawnLib] lethal_company:buy -> BuyCommand
+[Debug  :   DawnLib] lethal_company:buyflashlighttwo -> BuyProFlashlightTwoCommand
+[Debug  :   DawnLib] lethal_company:buyflashtwo -> BuyFlashTwoCommand
+[Debug  :   DawnLib] lethal_company:buylockpickerstwo -> BuyLockpickersTwoCommand
+[Debug  :   DawnLib] lethal_company:buymappertwo -> BuyMapperTwoCommand
+[Debug  :   DawnLib] lethal_company:buyzapguntwo -> BuyZapGunTwoCommand
+[Debug  :   DawnLib] lethal_company:buyshoveltwo -> BuyShovelTwoCommand
+[Debug  :   DawnLib] lethal_company:buyboomboxtwo -> BuyBoomboxTwoCommand
+[Debug  :   DawnLib] lethal_company:buywalkietalkietwo -> BuyWalkieTalkieTwoCommand
+[Debug  :   DawnLib] lethal_company:buysurvivalkittwo -> BuySurvivalKitTwoCommand
+[Debug  :   DawnLib] lethal_company:greensuitbuyconfirm -> GreenSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:hazardsuitbuyconfirm -> HazardSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:pajamasuitbuyconfirm -> PajamaSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:cozylightsbuyconfirm -> CozyLightsBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buystungrenadetwo -> BuyStunGrenadeTwoCommand
+[Debug  :   DawnLib] lethal_company:buyjetpacktwo -> BuyJetpackTwoCommand
+[Debug  :   DawnLib] lethal_company:televisionbuyconfirm -> TelevisionBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:teleporterbuyconfirm -> TeleporterBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:showerbuyconfirm -> ShowerBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:toiletbuyconfirm -> ToiletBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:recordplayerbuyconfirm -> RecordPlayerBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:tablebuyconfirm -> TableBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:romtablebuyconfirm -> RomTableBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buytzptwo -> BuyTZPTwoCommand
+[Debug  :   DawnLib] lethal_company:loudhornbuyone -> LoudHornBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyextensladdertwo -> BuyExtensLadderTwoCommand
+[Debug  :   DawnLib] lethal_company:inverseteleporterbuyconfirm -> InverseTeleporterBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:jackolanternbuyconfirm -> JackOLanternBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyradarboostertwo -> BuyRadarBoosterTwoCommand
+[Debug  :   DawnLib] lethal_company:welcomematbuyconfirm -> WelcomeMatBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:fishbowlbuyconfirm -> FishBowlBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:plushiepajamamanbuyconfirm -> PlushiePajamaManBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:signaltranslatorbuyconfirm -> SignalTranslatorBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buyspraypainttwo -> BuySpraypaintTwoCommand
+[Debug  :   DawnLib] lethal_company:purplesuitbuyconfirm -> PurpleSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:beesuitbuyconfirm -> BeeSuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:bunnysuitbuyconfirm -> BunnySuitBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:discoballbuyconfirm -> DiscoBallBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:buycruisertwo -> BuyCruiserTwoCommand
+[Debug  :   DawnLib] lethal_company:buyweedkillertwo -> BuyWeedKillerTwoCommand
+[Debug  :   DawnLib] lethal_company:buybeltbagtwo -> BuyBeltBagTwoCommand
+[Debug  :   DawnLib] lethal_company:microwavebuyconfirm -> MicrowaveBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:sofachairbuyconfirm -> SofaChairBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:fridgebuyconfirm -> FridgeBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:classicpaintingbuyconfirm -> ClassicPaintingBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:electricchairbuyconfirm -> ElectricChairBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:doghousebuy -> DoghouseBuyConfirmCommand
+[Debug  :   DawnLib] lethal_company:info -> InfoCommand
+[Debug  :   DawnLib] lethal_company:ch_resetcredits -> ChResetCreditsCommand
+[Debug  :   DawnLib] lethal_company:view -> ViewCommand
+[Debug  :   DawnLib] lethal_company:route -> RouteCommand
+[Debug  :   DawnLib] lethal_company:experimentationrouteconfirm -> ExperimentationRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:assurancerouteconfirm -> AdamanceRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:vowrouteconfirm -> VowRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:companymoonrouteconfirm -> CompanyMoonRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:marchrouteconfirm -> MarchRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:embrionrouteconfirm -> EmbrionRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:dinerouteconfirm -> DineRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:offenserouteconfirm -> OffenseRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:titanrouteconfirm -> TitanRouteConfirmCommand
+[Debug  :   DawnLib] lethal_company:bthree -> BThreeCommand
+[Debug  :   DawnLib] lethal_company:cone -> COneCommand
+[Debug  :   DawnLib] lethal_company:ctwo -> CTwoCommand
+[Debug  :   DawnLib] lethal_company:cseven -> CSevenCommand
+[Debug  :   DawnLib] lethal_company:dsix -> DSixCommand
+[Debug  :   DawnLib] lethal_company:ftwo -> FTwoCommand
+[Debug  :   DawnLib] lethal_company:hfive -> HFiveCommand
+[Debug  :   DawnLib] lethal_company:ione -> IOneCommand
+[Debug  :   DawnLib] lethal_company:jsix -> JSixCommand
+[Debug  :   DawnLib] lethal_company:knine -> KNineCommand
+[Debug  :   DawnLib] lethal_company:lzero -> LZeroCommand
+[Debug  :   DawnLib] lethal_company:msix -> MSixCommand
+[Debug  :   DawnLib] lethal_company:mnine -> MNineCommand
+[Debug  :   DawnLib] lethal_company:ofive -> OFiveCommand
+[Debug  :   DawnLib] lethal_company:pone -> POneCommand
+[Debug  :   DawnLib] lethal_company:rtwo -> RTwoCommand
+[Debug  :   DawnLib] lethal_company:rfour -> RFourCommand
+[Debug  :   DawnLib] lethal_company:ttwo -> TTwoCommand
+[Debug  :   DawnLib] lethal_company:utwo -> UTwoCommand
+[Debug  :   DawnLib] lethal_company:unine -> UNineCommand
+[Debug  :   DawnLib] lethal_company:vzero -> VZeroCommand
+[Debug  :   DawnLib] lethal_company:xeight -> XEightCommand
+[Debug  :   DawnLib] lethal_company:ynine -> YNineCommand
+[Debug  :   DawnLib] lethal_company:zthree -> ZThreeCommand
+[Debug  :   DawnLib] lethal_company:switchradarcamplayerone -> SwitchRadarCamPlayerOneCommand
+[Debug  :   DawnLib] lethal_company:eject_players -> EjectPlayersCommand
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 0 items to terminal
+[Info   :mrgrm7.LethalCasino] RoundManagerPatch has awoken
+[Message:mrgrm7.LethalCasino] Awaking CasinoManager
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+[Message:mrgrm7.LethalCasino] CasinoManager is awake
+item awake: LightSwitchContainer; id: 11
+placedPosition: (0.00, 0.00, 0.00)
+item awake: Bunkbeds; id: 15
+placedPosition: (0.00, 0.00, 0.00)
+item awake: FileCabinet; id: 8
+placedPosition: (0.00, 0.00, 0.00)
+item awake: StorageCloset; id: 7
+placedPosition: (0.00, 0.00, 0.00)
+item awake: Terminal; id: 16
+placedPosition: (0.00, 0.00, 0.00)
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/sharedassets1.resource
+[Info   :MB terminal check] before Terminal.Start: checked 159 keywords
+damageTrigger is disabled! Netcode for GameObjects does not support spawning disabled NetworkBehaviours! The InteractTrigger component was skipped during spawn!
+[Info   : LethalLib] Found 2 prefabs to fix
+[Debug  :   DawnLib] Registry 'Unlockables' (DawnUnlockableItemInfo) contains '34' entries.
+[Debug  :   DawnLib] lethal_company:orange_suit -> Orange suit
+[Debug  :   DawnLib] lethal_company:green_suit -> Green suit
+[Debug  :   DawnLib] lethal_company:hazard_suit -> Hazard suit
+[Debug  :   DawnLib] lethal_company:pajama_suit -> Pajama suit
+[Debug  :   DawnLib] lethal_company:cozy_lights -> Cozy lights
+[Debug  :   DawnLib] lethal_company:teleporter -> Teleporter
+[Debug  :   DawnLib] lethal_company:television -> Television
+[Debug  :   DawnLib] lethal_company:cupboard -> Cupboard
+[Debug  :   DawnLib] lethal_company:file_cabinet -> File Cabinet
+[Debug  :   DawnLib] lethal_company:toilet -> Toilet
+[Debug  :   DawnLib] lethal_company:shower -> Shower
+[Debug  :   DawnLib] lethal_company:light_switch -> Light switch
+[Debug  :   DawnLib] lethal_company:record_player -> Record player
+[Debug  :   DawnLib] lethal_company:table -> Table
+[Debug  :   DawnLib] lethal_company:romantic_table -> Romantic table
+[Debug  :   DawnLib] lethal_company:bunkbeds -> Bunkbeds
+[Debug  :   DawnLib] lethal_company:terminal -> Terminal
+[Debug  :   DawnLib] lethal_company:signal_translator -> Signal translator
+[Debug  :   DawnLib] lethal_company:loud_horn -> Loud horn
+[Debug  :   DawnLib] lethal_company:inverse_teleporter -> Inverse Teleporter
+[Debug  :   DawnLib] lethal_company:jackolantern -> JackOLantern
+[Debug  :   DawnLib] lethal_company:welcome_mat -> Welcome mat
+[Debug  :   DawnLib] lethal_company:goldfish -> Goldfish
+[Debug  :   DawnLib] lethal_company:plushie_pajama_man -> Plushie pajama man
+[Debug  :   DawnLib] lethal_company:purple_suit -> Purple Suit
+[Debug  :   DawnLib] lethal_company:bee_suit -> Bee Suit
+[Debug  :   DawnLib] lethal_company:bunny_suit -> Bunny Suit
+[Debug  :   DawnLib] lethal_company:disco_ball -> Disco Ball
+[Debug  :   DawnLib] lethal_company:microwave -> Microwave
+[Debug  :   DawnLib] lethal_company:sofa_chair -> Sofa chair
+[Debug  :   DawnLib] lethal_company:fridge -> Fridge
+[Debug  :   DawnLib] lethal_company:classic_painting -> Classic painting
+[Debug  :   DawnLib] lethal_company:electric_chair -> Electric chair
+[Debug  :   DawnLib] lethal_company:dog_house -> Dog house
+[Debug  :   DawnLib] Registry 'Archetypes' (DawnArchetypeInfo) contains '7' entries.
+[Debug  :   DawnLib] lethal_company:facility_archetype -> Level1Archetype
+[Debug  :   DawnLib] lethal_company:facility_maze_archetype -> Level1ArchetypeMaze
+[Debug  :   DawnLib] lethal_company:mansion_b_archetype -> Level2ArchetypeB
+[Debug  :   DawnLib] lethal_company:mansion_c_archetype -> Level2ArchetypeC
+[Debug  :   DawnLib] lethal_company:mineshaft_tunnels_archetype -> Level3Tunnels
+[Debug  :   DawnLib] lethal_company:mineshaft_caves_archetype -> Level3Caves
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnels_archetype -> Level3EndTunnels
+[Debug  :   DawnLib] Registry 'Tile Sets' (DawnTileSetInfo) contains '12' entries.
+[Debug  :   DawnLib] lethal_company:facility_hallway_tiles -> Level1HallwayTiles
+[Debug  :   DawnLib] lethal_company:facility_room_tiles -> Level1RoomTiles
+[Debug  :   DawnLib] lethal_company:facility_maze_tiles -> Level1Maze
+[Debug  :   DawnLib] lethal_company:mansion_hallway_b_tiles -> Level2HallwayTilesB
+[Debug  :   DawnLib] lethal_company:mansion_cap_tiles -> Level2CapTiles
+[Debug  :   DawnLib] lethal_company:mansion_hallway_tiles -> Level2HallwayTiles
+[Debug  :   DawnLib] lethal_company:mansion_room_tiles -> Level2RoomTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_tunnel_tiles -> Level3TunnelTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_cave_branch_tiles -> Level3CaveTilesBranch
+[Debug  :   DawnLib] lethal_company:mineshaft_cave_tiles -> Level3CaveTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnel_tiles -> Level3EndTunnelTiles
+[Debug  :   DawnLib] lethal_company:mineshaft_end_tunnel_branch_caps_tiles -> Level3EndTunnelBranchCaps
+[Debug  :   DawnLib] Registry 'Dungeons' (DawnDungeonInfo) contains '5' entries.
+[Debug  :   DawnLib] lethal_company:facility -> Level1Flow
+[Debug  :   DawnLib] lethal_company:mansion -> Level2Flow
+[Debug  :   DawnLib] lethal_company:facility_extra_large -> Level1FlowExtraLarge
+[Debug  :   DawnLib] lethal_company:facility_three_exits -> Level1Flow3Exits
+[Debug  :   DawnLib] lethal_company:mineshaft -> Level3Flow
+[Warning:   DawnLib] Duplicate item found in level 220 Assurance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 56 Vow with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 20 Adamance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] box (CardboardBox) didn't have a spawn prefab?
+[Debug  :   DawnLib] Registry 'Items' (DawnItemInfo) contains '92' entries.
+[Debug  :   DawnLib] scpfoursixsixsix:child_sack -> Child Sack
+[Debug  :   DawnLib] scpfoursixsixsix:flesh_doll -> Flesh Doll
+[Debug  :   DawnLib] scpfoursixsixsix:yuleman_knife -> Yuleman Knife
+[Debug  :   DawnLib] lethal_company:binoculars -> Binoculars
+[Debug  :   DawnLib] lethal_company:boombox -> Boombox
+[Debug  :   DawnLib] lethal_company:flashlight -> Flashlight
+[Debug  :   DawnLib] lethal_company:jetpack -> Jetpack
+[Debug  :   DawnLib] lethal_company:key -> Key
+[Debug  :   DawnLib] lethal_company:lockpicker -> Lockpicker
+[Debug  :   DawnLib] lethal_company:apparatus -> Apparatus
+[Debug  :   DawnLib] lethal_company:mapper -> Mapper
+[Debug  :   DawnLib] lethal_company:proflashlight -> Pro-flashlight
+[Debug  :   DawnLib] lethal_company:shovel -> Shovel
+[Debug  :   DawnLib] lethal_company:stun_grenade -> Stun grenade
+[Debug  :   DawnLib] lethal_company:extension_ladder -> Extension ladder
+[Debug  :   DawnLib] lethal_company:tzpinhalant -> TZP-Inhalant
+[Debug  :   DawnLib] lethal_company:walkietalkie -> Walkie-talkie
+[Debug  :   DawnLib] lethal_company:zap_gun -> Zap gun
+[Debug  :   DawnLib] lethal_company:magic_seven_ball -> Magic 7 ball
+[Debug  :   DawnLib] lethal_company:airhorn -> Airhorn
+[Debug  :   DawnLib] lethal_company:bell -> Bell
+[Debug  :   DawnLib] lethal_company:big_bolt -> Big bolt
+[Debug  :   DawnLib] lethal_company:bottles -> Bottles
+[Debug  :   DawnLib] lethal_company:brush -> Brush
+[Debug  :   DawnLib] lethal_company:candy -> Candy
+[Debug  :   DawnLib] lethal_company:cash_register -> Cash register
+[Debug  :   DawnLib] lethal_company:chemical_jug -> Chemical jug
+[Debug  :   DawnLib] lethal_company:clown_horn -> Clown horn
+[Debug  :   DawnLib] lethal_company:large_axle -> Large axle
+[Debug  :   DawnLib] lethal_company:teeth -> Teeth
+[Debug  :   DawnLib] lethal_company:dust_pan -> Dust pan
+[Debug  :   DawnLib] lethal_company:egg_beater -> Egg beater
+[Debug  :   DawnLib] lethal_company:vtype_engine -> V-type engine
+[Debug  :   DawnLib] lethal_company:golden_cup -> Golden cup
+[Debug  :   DawnLib] lethal_company:fancy_lamp -> Fancy lamp
+[Debug  :   DawnLib] lethal_company:painting -> Painting
+[Debug  :   DawnLib] lethal_company:plastic_fish -> Plastic fish
+[Debug  :   DawnLib] lethal_company:laser_pointer -> Laser pointer
+[Debug  :   DawnLib] lethal_company:gold_bar -> Gold bar
+[Debug  :   DawnLib] lethal_company:hairdryer -> Hairdryer
+[Debug  :   DawnLib] lethal_company:magnifying_glass -> Magnifying glass
+[Debug  :   DawnLib] lethal_company:metal_sheet -> Metal sheet
+[Debug  :   DawnLib] lethal_company:cookie_pan -> Cookie pan
+[Debug  :   DawnLib] lethal_company:mug -> Mug
+[Debug  :   DawnLib] lethal_company:perfume_bottle -> Perfume bottle
+[Debug  :   DawnLib] lethal_company:old_phone -> Old phone
+[Debug  :   DawnLib] lethal_company:jar_of_pickles -> Jar of pickles
+[Debug  :   DawnLib] lethal_company:pill_bottle -> Pill bottle
+[Debug  :   DawnLib] lethal_company:remote -> Remote
+[Debug  :   DawnLib] lethal_company:ring -> Ring
+[Debug  :   DawnLib] lethal_company:toy_robot -> Toy robot
+[Debug  :   DawnLib] lethal_company:rubber_ducky -> Rubber Ducky
+[Debug  :   DawnLib] lethal_company:red_soda -> Red soda
+[Debug  :   DawnLib] lethal_company:steering_wheel -> Steering wheel
+[Debug  :   DawnLib] lethal_company:stop_sign -> Stop sign
+[Debug  :   DawnLib] lethal_company:tea_kettle -> Tea kettle
+[Debug  :   DawnLib] lethal_company:toothpaste -> Toothpaste
+[Debug  :   DawnLib] lethal_company:toy_cube -> Toy cube
+[Debug  :   DawnLib] lethal_company:hive -> Hive
+[Debug  :   DawnLib] lethal_company:radarbooster -> Radar-booster
+[Debug  :   DawnLib] lethal_company:yield_sign -> Yield sign
+[Debug  :   DawnLib] lethal_company:shotgun -> Shotgun
+[Debug  :   DawnLib] lethal_company:ammo -> Ammo
+[Debug  :   DawnLib] lethal_company:spray_paint -> Spray paint
+[Debug  :   DawnLib] lethal_company:homemade_flashbang -> Homemade flashbang
+[Debug  :   DawnLib] lethal_company:gift -> Gift
+[Debug  :   DawnLib] lethal_company:flask -> Flask
+[Debug  :   DawnLib] lethal_company:tragedy -> Tragedy
+[Debug  :   DawnLib] lethal_company:comedy -> Comedy
+[Debug  :   DawnLib] lethal_company:whoopie_cushion -> Whoopie cushion
+[Debug  :   DawnLib] lethal_company:kitchen_knife -> Kitchen knife
+[Debug  :   DawnLib] lethal_company:easter_egg -> Easter egg
+[Debug  :   DawnLib] lethal_company:weed_killer -> Weed killer
+[Debug  :   DawnLib] lethal_company:soccer_ball -> Soccer ball
+[Debug  :   DawnLib] lethal_company:control_pad -> Control pad
+[Debug  :   DawnLib] lethal_company:garbage_lid -> Garbage lid
+[Debug  :   DawnLib] lethal_company:plastic_cup -> Plastic cup
+[Debug  :   DawnLib] lethal_company:toilet_paper -> Toilet paper
+[Debug  :   DawnLib] lethal_company:clock -> Clock
+[Debug  :   DawnLib] lethal_company:toy_train -> Toy train
+[Debug  :   DawnLib] lethal_company:zed_dog -> Zed Dog
+[Debug  :   DawnLib] lethal_company:belt_bag -> Belt bag
+[Debug  :   DawnLib] lethal_company:egg -> Egg
+[Debug  :   DawnLib] lethal_company:hand -> Hand
+[Debug  :   DawnLib] lethal_company:bone -> Bone
+[Debug  :   DawnLib] lethal_company:ribcage -> Ribcage
+[Debug  :   DawnLib] lethal_company:ear -> Ear
+[Debug  :   DawnLib] lethal_company:foot -> Foot
+[Debug  :   DawnLib] lethal_company:knee -> Knee
+[Debug  :   DawnLib] lethal_company:heart -> Heart
+[Debug  :   DawnLib] lethal_company:tongue -> Tongue
+[Debug  :   DawnLib] dramamask:drama -> Drama
+[Debug  :   DawnLib] Registry 'Enemies' (DawnEnemyInfo) contains '38' entries.
+[Debug  :   DawnLib] observer:observer -> Observer
+[Debug  :   DawnLib] scpfoursixsixsix:scpfoursixsixsix -> SCP-4666
+[Debug  :   DawnLib] lethal_company:red_pill -> Red pill
+[Debug  :   DawnLib] lethal_company:flowerman -> Flowerman
+[Debug  :   DawnLib] lethal_company:centipede -> Centipede
+[Debug  :   DawnLib] lethal_company:mouthdog -> MouthDog
+[Debug  :   DawnLib] lethal_company:crawler -> Crawler
+[Debug  :   DawnLib] lethal_company:hoarding_bug -> Hoarding bug
+[Debug  :   DawnLib] lethal_company:bunker_spider -> Bunker Spider
+[Debug  :   DawnLib] lethal_company:blob -> Blob
+[Debug  :   DawnLib] lethal_company:forestgiant -> ForestGiant
+[Debug  :   DawnLib] lethal_company:girl -> Girl
+[Debug  :   DawnLib] lethal_company:lasso -> Lasso
+[Debug  :   DawnLib] lethal_company:spring -> Spring
+[Debug  :   DawnLib] lethal_company:earth_leviathan -> Earth Leviathan
+[Debug  :   DawnLib] lethal_company:jester -> Jester
+[Debug  :   DawnLib] lethal_company:puffer -> Puffer
+[Debug  :   DawnLib] lethal_company:manticoil -> Manticoil
+[Debug  :   DawnLib] lethal_company:docile_locust_bees -> Docile Locust Bees
+[Debug  :   DawnLib] lethal_company:red_locust_bees -> Red Locust Bees
+[Debug  :   DawnLib] lethal_company:baboon_hawk -> Baboon hawk
+[Debug  :   DawnLib] lethal_company:nutcracker -> Nutcracker
+[Debug  :   DawnLib] lethal_company:masked -> Masked
+[Debug  :   DawnLib] lethal_company:radmech -> RadMech
+[Debug  :   DawnLib] lethal_company:butler -> Butler
+[Debug  :   DawnLib] lethal_company:butler_bees -> Butler Bees
+[Debug  :   DawnLib] lethal_company:tulip_snake -> Tulip Snake
+[Debug  :   DawnLib] lethal_company:clay_surgeon -> Clay Surgeon
+[Debug  :   DawnLib] lethal_company:maneater -> Maneater
+[Debug  :   DawnLib] lethal_company:giantkiwi -> GiantKiwi
+[Debug  :   DawnLib] lethal_company:stingray -> Stingray
+[Debug  :   DawnLib] lethal_company:bush_wolf -> Bush Wolf
+[Debug  :   DawnLib] lethal_company:feiopar -> Feiopar
+[Debug  :   DawnLib] lethal_company:cadaver_growths -> Cadaver Growths
+[Debug  :   DawnLib] lethal_company:cadaver_bloom -> Cadaver Bloom
+[Debug  :   DawnLib] lethallib:scpthreeoneninenine -> scp3199
+[Debug  :   DawnLib] lethallib:scpninesixsix -> SCP966
+[Debug  :   DawnLib] lethallib:anomalousduck -> AnomalousDuck
+[Debug  :   DawnLib] Registry 'Map Objects' (DawnMapObjectInfo) contains '20' entries.
+[Debug  :   DawnLib] lethal_company:landmine -> Landmine
+[Debug  :   DawnLib] lethal_company:turretcontainer -> TurretContainer
+[Debug  :   DawnLib] lethal_company:spikerooftraphazard -> SpikeRoofTrapHazard
+[Debug  :   DawnLib] lethal_company:snowman -> Snowman
+[Debug  :   DawnLib] lethal_company:snowmantall -> SnowmanTall
+[Debug  :   DawnLib] lethal_company:largerockone -> LargeRock1
+[Debug  :   DawnLib] lethal_company:largerocktwo -> LargeRock2
+[Debug  :   DawnLib] lethal_company:largerockthree -> LargeRock3
+[Debug  :   DawnLib] lethal_company:largerockfour -> LargeRock4
+[Debug  :   DawnLib] lethal_company:treeleaflessbrownzerozeroone_variant -> treeLeaflessBrown.001 Variant
+[Debug  :   DawnLib] lethal_company:greyrockgroupingtwo -> GreyRockGrouping2
+[Debug  :   DawnLib] lethal_company:giantpumpkin -> GiantPumpkin
+[Debug  :   DawnLib] lethal_company:largerockonegrey -> LargeRock1Grey
+[Debug  :   DawnLib] lethal_company:largerocktwogrey -> LargeRock2Grey
+[Debug  :   DawnLib] lethal_company:largerockthreegrey -> LargeRock3Grey
+[Debug  :   DawnLib] lethal_company:largerockfourgrey -> LargeRock4Grey
+[Debug  :   DawnLib] lethal_company:tree -> tree
+[Debug  :   DawnLib] lethal_company:greyrockgroupingfour -> GreyRockGrouping4
+[Debug  :   DawnLib] lethal_company:treeleaflesszerozerotwo_lodzero -> treeLeafless.002_LOD0
+[Debug  :   DawnLib] lethal_company:treeleaflesszerozerothree_lodzero -> treeLeafless.003_LOD0
+[Debug  :   DawnLib] Registry 'Moons' (DawnMoonInfo) contains '14' entries.
+[Debug  :   DawnLib] lethal_company:test -> 
+[Debug  :   DawnLib] lethal_company:experimentation -> 41 Experimentation
+[Debug  :   DawnLib] lethal_company:assurance -> 220 Assurance
+[Debug  :   DawnLib] lethal_company:vow -> 56 Vow
+[Debug  :   DawnLib] lethal_company:gordion -> 71 Gordion
+[Debug  :   DawnLib] lethal_company:march -> 61 March
+[Debug  :   DawnLib] lethal_company:adamance -> 20 Adamance
+[Debug  :   DawnLib] lethal_company:rend -> 85 Rend
+[Debug  :   DawnLib] lethal_company:dine -> 7 Dine
+[Debug  :   DawnLib] lethal_company:offense -> 21 Offense
+[Debug  :   DawnLib] lethal_company:titan -> 8 Titan
+[Debug  :   DawnLib] lethal_company:artifice -> 68 Artifice
+[Debug  :   DawnLib] lethal_company:liquidation -> 44 Liquidation
+[Debug  :   DawnLib] lethal_company:embrion -> 5 Embrion
+1107298560
+1107298560
+level id: 0
+Changing level
+Loading from data: for 41 Experimentation: iterations at 0, starting at node #-1
+Loading from data: for 220 Assurance: iterations at 0, starting at node #-1
+Loading from data: for 56 Vow: iterations at 0, starting at node #-1
+Loading from data: for 71 Gordion: iterations at 0, starting at node #-1
+Loading from data: for 61 March: iterations at 0, starting at node #-1
+Loading from data: for 20 Adamance: iterations at 0, starting at node #-1
+Loading from data: for 85 Rend: iterations at 0, starting at node #-1
+Loading from data: for 7 Dine: iterations at 0, starting at node #-1
+Loading from data: for 21 Offense: iterations at 0, starting at node #-1
+Loading from data: for 8 Titan: iterations at 0, starting at node #-1
+Loading from data: for 68 Artifice: iterations at 0, starting at node #-1
+Loading from data: for 44 Liquidation: iterations at 0, starting at node #-1
+Loading from data: for 5 Embrion: iterations at 0, starting at node #-1
+Weather chance: 0.8798746; 1
+Item sales percentages #0: 0
+Item sales percentages #1: 0
+Item sales percentages #2: 0
+Item sales percentages #3: 0
+Item sales percentages #4: 0
+Item sales percentages #5: 0
+Item sales percentages #6: 0
+Item sales percentages #7: 0
+Item sales percentages #8: 0
+Item sales percentages #9: 0
+Item sales percentages #10: 0
+Item sales percentages #11: 0
+Item sales percentages #12: 0
+Item sales percentages #13: 0
+Item sales percentages #14: 0
+Item sales percentages #15: 0
+unlockable index: 1; Green suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 1
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 2; Hazard suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 2
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 3; Pajama suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 3
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #2: 0
+pos: (-2.09, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 7; Cupboard
+Placing scene object at saved position: Cupboard
+unlockable index: 8; File Cabinet
+Placing scene object at saved position: File Cabinet
+unlockable index: 11; Light switch
+Placing scene object at saved position: Light switch
+unlockable index: 15; Bunkbeds
+Placing scene object at saved position: Bunkbeds
+unlockable index: 16; Terminal
+Placing scene object at saved position: Terminal
+unlockable index: 24; Purple Suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 4
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #2: 0
+pos: (-2.09, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #3: 0
+pos: (-1.91, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 25; Bee Suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 5
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #2: 0
+pos: (-2.09, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #3: 0
+pos: (-1.91, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #4: 0
+pos: (-1.73, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 26; Bunny Suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Suits: 6
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #2: 0
+pos: (-2.09, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #3: 0
+pos: (-1.91, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #4: 0
+pos: (-1.73, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #5: 0
+pos: (-1.55, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+unlockable index: 0; Orange suit
+item awake: ChangableSuit(Clone); id: -1
+NetworkVariable is written to, but doesn't know its NetworkBehaviour yet. Are you modifying a NetworkVariable before the NetworkObject is spawned?
+Color primaries 0 is unknown or unsupported by WindowsMediaFoundation. Falling back to default may result in color shift. C:/Program Files (x86)/Steam/steamapps/common/Lethal Company/Lethal Company_Data/sharedassets3.resource
+Suits: 7
+Suit #0: 0
+pos: (-2.45, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #1: 0
+pos: (-2.27, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #2: 0
+pos: (-2.09, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #3: 0
+pos: (-1.91, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #4: 0
+pos: (-1.73, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #5: 0
+pos: (-1.55, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Suit #6: 0
+pos: (-1.37, 2.75, -8.41); rot: (0.00, 90.00, 0.00)
+Loaded vehicle ID: -1
+april 1 date: Wednesday, April 1, 2026
+DateTime.Today: Saturday, December 5, 2026
+[Info   :Stealthy Masks] Registered enemy [HoarderBugAI] to not be hidden from
+[Info   :Stealthy Masks] Registered enemy [ForestGiantAI] to be hidden from
+[Warning:Modpack Harmonizer/Firing] Not supported: LethalCasino. They might conflict with other mods. We haven't switched off their patches.
+[Warning:DawnLib.DuskMod] Unlockable: Light switch doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Bunkbeds doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: File Cabinet doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Cupboard doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Terminal doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+Group credits: 60
+[Debug  :   DawnLib] Registry 'Weathers' (DawnWeatherEffectInfo) contains '6' entries.
+[Debug  :   DawnLib] lethal_company:rolling_ground_fog -> rolling ground fog
+[Debug  :   DawnLib] lethal_company:rainy -> rainy
+[Debug  :   DawnLib] lethal_company:stormy -> stormy
+[Debug  :   DawnLib] lethal_company:foggy -> foggy
+[Debug  :   DawnLib] lethal_company:flooded -> flooded
+[Debug  :   DawnLib] lethal_company:eclipsed -> eclipsed
+[Debug  :   DawnLib] Registry 'Story Logs' (DawnStoryLogInfo) contains '16' entries.
+[Debug  :   DawnLib] lethal_company:first_log__aug_twotwo -> First Log - Aug 22
+[Debug  :   DawnLib] lethal_company:mummy__aug_twofour -> Mummy - Aug 24
+[Debug  :   DawnLib] lethal_company:swing_of_things__aug_twoseven -> Swing of things - Aug 27
+[Debug  :   DawnLib] lethal_company:autopilot__aug_threeone -> Autopilot - Aug 31
+[Debug  :   DawnLib] lethal_company:behind_the_wall__sep_four -> Behind The Wall - Sep 4
+[Debug  :   DawnLib] lethal_company:goodbye__sep_seven -> Goodbye - Sep 7
+[Debug  :   DawnLib] lethal_company:screams__sep_onethree -> Screams - Sep 13
+[Debug  :   DawnLib] lethal_company:golden_planet__sep_ -> Golden planet - Sep ??
+[Debug  :   DawnLib] lethal_company:idea__sep_oneeight -> Idea - Sep 18
+[Debug  :   DawnLib] lethal_company:nonsense__sep_twoseven -> Nonsense - Sep 27
+[Debug  :   DawnLib] lethal_company:hiding__sep_threezero -> Hiding - Sep 30
+[Debug  :   DawnLib] lethal_company:desmond__oct_seven -> Desmond - Oct 7
+[Debug  :   DawnLib] lethal_company:real_job__oct_one -> Real Job - Oct 1
+[Debug  :   DawnLib] lethal_company:team_synergy__oct_onezero -> Team Synergy - Oct 10
+[Debug  :   DawnLib] lethal_company:letter_of_resignation__oct_onethree -> Letter Of Resignation - Oct 13
+[Debug  :   DawnLib] lethal_company:work__oct_onefive -> Work - Oct 15
+[Debug  :ainavt.lc.lethalconfig] Injecting mod config menu into quick menu...
+planet mold states length: 13
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/LightSwitchContainer/PlacementCollider"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/Cube"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/AnimatedShipDoor/HangarDoorLeft (1)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (1)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ControlDesk.001"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (3)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (7)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/StorageCloset/Cube.000/Cube"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (6)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (8)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/HangarShip/ShipBottomColliders/Cube (4)"
+Current lobby is null. (Attempted to set lobby joinable True.)
+Taking control of player Player and enabling camera!
+Switch camera to 'MainCamera'
+DontDestroyOnLoad only works for root GameObjects or components on root GameObjects.
+!!!! ENABLING CAMERA FOR PLAYER: Player
+!!!! connectedPlayersAmount: 0
+Unloading 149 unused Assets to reduce memory usage. Loaded Objects now: 81147.
+Total: 39.904800 ms (FindLiveObjects: 3.823700 ms CreateObjectMapping: 5.220200 ms MarkObjects: 30.379100 ms  DeleteObjects: 0.481300 ms)
+
+[Info   :Solid's Library] Created SolidLibUtils. Scene is: 'SampleSceneRelay'
+[Debug  :   DawnLib] Hiding error for `PlayerNameplateUI.Setup` because it's like a false positive.
+[Debug  :   DawnLib] Failed to set up player nameplate UI for player Player #0: Object reference not set to an instance of an object
+[Info   :Stealthy Masks] StatusEffectHUD adjusted
+[Info   :Stealthy Masks] WeightUI adjusted
+[Info   :Stealthy Masks] StealthMeter initialised (Vanilla)
+[Dissonance:Recording] (16:04:24.731) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.6333513)
+[Info   :MB terminal check] after Terminal.Start: checked 162 keywords
+[Debug  :   DawnLib] DuskNetworker started.
+[Info   :   MH Diag] DIAG buyableItemsList:
+  [0] 'Walkie-talkie' asset 'WalkieTalkie' $10 lethal_company:walkietalkie shop=True infoItem=self
+  [1] 'Flashlight' asset 'Flashlight' $15 lethal_company:flashlight shop=True infoItem=self
+  [2] 'Shovel' asset 'Shovel' $30 lethal_company:shovel shop=True infoItem=self
+  [3] 'Lockpicker' asset 'LockPicker' $20 lethal_company:lockpicker shop=True infoItem=self
+  [4] 'Pro-flashlight' asset 'ProFlashlight' $28 lethal_company:proflashlight shop=True infoItem=self
+  [5] 'Stun grenade' asset 'StunGrenade' $30 lethal_company:stun_grenade shop=True infoItem=self
+  [6] 'Boombox' asset 'Boombox' $60 lethal_company:boombox shop=True infoItem=self
+  [7] 'TZP-Inhalant' asset 'TZPInhalant' $80 lethal_company:tzpinhalant shop=True infoItem=self
+  [8] 'Zap gun' asset 'ZapGun' $400 lethal_company:zap_gun shop=True infoItem=self
+  [9] 'Jetpack' asset 'Jetpack' $900 lethal_company:jetpack shop=True infoItem=self
+  [10] 'Extension ladder' asset 'ExtensionLadder' $60 lethal_company:extension_ladder shop=True infoItem=self
+  [11] 'Radar-booster' asset 'RadarBooster' $60 lethal_company:radarbooster shop=True infoItem=self
+  [12] 'Spray paint' asset 'SprayPaint' $50 lethal_company:spray_paint shop=True infoItem=self
+  [13] 'Weed killer' asset 'WeedKillerBottle' $20 lethal_company:weed_killer shop=True infoItem=self
+  [14] 'Belt bag' asset 'BeltBag' $45 lethal_company:belt_bag shop=True infoItem=self
+
+[Info   :   MH Diag] DIAG store page:
+Welcome to the Company store. 
+Use words BUY and INFO on any item. 
+Order tools in bulk by typing a number.
+____________________________
+
+
+* Walkie-talkie  //  Price: $10
+* Flashlight  //  Price: $15
+* Shovel  //  Price: $30
+* Lockpicker  //  Price: $20
+* Pro-flashlight  //  Price: $28
+* Stun grenade  //  Price: $30
+* Boombox  //  Price: $60
+* TZP-Inhalant  //  Price: $80
+* Zap gun  //  Price: $400
+* Jetpack  //  Price: $900
+* Extension ladder  //  Price: $60
+* Radar-booster  //  Price: $60
+* Spray paint  //  Price: $50
+* Weed killer  //  Price: $20
+* Belt bag  //  Price: $45
+
+* Cruiser  //  Price: $370
+
+SHIP UPGRADES:
+* Inverse Teleporter    //    Price: $425
+* Loud horn    //    Price: $100
+* Signal translator    //    Price: $255
+* Teleporter    //    Price: $375
+The selection of ship decor rotates per-quota. Be sure to check back next week:
+------------------------------
+
+Toilet  //  Price: $150
+Hazard suit  //  Price: $90
+Cozy lights  //  Price: $140
+Bunny suit  //  Price: $200
+Microwave  //  Price: $80
+
+
+[Info   :   MH Diag] DIAG HOURS numberOfHours=18 lengthOfHours=60 batch=2
+[Info   :   MH Diag] DIAG ENEMY 'AnomalousDuck' (DuckyAI) outsideFlag=False daytimeFlag=False power=0 max=1 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,1) (1,0) | perHour 1 0.99 0.97 0.93 0.87 0.81 0.74 0.66 0.58 0.5 0.42 0.34 0.26 0.19 0.13 0.07 0.03 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Baboon hawk' (BaboonHawk) outsideFlag=True daytimeFlag=False power=0.5 max=15 falloff=True lists: outside 6 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Blob' (Blob) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (0.59,1) (1,0.96) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 0.99 0.99 0.98 0.97 0.96 0.96
+[Info   :   MH Diag] DIAG ENEMY 'Bunker Spider' (SandSpider) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Bush Wolf' (BushWolf) outsideFlag=True daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.19,1) (1,0) | perHour 1 1 1 1 1 1 0.99 0.97 0.95 0.92 0.88 0.82 0.76 0.68 0.58 0.46 0.33 0.17 0
+[Info   :   MH Diag] DIAG ENEMY 'Butler' (Butler) outsideFlag=False daytimeFlag=False power=2 max=7 falloff=False lists: outside 0 inside 3 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Butler Bees' (ButlerBees) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Bloom' (CadaverBloom) outsideFlag=False daytimeFlag=False power=3 max=8 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Growths' (CadaverGrowths) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 4 daytime 0 | curve (0,1) (0.84,0.71) (1,0) | perHour 1 1 1 1 1 1 0.99 0.98 0.97 0.95 0.93 0.9 0.87 0.82 0.77 0.71 0.57 0.29 0
+[Info   :   MH Diag] DIAG ENEMY 'Centipede' (Centipede) outsideFlag=False daytimeFlag=False power=1 max=4 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Clay Surgeon' (ClaySurgeon) outsideFlag=False daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,0) | perHour 1 0.89 0.79 0.7 0.61 0.53 0.45 0.38 0.32 0.26 0.21 0.16 0.12 0.09 0.06 0.03 0.02 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Crawler' (Crawler) outsideFlag=False daytimeFlag=False power=3 max=4 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,0.97) (1,1) | perHour 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Docile Locust Bees' (DocileLocustBees) outsideFlag=True daytimeFlag=True power=1 max=5 falloff=True lists: outside 0 inside 0 daytime 6 | curve (0,0.53) (0.52,1.01) (1,0) | perHour 0.53 0.58 0.65 0.71 0.78 0.84 0.9 0.95 0.99 1.01 1 0.94 0.84 0.7 0.54 0.38 0.22 0.09 0
+[Info   :   MH Diag] DIAG ENEMY 'Earth Leviathan' (SandWorm) outsideFlag=True daytimeFlag=False power=2 max=3 falloff=False lists: outside 10 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Feiopar' (Puma) outsideFlag=True daytimeFlag=False power=2 max=6 falloff=True lists: outside 2 inside 0 daytime 0 | curve (0,1.15) (0.8,1.03) (1,0.8) | perHour 1.15 1.14 1.13 1.12 1.12 1.11 1.1 1.09 1.08 1.07 1.07 1.06 1.05 1.04 1.03 1.02 0.96 0.88 0.8
+[Info   :   MH Diag] DIAG ENEMY 'Flowerman' (Flowerman) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,0.46) (0.24,0.56) (0.57,0.94) (1,1) | perHour 0.46 0.47 0.48 0.51 0.54 0.6 0.68 0.76 0.84 0.9 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'ForestGiant' (ForestGiant) outsideFlag=True daytimeFlag=False power=3 max=3 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,0.5) (0.1,0.68) (0.17,1) (1,1) | perHour 0.5 0.6 0.73 0.97 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'GiantKiwi' (GiantKiwi) outsideFlag=True daytimeFlag=True power=4 max=1 falloff=False lists: outside 0 inside 0 daytime 3 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Girl' (DressGirl) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 8 daytime 0 | curve (0,0.98) (0.22,1) (1,1) | perHour 0.98 0.98 0.99 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Hoarding bug' (HoarderBug) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Jester' (Jester) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,0.81) (1,1) | perHour 0.81 0.84 0.87 0.89 0.9 0.92 0.93 0.94 0.95 0.95 0.96 0.96 0.96 0.97 0.97 0.98 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'Lasso' (LassoMan) outsideFlag=False daytimeFlag=False power=2 max=2 falloff=False lists: outside 0 inside 6 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Maneater' (CaveDweller) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Manticoil' (Doublewing) outsideFlag=True daytimeFlag=True power=1 max=16 falloff=False lists: outside 0 inside 0 daytime 7 | curve (0,1) (0.5,1.01) (0.76,0.72) (1,0) | perHour 1 1 1 1 1 1 1 1 1.01 1.01 0.93 0.88 0.84 0.78 0.69 0.58 0.44 0.26 0
+[Info   :   MH Diag] DIAG ENEMY 'Masked' (MaskedPlayerEnemy) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 5 daytime 0 | curve (0,0.96) (1,0.99) | perHour 0.96 0.97 0.97 0.98 0.98 0.99 0.99 0.99 0.99 0.99 1 1 0.99 0.99 0.99 0.99 0.99 0.99 0.99
+[Info   :   MH Diag] DIAG ENEMY 'MouthDog' (MouthDog) outsideFlag=True daytimeFlag=False power=2 max=8 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Nutcracker' (Nutcracker) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Observer' (ObserversEnemy) outsideFlag=False daytimeFlag=False power=1 max=6 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Puffer' (Puffer) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'RadMech' (RadMech) outsideFlag=True daytimeFlag=False power=3 max=20 falloff=False lists: outside 8 inside 0 daytime 0 | curve (0,0.24) (1,1.18) | perHour 0.24 0.25 0.28 0.32 0.37 0.43 0.5 0.57 0.64 0.72 0.79 0.87 0.94 1 1.06 1.11 1.15 1.17 1.18
+[Info   :   MH Diag] DIAG ENEMY 'Red Locust Bees' (RedLocustBees) outsideFlag=True daytimeFlag=True power=1 max=6 falloff=False lists: outside 0 inside 0 daytime 6 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Red pill' (RedPillEnemyType) outsideFlag=False daytimeFlag=False power=2 max=0 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.11,0.67) (0.99,0) | perHour 1 0.81 0.66 0.57 0.48 0.42 0.36 0.31 0.27 0.24 0.22 0.19 0.17 0.15 0.13 0.1 0.07 0.04 0
+[Info   :   MH Diag] DIAG ENEMY 'scp3199' (Scp3199) outsideFlag=True daytimeFlag=False power=1 max=2 falloff=False lists: outside 13 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'SCP-4666' (SCP4666) outsideFlag=True daytimeFlag=False power=4 max=1 falloff=False lists: outside 13 inside 0 daytime 13 | curve (0,1) (1,0) | perHour 1 0.94 0.89 0.83 0.78 0.72 0.67 0.61 0.56 0.5 0.44 0.39 0.33 0.28 0.22 0.17 0.11 0.06 0
+[Info   :   MH Diag] DIAG ENEMY 'SCP966' (Scp966Enemy) outsideFlag=False daytimeFlag=False power=2 max=3 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,0.71) (0.52,0.63) (1,1) | perHour 0.71 0.7 0.7 0.69 0.67 0.66 0.65 0.64 0.63 0.63 0.63 0.64 0.65 0.68 0.71 0.76 0.82 0.9 1
+[Info   :   MH Diag] DIAG ENEMY 'Spring' (SpringMan) outsideFlag=False daytimeFlag=False power=1 max=5 falloff=False lists: outside 0 inside 10 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Stingray' (Stingray) outsideFlag=False daytimeFlag=False power=0.5 max=6 falloff=True lists: outside 0 inside 10 daytime 0 | curve (0,1) (0.24,1) (0.83,0.87) (1,0.62) | perHour 1 1 1 1 1 1 1 0.99 0.99 0.98 0.98 0.96 0.95 0.92 0.9 0.86 0.82 0.74 0.62
+[Info   :   MH Diag] DIAG ENEMY 'Tulip Snake' (FlowerSnake) outsideFlag=True daytimeFlag=True power=0.5 max=12 falloff=True lists: outside 0 inside 0 daytime 5 | curve (0,0.49) (0.29,0.85) (1,1) | perHour 0.49 0.57 0.65 0.73 0.8 0.84 0.87 0.9 0.92 0.94 0.95 0.96 0.97 0.98 0.99 0.99 1 1 1
+[Info   :   MH Diag] DIAG LEVEL '41 Experimentation' outsideChance (0,-3) (0.71,-0.66) (1.01,5.36) | perHour -3 -2.97 -2.92 -2.85 -2.76 -2.66 -2.53 -2.37 -2.19 -1.97 -1.71 -1.4 -1.02 -0.55 -0.01 0.58 1.28 2.27 4.6 | daytimeChance (0,2.27) (0.39,-0.01) (0.68,-7.02) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:75, ForestGiant:1, Earth Leviathan:56, RadMech:3, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '220 Assurance' outsideChance (0,-2.89) (0.29,-1.18) (0.76,0.77) (1.01,5.36) | perHour -2.89 -2.65 -2.25 -1.85 -1.51 -1.24 -1.07 -0.94 -0.83 -0.71 -0.56 -0.36 -0.07 0.36 1.07 2.04 3.19 4.37 5.29 | daytimeChance (0,3.08) (0.56,-5.01) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:78, ForestGiant:1, Earth Leviathan:95, Baboon hawk:20, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '56 Vow' outsideChance (0,-2.67) (0.44,-1.05) (0.6,0.75) (0.81,1.78) (1.01,5.36) | perHour -2.67 -2.65 -2.55 -2.41 -2.22 -2 -1.73 -1.41 -1.03 -0.48 0.23 0.87 1.26 1.48 1.65 1.98 2.64 3.72 5.2 | daytimeChance (0,2.68) (0.2,3.75) (0.56,-2.5) (1,-14.82) | maxOutsidePower 6 | outside: ForestGiant:100, MouthDog:3, Earth Leviathan:7, Baboon hawk:22, Feiopar:100, RadMech:1, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '71 Gordion' outsideChance (0,-3) (0.15,-2.9) (0.87,4.18) (1,15) | perHour -3 -3 -3 -2.83 -2.6 -2.29 -1.91 -1.47 -0.97 -0.41 0.19 0.84 1.52 2.23 2.96 3.71 4.72 8.34 15 | daytimeChance  | maxOutsidePower 0 | outside: scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '61 March' outsideChance (0,-3.07) (0.54,-0.65) (0.83,3.23) (1.01,5.36) | perHour -3.07 -3.03 -2.91 -2.74 -2.54 -2.31 -2.04 -1.73 -1.38 -0.96 -0.46 0.19 0.97 1.85 2.72 3.24 3.45 3.91 5.14 | daytimeChance (0,1.3) (0.13,5) (0.56,-2.5) (1,-14.82) | maxOutsidePower 12 | outside: ForestGiant:64, MouthDog:49, Earth Leviathan:10, Baboon hawk:35, Feiopar:28, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '20 Adamance' outsideChance (0,-3.29) (0.38,-2.43) (0.59,-0.19) (1,3.79) | perHour -3.29 -3.25 -3.2 -3.12 -3 -2.84 -2.64 -2.4 -1.97 -1.32 -0.6 0.03 0.63 1.25 1.9 2.56 3.13 3.51 3.79 | daytimeChance (0,5.41) (0.88,-0.01) (0.99,0.04) | maxOutsidePower 11 | outside: ForestGiant:14, MouthDog:19, Earth Leviathan:6, RadMech:3, Baboon hawk:52, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '85 Rend' outsideChance (0,-2.89) (0.63,-0.25) (1.01,5.36) | perHour -2.89 -2.84 -2.73 -2.55 -2.29 -1.96 -1.6 -1.24 -0.93 -0.66 -0.46 -0.3 -0.14 0.21 0.83 1.78 3.12 4.55 5.34 | daytimeChance (0,1) (1,1) | maxOutsidePower 6 | outside: ForestGiant:60, MouthDog:74, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '7 Dine' outsideChance (0,-4.32) (0.2,-2.42) (0.51,-0.75) (0.89,6.56) (1,8.4) | perHour -4.32 -3.92 -3.3 -2.71 -2.3 -2.01 -1.71 -1.41 -1.11 -0.82 -0.51 -0.11 0.43 1.21 2.38 4.2 6.62 7.51 8.4 | daytimeChance (0,4) (1,1) | maxOutsidePower 9 | outside: ForestGiant:100, MouthDog:19, RadMech:3, Earth Leviathan:10, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '21 Offense' outsideChance (0,-2.89) (0.42,-1.07) (1.01,5.39) | perHour -2.89 -2.84 -2.75 -2.62 -2.44 -2.22 -1.91 -1.47 -0.73 -0.13 0.28 0.59 0.87 1.13 1.42 1.78 2.29 3.1 4.97 | daytimeChance (0,-8.73) (0.48,-7.94) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:100, ForestGiant:9, Earth Leviathan:37, Baboon hawk:60, RadMech:5, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '8 Titan' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 7 | outside: ForestGiant:32, MouthDog:80, Earth Leviathan:4, RadMech:7, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '68 Artifice' outsideChance (0,-2.89) (0.32,-0.47) (0.79,5.16) (1,2.41) | perHour -2.89 -2.73 -2.39 -1.95 -1.46 -0.92 -0.35 0.38 1.38 2.57 3.58 4.26 4.69 4.96 5.13 4.88 4.05 3.16 2.41 | daytimeChance (0,2.28) (0.2,1.27) (0.54,-4.37) (1,-14.82) | maxOutsidePower 13 | outside: ForestGiant:23, MouthDog:19, Earth Leviathan:6, RadMech:45, Baboon hawk:7, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '44 Liquidation' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 13 | outside: scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '5 Embrion' outsideChance (0,-2.89) (0.41,-0.42) (0.7,8.44) (1,-3.17) | perHour -2.89 -2.8 -2.63 -2.39 -2.08 -1.72 -1.27 -0.68 0.52 2.62 4.86 6.75 8.02 8.44 7.05 3.99 0.32 -2.44 -3.18 | daytimeChance (0,4) (1,1) | maxOutsidePower 70 | outside: MouthDog:3, ForestGiant:3, Earth Leviathan:9, RadMech:100, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG moons page:
+
+
+Welcome to the exomoons catalogue.
+To route the autopilot to a moon, use the word ROUTE.
+To learn about any moon, use INFO.
+____________________________
+
+* The Company building //  Buying at 30%.
+
+* Experimentation 
+* Assurance (Foggy)
+* Vow 
+
+* March (Foggy)
+* Adamance (Stormy)
+* Offense 
+
+* Rend (Eclipsed)
+* Dine (Eclipsed)
+* Titan (Stormy)
+
+Parsed word: buy
+Parsed word: shotgun
+noun keyword: shovel ; verb keyword: buy ; result null? : False
+result: buyShovel
+[Info   :   MH Diag] DIAG 'buy shotgun' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+Parsed word: info
+Parsed word: shotgun
+noun keyword: shovel ; verb keyword: info ; result null? : False
+result: ShovelInfo
+[Info   :   MH Diag] DIAG 'info shotgun' -> ShovelInfo buyItemIndex=-1 item='-' text=' For digging! The Company does not condone violence or harm to local ecosystems.'
+Parsed word: buy
+Could not parse word: kitchen
+Could not parse word: knife
+[Info   :   MH Diag] DIAG 'buy kitchen knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+Parsed word: buy
+Could not parse word: knife
+[Info   :   MH Diag] DIAG 'buy knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+Parsed word: buy
+Parsed word: shotgun
+noun keyword: shovel ; verb keyword: buy ; result null? : False
+result: buyShovel
+[Info   :   MH Diag] DIAG 'buy shotgun shell' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+Current lobby is null. (Attempted to close lobby at game start)
+RANDOM MAP SEED: 59668881
+Loading scene
+Scene that began loading: Level1Experimentation
+LOADING GAME!!!!!
+Waiting for all players to load!
+The referenced script on this Behaviour (Game Object 'CementRaisedBridge (1)') is missing!
+The referenced script on this Behaviour (Game Object 'AlleyBeams') is missing!
+The referenced script on this Behaviour (Game Object 'TrainCarTank (1)') is missing!
+The referenced script on this Behaviour (Game Object 'CementRaisedBridge (2)') is missing!
+The referenced script on this Behaviour (Game Object 'LargePipe (12)') is missing!
+The referenced script on this Behaviour (Game Object 'Steam Audio Static Mesh') is missing!
+The referenced script on this Behaviour (Game Object 'TrainCarTank') is missing!
+The referenced script on this Behaviour (Game Object 'Buttresses.001') is missing!
+The referenced script on this Behaviour (Game Object 'CementDividers') is missing!
+The referenced script on this Behaviour (Game Object 'CatwalkstairsAlleyLowDetail') is missing!
+The referenced script on this Behaviour (Game Object 'CementRaisedBridge') is missing!
+The referenced script on this Behaviour (Game Object 'LargePipe (8)') is missing!
+The referenced script on this Behaviour (Game Object 'PipeSupporters') is missing!
+The referenced script on this Behaviour (Game Object 'terrainMap') is missing!
+The referenced script on this Behaviour (Game Object 'Cube') is missing!
+The referenced script on this Behaviour (Game Object 'WaterTowerTank') is missing!
+The referenced script on this Behaviour (Game Object 'TrainCarBase (4)') is missing!
+The referenced script on this Behaviour (Game Object 'LargePipe (5)') is missing!
+The referenced script on this Behaviour (Game Object 'Bars') is missing!
+One Static Lighting Sky component was already set for baking, only the latest one will be used.
+[Info   :MB terminal check] before Terminal.Start: checked 162 keywords
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (6)/Collision/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (8)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (7)/Collision (1)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (3)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam/Collision (6)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (37)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (4)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (1)/Collision (5)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (41)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (6)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (11)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (59)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (55)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (4)/Collision (2)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (56)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (5)/Collision (1)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (3)/Collision (3)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (27)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (57)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (2)/Collision (4)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (35)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (4)/Collision (4)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (34)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (7)/Collision (1)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (26)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (4)/Collision (2)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (18)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (38)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (60)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (49)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (51)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (4)/Collision (4)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (15)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (6)/Collision/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (2)/Collision (4)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (7)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (10)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (1)/Collision (5)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (17)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam/Collision (6)/Cube (48)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (39)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/CatwalkStairsAlley/Collision/Cube (36)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/AlleyBeams/LargePipeSupportBeam (5)/Collision (1)/Cube (47)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/ChainlinkFence (9)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Environment/Map/ModelsIntroScene/LargePipeSupportBeam (3)/Collision (3)/Cube (47)"
+[Info   :MB terminal check] after Terminal.Start: checked 162 keywords
+Weed: moldspreaditerations: 0; position: -1
+Roundmanager: Refreshed OutsideAINodes list!: 36
+Roundmanager: Refreshed OutsideAINodes list!: 36
+RANDOM MAP SEED - 59668881
+Client #0
+Moon: 41 Experimentation
+Now listening to dungeon generator status.
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (7)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (6)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe7 (1)/Cube (39)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe7 (1)/Cube (38)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe7 (1)/Cube (37)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe6 (1)/Cube (34)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (2)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (1)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (3)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (4)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe6 (1)/Cube (36)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Pipes/Pipe6 (1)/Cube (35)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation/LungSocketMachine/BigSocket/Collisions/Cube (7)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (6)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (4)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (1)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (3)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (2)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/DoubleDoorRoom(Clone)/Props/LungDockingStation2/LungSocketMachine/BigSocket/Collisions/Cube (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (25)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (18)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (16)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (15)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (17)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (13)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (24)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (14)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (20)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (11)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (19)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (12)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (21)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (23)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (22)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (26)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (25)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (18)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (16)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (15)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (17)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (13)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (24)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (14)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (20)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (11)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (19)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (12)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (21)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (23)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (22)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (26)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (1)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (2)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (9)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (8)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (4)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (6)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (7)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (10)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (3)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1(Clone)/CatwalkStairs.002/StairCollider (5)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (25)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (18)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (16)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (15)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (17)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (13)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (24)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (14)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (20)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (11)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (19)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (12)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (21)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (23)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (22)"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "Systems/LevelGeneration/LevelGenerationRoot/CatwalkTile2x1Split(Clone)/Colliders/StairCollider (26)"
+[Debug  :  SnowyLib] 0 trees found!
+Dungeon has finished generating on this client after multiple frames
+[Dissonance:Recording] (16:04:45.548) BasicMicrophoneCapture: Insufficient buffer space, requested 76800, clamped to 16383 (dropping 60417 samples)
+[Dissonance:Recording] (16:04:45.548) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.551) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:04:45.584) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:1.58353)
+Players finished generating the new floor
+[Dissonance:Recording] (16:04:45.760) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.1500103)
+Spawning synced props on server. Length: 32
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Only custom filters can be played. Please add a custom filter or an audioclip to the audiosource (SteamValve(Clone)).
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Only custom filters can be played. Please add a custom filter or an audioclip to the audiosource (SteamValve(Clone)).
+Number of scrap to spawn: 8. minTotalScrapValue: 80. Total value of items: 0.
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+BigDoor(Clone) creating doorcode object in parent MapScreenUIWorldSpace (UnityEngine.RectTransform): DoorCodeUIObject(Clone)
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Setting door BigDoor(Clone) with code k9 to open
+setting big door open for door BigDoor(Clone); True; True
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Setting door BigDoor(Clone) with code u2 to open
+setting big door open for door BigDoor(Clone); True; True
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Setting door BigDoor(Clone) with code t2 to open
+setting big door open for door BigDoor(Clone); True; True
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Setting door BigDoor(Clone) with code t2 to open
+setting big door open for door BigDoor(Clone); True; True
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Debug  :PathfindingLib] EntranceTeleportA (EntranceTeleport) (50) connects to EntranceTeleportA(Clone) (EntranceTeleport) (89)
+[Debug  :PathfindingLib] EntranceTeleportB (EntranceTeleport) (51) connects to EntranceTeleportB(Clone) (EntranceTeleport) (84)
+[Debug  :PathfindingLib] EntranceTeleportB(Clone) (EntranceTeleport) (84) connects to EntranceTeleportB (EntranceTeleport) (51)
+[Debug  :PathfindingLib] EntranceTeleportA(Clone) (EntranceTeleport) (89) connects to EntranceTeleportA (EntranceTeleport) (50)
+D
+hour: 2; timeUpToCurrentHour: 120; baseChance: -2.916392, enemiesToSpawn: 0
+D
+hour: 4; timeUpToCurrentHour: 240; baseChance: -2.762863, enemiesToSpawn: 0
+D
+hour: 6; timeUpToCurrentHour: 360; baseChance: -2.526602, enemiesToSpawn: 0
+D
+hour: 8; timeUpToCurrentHour: 480; baseChance: -2.188178, enemiesToSpawn: 0
+D
+hour: 10; timeUpToCurrentHour: 600; baseChance: -1.711217, enemiesToSpawn: 0
+D
+hour: 12; timeUpToCurrentHour: 720; baseChance: -1.021185, enemiesToSpawn: 0
+D
+hour: 14; timeUpToCurrentHour: 840; baseChance: -0.01369896, enemiesToSpawn: 0
+D
+hour: 16; timeUpToCurrentHour: 960; baseChance: 1.284046, enemiesToSpawn: 3
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+K
+L
+M
+Got enemy that will spawn for hour #16: MouthDog
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+K
+L
+M
+Got enemy that will spawn for hour #16: RadMech
+N
+O
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+H
+J
+G
+I
+Setting prob to 0; 4 > 3; 0
+K
+L
+M
+Got enemy that will spawn for hour #16: Earth Leviathan
+D
+hour: 18; timeUpToCurrentHour: 1080; baseChance: 4.598835, enemiesToSpawn: 5
+G
+I
+Setting prob to 0; 2 > 1; 1
+G
+I
+Setting prob to 0; 3 > 1; 0
+G
+I
+Setting prob to 0; 2 > 1; 1
+G
+I
+Setting prob to 0; 3 > 1; 1
+G
+H
+J
+G
+I
+Setting prob to 0; 4 > 1; 0
+K
+L
+M
+Got enemy that will spawn for hour #18: scp3199
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 0
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 1
+G
+I
+Setting prob to 0; 1 > 0; 1
+G
+I
+Setting prob to 0; 4 > 0; 0
+K
+Round manager: No more spawnable outside enemies. Power count: 0 ; max : 8
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 0
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 1
+G
+I
+Setting prob to 0; 1 > 0; 1
+G
+I
+Setting prob to 0; 4 > 0; 0
+K
+Round manager: No more spawnable outside enemies. Power count: 0 ; max : 8
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 0
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 1
+G
+I
+Setting prob to 0; 1 > 0; 1
+G
+I
+Setting prob to 0; 4 > 0; 0
+K
+Round manager: No more spawnable outside enemies. Power count: 0 ; max : 8
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 0
+G
+I
+Setting prob to 0; 2 > 0; 1
+G
+I
+Setting prob to 0; 3 > 0; 1
+G
+I
+Setting prob to 0; 1 > 0; 1
+G
+I
+Setting prob to 0; 4 > 0; 0
+K
+Round manager: No more spawnable outside enemies. Power count: 0 ; max : 8
+T
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "EnginePart(Clone)/ScanNode"
+BoxCollider does not support negative scale or size.
+The effective box size has been forced positive and is likely to give unexpected collision geometry.
+If you absolutely need to use negative scaling you can use the convex MeshCollider. Scene hierarchy path "EnginePart(Clone)"
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+startofround: 0; 0
+Turning lights on at start
+clientRPC scrap values length: 8
+[Info   :  Observer] Added scrap with ID 90 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 91 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 92 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 93 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 94 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 95 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 96 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 97 to SpawnedScrapReg
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+[Info   :   MH Diag] DIAG SPAWN 'scp3199' at y=0 t=0.12 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF SCP3199 spawned: True (scp3199)
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'scp3199' out: it appeared outside at 8:09, before 11:00 (a mod other than the game's outside spawning brought it; it counts as an outside monster: marked as an outside monster).
+[Info   :   MH Diag] DIAG SPAWN 'SCP966' at y=0 t=0.12 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF SCP966 spawned: True (SCP966)
+Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+[Warning:Blame Finder] Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search. in EnemyAI.CurrentSearchCoroutine (coroutine) (first seen on the moon (41 Experimentation)): no mod code in the stack (only the game, Unity or BepInEx). Full list: BepInEx/BlameFinder-report.txt
+Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF SCP966 after 2 s: started True, state 0, aiInterval running 0.4
+[Info   :   MH Diag] DIAG MF SCP966 hit by no player
+Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF SCP966 3 s after the hit: state 0
+Kill enemy called! destroy: False
+Playing death sound for enemy: SCP966
+Kill enemy server rpc called with destroy False
+Kill enemy client rpc called; False
+[Info   :   MH Diag] DIAG MF SCP966 killed by no player
+[Info   :   MH Diag] DIAG MF SCP966 dead True
+[Info   :   MH Diag] DIAG SPAWN 'AnomalousDuck' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Gnome spawned: True ()
+[Info   :AnomalousDucks] Duck Spawned
+[Info   :AnomalousDucks] Timer End: 54
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Warning:Blame Finder] Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search. in EnemyAI.CurrentSearchCoroutine (coroutine) (first seen on the moon (41 Experimentation)): no mod code in the stack (only the game, Unity or BepInEx). Full list: BepInEx/BlameFinder-report.txt
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF Gnome after 2 s: started True, state 0, aiInterval running 0
+[Info   :   MH Diag] DIAG SPAWN 'Stingray' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF FlashGnome spawned: True ()
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Dissonance:Recording] (16:05:19.299) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF FlashGnome after 2 s: started True, state 0, aiInterval running 0.5
+[Info   :   MH Diag] DIAG SPAWN 'AnomalousDuck' at y=0 t=0.14 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Duck spawned: True (AnomalousDuck)
+[Info   :AnomalousDucks] Duck Spawned
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Info   :AnomalousDucks] Timer End: 54
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF Duck after 2 s: started True, state 0, aiInterval running 0
+[Info   :   MH Diag] DIAG SPAWN 'Spring' at y=0 t=0.14 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF CoilHead spawned: True (Spring)
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+[Warning:Blame Finder] Error! 'Spring' #5 eliminated all possible nodes, so it cannot search. in EnemyAI.CurrentSearchCoroutine (coroutine) (first seen on the moon (41 Experimentation)): no mod code in the stack (only the game, Unity or BepInEx). Full list: BepInEx/BlameFinder-report.txt
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG MF CoilHead after 2 s: started True, state 0, aiInterval running 1
+[Info   :   MH Diag] DIAG SPAWN 'Observer' at y=0 t=0.14 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Observer spawned: True (Observer)
+[Info   :  Observer] Observer Spawned
+[Info   :  Observer] Variant 6 active.
+[Info   :  Observer] Spawning Spectre at (-68.55, 13.98, -14.77) to watch the door.
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'Observer' out: it appeared outside at 8:31, before 11:00 (a mod other than the game's outside spawning brought it; it counts as an outside monster: listed in Also hold).
+[Info   :  Observer] Scrap list cleared for new round
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+[Info   :   MH Diag] DIAG clownfish fix installed: False
+[Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
+[Warning:   MH Diag] DIAG no Nemo enemy type
+[Info   :   MH Diag] DIAG resetting to the start values by hand after the run without the fix (was speed 4.6 jump 13 grab 3)
+[Warning:   MH Diag] DIAG no Nemo enemy type
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+KILL LOCAL PLAYER!
+Body spawned with id 0: PlayerRagdoll(Clone)
+Setting linear velocity of a kinematic body is not supported.
+Running kill player function for LOCAL client, player object: Player
+[Debug  :   SCP4666] Ship trying to leave automatically.
+A player died. player object: Player
+Switch camera to 'SpectateCamera'
+Override drop items : False; overridedontspawnbody: False
+DropAllHeldItems called on player 'Player #0'; itemsFall: True; disconnecting: False; ItemSlots length: 4; isHoldingObject: False
+DropAllHeldItems; player pos: (3.87, 0.29, -14.23)
+Item slot #0 null?: True
+Item slot #1 null?: True
+Item slot #2 null?: True
+Item slot #3 null?: True
+[Info   :   MH Diag] DIAG after death: speed 4.6 jump 13 grab 3
+PlayerScript set for body with id 0 PlayerRagdoll(Clone)
+!!!! DISABLING CAMERA FOR PLAYER: Player
+!!!! connectedPlayersAmount: 0
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Audio source failed to initialize audio spatializer. An audio spatializer is specified in the audio project settings, but the associated plugin was not found or initialized properly. Please make sure that the selected spatializer is compatible with the target.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+SET SPECTATED PLAYER EFFECTS; True
+Enable sun direct light
+All players dead; set reverb to preset #3
+SET SPECTATED PLAYER EFFECTS; True
+Enable sun direct light
+All players dead; set reverb to preset #3
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Is in elevator D?: False
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Ship is leaving. Despawning props and enemies.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+Error! 'AnomalousDuck' #2 eliminated all possible nodes, so it cannot search.
+Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+Despawning props and enemies #2
+Despawning props and enemies #3
+Enemies on map: 5
+despawn nest spawn object
+[Netcode] NetworkObject #54 moved to the root because its parent NetworkObject #49 is destroyed
+[Netcode] NetworkObject #55 moved to the root because its parent NetworkObject #53 is destroyed
+Interact trigger destroying! name: Trigger
+Interact trigger destroying! name: KillTrigger
+Interact trigger destroying! name: EntranceTeleportA
+Interact trigger destroying! name: EntranceTeleportB
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: StoryLogCollectable
+Interact trigger destroying! name: StoryLogCollectable (2)
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: BreakerSwitch1
+Interact trigger destroying! name: BreakerSwitch2
+Interact trigger destroying! name: BreakerSwitch3
+Interact trigger destroying! name: BreakerSwitch4
+Interact trigger destroying! name: BreakerSwitch5
+Interact trigger destroying! name: PowerBoxDoor
+Interact trigger destroying! name: SteamValve(Clone)
+Interact trigger destroying! name: SteamValve(Clone)
+Interact trigger destroying! name: EntranceTeleportB(Clone)
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: EntranceTeleportA(Clone)
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: KillTrigger (1)
+Interact trigger destroying! name: KillTrigger (2)
+Interact trigger destroying! name: KillTrigger (2)
+Interact trigger destroying! name: KillTrigger
+Interact trigger destroying! name: KillTrigger (1)
+Interact trigger destroying! name: KillTrigger (2)
+Interact trigger destroying! name: KillTrigger
+Scrap collected: 0
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+Despawning prop
+clip index: 1; current planet: 41 Experimentation
+Current outside ambience clips length: 5
+Reviving players A
+Reviving players B
+Reviving players C
+Reviving players D
+Reviving players E
+Reviving players E2
+Reviving players F
+Refreshing voice playback objects. Number of voice objects found: 0
+Skipping player #1 as they are not controlled or dead
+Skipping player #2 as they are not controlled or dead
+Skipping player #3 as they are not controlled or dead
+Reviving players G
+Reviving players A
+Reviving players A
+Reviving players A
+Reviving players H
+Taking control of player Player and enabling camera!
+Switch camera to 'MainCamera'
+!!!! ENABLING CAMERA FOR PLAYER: Player
+!!!! connectedPlayersAmount: 0
+Weather chance: 0.7697935; 1
+Adding mold iterations to planet: 21 Offense
+Planet 21 Offense mold iterations: 1
+saved vehicle: -1
+SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+[Dissonance:Recording] (16:06:02.064) BasicMicrophoneCapture: Insufficient buffer space, requested 29760, clamped to 16383 (dropping 13377 samples)
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 480 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.064) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+[Dissonance:Recording] (16:06:02.085) CapturePipelineManager: Detected a frame skip, forcing capture pipeline reset (Delta Time:0.6166856)
+[Info   :   MH Diag] DIAG start values were speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG in orbit, alive: speed 4.6 jump 13 grab 3
+Disconnect callback called
+Is server: True; ishost: True; isConnectedClient: False
+Disconnect callback called in gamenetworkmanager; disconnecting clientId: 0
+Disconnect callback called for local client; ignoring.
+Disconnecting and setting networkobjects to destroy with owner
+[Info   :mrgrm7.LethalCasino] Player disconnected.
+saved vehicle: -1
+SAVE ITEMS IN SHIP CALLED! inShipPhase: True
+Server is not active; quitting to main menu
+Resetting unlockables list!
+[Info   :  Observer] Scrap list cleared for new round
+[Info   :  Observer] Lobby disconnected: Cleared Observer scrap memory and targets.
+Interact trigger destroying! name: ChangableSuit(Clone)
+Terminal disabled, disabling ESC key listener
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube (1)
+Interact trigger destroying! name: Cube (2)
+Interact trigger destroying! name: Cube (3)
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: LadderTrigger
+Interact trigger destroying! name: TerminalScript
+Interact trigger destroying! name: StartGameLever
+Interact trigger destroying! name: Trigger
+Interact trigger destroying! name: Cube
+Interact trigger destroying! name: Cube (2)
+Interact trigger destroying! name: Cube (2)
+Interact trigger destroying! name: Cube (2)
+Interact trigger destroying! name: Cube (3)
+Interact trigger destroying! name: LightSwitch
+Interact trigger destroying! name: KillTrigger
+Interact trigger destroying! name: MagnetLever
+Interact trigger destroying! name: ChangableSuit(Clone)
+Interact trigger destroying! name: ChangableSuit(Clone)
+Interact trigger destroying! name: ChangableSuit(Clone)
+DISABLING connection callbacks in round manager
+Interact trigger destroying! name: ChangableSuit(Clone)
+Interact trigger destroying! name: ChangableSuit(Clone)
+Interact trigger destroying! name: ChangableSuit(Clone)
+[PhysX] Initialized MultithreadedTaskDispatcher with 16 workers.
+UnloadTime: 40.586700 ms
+[Info   :FixPluginTypesSerialization] Restored original AssemblyNames list
+Input System module state changed to: ShutdownInProgress.
+Input System polling thread exited.
+Input System module state changed to: Shutdown.
+Memory Statistics:
+[ALLOC_TEMP_TLS] TLS Allocator
+  StackAllocators : 
+    [ALLOC_TEMP_MAIN]
+      Peak usage frame count: [4.0 KB-8.0 KB]: 1631 frames, [8.0 KB-16.0 KB]: 9 frames, [16.0 KB-32.0 KB]: 2 frames, [32.0 KB-64.0 KB]: 2722 frames, [64.0 KB-128.0 KB]: 3425 frames, [128.0 KB-256.0 KB]: 661 frames, [256.0 KB-0.5 MB]: 49 frames, [0.5 MB-1.0 MB]: 3 frames, [2.0 MB-4.0 MB]: 1 frames, [4.0 MB-8.0 MB]: 4 frames
+      Initial Block Size 4.0 MB
+      Current Block Size 7.8 MB
+      Peak Allocated Bytes 7.8 MB
+      Overflow Count 8
+    [ALLOC_TEMP_Loading.AsyncRead]
+      Initial Block Size 64.0 KB
+      Current Block Size 128.0 KB
+      Peak Allocated Bytes 128.0 KB
+      Overflow Count 1
+    [ALLOC_TEMP_Loading.PreloadManager]
+      Initial Block Size 256.0 KB
+      Current Block Size 0.5 MB
+      Peak Allocated Bytes 429.3 KB
+      Overflow Count 27137
+    [ALLOC_TEMP_Background Job.Worker 8]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 6]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 148
+    [ALLOC_TEMP_Job.Worker 0]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 122
+    [ALLOC_TEMP_Background Job.Worker 10]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 9]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 14]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 5]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 148
+    [ALLOC_TEMP_Background Job.Worker 6]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 4]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 134
+    [ALLOC_TEMP_ReadCacheIndex]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0.5 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 14]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 233.0 KB
+      Overflow Count 142
+    [ALLOC_TEMP_Job.Worker 3]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 233.0 KB
+      Overflow Count 120
+    [ALLOC_TEMP_Job.Worker 13]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 150
+    [ALLOC_TEMP_Background Job.Worker 12]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_EnlightenWorker] x 8
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_] x 3
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 0 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 1]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 0.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 2]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 7]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 15]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_UnityGfxDeviceWorker]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 196.7 KB
+      Overflow Count 0
+    [ALLOC_TEMP_AssetGarbageCollectorHelper] x 15
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 138 B
+      Overflow Count 0
+    [ALLOC_TEMP_Background Job.Worker 5]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 9]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 170
+    [ALLOC_TEMP_Background Job.Worker 13]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 8]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 150
+    [ALLOC_TEMP_Job.Worker 7]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 173.9 KB
+      Overflow Count 154
+    [ALLOC_TEMP_Background Job.Worker 11]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 2]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 126
+    [ALLOC_TEMP_Background Job.Worker 3]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 1]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 233.0 KB
+      Overflow Count 132
+    [ALLOC_TEMP_Job.Worker 10]
+      Initial Block Size 256.0 KB
+      Current Block Size 256.0 KB
+      Peak Allocated Bytes 178.2 KB
+      Overflow Count 170
+    [ALLOC_TEMP_Background Job.Worker 0]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_HIDInput]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 10.8 KB
+      Overflow Count 0
+    [ALLOC_TEMP_Job.Worker 11]
+      Initial Block Size 256.0 KB
+      Current Block Size 328.0 KB
+      Peak Allocated Bytes 279.1 KB
+      Overflow Count 152
+    [ALLOC_TEMP_Job.Worker 12]
+      Initial Block Size 256.0 KB
+      Current Block Size 292.0 KB
+      Peak Allocated Bytes 201.7 KB
+      Overflow Count 156
+    [ALLOC_TEMP_Background Job.Worker 4]
+      Initial Block Size 32.0 KB
+      Current Block Size 32.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+    [ALLOC_TEMP_BatchDeleteObjects]
+      Initial Block Size 64.0 KB
+      Current Block Size 64.0 KB
+      Peak Allocated Bytes 54 B
+      Overflow Count 0
+[ALLOC_DEFAULT] Dual Thread Allocator
+  Peak main deferred allocation count 30937
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 24 Subsections = 24576 buckets. Failed count: 454208
+        32B: 49 Subsections = 25088 buckets. Failed count: 273511
+        48B: 35 Subsections = 11946 buckets. Failed count: 1249454
+        64B: 32 Subsections = 8192 buckets. Failed count: 169404
+        80B: 41 Subsections = 8396 buckets. Failed count: 62225
+        96B: 36 Subsections = 6144 buckets. Failed count: 271712
+        112B: 23 Subsections = 3364 buckets. Failed count: 48394
+        128B: 16 Subsections = 2048 buckets. Failed count: 71048
+    [ALLOC_DEFAULT_MAIN]
+      Peak usage frame count: [64.0 MB-128.0 MB]: 1649 frames, [128.0 MB-256.0 MB]: 6858 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 14
+      Peak Allocated memory 203.9 MB
+      Peak Large allocation bytes 77.3 MB
+    [ALLOC_DEFAULT_THREAD]
+      Peak usage frame count: [16.0 MB-32.0 MB]: 96 frames, [128.0 MB-256.0 MB]: 1480 frames, [256.0 MB-0.50 GB]: 6931 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 28
+      Peak Allocated memory 449.8 MB
+      Peak Large allocation bytes 32.3 MB
+[ALLOC_TEMP_JOB_1_FRAME]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_2_FRAMES]
+  Initial Block Size 2.0 MB
+  Used Block Count 0
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_4_FRAMES (JobTemp)]
+  Initial Block Size 2.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 1
+  Overflow Count (full) 0
+[ALLOC_TEMP_JOB_ASYNC (Background)]
+  Initial Block Size 1.0 MB
+  Used Block Count 1
+  Overflow Count (too large) 0
+  Overflow Count (full) 0
+[ALLOC_GFX] Dual Thread Allocator
+  Peak main deferred allocation count 16
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 24 Subsections = 24576 buckets. Failed count: 454208
+        32B: 49 Subsections = 25088 buckets. Failed count: 273511
+        48B: 35 Subsections = 11946 buckets. Failed count: 1249454
+        64B: 32 Subsections = 8192 buckets. Failed count: 169404
+        80B: 41 Subsections = 8396 buckets. Failed count: 62225
+        96B: 36 Subsections = 6144 buckets. Failed count: 271712
+        112B: 23 Subsections = 3364 buckets. Failed count: 48394
+        128B: 16 Subsections = 2048 buckets. Failed count: 71048
+    [ALLOC_GFX_MAIN]
+      Peak usage frame count: [8.0 MB-16.0 MB]: 8214 frames, [16.0 MB-32.0 MB]: 293 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 2
+      Peak Allocated memory 17.1 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_GFX_THREAD]
+      Peak usage frame count: [1.0 MB-2.0 MB]: 96 frames, [16.0 MB-32.0 MB]: 1458 frames, [32.0 MB-64.0 MB]: 6953 frames
+      Requested Block Size 16.0 MB
+      Peak Block count 4
+      Peak Allocated memory 56.8 MB
+      Peak Large allocation bytes 0 B
+[ALLOC_CACHEOBJECTS] Dual Thread Allocator
+  Peak main deferred allocation count 1647
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 24 Subsections = 24576 buckets. Failed count: 454208
+        32B: 49 Subsections = 25088 buckets. Failed count: 273511
+        48B: 35 Subsections = 11946 buckets. Failed count: 1249454
+        64B: 32 Subsections = 8192 buckets. Failed count: 169404
+        80B: 41 Subsections = 8396 buckets. Failed count: 62225
+        96B: 36 Subsections = 6144 buckets. Failed count: 271712
+        112B: 23 Subsections = 3364 buckets. Failed count: 48394
+        128B: 16 Subsections = 2048 buckets. Failed count: 71048
+    [ALLOC_CACHEOBJECTS_MAIN]
+      Peak usage frame count: [0.50 GB-1.00 GB]: 8507 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 187
+      Peak Allocated memory 0.78 GB
+      Peak Large allocation bytes 420.3 MB
+    [ALLOC_CACHEOBJECTS_THREAD]
+      Peak usage frame count: [1.0 MB-2.0 MB]: 95 frames, [2.0 MB-4.0 MB]: 1 frames, [64.0 MB-128.0 MB]: 8411 frames
+      Requested Block Size 4.0 MB
+      Peak Block count 28
+      Peak Allocated memory 120.2 MB
+      Peak Large allocation bytes 41.6 MB
+[ALLOC_TYPETREE] Dual Thread Allocator
+  Peak main deferred allocation count 0
+    [ALLOC_BUCKET]
+      Large Block size 4.0 MB
+      Used Block count 1
+      Peak Allocated bytes 4.0 MB
+      Failed Allocations. Bucket layout:
+        16B: 24 Subsections = 24576 buckets. Failed count: 454208
+        32B: 49 Subsections = 25088 buckets. Failed count: 273511
+        48B: 35 Subsections = 11946 buckets. Failed count: 1249454
+        64B: 32 Subsections = 8192 buckets. Failed count: 169404
+        80B: 41 Subsections = 8396 buckets. Failed count: 62225
+        96B: 36 Subsections = 6144 buckets. Failed count: 271712
+        112B: 23 Subsections = 3364 buckets. Failed count: 48394
+        128B: 16 Subsections = 2048 buckets. Failed count: 71048
+    [ALLOC_TYPETREE_MAIN]
+      Peak usage frame count: [4.0 MB-8.0 MB]: 8507 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 3
+      Peak Allocated memory 4.2 MB
+      Peak Large allocation bytes 0 B
+    [ALLOC_TYPETREE_THREAD]
+      Peak usage frame count: [2.0 KB-4.0 KB]: 95 frames, [4.0 KB-8.0 KB]: 1 frames, [8.0 KB-16.0 KB]: 1544 frames, [16.0 KB-32.0 KB]: 1 frames, [32.0 KB-64.0 KB]: 6866 frames
+      Requested Block Size 2.0 MB
+      Peak Block count 1
+      Peak Allocated memory 61.2 KB
+      Peak Large allocation bytes 0 B
