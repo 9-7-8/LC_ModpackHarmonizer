@@ -60,6 +60,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 (0.1.4): MoneyForKills keeps the quota; the mods that act on a new quota wait for a real one
             new Part { Title = Quota.Plugin.Title, Guid = Quota.Plugin.Guid,
                 Begin = Quota.Plugin.Start, TurnOff = Quota.Plugin.TurnOff, Off = () => Quota.Safety.Off, Menu = () => new Quota.Menu() },
+            // added 2026-12-05 (unreleased): deadline mods together (her answers "Patch it", "Turn one command off")
+            new Part { Title = Deadline.Plugin.Title, Guid = Deadline.Plugin.Guid,
+                Begin = Deadline.Plugin.Start, TurnOff = Deadline.Plugin.TurnOff, Off = () => Deadline.Safety.Off, Menu = () => new Deadline.Menu() },
             // added 2026-12-04 (0.1.5): MoneyForKills pays only for real deaths, once per enemy (her choice "Any real death")
             new Part { Title = KillMoney.Plugin.Title, Guid = KillMoney.Plugin.Guid,
                 Begin = KillMoney.Plugin.Start, TurnOff = KillMoney.Plugin.TurnOff, Off = () => KillMoney.Safety.Off, Menu = () => new KillMoney.Menu() },
