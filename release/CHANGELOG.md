@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.9
 
 - New **Deadline** part, for deadline mods together (her answers): ExtraDaysToDeadline steps aside when Configurable Quota or
   ProgressiveDeadline is installed (its own check meant to, but never did); with Configurable Quota and ProgressiveDeadline both,
