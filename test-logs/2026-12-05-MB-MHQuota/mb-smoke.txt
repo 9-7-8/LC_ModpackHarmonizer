@@ -1,0 +1,24 @@
+DONE
+0 exceptions, 6 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.8 s  OK   reached the main menu
+   39.3 s  OK   new save, in the ship
+   83.1 s  OK   landed on 41 Experimentation (interior built: True)
+  106.1 s  OK   died
+  137.4 s  OK   ship took off, back in orbit
+  157.4 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (extra-deadline-days): Two mods that sell extra deadline days, each with its own enemy spawn workaround. Keep one. Installed: Extend Deadline, ExtraDaysToDeadline.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (deadline-length): More than one mod sets the deadline length; which one wins depends on load order (ProgressiveDeadline also always sets the Company buy rate). Keep one. Installed: Progressive Deadline, Configurable Quota, ExtraDaysToDeadline.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: 2 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
+    
+[hosting] Error from ExtraDaysToDeadline: Could not find save file. Using defaults configuration for save files
+    
+[hosting] Error from ExtraDaysToDeadline: Could not find save file. Using defaults configuration for save files
+    
+[hosting] Error from ExtraDaysToDeadline: Could not find save file. Using defaults configuration for save files
+    
