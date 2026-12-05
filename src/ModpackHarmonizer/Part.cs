@@ -75,6 +75,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 night (unreleased): dangerous monsters can't arrive outside before vanilla's hour (her words: universal, in config, on by default)
             new Part { Title = OutsideHold.Plugin.Title, Guid = OutsideHold.Plugin.Guid,
                 Begin = OutsideHold.Plugin.Start, TurnOff = OutsideHold.Plugin.TurnOff, Off = () => OutsideHold.Safety.Off, Menu = () => new OutsideHold.Menu() },
+            // added 2026-12-04 night (unreleased): the v81 call fixer (the fix is in the preloader; her answer "In Modpack Harmonizer")
+            new Part { Title = CallFix.Plugin.Title, Guid = CallFix.Plugin.Guid,
+                Begin = CallFix.Plugin.Start, TurnOff = CallFix.Plugin.TurnOff, Off = () => CallFix.Plugin.Off, Menu = () => new CallFix.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);

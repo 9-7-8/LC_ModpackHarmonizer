@@ -14,15 +14,22 @@ using Mono.Cecil;
 namespace ModpackHarmonizer.Preloader
 {
     /// <summary>Modpack Harmonizer's preloader (BepInEx/patchers). BepInEx needs TargetDLLs and Patch on a patcher; this one
-    /// changes no game file (TargetDLLs is empty). It only sets up <see cref="StartupFix"/> before any mod loads.</summary>
+    /// changes no game file (TargetDLLs is empty). It only sets up <see cref="StartupFix"/> and <see cref="CallFixer"/> before any mod loads.</summary>
     public static class Patcher
     {
         public static IEnumerable<string> TargetDLLs { get; } = new string[0];
 
         public static void Patch(AssemblyDefinition assembly) { }
 
+        public static void Initialize()
+        {
+            try { CallFixer.Prepare(); }
+            catch (Exception e) { CallFixer.Log.LogError("The v81 call fixer couldn't be set up, so it's off. The mods it fixes load as they are: " + e); CallFixer.Off = "OFF: it couldn't be set up (see the log)."; }
+        }
+
         public static void Finish()
         {
+            try { CallFixer.Finish(); } catch (Exception e) { CallFixer.Log.LogError("The v81 call fixer couldn't update FixPluginTypesSerialization's list: " + e); }
             try { StartupFix.Prepare(); }
             catch (Exception e) { StartupFix.Log.LogError("The startup part couldn't be set up, so it's off. FastStartup works as before: " + e); StartupFix.Result = "OFF: it couldn't be set up (see the log)."; }
         }
