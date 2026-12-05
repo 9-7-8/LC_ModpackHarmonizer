@@ -1,0 +1,12 @@
+DONE
+0 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.3 s  OK   reached the main menu
+   39.0 s  OK   new save, in the ship
+   84.0 s  OK   landed on 41 Experimentation (interior built: True)
+  147.0 s  OK   died
+  178.5 s  OK   ship took off, back in orbit
+  198.5 s  OK   alive again in orbit
+
+--- errors and exceptions ---
