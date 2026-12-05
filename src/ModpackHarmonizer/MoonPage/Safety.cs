@@ -22,7 +22,7 @@ namespace ModpackHarmonizer.MoonPage
         const string ConfigType = "BrutalCompanyMinus.Configuration";
         static readonly Regex Numbers = new Regex(@"\(\s?x\d+\.\d\d, x\d+\.\d\d\)", RegexOptions.Compiled);
 
-        static ConfigEntry<bool> multipliers, terminalText;
+        static FieldInfo multipliersField, terminalTextField;
         static bool told;
 
         internal static void Setup(Harmony harmony)
@@ -30,9 +30,11 @@ namespace ModpackHarmonizer.MoonPage
             try
             {
                 var config = AccessTools.TypeByName(ConfigType) ?? throw new TypeLoadException(ConfigType + " (a Brutal Company Minus version this part doesn't know)");
-                multipliers = AccessTools.Field(config, "useWeatherMultipliers")?.GetValue(null) as ConfigEntry<bool>;
-                terminalText = AccessTools.Field(config, "enableTerminalText")?.GetValue(null) as ConfigEntry<bool>;
-                if (terminalText == null || multipliers == null)
+                // Read the two settings when the page is drawn, not now: Brutal Company Minus binds them after its Awake, so at our
+                // start-up they can still be null (MB-MHMid run 2026-12-05: the part turned itself off with BCM 0.13.22 for that).
+                multipliersField = AccessTools.Field(config, "useWeatherMultipliers");
+                terminalTextField = AccessTools.Field(config, "enableTerminalText");
+                if (terminalTextField == null || multipliersField == null)
                     throw new MissingFieldException(ConfigType + ".useWeatherMultipliers / enableTerminalText (a Brutal Company Minus version this part doesn't know)");
                 var method = AccessTools.Method(typeof(Terminal), "TextPostProcess") ?? throw new MissingMethodException("Terminal.TextPostProcess");
                 harmony.Patch(method, postfix: new HarmonyMethod(typeof(Safety), nameof(Postfix)) { priority = Priority.Last });
@@ -50,7 +52,10 @@ namespace ModpackHarmonizer.MoonPage
         {
             try
             {
-                if (__result == null || !multipliers.Value || !terminalText.Value) return;
+                if (__result == null) return;
+                // not bound yet (or another type): Brutal Company Minus adds nothing then either
+                if (!(multipliersField.GetValue(null) is ConfigEntry<bool> multipliers) || !(terminalTextField.GetValue(null) is ConfigEntry<bool> terminalText)) return;
+                if (!multipliers.Value || !terminalText.Value) return;
                 int header = __result.IndexOf(Header, StringComparison.Ordinal);
                 if (header < 0 || __result.Contains(Line) || !Numbers.IsMatch(__result)) return;
                 string text = __result.Replace(BrutalFormat, "");

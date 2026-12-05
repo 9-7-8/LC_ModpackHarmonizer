@@ -29,7 +29,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 | **Every player death threw an error** (with SnowyLib 1.28.0) | Fixed | Loads in one game run |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
-| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | Not run in the game yet |
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | One-player automated game run (2026-12-05) |
 | [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) 1.7.0 | **Golden Cheese can't be scanned**, and an error each time one spawns | It gets a scan node like the other Tokucade toys: name and value | Automated |
 
 Not tested by hand or with two players yet. If you used our MemeSoundboard v81 Patch or MirrorDecor v81 Patch, **remove them**:
