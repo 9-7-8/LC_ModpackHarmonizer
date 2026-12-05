@@ -1198,7 +1198,9 @@ distance from S. With the game's and core keys taken that's C, 3, 4, 5, `, then 
 | [Company R&D](https://thunderstore.io/c/lethal-company/p/9_7_8/CompanyRnD/) | 0.5.5 | `nine78.companyrnd` | Effects key J -> Y (text setting); headlamp H kept |
 | [Don't Blink](https://thunderstore.io/c/lethal-company/p/CptDristyler/DontBlinkV81/) | as in the friends pack | `Orion.DontBlink` | Manual blink C -> N, in its config |
 | [DinguPet](https://thunderstore.io/c/lethal-company/p/SEXO67/DinguPet/), [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | as in the friends pack | `com.tavin.dingupet`, `SlapitNow.LethalHands` | DinguPet keeps J (seen first); LethalHands' square up J -> 7 |
-| [ToggleMute](https://thunderstore.io/c/lethal-company/p/quackandcheese/ToggleMute/), [QuickQuitToMenu](https://thunderstore.io/c/lethal-company/p/taffyko/QuickQuitToMenu/), [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/), [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | as in the friends pack | | M kept; QuickQuit and Interactive Terminal API left alone; nothing of Brutal Company Minus' clashed |
+
+Also in the runs, not moved: ToggleMute (M, free), QuickQuitToMenu and Interactive Terminal API (left alone), Brutal Company
+Minus (no clash).
 
 All in one-player game runs on 2026-12-05 with Blame Finder ([log](test-logs/2026-12-05-MB-MHKeys), with the remembered picks
 `nine78.modpackharmonizer.keybinds.json`): no error from this part (the 4 errors were Brutal Company Minus' own "Failed to destroy
