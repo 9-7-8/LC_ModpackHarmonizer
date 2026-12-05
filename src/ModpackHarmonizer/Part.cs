@@ -81,6 +81,9 @@ namespace ModpackHarmonizer
             // added 2026-12-05 (unreleased): CustomDeathPenalty's fine until Life Insurance is bought, then Life Insurance on top (decided 2026-12-05)
             new Part { Title = Insurance.Plugin.Title, Guid = Insurance.Plugin.Guid,
                 Begin = Insurance.Plugin.Start, TurnOff = Insurance.Plugin.TurnOff, Off = () => Insurance.Safety.Off, Menu = () => new Insurance.Menu() },
+            // added 2026-12-05 (unreleased, queue 5cc + 5cf): clashing keys move to a free key near S; the game's and core mods' keys stay
+            new Part { Title = Keybinds.Plugin.Title, Guid = Keybinds.Plugin.Guid,
+                Begin = Keybinds.Plugin.Start, TurnOff = Keybinds.Plugin.TurnOff, Off = () => Keybinds.Safety.Off, Menu = () => new Keybinds.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
