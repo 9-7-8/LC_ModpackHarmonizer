@@ -1,0 +1,195 @@
+DONE
+0 exceptions, 91 errors
+BepInEx.cfg WriteUnityLog is off: Unity errors logged before the smoke test loaded aren't counted
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.2 s  OK   reached the main menu
+   38.8 s  OK   new save, in the ship
+   82.4 s  OK   landed on 41 Experimentation (interior built: True)
+  105.4 s  OK   died
+  136.8 s  OK   ship took off, back in orbit
+  156.8 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[on the moon] Error: Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'SCP966' #1 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[on the moon] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[dying] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Spring' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'AnomalousDuck' #4 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'Nutcracker' #3 eliminated all possible nodes, so it cannot search.
+    
