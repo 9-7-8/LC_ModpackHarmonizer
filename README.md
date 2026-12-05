@@ -79,13 +79,13 @@ It has twenty-five parts. The first three are older harmonizers of ours, with th
 | [RouteRandomRedexed](#routerandomredexed) | (new, 0.1.3) | RouteRandomRedexed's route random pages with mods that read every terminal page |
 | [Quota](#quota) | (new, 0.1.4) | MoneyForKills keeping the quota until the deadline, with ProgressiveDeadline, Lategame Upgrades and Emergency Dice |
 | [Kill money](#kill-money) | (new, 0.1.5) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
-| [Surfaced clownfish](#surfaced-clownfish) | (new, unreleased) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
-| [Moon page](#moon-page) | (new, unreleased) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
-| [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, unreleased) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
-| [Outside spawn hold](#outside-spawn-hold) | (new, unreleased) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
-| [Death fines](#death-fines) | (new, unreleased) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
-| [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, unreleased) | Small v81 and bug fixes for one mod each |
-| [v81 call fixer](#v81-call-fixer) | (new, unreleased) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
+| [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
+| [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
+| [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
+| [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
+| [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
+| [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
+| [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the twenty-five parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
