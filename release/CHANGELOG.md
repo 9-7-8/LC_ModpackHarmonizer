@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New small fixes, one part each: **Symbiosis** (on v81 a hoarding bug that died holding an item kept it, with an error; common with FairAI's turrets and mines; a bug using an extension ladder threw errors too), **Lethal Radiation** (its entrance text hid the game's "[Near activity detected!]" warning, and the radiation text showed at only some entrances or flickered; checked alongside Facility Meltdown)
+- Each has an on/off setting (on by default) and does nothing without its mod. Automated one-player game runs only
+
 ## 0.1.6
 
 - New **Surfaced clownfish** part: a clownfish's effects (speed, jump, reach, input locks, its death boost) are taken back exactly when the fish is destroyed or the round ends, instead of staying for good
