@@ -26,6 +26,9 @@ namespace ModpackHarmonizer.Tweaks
     {
         static bool reported;
 
+        /// <summary>Clash ids another part has fixed in this game (Death fines: "life-insurance"); they aren't reported.</summary>
+        internal static readonly HashSet<string> Fixed = new HashSet<string>();
+
         internal static void ReportOnce(Roster roster)
         {
             if (reported) return;
@@ -41,6 +44,7 @@ namespace ModpackHarmonizer.Tweaks
 
         static bool Applies(RosterClash c)
         {
+            if (Fixed.Contains(c.Id)) return false;
             int min = c.Min > 0 ? c.Min : c.Of.Count;
             if (c.Of.Count(Has) < min) return false;
             if (c.Any.Count > 0 && !c.Any.Any(Has)) return false;
