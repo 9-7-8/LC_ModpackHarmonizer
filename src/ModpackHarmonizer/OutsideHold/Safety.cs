@@ -133,7 +133,7 @@ namespace ModpackHarmonizer.OutsideHold
                 if (enemy == null) yield break;
                 var obj = enemy.thisNetworkObject ?? enemy.NetworkObject;
                 if (obj == null || !obj.IsSpawned) yield break;
-                Plugin.Log.LogInfo($"Kept '{enemy.enemyType?.enemyName}' out: it appeared outside at {Clock(hour)}, before {Plugin.Until.Value}:00 (a mod other than the game's outside spawning brought it).");
+                Plugin.Log.LogInfo($"Kept '{enemy.enemyType?.enemyName}' out: it appeared outside at {Clock(hour)}, before {Plugin.Until.Value}:00 (a mod other than the game's outside spawning brought it; it counts as an outside monster: {Danger.OutsideReason(enemy.enemyType) ?? "listed in Also hold"}).");
                 obj.Despawn(true);
             }
             catch (Exception e) { Plugin.Log.LogError($"Removing an early monster went wrong; it stays: {e}"); }
