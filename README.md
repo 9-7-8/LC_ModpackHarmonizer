@@ -34,24 +34,29 @@ checked any of these by hand or with two players yet.**
 | Mod | Version | Author | What was broken | What Modpack Harmonizer does | Turn it off | How it was checked |
 |---|---|---|---|---|---|---|
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | Sconeys | Its gnome and duck AIs call `EnemyAI.PlayerIsTargetable`, `EnemyAI.TargetClosestPlayer` and `PlayerControllerB.HasLineOfSightToPosition` with their pre-v81 parameters (20 call sites), so that code can't run (`MissingMethodException`); and every duck RPC throws `KeyNotFoundException` (old NetcodePatcher) | The [v81 call fixer](#v81-call-fixer) loads a fixed copy with those calls swapped for v81's and the duck's RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline (no unresolved game reference left); the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: at every take-off it despawns its Warzone object even when there was no Warzone, and logs `Failed to destroy network objects.` (4 times per landing in the friends pack) | Only despawns a spawned Warzone object, on the server; otherwise just ends Warzone as the original does first | [Brutal Company Minus](#brutal-company-minus) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 4 errors before, 0 with the part |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
+| [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) | 1.14.2 | slayer6409 | Not a v81 break: leaving a game, `Networker.OnNetworkDespawn` clears its `Instance` before its reset uses it: a `NullReferenceException`, and the rest of the reset (flying, meteors, lever shake, ...) never runs | Runs the reset first, then clears `Instance` | [Emergency Dice](#emergency-dice) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
+| [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
+| [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
-| [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
+| [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: closing the game, each item destroyed after the network is gone throws `NullReferenceException` in its `GrabbableObject.OnDestroy` postfix (`Plugin.IsServerOrHost` has no null check) | No network = not the host, so those items are skipped | [Rats](#rats) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
+| [Rolling Giant](https://thunderstore.io/c/lethal-company/p/SoftDiamond/RollingGiant/) | 2.6.3 | SoftDiamond | Not a v81 break: closing the game logs "Error while disconnecting" (`NullReferenceException` in `CustomConfig.SetCurrentAi`, no null check on `NetworkManager.Singleton`) | No network = not the host (no giants to reset); its settings are restored as before | [Rolling Giant](#rolling-giant) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
 | [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) | 1.7.0 | Index154 | Its `route random` and `route randomfilterweather` terminal pages have no text (`displayText` null). Players never see them, but mods that read every page's text can throw on them (as DawnLib did on MemeSoundboard's). Actively maintained: a bug report to its author is being drafted | Gives those two pages an empty text (`""`); turns itself off when a RouteRandomRedexed version gives them text | [RouteRandomRedexed](#routerandomredexed) - General / Enabled | Automated: Blame Finder's two "page with no text" lines with 0.1.2, gone with 0.1.3; `route random` still picks a moon |
 | [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | Goobius | Calls `EnemyAI.PlayerIsTargetable` and `PlayerControllerB.HasLineOfSightToPosition` with their pre-v81 parameters, so its "moves while you watch" code can't run | The [v81 call fixer](#v81-call-fixer) loads a fixed copy | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) | 1.0.3 | ProjectSCP | `UnityException: Tag: treat is not defined` in its AI's `Start`, so the monster's AI never starts | Skips the undefined tag (nothing used it) | [SCP-3199](#scp-3199) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) | 1.2.0 | ProjectSCP | With SnowyLib 1.28.0, **every player death** throws `MissingMethodException` (it calls `ChangePlayerSizeRpc(ulong, float)`, which SnowyLib changed) | Makes that call the new way | [SCP-4666](#scp-4666) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) | 1.1.7 | ProjectSCP | Hit by another monster (EverythingCanDieAlternative), it attacks with no target: a `NullReferenceException` every AI tick, and it stands still; again when it dies | Goes back to roaming, as when it loses a player | [SCP-966](#scp-966) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | necrowing | "Undefined target method" for its mask-use patch (`GrabbableObject.ActivateItemServerRpc` is `ActivateItemRpc` in v81) and a `TypeLoadException` for `DunGen.CoroutineHelper` (moved to DunGen.dll) in `HUDManager.Start`, so the stealth meter breaks; and its Clay Surgeon patch is invalid on v81, which stops the rest of its patching: a `NullReferenceException` every frame and **deaths that never finish** | The [v81 call fixer](#v81-call-fixer) loads a fixed copy: the patch aimed at `ActivateItemRpc`, the type pointed at DunGen.dll, its "every other use on the host" skip taken out (v81's call runs once there, not twice), the Clay Surgeon patch's call given v81's 4th argument, its RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
-| [Symbiosis](https://thunderstore.io/c/lethal-company/p/NiceHairs/Symbiosis/) | 1.0.8 | NiceHairs | Two of its calls go to `HoarderBugAI` methods v81 made private (`DropItemAndCallDropRPC`, `DropItem`): `MethodAccessException` whenever a hoarding bug dies holding an item (its "Item Death Drop", on by default), which also stops the rest of the bug's `KillEnemy`, so the dead bug keeps the item where nobody can take it; and when a bug uses an extension ladder | Sends both calls through a helper that calls the same game method, so Symbiosis works as written | [Symbiosis](#symbiosis) - General / Enabled | one-player game run with FairAI 2026-12-05 ([before](test-logs/2026-12-05-MB-MHSymb-nofix): a landmine killed a bug carrying a spray can, `MethodAccessException`, the can stayed on the dead bug; [ladder error found](test-logs/2026-12-05-MB-MHSymb-fix1); [with the part](test-logs/2026-12-05-MB-MHSymb)): a bug killed holding a spray can dropped it, a bug used an extension ladder (dropped and set up, no error), FairAI's turret killed a bug holding a can and the can dropped; Symbiosis' item use ran; 0 errors |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | A clownfish's effects (speed, jump, reach) stayed **for good** when the fish was destroyed while they ran (its `OnDisable` undo throws after the first effect, and the death boost was never undone) | Takes back exactly what each effect added, when the fish goes or the round ends | [Surfaced clownfish](#surfaced-clownfish) - General / Enabled | one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) |
+| [Symbiosis](https://thunderstore.io/c/lethal-company/p/NiceHairs/Symbiosis/) | 1.0.8 | NiceHairs | Two of its calls go to `HoarderBugAI` methods v81 made private (`DropItemAndCallDropRPC`, `DropItem`): `MethodAccessException` whenever a hoarding bug dies holding an item (its "Item Death Drop", on by default), which also stops the rest of the bug's `KillEnemy`, so the dead bug keeps the item where nobody can take it; and when a bug uses an extension ladder | Sends both calls through a helper that calls the same game method, so Symbiosis works as written | [Symbiosis](#symbiosis) - General / Enabled | one-player game run with FairAI 2026-12-05 ([before](test-logs/2026-12-05-MB-MHSymb-nofix): a landmine killed a bug carrying a spray can, `MethodAccessException`, the can stayed on the dead bug; [ladder error found](test-logs/2026-12-05-MB-MHSymb-fix1); [with the part](test-logs/2026-12-05-MB-MHSymb)): a bug killed holding a spray can dropped it, a bug used an extension ladder (dropped and set up, no error), FairAI's turret killed a bug holding a can and the can dropped; Symbiosis' item use ran; 0 errors |
 | [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) | 1.7.0 | Caigan | Its Golden Cheese has no scan node: `Scan node is missing for item!: goldencheese(Clone)` when one spawns, and it can't be scanned | Gives each spawned Tokucade item that has no scan node one like its siblings' (their range and layer; its own name, its value, scrap type) | [Tokucade Scrap](#tokucade-scrap) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3; the spawned cheese has a scan node like the Bnuuy Plush's. Scanning it by hand not tried |
 
 **Not fixed here:** [Voodoo Enemy](https://thunderstore.io/c/lethal-company/p/Cantan/VoodooEnemy/) 2.1.0 (Cantan) and [Vile Vending Machine](https://thunderstore.io/c/lethal-company/p/MeatBallDemon/VileVendingMachine/)
@@ -91,6 +96,7 @@ It has thirty parts. The first three are older harmonizers of ours, with their c
 | [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
 | [Deadline](#deadline) | (new, 0.1.9) | Deadline mods with each other: ExtraDaysToDeadline steps aside, Configurable Quota and ProgressiveDeadline's longer deadline wins, one buy-days command |
 | [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
+| [Brutal Company Minus](#brutal-company-minus), [Rats](#rats), [Rolling Giant](#rolling-giant), [Emergency Dice](#emergency-dice), [Huntdown](#huntdown) | (new, unreleased) | Small fixes for one mod each: errors at take-off (Brutal Company Minus) and when closing the game (Rats, Rolling Giant, Emergency Dice, whose dice effects now reset fully), and Huntdown rewards that went missing with Emergency Dice |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the thirty parts, and each part's own menu opens under it. The old
@@ -1198,6 +1204,102 @@ there's nothing spawned to take down. Otherwise it runs as before. Nothing else 
 Setting **Fairer Fire Exits - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/FireExits.cs`.
 <!-- /part: fairerfireexits -->
 
+## Brutal Company Minus
+<!-- part: bcmwarzone -->
+[Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22 (DrinkableWater, plugin `Drinkable.BrutalCompanyMinus`, maintained). Found in the friends pack test of 2026-12-05 (queue 5l).
+
+**The problem.** `DDay.DestroyInstance` despawns the Warzone event's `DDay` object inside a try/catch that logs `Failed to destroy
+network objects.` on any failure. It runs at every ship leave (`Warzone.OnShipLeave` runs for every event, picked or not, from
+`EventManager.ExecuteOnShipLeave`) and from its own `StartOfRound.EndGameServerRpc` prefix. With no Warzone this round `DDay.instance`
+is null, so each landing logs the error (4 times in the friends pack, where No Unfair Traps keeps Warzone out).
+
+**What this part does.** A prefix on `DDay.DestroyInstance`: when a spawned `DDay` exists and this is the server, the original runs as
+before. Otherwise it does only the original's first step (`Warzone.Active = false`) and skips the despawn, since there's nothing
+to despawn. Warzone itself is unchanged.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | `Drinkable.BrutalCompanyMinus` | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 4 errors before, 0 with the part |
+
+Setting **Brutal Company Minus - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/BrutalWarzone.cs`.
+<!-- /part: bcmwarzone -->
+
+## Rats
+<!-- part: ratsquit -->
+[Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) 1.4.2 (Snowlance, plugin `Snowlance.Rats`).
+
+**The problem.** Its `GrabbableObject.OnDestroy` postfix asks `Plugin.IsServerOrHost`, which reads `NetworkManager.Singleton.IsServer`
+and `.IsHost` with no null check. Items destroyed while the game closes, after Netcode's `NetworkManager` is gone, throw a
+`NullReferenceException` each.
+
+**What this part does.** A transpiler on `Plugin.IsServerOrHost` swaps both reads for the same reads with a null check (no network:
+not the server or host). With a network it answers as before.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | `Snowlance.Rats` | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
+
+Setting **Rats - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/QuitFixes.cs`.
+<!-- /part: ratsquit -->
+
+## Rolling Giant
+<!-- part: rollinggiantquit -->
+[Rolling Giant](https://thunderstore.io/c/lethal-company/p/SoftDiamond/RollingGiant/) 2.6.3 (SoftDiamond, plugin `nomnomab.rollinggiant`).
+
+**The problem.** Its `GameNetworkManager.StartDisconnect` postfix (`NetworkPatches.PlayerLeave`) reverts the synced settings and calls
+`CustomConfig.SetCurrentAi`, which then reads `NetworkManager.Singleton.IsHost` / `.IsServer` with no null check before resetting
+live giants. When the game is closed the network is already gone: "Error while disconnecting" (`NullReferenceException`).
+
+**What this part does.** A transpiler on `CustomConfig.SetCurrentAi` swaps those two reads for the same reads with a null check (no
+network: not the host, so no giants to reset). Its settings are set as before.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Rolling Giant](https://thunderstore.io/c/lethal-company/p/SoftDiamond/RollingGiant/) | 2.6.3 | `nomnomab.rollinggiant` | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
+
+Setting **Rolling Giant - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/QuitFixes.cs`.
+<!-- /part: rollinggiantquit -->
+
+## Emergency Dice
+<!-- part: dicequit -->
+[Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) 1.14.2 (slayer6409, plugin `Theronguard.EmergencyDice`).
+
+**The problem.** `Networker.OnNetworkDespawn` sets `Networker.Instance = null` and then calls `StartOfRoundPatch.ResetSettingsShared`,
+which uses `Networker.Instance` part-way through. So leaving a game throws a `NullReferenceException` there, and the resets after
+that line (flying, meteors, the ship-lever shake, the select menu, neck effects, the networker's coroutines) never run.
+
+**What this part does.** A prefix on `Networker.OnNetworkDespawn` does the same two steps in the order the mod needs (reset while the
+networker is still there, then clear `Instance`) and skips the original. The base `NetworkBehaviour.OnNetworkDespawn` it called last
+is empty. An error from the reset itself is still logged as before.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) | 1.14.2 | `Theronguard.EmergencyDice` | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
+
+Setting **Emergency Dice - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/QuitFixes.cs`.
+<!-- /part: dicequit -->
+
+## Huntdown
+<!-- part: huntdownrewards -->
+[Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) 1.6.5 (doggosuki, plugin `doggosuki.Huntdown`).
+
+**The problem.** Each reward pool entry finds its game item once, at `StartOfRound.Start`, by the item asset's exact name
+("Sacrificer (Item)"). Emergency Dice Updated 1.14.2 names its dice `SacrificerItem`, `RustyItem` and `surfaceddieitem`, so those
+entries keep no item. When one is picked, `RoundManagerPatch.SpawnMissionReward` throws a `NullReferenceException` before anything
+spawns; the mission isn't ended, so it picks again next frame (a late reward), and a pool with no item found would never pay out
+and throw every frame (friends pack 5d test, Thumper mission).
+
+**What this part does.** A prefix on `SpawnMissionReward` looks each missing entry up again in the game's item list (the same name
+ignoring case, spaces, "(Clone)" and a trailing "Item") and drops from the pool any still not there (one warning naming them).
+If nothing is left, the reward is skipped with a warning and the mission still ends.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | `doggosuki.Huntdown` | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): only the Thumper mission on (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors. The before run drew a pool with no missing item. |
+
+Setting **Huntdown - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/HuntdownRewards.cs`.
+<!-- /part: huntdownrewards -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -1512,6 +1614,11 @@ mod's own Harmony name.
 | `Symbiosis.ModBehaviours.Mod_HoarderBug.PostKillEnemy`, `Symbiosis.ModBehaviours.Mod_ExtensionLadder.PreItemActivate` (Symbiosis) | Transpiler | Symbiosis | Their calls to `HoarderBugAI.DropItemAndCallDropRPC` and `DropItem` (private in v81) go through a helper that calls the same method |
 | `DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` (Stealthy Masks) | Prefix (from the preloader, when DramaMask loads) | v81 call fixer | Its loop check loads v81's loop counter |
 | `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll` or `AnomalousDucks.dll` from the plugins folder loads the fixed copy instead |
+| `BrutalCompanyMinus.Minus.MonoBehaviours.DDay.DestroyInstance` (Brutal Company Minus) | Prefix | Brutal Company Minus | Despawns only a spawned Warzone object, on the server |
+| `Rats.Plugin.IsServerOrHost` (Rats) | Transpiler | Rats | Null check on `NetworkManager.Singleton` |
+| `RollingGiant.Settings.CustomConfig.SetCurrentAi` (Rolling Giant) | Transpiler | Rolling Giant | Null check on `NetworkManager.Singleton` |
+| `MysteryDice.Networker.OnNetworkDespawn` (Emergency Dice Updated) | Prefix (replaces it) | Emergency Dice | Reset before clearing `Instance` |
+| `Huntdown.Patches.RoundManagerPatch.SpawnMissionReward` (Huntdown) | Prefix | Huntdown | Finds or drops reward items that weren't found |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
@@ -1525,7 +1632,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
