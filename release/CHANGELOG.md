@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.11
 
 - New small parts, one per mod, each on by default (found in the friends-pack test, 2026-12-05; none is a v81 break):
   **Brutal Company Minus** (no "Failed to destroy network objects" at take-off without a Warzone), **Rats** and **Rolling Giant**
@@ -10,6 +10,8 @@
 - New small part **Brutal Company Minus names**: its Bad Dice, Cleaners and Moving Turrets events (and its No turrets event) find
   Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret under their current names, instead of blank items
   and enemies ("GetItem(...) failed"). On by default. Checked in an automated one-player game run only
+- Loads after Brutal Company Minus, Rats, Rolling Giant and Emergency Dice when they're installed (soft dependencies), so those
+  parts find them
 
 ## 0.1.10
 
