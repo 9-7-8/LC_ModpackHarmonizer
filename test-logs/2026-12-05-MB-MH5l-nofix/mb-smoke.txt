@@ -1,0 +1,29 @@
+DONE
+0 exceptions, 4 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.7 s  OK   reached the main menu
+   40.0 s  OK   new save, in the ship
+   83.6 s  OK   landed on 41 Experimentation (interior built: True)
+  128.0 s  OK   kill tests: 1 kills, 0 didn't die
+  131.0 s  OK   died
+  162.3 s  OK   ship took off, back in orbit
+  182.3 s  OK   alive again in orbit
+
+--- kill tests ---
+TARGETS Huntdown.Mission.AliveEnemies: 1 (Centipede)
+KILL target Centipede: Centipede by player: died at (-12.5, -215.0, 53.0)
+    enemy: still there at the end, at (-12.5, -219.6, 53.0)
+    credits: 60 -> 60
+    item Belt bag (0) appeared after 0.0 s, now at (-12.5, -219.5, 53.0): 4.5 m from where it died
+    probe Huntdown._currentMission =  (this enemy's NetworkObjectId: 106)
+
+--- errors and exceptions ---
+[landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    

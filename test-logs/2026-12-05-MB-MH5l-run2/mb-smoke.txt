@@ -1,0 +1,21 @@
+DONE
+0 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.4 s  OK   reached the main menu
+   39.4 s  OK   new save, in the ship
+   83.7 s  OK   landed on 41 Experimentation (interior built: True)
+  128.0 s  OK   kill tests: 1 kills, 0 didn't die
+  131.1 s  OK   died
+  162.4 s  OK   ship took off, back in orbit
+  182.4 s  OK   alive again in orbit
+
+--- kill tests ---
+TARGETS Huntdown.Mission.AliveEnemies: 1 (Baboon hawk)
+KILL target Baboon hawk: Baboon hawk by player: died at (-6.5, -207.1, -48.1)
+    enemy: still there at the end, at (-6.5, -207.1, -48.1)
+    credits: 60 -> 60
+    item Belt bag (0) appeared after 0.0 s, now at (-6.5, -207.0, -48.1): 0.0 m from where it died
+    probe Huntdown._currentMission =  (this enemy's NetworkObjectId: 113)
+
+--- errors and exceptions ---
