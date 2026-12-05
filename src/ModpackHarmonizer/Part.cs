@@ -63,6 +63,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 (0.1.5): MoneyForKills pays only for real deaths, once per enemy (her choice "Any real death")
             new Part { Title = KillMoney.Plugin.Title, Guid = KillMoney.Plugin.Guid,
                 Begin = KillMoney.Plugin.Start, TurnOff = KillMoney.Plugin.TurnOff, Off = () => KillMoney.Safety.Off, Menu = () => new KillMoney.Menu() },
+            // added 2026-12-04 night (unreleased): Surfaced clownfish effects that stayed for good
+            new Part { Title = Clownfish.Plugin.Title, Guid = Clownfish.Plugin.Guid,
+                Begin = Clownfish.Plugin.Start, TurnOff = Clownfish.Plugin.TurnOff, Off = () => Clownfish.Safety.Off, Menu = () => new Clownfish.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
