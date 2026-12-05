@@ -1,0 +1,95 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 13:41:48, 2 min 55 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 21.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
+  Rats (Snowlance-Rats 1.4.2): 1 distinct error, 2 times
+  Emergency Dice Updated (slayer6409-Emergency_Dice_Updated 1.14.2): 1 distinct error, 1 time
+  Rolling Giant (SoftDiamond-RollingGiant 2.6.3): 1 distinct error, 1 time
+  In total: 8 errors (4 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 22 DLLs in 0.3 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
+[1] Failed to destroy network objects. in RoundManager.LoadNewLevel: 4 times, first seen in orbit at 13:39:41
+    Error from log source "BrutalCompanyMinus": Failed to destroy network objects.
+    Why: most likely BrutalCompanyMinus: first mod code in the stack when it was logged
+    Mods patching RoundManager.LoadNewLevel: BrutalCompanyMinus (prefix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      BrutalCompanyMinus.Log.LogError (captured)
+      BrutalCompanyMinus.Minus.MonoBehaviours.DDay.DestroyInstance (captured)
+      BrutalCompanyMinus.Minus.Events.Warzone.OnShipLeave (captured)
+      BrutalCompanyMinus.Minus.EventManager.ExecuteOnShipLeave (captured)
+      BrutalCompanyMinus.Minus.EventManager.ModifyLevel (captured)
+      RoundManager.DMD<RoundManager::LoadNewLevel> (captured)
+      StartOfRound+<OpenShipDoors>d__307.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+
+=== Rats (Snowlance-Rats 1.4.2): 1 distinct error, 2 times
+[2] NullReferenceException in GrabbableObject.OnDestroy: 2 times, first seen quitting at 13:41:48
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Rats: first mod code in the stack
+    Mods patching GrabbableObject.OnDestroy: SnowyLib (prefix), SnowyLib (postfix), Rats (postfix)
+    Stack:
+      Rats.Plugin.get_IsServerOrHost () (at ./Plugin.cs:27)
+      Rats.RatAIPatches.GrabbableObject_OnDestroy_Postfix (GrabbableObject __instance) (at ./Enemies/RatAI.cs:840)
+      (wrapper dynamic-method) GrabbableObject.DMD<GrabbableObject::OnDestroy>(GrabbableObject)
+
+=== Emergency Dice Updated (slayer6409-Emergency_Dice_Updated 1.14.2): 1 distinct error, 1 time
+[3] NullReferenceException: 1 time, first seen quitting at 13:41:48
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Emergency Dice Updated: first mod code in the stack
+    Stack:
+      MysteryDice.Patches.StartOfRoundPatch.ResetSettingsShared () (at ./Patches/StartOfRoundPatch.cs:156)
+      MysteryDice.Networker.OnNetworkDespawn () (at ./Networker.cs:564)
+      Unity.Netcode.NetworkBehaviour.InternalOnNetworkDespawn () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_000D)
+      UnityEngine.Debug:LogException(Exception)
+      Unity.Netcode.NetworkBehaviour:InternalOnNetworkDespawn()
+      Unity.Netcode.NetworkObject:InvokeBehaviourNetworkDespawn()
+      Unity.Netcode.NetworkSpawnManager:OnDespawnObject(NetworkObject, Boolean)
+      Unity.Netcode.NetworkSpawnManager:DespawnAndDestroyNetworkObjects()
+
+=== Rolling Giant (SoftDiamond-RollingGiant 2.6.3): 1 distinct error, 1 time
+[4] NullReferenceException in GameNetworkManager.StartDisconnect: 1 time, first seen quitting at 13:41:48
+    Error from Unity's log: Error while disconnecting: System.NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Rolling Giant: first mod code in the stack
+    Mods patching GameNetworkManager.StartDisconnect: Rolling Giant (postfix)
+    Stack:
+      at RollingGiant.Settings.CustomConfig.SetCurrentAi () [0x00152] in <89e1272e86a0433eb5fae800d4f96c48>:IL_0152
+      at RollingGiant.Patches.NetworkPatches.PlayerLeave () [0x00007] in <89e1272e86a0433eb5fae800d4f96c48>:IL_0007
+      at (wrapper dynamic-method) GameNetworkManager.DMD<GameNetworkManager::StartDisconnect>(GameNetworkManager)
+      at GameNetworkManager.Disconnect () [0x0002d] in <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_002D
+      at GameNetworkManager.OnApplicationQuit () [0x00015] in <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0015
+
+PLUGINS (21)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinder
+  BrutalCompanyMinus 0.13.22 (Drinkable.BrutalCompanyMinus) from DrinkableWater-Brutal_Company_Minus 0.13.22
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Dice Stranger Things Integration 1.0.0 (Slayer6409.DiceStrangerThingsIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Dice Twitch Integration 1.0.0 (Slayer6409.DiceTwitchIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DicePoltergeistCompat 1.0.0 (Slayer6409.DicePoltergeistCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DiceWeatherRegistryCompat 1.0.0 (Slayer6409.DiceWeatherRegistryCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Emergency Dice Updated 1.14.2 (Theronguard.EmergencyDice) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Huntdown 1.6.4 (doggosuki.Huntdown) from doggosuki-Huntdown 1.6.5
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.10 (nine78.modpackharmonizer) from ModpackHarmonizer
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Rats 1.4.2 (Snowlance.Rats) from Snowlance-Rats 1.4.2
+  Rolling Giant 2.6.3 (nomnomab.rollinggiant) from SoftDiamond-RollingGiant 2.6.3
+  SnowyLib 1.29.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.29.0
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2

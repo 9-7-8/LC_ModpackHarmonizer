@@ -1,0 +1,4 @@
+wait|8
+probe|Huntdown.Huntdown|_currentMission
+targets|Huntdown.Mission|AliveEnemies|player|12
+wait|4

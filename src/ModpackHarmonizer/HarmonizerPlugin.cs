@@ -79,6 +79,10 @@ namespace ModpackHarmonizer
     [BepInDependency("LethalRadiation", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("niceh.Symbiosis", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("OreoM.FairerFireExits", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Drinkable.BrutalCompanyMinus", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Snowlance.Rats", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nomnomab.rollinggiant", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Theronguard.EmergencyDice", BepInDependency.DependencyFlags.SoftDependency)]
     // our old v81 Patches of those two: if one is installed too, it loads first, so the matching part sees it and stays off
     [BepInDependency(Soundboard.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Mirror.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
