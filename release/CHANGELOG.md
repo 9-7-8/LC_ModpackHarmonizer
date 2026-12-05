@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- New **Deadline** part, for deadline mods together (her answers): ExtraDaysToDeadline steps aside when Configurable Quota or
+  ProgressiveDeadline is installed (its own check meant to, but never did); with Configurable Quota and ProgressiveDeadline both,
+  the longer deadline wins, at the start of a run and at each new quota, and the days counter matches the time left; with Extend
+  Deadline and ExtraDaysToDeadline both, Extend Deadline's `extend deadline` is off and ExtraDaysToDeadline's `buyday` stays
+  (cheaper, better known). One setting, on by default. Checked in an automated one-player game run only
+
 ## 0.1.8
 
 - New **Keybinds** part: when two mods (or a mod and the game) use the same key, the newer mod's key moves to a free key near S
