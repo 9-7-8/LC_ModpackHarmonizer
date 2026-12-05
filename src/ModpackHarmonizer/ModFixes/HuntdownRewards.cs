@@ -8,13 +8,14 @@ using HarmonyLib;
 namespace ModpackHarmonizer.ModFixes
 {
     /// <summary>Huntdown 1.6.5 (doggosuki): a hunt's reward is picked at random from the mission's reward pool, and each pool entry
-    /// finds its game item once, at StartOfRound.Start, by the item asset's name ("Shovel (Item)"). An entry whose item isn't in this
-    /// game's item list then (another mod renamed or replaced it, or added it later) keeps no item, and when it's picked
+    /// finds its game item once, at StartOfRound.Start, by the item asset's exact name ("Shovel (Item)"). An entry whose item isn't found
+    /// that way keeps no item: Emergency Dice Updated 1.14.2's Sacrificer, Rusty and Surfaced dice are named "SacrificerItem", "RustyItem"
+    /// and "surfaceddieitem" (Huntdown looks for "Sacrificer", "Rusty", "SurfacedDieItem"), and another mod may rename or replace an item; and when it's picked
     /// RoundManagerPatch.SpawnMissionReward throws a NullReferenceException before anything spawns. The mission isn't ended, so it tries
     /// again on the next frame with a new random pick: the reward is late, and if every entry of that pool is missing there is never
     /// a reward and the error repeats every frame (5d kill test, friends-pack/group-logs/5d-run4.log; queue 5l).
-    /// The fix: a prefix on SpawnMissionReward that first looks each missing entry up again in the item list as it is now (by the same
-    /// name, also without Unity's "(Clone)"), and leaves out of the pool any that still aren't there (one warning naming them), so the
+    /// The fix: a prefix on SpawnMissionReward that first looks each missing entry up again in the item list as it is now (the same name
+    /// ignoring case, spaces, "(Clone)" and a trailing "Item"), and leaves out of the pool any that still aren't there (one warning naming them), so the
     /// pick is always a real item. If none of the pool is left, the reward is skipped with a warning (the mission still ends) instead
     /// of an error every frame.</summary>
     internal class HuntdownRewards : ModFix
@@ -48,16 +49,25 @@ namespace ModpackHarmonizer.ModFixes
 
         static HuntdownRewards Fix => (HuntdownRewards)Array.Find(All, f => f is HuntdownRewards);
 
-        static string Bare(string s) => (s ?? "").Replace("(Clone)", "").Trim();
+        /// <summary>A name with case, spaces, "(Clone)" and a trailing "Item" left out: "SacrificerItem" and "Sacrificer" match,
+        /// "surfaceddieitem" and "SurfacedDieItem" match.</summary>
+        internal static string Key(string s)
+        {
+            s = (s ?? "").Replace("(Clone)", "").Replace(" ", "").ToLowerInvariant();
+            return s.EndsWith("item") && s.Length > 4 ? s.Substring(0, s.Length - 4) : s;
+        }
 
-        /// <summary>The item list entry Huntdown means by this ID ("Shovel (Item)"): the same name, also ignoring "(Clone)".</summary>
+        /// <summary>The item list entry Huntdown means by this ID ("Shovel (Item)"): the exact name first (what Huntdown does), then
+        /// the same name written differently by the item's mod: Emergency Dice Updated 1.14.2 names its assets "SacrificerItem",
+        /// "RustyItem", "surfaceddieitem" where Huntdown 1.6.5 looks for "Sacrificer", "Rusty", "SurfacedDieItem".</summary>
         internal static Item Find(IList<Item> items, string itemId)
         {
             if (items == null || string.IsNullOrEmpty(itemId)) return null;
             foreach (var it in items) if (it != null && it.ToString() == itemId) return it;
             const string suffix = " (Item)";
-            string want = Bare(itemId.EndsWith(suffix) ? itemId.Substring(0, itemId.Length - suffix.Length) : itemId);
-            foreach (var it in items) if (it != null && Bare(it.name) == want) return it;
+            string want = Key(itemId.EndsWith(suffix) ? itemId.Substring(0, itemId.Length - suffix.Length) : itemId);
+            if (want.Length == 0) return null;
+            foreach (var it in items) if (it != null && Key(it.name) == want) return it;
             return null;
         }
 
@@ -78,7 +88,7 @@ namespace ModpackHarmonizer.ModFixes
                     if (gameItem.GetValue(entry) is Item have && have != null) continue;
                     var itemId = id.GetValue(entry) as string;
                     var found = Find(items, itemId);
-                    if (found != null) { gameItem.SetValue(entry, found); name.SetValue(entry, found.itemName); continue; }
+                    if (found != null) { gameItem.SetValue(entry, found); name.SetValue(entry, found.itemName); if (warned.Add("found " + itemId)) Fix.Log.LogInfo($"Huntdown: reward \"{itemId}\" is this game's \"{found.name}\" ({found.itemName})"); continue; }
                     list.RemoveAt(i);
                     missing.Add(itemId);
                 }
