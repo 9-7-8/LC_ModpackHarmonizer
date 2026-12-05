@@ -1,0 +1,266 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [ModpackHarmonizer.Preloader 0.1.5.0]
+[Info   :   BepInEx] 2 patcher plugins loaded
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 9 plugins to load
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [LethalCasino 1.1.3]
+[Info   :mrgrm7.LethalCasino] Using master config difficulty=FUN
+[Info   :mrgrm7.LethalCasino] Asset bundle loaded successfully
+[Info   :LethalCasino] mrgrm7.LethalCasino v1.1.3 has loaded!
+[Info   :   BepInEx] Loading [Lethal Casino v81 Patch 1.0.0]
+[Info   :Lethal Casino v81 Patch] Initializing Lethal Casino v81 Patch plugin
+[Info   :Lethal Casino v81 Patch] Harmony patches applied
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [MH Diag 0.0.1]
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named MoreShipUpgrades.UpgradeComponents.TierUpgrades.Ship.LifeInsurance
+[Info   :   MH Diag] DIAG FINES probe set (Life Insurance type False)
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [Blame Finder 0.1.1]
+[Info   :Blame Finder] Blame Finder 0.1.1 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.5]
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.5 loaded
+[Info   :Modpack Harmonizer/Kills] None of the mods it supports are installed, so it does nothing.
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.5 loaded
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits: More Suits isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving: nothing to do
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish: Surfaced isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page: Brutal Company Minus isn't installed, nothing to do
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.5 loaded
+[Info   :Modpack Harmonizer/OutsideHold] Patched RoundManager.SpawnRandomOutsideEnemy and EnemyAI.Start: dangerous monsters wait for their hour outside.
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold 0.1.5 loaded
+[Info   :Modpack Harmonizer/CallFix] Modpack Harmonizer: v81 call fixer: None of the mods it fixes is installed, so there's nothing to do.
+[Info   :Modpack Harmonizer/Insurance] Modpack Harmonizer: Death fines: not both mods installed, nothing to do
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199: SCP-3199 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966: SCP-966 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer: Observer isn't installed, nothing to do
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666: SCP-4666 isn't installed, nothing to do
+[Info   :Modpack Harmonizer/casino] Patched Lethal Casino's main-menu check and roulette bet list for v81 (Casino v81 Patch is installed too: fine, it only skips the same main-menu check).
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino 0.1.5 loaded
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: off; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: off; Death fines: off; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: on
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Blame Finder] Indexed 9 plugins in 21 ms on the main thread.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) calls MenuManager.DisplayMenuNotification(string, string), which this game version doesn't have (used in MenuManagerPatch.CheckModConflicts). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) uses HUDManager.loadingDarkenScreen (field), which this game version doesn't have (used in Roulette.UpdateLocalPlayerBetHUD). If that code runs, it fails; the mod needs an update.
+[Info   :Blame Finder] Missing method scan: 9 DLLs checked in 0.12 s on a background thread, 2 problem(s).
+[Info   :mrgrm7.LethalCasino] Adding slot machine to network prefab
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :mrgrm7.LethalCasino] RoundManagerPatch has awoken
+[Message:mrgrm7.LethalCasino] Awaking CasinoManager
+[Message:mrgrm7.LethalCasino] CasinoManager is awake
+[Info   :MB terminal check] before Terminal.Start: checked 155 keywords
+[Warning:Modpack Harmonizer/Firing] Not supported: LethalCasino. They might conflict with other mods. We haven't switched off their patches.
+[Info   :MB terminal check] after Terminal.Start: checked 155 keywords
+[Info   :   MH Diag] DIAG buyableItemsList:
+  [0] 'Walkie-talkie' asset 'WalkieTalkie' $10 (no DawnLib)
+  [1] 'Flashlight' asset 'Flashlight' $15 (no DawnLib)
+  [2] 'Shovel' asset 'Shovel' $30 (no DawnLib)
+  [3] 'Lockpicker' asset 'LockPicker' $20 (no DawnLib)
+  [4] 'Pro-flashlight' asset 'ProFlashlight' $28 (no DawnLib)
+  [5] 'Stun grenade' asset 'StunGrenade' $30 (no DawnLib)
+  [6] 'Boombox' asset 'Boombox' $60 (no DawnLib)
+  [7] 'TZP-Inhalant' asset 'TZPInhalant' $80 (no DawnLib)
+  [8] 'Zap gun' asset 'ZapGun' $400 (no DawnLib)
+  [9] 'Jetpack' asset 'Jetpack' $900 (no DawnLib)
+  [10] 'Extension ladder' asset 'ExtensionLadder' $60 (no DawnLib)
+  [11] 'Radar-booster' asset 'RadarBooster' $60 (no DawnLib)
+  [12] 'Spray paint' asset 'SprayPaint' $50 (no DawnLib)
+  [13] 'Weed killer' asset 'WeedKillerBottle' $20 (no DawnLib)
+  [14] 'Belt bag' asset 'BeltBag' $45 (no DawnLib)
+
+[Info   :   MH Diag] DIAG store page:
+Welcome to the Company store. 
+Use words BUY and INFO on any item. 
+Order tools in bulk by typing a number.
+____________________________
+
+
+* Walkie-talkie  //  Price: $10
+* Flashlight  //  Price: $15
+* Shovel  //  Price: $30
+* Lockpicker  //  Price: $20
+* Pro-flashlight  //  Price: $28
+* Stun grenade  //  Price: $30
+* Boombox  //  Price: $60
+* TZP-Inhalant  //  Price: $80
+* Zap gun  //  Price: $400
+* Jetpack  //  Price: $900
+* Extension ladder  //  Price: $60
+* Radar-booster  //  Price: $60
+* Spray paint  //  Price: $50
+* Weed killer  //  Price: $20
+* Belt bag  //  Price: $45
+
+* Cruiser  //  Price: $370
+
+SHIP UPGRADES:
+* Loud horn    //    Price: $100
+* Signal Translator    //    Price: $255
+* Teleporter    //    Price: $375
+* Inverse Teleporter    //    Price: $425
+
+The selection of ship decor rotates per-quota. Be sure to check back next week:
+------------------------------
+
+Hazard suit  //  Price: $90
+Jack-o-Lantern  //  Price: $50
+Disco ball  //  Price: $150
+Welcome mat  //  Price: $40
+
+
+[Info   :   MH Diag] DIAG HOURS numberOfHours=18 lengthOfHours=60 batch=2
+[Info   :   MH Diag] DIAG ENEMY 'Baboon hawk' (BaboonHawk) outsideFlag=True daytimeFlag=False power=0.5 max=15 falloff=True lists: outside 6 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Blob' (Blob) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (0.59,1) (1,0.96) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 0.99 0.99 0.98 0.97 0.96 0.96
+[Info   :   MH Diag] DIAG ENEMY 'Bunker Spider' (SandSpider) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Bush Wolf' (BushWolf) outsideFlag=True daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.19,1) (1,0) | perHour 1 1 1 1 1 1 0.99 0.97 0.95 0.92 0.88 0.82 0.76 0.68 0.58 0.46 0.33 0.17 0
+[Info   :   MH Diag] DIAG ENEMY 'Butler' (Butler) outsideFlag=False daytimeFlag=False power=2 max=7 falloff=False lists: outside 0 inside 3 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Butler Bees' (ButlerBees) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Bloom' (CadaverBloom) outsideFlag=False daytimeFlag=False power=3 max=8 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Growths' (CadaverGrowths) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 4 daytime 0 | curve (0,1) (0.84,0.71) (1,0) | perHour 1 1 1 1 1 1 0.99 0.98 0.97 0.95 0.93 0.9 0.87 0.82 0.77 0.71 0.57 0.29 0
+[Info   :   MH Diag] DIAG ENEMY 'Centipede' (Centipede) outsideFlag=False daytimeFlag=False power=1 max=4 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Clay Surgeon' (ClaySurgeon) outsideFlag=False daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,0) | perHour 1 0.89 0.79 0.7 0.61 0.53 0.45 0.38 0.32 0.26 0.21 0.16 0.12 0.09 0.06 0.03 0.02 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Crawler' (Crawler) outsideFlag=False daytimeFlag=False power=3 max=4 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,0.97) (1,1) | perHour 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Docile Locust Bees' (DocileLocustBees) outsideFlag=True daytimeFlag=True power=1 max=5 falloff=True lists: outside 0 inside 0 daytime 6 | curve (0,0.53) (0.52,1.01) (1,0) | perHour 0.53 0.58 0.65 0.71 0.78 0.84 0.9 0.95 0.99 1.01 1 0.94 0.84 0.7 0.54 0.38 0.22 0.09 0
+[Info   :   MH Diag] DIAG ENEMY 'Earth Leviathan' (SandWorm) outsideFlag=True daytimeFlag=False power=2 max=3 falloff=False lists: outside 10 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Feiopar' (Puma) outsideFlag=True daytimeFlag=False power=2 max=6 falloff=True lists: outside 2 inside 0 daytime 0 | curve (0,1.15) (0.8,1.03) (1,0.8) | perHour 1.15 1.14 1.13 1.12 1.12 1.11 1.1 1.09 1.08 1.07 1.07 1.06 1.05 1.04 1.03 1.02 0.96 0.88 0.8
+[Info   :   MH Diag] DIAG ENEMY 'Flowerman' (Flowerman) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,0.46) (0.24,0.56) (0.57,0.94) (1,1) | perHour 0.46 0.47 0.48 0.51 0.54 0.6 0.68 0.76 0.84 0.9 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'ForestGiant' (ForestGiant) outsideFlag=True daytimeFlag=False power=3 max=3 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,0.5) (0.1,0.68) (0.17,1) (1,1) | perHour 0.5 0.6 0.73 0.97 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'GiantKiwi' (GiantKiwi) outsideFlag=True daytimeFlag=True power=4 max=1 falloff=False lists: outside 0 inside 0 daytime 3 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Girl' (DressGirl) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 8 daytime 0 | curve (0,0.98) (0.22,1) (1,1) | perHour 0.98 0.98 0.99 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Hoarding bug' (HoarderBug) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Jester' (Jester) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,0.81) (1,1) | perHour 0.81 0.84 0.87 0.89 0.9 0.92 0.93 0.94 0.95 0.95 0.96 0.96 0.96 0.97 0.97 0.98 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'Lasso' (LassoMan) outsideFlag=False daytimeFlag=False power=2 max=2 falloff=False lists: outside 0 inside 6 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Maneater' (CaveDweller) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Manticoil' (Doublewing) outsideFlag=True daytimeFlag=True power=1 max=16 falloff=False lists: outside 0 inside 0 daytime 7 | curve (0,1) (0.5,1.01) (0.76,0.72) (1,0) | perHour 1 1 1 1 1 1 1 1 1.01 1.01 0.93 0.88 0.84 0.78 0.69 0.58 0.44 0.26 0
+[Info   :   MH Diag] DIAG ENEMY 'Masked' (MaskedPlayerEnemy) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 5 daytime 0 | curve (0,0.96) (1,0.99) | perHour 0.96 0.97 0.97 0.98 0.98 0.99 0.99 0.99 0.99 0.99 1 1 0.99 0.99 0.99 0.99 0.99 0.99 0.99
+[Info   :   MH Diag] DIAG ENEMY 'MouthDog' (MouthDog) outsideFlag=True daytimeFlag=False power=2 max=8 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Nutcracker' (Nutcracker) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Puffer' (Puffer) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'RadMech' (RadMech) outsideFlag=True daytimeFlag=False power=3 max=20 falloff=False lists: outside 8 inside 0 daytime 0 | curve (0,0.24) (1,1.18) | perHour 0.24 0.25 0.28 0.32 0.37 0.43 0.5 0.57 0.64 0.72 0.79 0.87 0.94 1 1.06 1.11 1.15 1.17 1.18
+[Info   :   MH Diag] DIAG ENEMY 'Red Locust Bees' (RedLocustBees) outsideFlag=True daytimeFlag=True power=1 max=6 falloff=False lists: outside 0 inside 0 daytime 6 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Red pill' (RedPillEnemyType) outsideFlag=False daytimeFlag=False power=2 max=0 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.11,0.67) (0.99,0) | perHour 1 0.81 0.66 0.57 0.48 0.42 0.36 0.31 0.27 0.24 0.22 0.19 0.17 0.15 0.13 0.1 0.07 0.04 0
+[Info   :   MH Diag] DIAG ENEMY 'Spring' (SpringMan) outsideFlag=False daytimeFlag=False power=1 max=5 falloff=False lists: outside 0 inside 10 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Stingray' (Stingray) outsideFlag=False daytimeFlag=False power=0.5 max=6 falloff=True lists: outside 0 inside 10 daytime 0 | curve (0,1) (0.24,1) (0.83,0.87) (1,0.62) | perHour 1 1 1 1 1 1 1 0.99 0.99 0.98 0.98 0.96 0.95 0.92 0.9 0.86 0.82 0.74 0.62
+[Info   :   MH Diag] DIAG ENEMY 'Tulip Snake' (FlowerSnake) outsideFlag=True daytimeFlag=True power=0.5 max=12 falloff=True lists: outside 0 inside 0 daytime 5 | curve (0,0.49) (0.29,0.85) (1,1) | perHour 0.49 0.57 0.65 0.73 0.8 0.84 0.87 0.9 0.92 0.94 0.95 0.96 0.97 0.98 0.99 0.99 1 1 1
+[Info   :   MH Diag] DIAG LEVEL '41 Experimentation' outsideChance (0,-3) (0.71,-0.66) (1.01,5.36) | perHour -3 -2.97 -2.92 -2.85 -2.76 -2.66 -2.53 -2.37 -2.19 -1.97 -1.71 -1.4 -1.02 -0.55 -0.01 0.58 1.28 2.27 4.6 | daytimeChance (0,2.27) (0.39,-0.01) (0.68,-7.02) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:75, ForestGiant:1, Earth Leviathan:56, RadMech:3
+[Info   :   MH Diag] DIAG LEVEL '220 Assurance' outsideChance (0,-2.89) (0.29,-1.18) (0.76,0.77) (1.01,5.36) | perHour -2.89 -2.65 -2.25 -1.85 -1.51 -1.24 -1.07 -0.94 -0.83 -0.71 -0.56 -0.36 -0.07 0.36 1.07 2.04 3.19 4.37 5.29 | daytimeChance (0,3.08) (0.56,-5.01) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:78, ForestGiant:1, Earth Leviathan:95, Baboon hawk:20
+[Info   :   MH Diag] DIAG LEVEL '56 Vow' outsideChance (0,-2.67) (0.44,-1.05) (0.6,0.75) (0.81,1.78) (1.01,5.36) | perHour -2.67 -2.65 -2.55 -2.41 -2.22 -2 -1.73 -1.41 -1.03 -0.48 0.23 0.87 1.26 1.48 1.65 1.98 2.64 3.72 5.2 | daytimeChance (0,2.68) (0.2,3.75) (0.56,-2.5) (1,-14.82) | maxOutsidePower 6 | outside: ForestGiant:100, MouthDog:3, Earth Leviathan:7, Baboon hawk:22, Feiopar:100, RadMech:1
+[Info   :   MH Diag] DIAG LEVEL '71 Gordion' outsideChance (0,-3) (0.15,-2.9) (0.87,4.18) (1,15) | perHour -3 -3 -3 -2.83 -2.6 -2.29 -1.91 -1.47 -0.97 -0.41 0.19 0.84 1.52 2.23 2.96 3.71 4.72 8.34 15 | daytimeChance  | maxOutsidePower 0 | outside: 
+[Info   :   MH Diag] DIAG LEVEL '61 March' outsideChance (0,-3.07) (0.54,-0.65) (0.83,3.23) (1.01,5.36) | perHour -3.07 -3.03 -2.91 -2.74 -2.54 -2.31 -2.04 -1.73 -1.38 -0.96 -0.46 0.19 0.97 1.85 2.72 3.24 3.45 3.91 5.14 | daytimeChance (0,1.3) (0.13,5) (0.56,-2.5) (1,-14.82) | maxOutsidePower 12 | outside: ForestGiant:64, MouthDog:49, Earth Leviathan:10, Baboon hawk:35, Feiopar:28
+[Info   :   MH Diag] DIAG LEVEL '20 Adamance' outsideChance (0,-3.29) (0.38,-2.43) (0.59,-0.19) (1,3.79) | perHour -3.29 -3.25 -3.2 -3.12 -3 -2.84 -2.64 -2.4 -1.97 -1.32 -0.6 0.03 0.63 1.25 1.9 2.56 3.13 3.51 3.79 | daytimeChance (0,5.41) (0.88,-0.01) (0.99,0.04) | maxOutsidePower 11 | outside: ForestGiant:14, MouthDog:19, Earth Leviathan:6, RadMech:3, Baboon hawk:52
+[Info   :   MH Diag] DIAG LEVEL '85 Rend' outsideChance (0,-2.89) (0.63,-0.25) (1.01,5.36) | perHour -2.89 -2.84 -2.73 -2.55 -2.29 -1.96 -1.6 -1.24 -0.93 -0.66 -0.46 -0.3 -0.14 0.21 0.83 1.78 3.12 4.55 5.34 | daytimeChance (0,1) (1,1) | maxOutsidePower 6 | outside: ForestGiant:60, MouthDog:74
+[Info   :   MH Diag] DIAG LEVEL '7 Dine' outsideChance (0,-4.32) (0.2,-2.42) (0.51,-0.75) (0.89,6.56) (1,8.4) | perHour -4.32 -3.92 -3.3 -2.71 -2.3 -2.01 -1.71 -1.41 -1.11 -0.82 -0.51 -0.11 0.43 1.21 2.38 4.2 6.62 7.51 8.4 | daytimeChance (0,4) (1,1) | maxOutsidePower 9 | outside: ForestGiant:100, MouthDog:19, RadMech:3, Earth Leviathan:10
+[Info   :   MH Diag] DIAG LEVEL '21 Offense' outsideChance (0,-2.89) (0.42,-1.07) (1.01,5.39) | perHour -2.89 -2.84 -2.75 -2.62 -2.44 -2.22 -1.91 -1.47 -0.73 -0.13 0.28 0.59 0.87 1.13 1.42 1.78 2.29 3.1 4.97 | daytimeChance (0,-8.73) (0.48,-7.94) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:100, ForestGiant:9, Earth Leviathan:37, Baboon hawk:60, RadMech:5
+[Info   :   MH Diag] DIAG LEVEL '8 Titan' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 7 | outside: ForestGiant:32, MouthDog:80, Earth Leviathan:4, RadMech:7
+[Info   :   MH Diag] DIAG LEVEL '68 Artifice' outsideChance (0,-2.89) (0.32,-0.47) (0.79,5.16) (1,2.41) | perHour -2.89 -2.73 -2.39 -1.95 -1.46 -0.92 -0.35 0.38 1.38 2.57 3.58 4.26 4.69 4.96 5.13 4.88 4.05 3.16 2.41 | daytimeChance (0,2.28) (0.2,1.27) (0.54,-4.37) (1,-14.82) | maxOutsidePower 13 | outside: ForestGiant:23, MouthDog:19, Earth Leviathan:6, RadMech:45, Baboon hawk:7
+[Info   :   MH Diag] DIAG LEVEL '44 Liquidation' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 13 | outside: 
+[Info   :   MH Diag] DIAG LEVEL '5 Embrion' outsideChance (0,-2.89) (0.41,-0.42) (0.7,8.44) (1,-3.17) | perHour -2.89 -2.8 -2.63 -2.39 -2.08 -1.72 -1.27 -0.68 0.52 2.62 4.86 6.75 8.02 8.44 7.05 3.99 0.32 -2.44 -3.18 | daytimeChance (0,4) (1,1) | maxOutsidePower 70 | outside: MouthDog:3, ForestGiant:3, Earth Leviathan:9, RadMech:100
+[Info   :   MH Diag] DIAG moons page:
+Welcome to the exomoons catalogue.
+To route the autopilot to a moon, use the word ROUTE.
+To learn about any moon, use INFO.
+____________________________
+
+* The Company building   //   Buying at 30%.
+
+* Experimentation 
+* Assurance 
+* Vow 
+
+* Offense 
+* March 
+* Adamance 
+
+* Rend (Stormy)
+* Dine 
+* Titan (Foggy)
+
+
+[Info   :   MH Diag] DIAG 'buy shotgun' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+[Info   :   MH Diag] DIAG 'info shotgun' -> ShovelInfo buyItemIndex=-1 item='-' text=' For digging! The Company does not condone violence or harm to local ecosystems.'
+[Info   :   MH Diag] DIAG 'buy kitchen knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+[Info   :   MH Diag] DIAG 'buy knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+[Info   :   MH Diag] DIAG 'buy shotgun shell' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+[Info   :MB terminal check] before Terminal.Start: checked 155 keywords
+[Info   :MB terminal check] after Terminal.Start: checked 155 keywords
+[Info   :mrgrm7.LethalCasino] Spawning casino objects
+[Message:mrgrm7.LethalCasino] Running SpawnCasinoServerRpc
+[Info   :mrgrm7.LethalCasino] host is getting ready to send config ints
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLightBeer: 2
+[Info   :mrgrm7.LethalCasino]  - entry is PriceSpecialtyBeer: 5
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLuckyPipe: 40
+[Info   :mrgrm7.LethalCasino] received config ints dict:
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLightBeer: 2
+[Info   :mrgrm7.LethalCasino]  - entry is PriceSpecialtyBeer: 5
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLuckyPipe: 40
+[Info   :mrgrm7.LethalCasino] received config flags dict:
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLightBeer: 2
+[Info   :mrgrm7.LethalCasino]  - entry is PriceSpecialtyBeer: 5
+[Info   :mrgrm7.LethalCasino]  - entry is PriceLuckyPipe: 40
+[Info   :mrgrm7.LethalCasino] Found fog gameobject, getting volume component
+[Info   :mrgrm7.LethalCasino] high fog weight: 43
+[Info   :mrgrm7.LethalCasino] CasinoBuilding(Clone) NetworkObject spawned
+[Message:mrgrm7.LethalCasino] Waking slot machine
+[Message:mrgrm7.LethalCasino] Slot machine is awake
+[Info   :mrgrm7.LethalCasino] SlotMachine(Clone) NetworkObject spawned
+[Message:mrgrm7.LethalCasino] Waking slot machine
+[Message:mrgrm7.LethalCasino] Slot machine is awake
+[Info   :mrgrm7.LethalCasino] SlotMachine(Clone) NetworkObject spawned
+[Message:mrgrm7.LethalCasino] Waking slot machine
+[Message:mrgrm7.LethalCasino] Slot machine is awake
+[Info   :mrgrm7.LethalCasino] SlotMachine(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Roulette(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Jukebox(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] ATM(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Blackjack(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] TheWheel(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Running DestroyShippingContainersClientRpc
+[Info   :mrgrm7.LethalCasino] Beer(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Beer(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Beer(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Beer(Clone) NetworkObject spawned
+[Info   :mrgrm7.LethalCasino] Setting random initial jukebox song
+[Info   :mrgrm7.LethalCasino] jukebox holiday music enabled
+[Info   :mrgrm7.LethalCasino] holidaySongsConfig is set with 1 holidays
+[Info   :   MH Diag] DIAG CASINO roulette found: True
+[Info   :   MH Diag] DIAG CASINO spawned scrap 'Magic 7 ball' worth 40
+[Message:mrgrm7.LethalCasino] [Server] Attempting to place bet
+[Info   :mrgrm7.LethalCasino] [Roulette - Server] Player bet 40 on 7
+[Info   :   MH Diag] DIAG CASINO bet placed on 7 (PlaceBetServerRpc)
+[Info   :   MH Diag] DIAG CASINO after 2 s: local bets 1, HUD loading text shown True: 'Bet ■40 on 7
+'
+[Info   :mrgrm7.LethalCasino] Despawning casino objects
+[Info   :mrgrm7.LethalCasino] Destroying roulette token container
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named CustomDeathPenalty.CustomDeathPenalty
+[Info   :   MH Diag] DIAG FINES real call: dead 1, recovered 1, credits now 60; CDP fine n/a; text '1 casualties: -0% / (1 bodies recovered)' 'DUE: $0'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0: 720 left; text '2 casualties: -20% / (1 bodies recovered)'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0.25: 720 left; text '2 casualties: -20% / (1 bodies recovered)'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0.5: 720 left; text '2 casualties: -20% / (1 bodies recovered)'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 1: 720 left; text '2 casualties: -20% / (1 bodies recovered)'
+[Info   :mrgrm7.LethalCasino] Player disconnected.

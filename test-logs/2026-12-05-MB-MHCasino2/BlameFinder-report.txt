@@ -1,0 +1,32 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 09:32:02, 2 min 24 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 9.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No errors so far.
+  In total: 0 errors (0 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 9 DLLs in 0.1 s.
+  LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3):
+    calls MenuManager.DisplayMenuNotification(string, string), which this game version doesn't have (used in MenuManagerPatch.CheckModConflicts)
+    uses HUDManager.loadingDarkenScreen (field), which this game version doesn't have (used in Roulette.UpdateLocalPlayerBetHUD)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+PLUGINS (9)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Casino v81 Patch 1.0.0 (com.jori.lethalcasinov81patch) from lethal_coder-Casino_v81_Patch 1.0.0
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalCasino 1.1.3 (mrgrm7.LethalCasino) from mrgrm7-LethalCasino-1.1.3 1.1.3
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  MH Diag 0.0.1 (local.mhdiag) from MHDiag
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.5 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.4

@@ -1,0 +1,15 @@
+DONE
+0 exceptions, 0 errors
+BepInEx.cfg WriteUnityLog is off: Unity errors logged before the smoke test loaded aren't counted
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.0 s  OK   reached the main menu
+   38.4 s  OK   new save, in the ship
+   53.4 s  OK   found moon scene CompanyBuilding
+   84.8 s  OK   landed on 71 Gordion (interior built: False)
+  104.8 s  OK   objects named *Casino* in the world: 1 (CasinoBuilding(Clone))
+  107.8 s  OK   died
+  131.2 s  OK   ship took off, back in orbit
+  151.2 s  OK   alive again in orbit
+
+--- errors and exceptions ---
