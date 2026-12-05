@@ -66,6 +66,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 night (unreleased): Surfaced clownfish effects that stayed for good
             new Part { Title = Clownfish.Plugin.Title, Guid = Clownfish.Plugin.Guid,
                 Begin = Clownfish.Plugin.Start, TurnOff = Clownfish.Plugin.TurnOff, Off = () => Clownfish.Safety.Off, Menu = () => new Clownfish.Menu() },
+            // added 2026-12-04 night (unreleased): one line on the moons page explaining Brutal Company Minus' numbers (her ask)
+            new Part { Title = MoonPage.Plugin.Title, Guid = MoonPage.Plugin.Guid,
+                Begin = MoonPage.Plugin.Start, TurnOff = MoonPage.Plugin.TurnOff, Off = () => MoonPage.Safety.Off, Menu = () => new MoonPage.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
