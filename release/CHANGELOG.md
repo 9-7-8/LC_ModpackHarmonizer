@@ -7,6 +7,9 @@
   (no errors when the game is closed), **Emergency Dice** (its reset of dice effects runs fully when leaving a game, no error),
   **Huntdown** (rewards are always items the game has: Emergency Dice's dice are found under their own names). Checked in an
   automated one-player game run only
+- New small part **Brutal Company Minus names**: its Bad Dice, Cleaners and Moving Turrets events (and its No turrets event) find
+  Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret under their current names, instead of blank items
+  and enemies ("GetItem(...) failed"). On by default. Checked in an automated one-player game run only
 
 ## 0.1.10
 
