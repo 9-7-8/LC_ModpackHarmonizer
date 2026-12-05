@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- New small parts, one per mod, each on by default (found in the friends-pack test, 2026-12-05; none is a v81 break):
+  **Brutal Company Minus** (no "Failed to destroy network objects" at take-off without a Warzone), **Rats** and **Rolling Giant**
+  (no errors when the game is closed), **Emergency Dice** (its reset of dice effects runs fully when leaving a game, no error),
+  **Huntdown** (rewards are always items the game has: Emergency Dice's dice are found under their own names). Checked in an
+  automated one-player game run only
+
 ## 0.1.10
 
 - **Keybinds:** Sell Bodies' keys are left alone (its GameBoy's Load Cartridge stays on E: it only acts while the GameBoy is held, like a

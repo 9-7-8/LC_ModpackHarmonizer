@@ -1,0 +1,41 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 13:57:26, 2 min 56 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 21.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No errors so far.
+  In total: 0 errors (0 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 22 DLLs in 0.3 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+PLUGINS (21)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinder
+  BrutalCompanyMinus 0.13.22 (Drinkable.BrutalCompanyMinus) from DrinkableWater-Brutal_Company_Minus 0.13.22
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Dice Stranger Things Integration 1.0.0 (Slayer6409.DiceStrangerThingsIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Dice Twitch Integration 1.0.0 (Slayer6409.DiceTwitchIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DicePoltergeistCompat 1.0.0 (Slayer6409.DicePoltergeistCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DiceWeatherRegistryCompat 1.0.0 (Slayer6409.DiceWeatherRegistryCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Emergency Dice Updated 1.14.2 (Theronguard.EmergencyDice) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Huntdown 1.6.4 (doggosuki.Huntdown) from doggosuki-Huntdown 1.6.5
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.10 (nine78.modpackharmonizer) from ModpackHarmonizer
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Rats 1.4.2 (Snowlance.Rats) from Snowlance-Rats 1.4.2
+  Rolling Giant 2.6.3 (nomnomab.rollinggiant) from SoftDiamond-RollingGiant 2.6.3
+  SnowyLib 1.29.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.29.0
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2

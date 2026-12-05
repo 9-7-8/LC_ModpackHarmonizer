@@ -1,0 +1,21 @@
+DONE
+0 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.5 s  OK   reached the main menu
+   39.5 s  OK   new save, in the ship
+   84.0 s  OK   landed on 41 Experimentation (interior built: True)
+  128.3 s  OK   kill tests: 1 kills, 0 didn't die
+  131.3 s  OK   died
+  162.9 s  OK   ship took off, back in orbit
+  182.9 s  OK   alive again in orbit
+
+--- kill tests ---
+TARGETS Huntdown.Mission.AliveEnemies: 1 (Crawler)
+KILL target Crawler: Crawler by player: died at (-12.5, -219.6, 86.4)
+    enemy: still there at the end, at (-12.5, -219.6, 86.4)
+    credits: 169 -> 169
+    item Garbage lid (103) appeared after 0.0 s, now at (-12.5, -219.6, 86.4): 0.0 m from where it died
+    probe Huntdown._currentMission =  (this enemy's NetworkObjectId: 111)
+
+--- errors and exceptions ---
