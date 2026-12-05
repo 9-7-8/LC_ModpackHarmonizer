@@ -78,6 +78,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 night (unreleased): the v81 call fixer (the fix is in the preloader; her answer "In Modpack Harmonizer")
             new Part { Title = CallFix.Plugin.Title, Guid = CallFix.Plugin.Guid,
                 Begin = CallFix.Plugin.Start, TurnOff = CallFix.Plugin.TurnOff, Off = () => CallFix.Plugin.Off, Menu = () => new CallFix.Menu() },
+            // added 2026-12-05 (unreleased): CustomDeathPenalty's fine until Life Insurance is bought, then Life Insurance on top (decided 2026-12-05)
+            new Part { Title = Insurance.Plugin.Title, Guid = Insurance.Plugin.Guid,
+                Begin = Insurance.Plugin.Start, TurnOff = Insurance.Plugin.TurnOff, Off = () => Insurance.Safety.Off, Menu = () => new Insurance.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);

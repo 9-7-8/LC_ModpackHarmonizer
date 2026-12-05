@@ -61,7 +61,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has twenty-four parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has twenty-five parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -83,10 +83,11 @@ It has twenty-four parts. The first three are older harmonizers of ours, with th
 | [Moon page](#moon-page) | (new, unreleased) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, unreleased) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
 | [Outside spawn hold](#outside-spawn-hold) | (new, unreleased) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
+| [Death fines](#death-fines) | (new, unreleased) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, unreleased) | Small v81 and bug fixes for one mod each |
 | [v81 call fixer](#v81-call-fixer) | (new, unreleased) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the twenty-four parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the twenty-five parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -222,7 +223,9 @@ are never touched, wherever a mod puts them. The log line for a held monster say
 | Manticoil | no | passive bird, flies off |
 | Docile Locust Bees | no | harmless swarm, scatters |
 | Red Locust Bees | no | only defends its hive; chases only whoever takes it |
-| GiantKiwi | no | Giant Sapsucker: defends its nest and eggs, doesn't seek players out |
+| GiantKiwi | yes | Giant Sapsucker: charges players near its nest and pecks them |
+| Hoarding bug | yes | chases a player who takes its loot and bites them (held only where a moon lists it outside; decided 2026-12-05) |
+| Puffer | no | Spore Lizard: bites only when cornered, doesn't go after players |
 | Tulip Snake | no | carries players off; no direct damage (only a fall can hurt) |
 | Cadaver Growths | no | a plant: doesn't move after players |
 | SCP-323-1 | yes | ProjectSCP Wendigo: hunts players and attacks them |
@@ -234,6 +237,46 @@ are never touched, wherever a mod puts them. The log line for a held monster say
 
 Files: `src/ModpackHarmonizer/OutsideHold/` (`Danger.cs` has the list). Checked: the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) held dangerous monsters as meant, but also inside monsters a test plugin put outside; fixed 2026-12-05 (only outside monsters, eclipse, the 11:00 hour), not run in the game again yet
 <!-- /part: outsidehold -->
+
+## Death fines
+<!-- part: insurance -->
+**The problem.** v81's `HUDManager.ApplyPenalty` starts with `float num = 0.2f` (the fine for each dead player, 20% of the credits;
+a recovered body pays `num / 2.5`). Two mods change that same `0.2f` with a transpiler:
+- [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) 1.9.5 (SillySquad, plugin `impulse.CustomDeathPenalty`): `ChangeFineAmount` replaces the `ldc.r4 0.2`
+  with a call to its `GetCurrentFineAmount` (and the `2.5` with `GetCurrentInsuranceReduction`).
+- [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) 3.14.3 (malco): `HudManagerPatcher.ApplyPenaltyTranspiler` looks for that `ldc.r4 0.2` and adds a call to
+  `LifeInsurance.ReduceCreditCostPercentage` after it (the Life Insurance upgrade).
+
+Which runs first depends on the load order. With CustomDeathPenalty first, Lategame Upgrades finds no `0.2` (it logs "Couldn't find
+the multiplier used to decrease the amount of Company Credits") and **Life Insurance does nothing**. The Tweaks part used to report
+this as a clash it couldn't fix.
+
+**What this part does** (only when both are installed; decided 2026-12-05): CustomDeathPenalty's fine counts until Life Insurance is
+bought; then Life Insurance is applied on top of it, in the most generous way. A transpiler on `HUDManager.ApplyPenalty` at
+`Priority.Last` (after both, in either order) takes out Lategame Upgrades' call if it's there and puts ours after CustomDeathPenalty's
+call (or after the game's `0.2` if CustomDeathPenalty's transpiler didn't find it). Ours reads Life Insurance's cut from Lategame
+Upgrades' own `LifeInsurance.CalculateDecreaseMultiplier` (0 until it's bought, or when it's off) and returns:
+- no Life Insurance: CustomDeathPenalty's fine, unchanged;
+- with it, the **lower** of the two ways it can stack (our reading of "most generous"): the fine cut by Life Insurance's percentage
+  (fine x (1 - cut), Lategame Upgrades' own rule), or the fine minus the saving Life Insurance gives in the vanilla game (fine - 20% x
+  cut). Never below 0.
+
+Recovered bodies still pay CustomDeathPenalty's share of that fine, and the end-of-day text shows the fine used, as before. Nothing
+is sent: `ApplyPenalty` runs on every player's game with the same synced settings (CSync) and upgrade level (Lategame Upgrades'
+own sync). If ours goes wrong, CustomDeathPenalty's fine is used as it is. With this part on, the Tweaks part no longer reports the
+`life-insurance` clash. Files: `src/ModpackHarmonizer/Insurance/` (`Rule.cs` has the rule).
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code; the simulation below. Not in game |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation below. Not in game |
+
+Simulation: `dotnet run -c Release --project tools/insurance/sim` compiles the part's real `Safety.cs` and `Rule.cs` with HarmonyX,
+v81's `ApplyPenalty` body and both mods' transpiler logic, and checks the credits left in both load orders (18 cases, 2026-12-05:
+all pass; without the part it reproduces Life Insurance doing nothing when CustomDeathPenalty goes first).
+<!-- /part: insurance -->
 
 ## SCP-3199
 <!-- part: scp3199 -->
@@ -1200,6 +1243,7 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `EnemyAI::KillEnemyOnOwnerClient` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Notes `overrideDestroy` for the calls inside it. Changes nothing |
 | `SandWormAI::OnCollideWithEnemy`, `KillLocalPlayer::OnTriggerEnter` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Marks the calls inside them as killed by something (the Earth Leviathan, a kill trigger). Changes nothing |
 | `TimeOfDay::SetNewProfitQuota` | Prefix (first), Finalizer | Quota | MoneyForKills + ProgressiveDeadline, Lategame Upgrades or Emergency Dice | Notes `timesFulfilledQuota` on the host (and clears the note). Changes nothing |
+| `HUDManager::ApplyPenalty` | Transpiler (last) | Death fines | CustomDeathPenalty + Lategame Upgrades | The fine for each dead player: CustomDeathPenalty's, then Life Insurance on top (the lower of its two ways); Lategame Upgrades' own call there is taken out |
 
 ### The supported mods' patches it switches
 It doesn't patch these game methods itself: it takes the deciders' own patches out, puts them back, or changes their order, with each

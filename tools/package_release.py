@@ -104,7 +104,7 @@ classes = [t[6:] for t in types.stdout.splitlines() if t.startswith('Class ')]
 need(len(classes) > 10 and 'ModpackHarmonizer.HarmonizerPlugin' in classes, 'ilspycmd listed no classes')
 test_types = [t for t in classes if re.search(TEST_CLASSES, t)]
 need(not test_types, 'test code in the release DLL: ' + ', '.join(test_types))
-code = subprocess.run(['ilspycmd', dll], capture_output=True, text=True, encoding='utf8')
+code = subprocess.run(['ilspycmd', dll], capture_output=True, text=True, encoding='utf8', errors='replace')   # ilspycmd writes some string literals in the console code page (Lethal Casino's bet text)
 need(code.returncode == 0 and 'class HarmonizerPlugin' in code.stdout, 'ilspycmd could not decompile the DLL: ' + code.stderr[-300:])
 found = sorted(set(re.findall(TEST_CODE, code.stdout)))
 need(not found, 'test code in the release DLL: ' + ', '.join(found))

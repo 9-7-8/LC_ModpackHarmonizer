@@ -80,6 +80,10 @@ this does the same.
 - Bounties for enemies the game removes on the host only (eaten by the Earth Leviathan, for example) now reach everyone's
   credits, not just the host's.
 
+**Death fines** (CustomDeathPenalty with Lategame Upgrades)
+- **Bought Life Insurance and still paid the full fine?** With CustomDeathPenalty loaded first, Life Insurance did nothing. Now
+  CustomDeathPenalty's fine counts until you buy Life Insurance, and then Life Insurance always cuts it, whichever way saves you more.
+
 **Small v81 fixes** (MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed)
 - No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
 - **Golden Cheese not showing up on your scanner?** Tokucade Scrap's cheese can be scanned now, with its value, like the rest.

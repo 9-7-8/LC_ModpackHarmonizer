@@ -36,7 +36,10 @@ namespace ModpackHarmonizer.OutsideHold
             ["Manticoil"] = (false, "passive bird, flies off"),
             ["Docile Locust Bees"] = (false, "harmless swarm, scatters"),
             ["Red Locust Bees"] = (false, "only defends its hive; chases only whoever takes it"),
-            ["GiantKiwi"] = (false, "Giant Sapsucker: defends its nest and eggs, doesn't seek players out"),
+            // decided 2026-12-05 (Q15): hold the Giant Sapsucker and the Hoarding bug; not the Red Locust Bees, Puffer or Tulip Snake
+            ["GiantKiwi"] = (true, "Giant Sapsucker: charges players near its nest and pecks them"),
+            ["Hoarding bug"] = (true, "chases a player who takes its loot and bites them (held only where a moon lists it outside; decided 2026-12-05)"),
+            ["Puffer"] = (false, "Spore Lizard: bites only when cornered, doesn't go after players"),
             ["Tulip Snake"] = (false, "carries players off; no direct damage (only a fall can hurt)"),
             ["Cadaver Growths"] = (false, "a plant: doesn't move after players"),
             // modded, read from their code
