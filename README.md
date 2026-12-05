@@ -35,6 +35,7 @@ checked any of these by hand or with two players yet.**
 |---|---|---|---|---|---|---|
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | Sconeys | Its gnome and duck AIs call `EnemyAI.PlayerIsTargetable`, `EnemyAI.TargetClosestPlayer` and `PlayerControllerB.HasLineOfSightToPosition` with their pre-v81 parameters (20 call sites), so that code can't run (`MissingMethodException`); and every duck RPC throws `KeyNotFoundException` (old NetcodePatcher) | The [v81 call fixer](#v81-call-fixer) loads a fixed copy with those calls swapped for v81's and the duck's RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline (no unresolved game reference left); the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: at every take-off it despawns its Warzone object even when there was no Warzone, and logs `Failed to destroy network objects.` (4 times per landing in the friends pack) | Only despawns a spawned Warzone object, on the server; otherwise just ends Warzone as the original does first | [Brutal Company Minus](#brutal-company-minus) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 4 errors before, 0 with the part |
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0, its Bad Dice, Cleaners, Moving Turrets and No turrets events look for those mods' assets by old names (`GetItem(MysteryDiceItem) failed` and four more) and get blank items and enemies | Swaps each old name for the current one when only the current one is loaded ([details](#brutal-company-minus-names)) | Brutal Company Minus names - General / Enabled | Automated one-player run 2026-12-05: all five names found, the events' items and enemies have prefabs, 0 errors |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) | 1.14.2 | slayer6409 | Not a v81 break: leaving a game, `Networker.OnNetworkDespawn` clears its `Instance` before its reset uses it: a `NullReferenceException`, and the rest of the reset (flying, meteors, lever shake, ...) never runs | Runs the reset first, then clears `Instance` | [Emergency Dice](#emergency-dice) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
 | [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
@@ -97,6 +98,7 @@ It has thirty parts. The first three are older harmonizers of ours, with their c
 | [Deadline](#deadline) | (new, 0.1.9) | Deadline mods with each other: ExtraDaysToDeadline steps aside, Configurable Quota and ProgressiveDeadline's longer deadline wins, one buy-days command |
 | [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
 | [Brutal Company Minus](#brutal-company-minus), [Rats](#rats), [Rolling Giant](#rolling-giant), [Emergency Dice](#emergency-dice), [Huntdown](#huntdown) | (new, unreleased) | Small fixes for one mod each: errors at take-off (Brutal Company Minus) and when closing the game (Rats, Rolling Giant, Emergency Dice, whose dice effects now reset fully), and Huntdown rewards that went missing with Emergency Dice |
+| [Brutal Company Minus names](#brutal-company-minus-names) | (new, unreleased) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the thirty parts, and each part's own menu opens under it. The old
@@ -1224,6 +1226,40 @@ to despawn. Warzone itself is unchanged.
 Setting **Brutal Company Minus - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/BrutalWarzone.cs`.
 <!-- /part: bcmwarzone -->
 
+## Brutal Company Minus names
+<!-- part: bcmnames -->
+[Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22 with
+[Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) 1.14.2 and
+[Moonswept](https://thunderstore.io/c/lethal-company/p/MoonsweptTeam/Moonswept/) 1.4.0 (its Cleaning Drone and Moving Turret come with
+TestAccountCore 1.18.0). Found in the friends pack's launch logs (queue 5ag, 2026-12-05).
+
+**The problem.** Some of Brutal Company Minus' events find other mods' items and enemies by asset name: `Assets.GetItem(string)` and
+`Assets.GetEnemy(string)` look the name up in its `Assets.ItemList` / `EnemyList` (every loaded `Item` and `EnemyType`, by name), and
+`Manager.RemoveSpawn(string)` removes an enemy by name. Those mods have renamed the assets since:
+
+| Brutal Company Minus asks for | Used by | Current name |
+|---|---|---|
+| `MysteryDiceItem` | Bad Dice event (scrap turns into dice) | `Emergency Dice Script` (Emergency Dice Updated's `LoadAsset<Item>("Emergency Dice Script")`) |
+| `Sacrificer` | Bad Dice event | `SacrificerItem` |
+| `Rusty` | a dice event | `RustyItem` |
+| `Cleaner` | Cleaners event | `EnemyCleaningDrone` |
+| `WalkerTurret` | Moving Turrets event; its No turrets event's `RemoveSpawn` | `EnemyMovingTurret` |
+
+A failed lookup logs `GetItem(...) failed` / `GetEnemy(...) failed` and returns a blank `Item` or `EnemyType` with no prefab, so the
+Bad Dice event turned scrap into blank items, the Cleaners and Moving Turrets events had no monster, and the No turrets event left the
+moving turrets in.
+
+**What this part does.** Prefixes on `Assets.GetItem(string)`, `Assets.GetEnemy(string)` and `Manager.RemoveSpawn(string)` swap an old
+name in the table above for the current one, only when the old name isn't in Brutal Company Minus' list and the current one is (so a
+Brutal Company Minus update that fixes the names, or a pack without those mods, runs as before). Each swap is logged once.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | `Drinkable.BrutalCompanyMinus` | one-player game run 2026-12-05 with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0 ([log](test-logs/2026-12-05-MB-DoorTurret-bcmnames)): all five names swapped, no "failed" lines; the Bad Dice event's items and the Cleaners and Moving Turrets events' enemies have their prefabs; 0 errors. The events themselves weren't picked in the run |
+
+Setting **Brutal Company Minus names - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/BrutalNames.cs`.
+<!-- /part: bcmnames -->
+
 ## Rats
 <!-- part: ratsquit -->
 [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) 1.4.2 (Snowlance, plugin `Snowlance.Rats`).
@@ -1615,6 +1651,7 @@ mod's own Harmony name.
 | `DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` (Stealthy Masks) | Prefix (from the preloader, when DramaMask loads) | v81 call fixer | Its loop check loads v81's loop counter |
 | `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll` or `AnomalousDucks.dll` from the plugins folder loads the fixed copy instead |
 | `BrutalCompanyMinus.Minus.MonoBehaviours.DDay.DestroyInstance` (Brutal Company Minus) | Prefix | Brutal Company Minus | Despawns only a spawned Warzone object, on the server |
+| `BrutalCompanyMinus.Assets.GetItem(string)`, `Assets.GetEnemy(string)`, `BrutalCompanyMinus.Minus.Manager.RemoveSpawn(string)` (Brutal Company Minus) | Prefix | Brutal Company Minus names | Old item and enemy names to the current ones |
 | `Rats.Plugin.IsServerOrHost` (Rats) | Transpiler | Rats | Null check on `NetworkManager.Singleton` |
 | `RollingGiant.Settings.CustomConfig.SetCurrentAi` (Rolling Giant) | Transpiler | Rolling Giant | Null check on `NetworkManager.Singleton` |
 | `MysteryDice.Networker.OnNetworkDespawn` (Emergency Dice Updated) | Prefix (replaces it) | Emergency Dice | Reset before clearing `Instance` |
