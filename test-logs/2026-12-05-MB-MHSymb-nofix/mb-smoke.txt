@@ -1,0 +1,19 @@
+DONE
+1 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.4 s  OK   reached the main menu
+   40.9 s  OK   new save, in the ship
+   85.2 s  OK   landed on 41 Experimentation (interior built: True)
+  133.3 s  OK   died
+  164.6 s  OK   ship took off, back in orbit
+  184.6 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[on the moon] Exception: MethodAccessException: Method `HoarderBugAI.DropItemAndCallDropRPC(Unity.Netcode.NetworkObject,bool)' is inaccessible from method `Symbiosis.ModBehaviours.Mod_HoarderBug.PostKillEnemy(bool)'
+    Symbiosis.ModBehaviours.Mod_HoarderBug.PostKillEnemy (System.Boolean destroy) (at <f49849b54f41499086133390c2b4595d>:0)
+    NuclearLib.Patches.Patch_EnemyAI.PostKillEnemy (EnemyAI __instance, System.Boolean destroy) (at <c4f96ca8a413462db5743f71d382bada>:0)
+    (wrapper dynamic-method) EnemyAI.DMD<EnemyAI::KillEnemy>(EnemyAI,bool)
+    HoarderBugAI.KillEnemy (System.Boolean destroy) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:0)
+    (wrapper dynamic-method) EnemyAI.DMD<EnemyAI::KillEnemyOnOwnerClient>(EnemyAI,bool)
+    FairAI.Patches.EnemyAIPatch.HoardingBugHitEnemyPatch (HoarderBugAI& __instance, System.Int32 force, GameNetcodeStuff.PlayerControllerB playerWhoHit, System.Boolean playHitSFX, System.Int32 hitID) (at G:/WIndowsProjects/VS/FairAI/FairAI/Patches/EnemyAIPatch.cs:110)
