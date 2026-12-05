@@ -52,7 +52,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has thirteen parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has fourteen parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -69,8 +69,9 @@ It has thirteen parts. The first three are older harmonizers of ours, with their
 | [FasterItemDropship](#fasteritemdropship) | (new, 0.1.3) | FasterItemDropship with the ship's terminal |
 | [RouteRandomRedexed](#routerandomredexed) | (new, 0.1.3) | RouteRandomRedexed's route random pages with mods that read every terminal page |
 | [Quota](#quota) | (new, 0.1.4) | MoneyForKills keeping the quota until the deadline, with ProgressiveDeadline, Lategame Upgrades and Emergency Dice |
+| [Kill money](#kill-money) | (new, 0.1.5) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
 
-- **At the ship's terminal, type `harmonize`.** It shows the thirteen parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the fourteen parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -302,6 +303,7 @@ Each line only shows choices your installed mods can give, and the first choice 
 | **Which kills pay** | a mod pays for kills, and a mod lets enemies die without a player | Every kill, as now (default) · Only kills by players |
 
 - Credits for a kill (MoneyForKills) aren't items, so "What a kill gives" never stops them. "Which kills pay" does.
+- Separately, the [Kill money](#kill-money) part (0.1.5) stops MoneyForKills paying for despawns (daytime enemies leaving, enemies removed) and paying twice, with or without this part.
 - A player counts as the killer if they hit the enemy in the 5 seconds before it died. Traps, turrets, other enemies and the clean-up of
   stuck enemies (LostEnemyFix) don't.
 - A choice marked **(not ready)** hasn't passed our game checks with that mod yet. It can't be picked: the line stays on the default.
@@ -754,6 +756,60 @@ Files: `src/ModpackHarmonizer/Quota/`.
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) (`Theronguard.EmergencyDice`) | 1.14.2 | Its decompiled code; the simulation. Not in game |
 <!-- /part: quota -->
 
+## Kill money
+<!-- part: killmoney -->
+**The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection, plugin `Jack.MoneyForKills`) pays its bounty in a postfix on
+`EnemyAI.KillEnemy`, `MoneyPatch.KillEnemyPatch`, with no check at all. So it pays for **every** call of `KillEnemy`, not only deaths:
+
+- **Daytime enemies leaving.** At dusk, Manticoils (`DoublewingAI`), Tulip Snakes (`FlowerSnakeEnemy`) and the roaming bees
+  (`DocileLocustBeesAI`) fly off; v81's `EnemyAI.CheckTimeOfDayToLeave` sets
+  `daytimeEnemyLeaving` and calls `DaytimeEnemyLeave`, and a few seconds later the owner calls `KillEnemyOnOwnerClient(overrideDestroy: true)`.
+  That reaches `KillEnemy(destroy: true)` on the host, which only `Despawn()`s the enemy. MoneyForKills paid for each one. In a
+  real friends session (2026-12-04) most of its "Enemy killed: ... Enemy bounty" log lines were these: Manticoil 32 times, Tulip
+  Snake 12, Docile Locust Bees 6, each right after the game's `Kill enemy called on server, destroy true`.
+- **Enemies removed by the game or other mods** the same way (`KillEnemyOnOwnerClient(true)` or `KillEnemy(true)`): a Kidnapper Fox
+  with no weeds left, a Snare Flea that can't find the floor, mods that clean up or remove enemies, and corpse removers.
+- **Calls that kill nothing:** `KillEnemy` on an enemy type that can't die returns at once, but the postfix still ran.
+- **Twice for one enemy:** any second `KillEnemy` call on an enemy that's already dead (another mod's, or a corpse remover's
+  `KillEnemy(true)`) paid again.
+- A despawn runs `KillEnemy` on the host only, so those bounties went to the host's terminal only: the host's and guests'
+  credits disagreed until the next sync.
+
+**What this part does** (only with MoneyForKills installed, found by its plugin GUID; setting **Kill money - General / Enabled**, on by
+default). The rule is her choice, "Any real death": a real death pays, whatever caused it (players, traps, landmines, turrets, other
+monsters); a despawn doesn't; and each enemy pays once.
+- A prefix on `EnemyAI.KillEnemy` at `Priority.First` (and `HarmonyBefore` MoneyForKills) notes the enemy's `isEnemyDead` and
+  whether this call only despawns it (`destroy` and `enemyType.canBeDestroyed`, the case where v81's base method calls `Despawn()`
+  and never sets `isEnemyDead`). A finalizer takes the note off. Subclass overrides (`HoarderBugAI.KillEnemy` etc.) call the base
+  method, where both patches are; several (Hoarding Bug, Snare Flea, Bracken, Thumper...) call `base.KillEnemy()` without `destroy`,
+  so for them even a `destroy` call is a real death.
+- A prefix on MoneyForKills' `KillEnemyPatch` skips it, for that call only, unless (`KillMoney/Rule.cs`):
+  - this enemy hasn't been paid for on this game yet, and it wasn't dead when the call started; and
+  - `isEnemyDead` is now true (the game's death code ran: any cause), **or** it's a despawn that kills: inside
+    `SandWormAI.OnCollideWithEnemy` (the Earth Leviathan eats it) or `KillLocalPlayer.OnTriggerEnter` with `destroyEnemies` (a kill
+    trigger), or an enemy type with `destroyOnDeath` (its real deaths are despawns) that isn't a daytime enemy past its time to
+    leave and wasn't removed by `KillEnemyOnOwnerClient(overrideDestroy: true)`.
+  Small prefixes with finalizers on `KillEnemyOnOwnerClient`, `SandWormAI.OnCollideWithEnemy` and `KillLocalPlayer.OnTriggerEnter`
+  mark the calls inside them; they change nothing.
+- **Every player's game.** MoneyForKills adds the bounty to each game's own terminal (`groupCredits`, and with "Add To Quota",
+  `quotaFulfilled`): a real death runs `KillEnemy` on every game (the owner's, then `KillEnemyClientRpc` on the rest, skipped
+  where it's already dead), so each game adds it once and they agree; that's not a bug, and the part runs on every game with the
+  same rule. A despawn runs only on the host, so when the part lets one pay (the Earth Leviathan, a kill trigger, `destroyOnDeath`),
+  the host then sends its credits to everyone with the game's own `Terminal.SyncGroupCreditsClientRpc(groupCredits, -1)` (as the
+  game does after a purchase). MoneyForKills' "Add To Quota" for those few is still added on the host only (off in its default
+  settings; the game has no small sync for `quotaFulfilled`).
+- Nothing else changes: the bounty amounts, MoneyForKills' notifications and its player-death payment are its own. Any error of
+  ours lets MoneyForKills pay as before. The [Kill enemies](#kill-enemies) part's "Which kills pay" still works on top of it.
+- Its patch on MoneyForKills' method is added before its patch on `KillEnemy` (the quota part's inlining lesson).
+Files: `src/ModpackHarmonizer/KillMoney/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) (`Jack.MoneyForKills`) | 1.4.4 | Its decompiled code (the DLL in the friends pack is the same file as Thunderstore's 1.4.4, SHA-256 checked); a player's log from the friends session; the simulation (see [Testing](#kill-money-2026-12-04-simulation-only-not-in-game)). Not in game |
+<!-- /part: killmoney -->
+
 ## How it works
 ### One plugin (and one preloader), thirteen parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
@@ -860,7 +916,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `KillMoney/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The startup part's preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and `StartupFix` |
 
 ## Every method it patches
@@ -887,6 +943,9 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `GrabbableObject::SetScrapValue(int)` | Prefix | Tokucade Scrap | with Tokucade Scrap | A spawned Tokucade item with no scan node gets one just before the game looks for it. Any other item: nothing |
 | `ItemDropship::Update` | Prefix (first) | FasterItemDropship | with FasterItemDropship | Fills FasterItemDropship's missing terminal / delivery list from the dropship's own. When both are there: nothing |
 | `Terminal::Awake` | Postfix (last, after RouteRandomRedexed) | RouteRandomRedexed | with RouteRandomRedexed | Its two route random pages get `""` if their text is null |
+| `EnemyAI::KillEnemy` | Prefix (first, before MoneyForKills), Finalizer | Kill money | with MoneyForKills | Notes `isEnemyDead` and whether the call only despawns (`destroy` and `enemyType.canBeDestroyed`), and takes the note off again. Changes nothing |
+| `EnemyAI::KillEnemyOnOwnerClient` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Notes `overrideDestroy` for the calls inside it. Changes nothing |
+| `SandWormAI::OnCollideWithEnemy`, `KillLocalPlayer::OnTriggerEnter` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Marks the calls inside them as killed by something (the Earth Leviathan, a kill trigger). Changes nothing |
 | `TimeOfDay::SetNewProfitQuota` | Prefix (first), Finalizer | Quota | MoneyForKills + ProgressiveDeadline, Lategame Upgrades or Emergency Dice | Notes `timesFulfilledQuota` on the host (and clears the note). Changes nothing |
 
 ### The supported mods' patches it switches
@@ -923,6 +982,7 @@ mod's own Harmony name.
 | `ProgressiveDeadlineMod.Patches.ProfitQuotaPatch:ProgressiveDeadline` (ProgressiveDeadline, its postfix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when no new quota started (MoneyForKills skipped the game's method), so the deadline isn't set back |
 | `MysteryDice.Patches.TimeOfDayPatch:OnNewProfitQuota` (Emergency Dice, its postfix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when no new quota started, so "Increased Rate" lasts the quota |
 | `MoreShipUpgrades.Patches.RoundComponents.TimeOfDayPatcher:SetNewProfitQuotaPrefix` (Lategame Upgrades, its prefix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when MoneyForKills' `MoneyPatch:ResetQuota` (called, not patched) says it keeps the quota, so the quota's Player Credits come once |
+| `LC_MoneyForKills.Patches.MoneyPatch:KillEnemyPatch` (MoneyForKills, its postfix on `EnemyAI.KillEnemy`) | Prefix (first), Postfix | Kill money | Skipped unless the call is a real death, and only once per enemy. After it paid for a real death that despawns (host only), the host sends its credits with `Terminal.SyncGroupCreditsClientRpc` |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
@@ -936,7 +996,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
@@ -1083,6 +1143,25 @@ Lethal Company was in use, so the part hasn't been run in the game. What was che
   method, which Harmony fills with null (now read from `TimeOfDay.Instance`), and the inlining noted under [Quota](#quota).
 - Builds in Debug and Release with 0 warnings.
 
+### Kill money (2026-12-04, simulation only, not in game)
+Lethal Company was in use, so the part hasn't been run in the game. What was checked:
+- MoneyForKills 1.4.4's decompiled code, and the v81 game's `EnemyAI.KillEnemy`, `KillEnemyOnOwnerClient`, `KillEnemyServerRpc`,
+  `KillEnemyClientRpc`, `CheckTimeOfDayToLeave`/`DaytimeEnemyLeave`, every `KillEnemy` override (none sets `isEnemyDead` before
+  the base method; eight call `base.KillEnemy()` without `destroy`), every `KillEnemyOnOwnerClient(overrideDestroy: true)` caller
+  (Manticoil, Tulip Snake and both bees leaving; Kidnapper Fox and Snare Flea clean-ups; `SandWormAI.OnCollideWithEnemy`;
+  `KillLocalPlayer.OnTriggerEnter`) and `Terminal.SyncGroupCreditsClientRpc`.
+- A player's `LogOutput.log` from the friends session: the "Enemy killed" lines and the game's `Kill enemy called ... destroy` line
+  before each.
+- `tools/killmoney/sim`: compiles the part's real `Safety.cs` and `Rule.cs` against stand-in game classes that copy v81's kill
+  path (two games, host and guest, each with its own copy of every enemy and its own terminal; RPCs as calls), with MoneyForKills'
+  postfix (Add To Bank) patched by the real HarmonyX 2.9 from BepInEx. 14 cases, each run without the part and then with it.
+  Without it, it reproduces the bug: a Manticoil leaving pays the host 10 and the guest nothing; a dead Hoarding Bug hit by
+  `KillEnemy()` again and then removed with `KillEnemy(true)` pays the host three times; a Jester pays though it can't die. With it:
+  leaving (host- or guest-owned), removals by `KillEnemyOnOwnerClient(true)` / `KillEnemy(true)`, the Jester and repeat calls pay
+  nothing; player and landmine kills pay once on both games; the Earth Leviathan, a kill trigger and a `destroyOnDeath` enemy pay
+  once and both games end with the same credits. `dotnet run -c Release --project tools/killmoney/sim` prints `ALL CHECKS PASSED`.
+- Builds in Debug and Release with 0 warnings.
+
 ### What was checked for this mod (2026-12-02, without the game)
 - It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`
   decompiles it and looks).
@@ -1110,7 +1189,7 @@ Lethal Company was in use, so the part hasn't been run in the game. What was che
 ### Not tested
 - **Anything in the game but the suits part's run above:** what the other parts do once started, the `harmonize` menu, the old commands under it, copying the old settings,
   turning a part off when its older harmonizer is installed (done only for the MemeSoundboard and MirrorDecor v81 Patches, run D),
-  turning off a 0.1.3 part in the settings, the 0.1.4 quota part (simulation only), RouteRandomRedexed's part switching itself off on a version with text (no such version yet),
+  turning off a 0.1.3 part in the settings, the 0.1.4 quota part and the 0.1.5 kill money part (simulation only), RouteRandomRedexed's part switching itself off on a version with text (no such version yet),
   and one part going wrong while the others keep working.
 - **More than one player,** and playing by hand.
 - Everything each part's own tables and notes above mark as not tested.

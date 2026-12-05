@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.5
+
+- New **Kill money** part, for MoneyForKills, which paid its bounty for every enemy the game removed, not only for kills:
+  - Daytime enemies leaving at dusk (Manticoils, Tulip Snakes, bees) no longer pay; neither do enemies the game or another mod removes, nor enemies that can't die
+  - A real death still pays, whatever caused it (players, traps, landmines, other monsters, the Earth Leviathan, falling into a kill pit), and each enemy pays only once
+  - When the host's game pays for one of the few deaths only the host sees (an enemy eaten by the Earth Leviathan, for example), the host sends its credits to everyone, so all players have the same amount
+- It acts only when MoneyForKills is installed, and has an on/off setting (on by default; everyone should have the same). Checked in a simulation only, not in the game yet
+
 ## 0.1.4
 
 - New **Quota** part, for MoneyForKills (which keeps the quota until the deadline instead of starting a new one as soon as it's met):
