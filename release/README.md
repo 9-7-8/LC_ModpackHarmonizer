@@ -58,6 +58,12 @@ this does the same.
 - **Big modpack, splash screens not skipped?** FastStartup now waits until the game has really finished loading, instead of
   giving up after 15 seconds while your mods are still loading.
 
+**Quota and deadline** (MoneyForKills with ProgressiveDeadline, Lategame Upgrades or Emergency Dice)
+- **"1 day left to meet quota" every single day?** MoneyForKills keeps your quota until the deadline, but ProgressiveDeadline set
+  a new deadline every day you'd already met it, so the deadline never came. Now it waits for the real new quota.
+- Lategame Upgrades gives the quota's Player Credits once per quota (not again every day), and Emergency Dice's "Increased Rate"
+  lasts the whole quota, as it says.
+
 **Small v81 fixes** (MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed)
 - No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
 - **Golden Cheese not showing up on your scanner?** Tokucade Scrap's cheese can be scanned now, with its value, like the rest.
@@ -79,6 +85,8 @@ Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/Whit
 our three older harmonizers put together, plus the new suits part and the small fixes above (each checked in our automated one-player runs). Two of them passed our own automated single-player game checks; the tweaks part was only
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
+
+The 0.1.4 quota fix has only been checked in a simulation, not in the game yet.
 
 <details><summary>Test runs for the 0.1.3 fixes (automated, one player)</summary>
 

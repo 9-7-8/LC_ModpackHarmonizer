@@ -52,7 +52,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has twelve parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has thirteen parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -68,8 +68,9 @@ It has twelve parts. The first three are older harmonizers of ours, with their c
 | [CreepyBrackens](#creepybrackens) | (new, 0.1.3) | CreepyBrackens' sound with the folder mod managers install it in |
 | [FasterItemDropship](#fasteritemdropship) | (new, 0.1.3) | FasterItemDropship with the ship's terminal |
 | [RouteRandomRedexed](#routerandomredexed) | (new, 0.1.3) | RouteRandomRedexed's route random pages with mods that read every terminal page |
+| [Quota](#quota) | (new, 0.1.4) | MoneyForKills keeping the quota until the deadline, with ProgressiveDeadline, Lategame Upgrades and Emergency Dice |
 
-- **At the ship's terminal, type `harmonize`.** It shows the twelve parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the thirteen parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -709,8 +710,52 @@ Files: `src/ModpackHarmonizer/RouteRandom/`.
 | [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) (`Index154.RouteRandomRedexed`) | 1.7.0 | Its decompiled code; Blame Finder's terminal check and the smoke test typing `route random` at the terminal, with and without this part |
 <!-- /part: routerandomredexed -->
 
+## Quota
+<!-- part: quota -->
+**The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection) has a prefix on `TimeOfDay.SetNewProfitQuota`, `MoneyPatch.ResetQuota`, that returns
+false (skips the game's method) while `timeUntilDeadline > 0`. That's on purpose: it keeps the quota until the deadline, instead of
+the game's early new quota (on v81, `StartOfRound.EndOfGame` calls `SetNewProfitQuota` at the end of every day on which
+`quotaFulfilled >= profitQuota`). But HarmonyX still runs every other prefix and every postfix on that call, so mods that act on
+"a new quota started" act although none did, every day the quota is met:
+
+- [ProgressiveDeadline](https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline/) 2.0.0 (LethalOrg): its postfix `ProfitQuotaPatch.ProgressiveDeadline` sets `timeUntilDeadline = totalTime * newDays` and
+  sends it to everyone (`SyncTimeClientRpc`). With the quota met early, the deadline is set back every day and **never comes**
+  (seen in a real four-day session, 2026-12-04: "1 day left to meet quota" three days in a row; its log line
+  `[Progressive Deadline] You're host, new deadline: 2` after every day, while the quota never changed).
+- [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) 3.14.3 (malco): its prefix `TimeOfDayPatcher.SetNewProfitQuotaPrefix` gives the quota's Player Credits
+  (`CurrencyManager.AddCurrencyAmountFromQuotaClientRpc(quotaFulfilled)`) and, with alternative item progression, an upgrade
+  (`ItemProgressionManager.CheckNewQuota`). Every day the met quota is kept, it gives them **again**, for the whole amount sold so far.
+- [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) 1.14.2 (slayer6409): its postfix `TimeOfDayPatch.OnNewProfitQuota` ends the "Increased Rate" dice effect (described as
+  "Increased company buying rate for this quota") **while the quota goes on**.
+
+**What this part does** (only when MoneyForKills and at least one of the three are installed; each mod found by its plugin GUID):
+- A prefix on `TimeOfDay.SetNewProfitQuota` at `Priority.First` (and `HarmonyBefore` the four mods) notes `timesFulfilledQuota`,
+  which the game's method adds one to whenever it runs on the host; a finalizer clears the note.
+- A prefix on ProgressiveDeadline's `ProgressiveDeadline` and on Emergency Dice's `OnNewProfitQuota` returns false (skips them for
+  this call) when `timesFulfilledQuota` hasn't changed, i.e. no new quota started. When the deadline comes, MoneyForKills lets the
+  game's method run, the count goes up, and both run as before: ProgressiveDeadline sets the new deadline, the dice effect ends.
+- Lategame Upgrades acts in a prefix, before the game's method, so the count can't tell yet. Instead the part asks MoneyForKills
+  itself: it calls MoneyForKills' `ResetQuota(ref quotaFulfilled, ref profitQuota, out state)` on copies of the two numbers (it only
+  reads them and `timeUntilDeadline`) and skips Lategame Upgrades' prefix only when MoneyForKills is about to skip the game's method.
+  So Lategame Upgrades gives the Player Credits once, at the deadline, for what was sold for that quota.
+- Nothing else changes: MoneyForKills still keeps the quota, ProgressiveDeadline still picks its own deadline length, and on a
+  guest nothing is touched (the game's method only runs on the host). Any error of ours lets the other mod's code run as before.
+- Its patches on the three mods' methods are added before its own patch on `SetNewProfitQuota`, so Harmony builds that method's
+  replacement after them. Done the other way round, the simulation below showed Emergency Dice's tiny method inlined unpatched.
+Files: `src/ModpackHarmonizer/Quota/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) (`Jack.MoneyForKills`) | 1.4.4 | Its decompiled code; the simulation below. Not in game |
+| [ProgressiveDeadline](https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline/) (`LethalOrg.ProgressiveDeadline`) | 2.0.0 | Its decompiled code; a player's log from the session where the deadline never came; the simulation. Not in game |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation. Not in game |
+| [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) (`Theronguard.EmergencyDice`) | 1.14.2 | Its decompiled code; the simulation. Not in game |
+<!-- /part: quota -->
+
 ## How it works
-### One plugin (and one preloader), twelve parts
+### One plugin (and one preloader), thirteen parts
 - `HarmonizerPlugin` (`nine78.modpackharmonizer`) is the only BepInEx plugin. It soft-depends on every mod any part supports (so
   they've loaded and patched before it starts), on LethalConfig, and on the three older harmonizers' GUIDs (so it can see them).
   Its only hard dependency is Interactive Terminal API.
@@ -815,7 +860,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The startup part's preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and `StartupFix` |
 
 ## Every method it patches
@@ -842,6 +887,7 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `GrabbableObject::SetScrapValue(int)` | Prefix | Tokucade Scrap | with Tokucade Scrap | A spawned Tokucade item with no scan node gets one just before the game looks for it. Any other item: nothing |
 | `ItemDropship::Update` | Prefix (first) | FasterItemDropship | with FasterItemDropship | Fills FasterItemDropship's missing terminal / delivery list from the dropship's own. When both are there: nothing |
 | `Terminal::Awake` | Postfix (last, after RouteRandomRedexed) | RouteRandomRedexed | with RouteRandomRedexed | Its two route random pages get `""` if their text is null |
+| `TimeOfDay::SetNewProfitQuota` | Prefix (first), Finalizer | Quota | MoneyForKills + ProgressiveDeadline, Lategame Upgrades or Emergency Dice | Notes `timesFulfilledQuota` on the host (and clears the note). Changes nothing |
 
 ### The supported mods' patches it switches
 It doesn't patch these game methods itself: it takes the deciders' own patches out, puts them back, or changes their order, with each
@@ -874,6 +920,9 @@ mod's own Harmony name.
 | `MirrorDecor.Plugin:Resize(RenderTexture, int, int)` (MirrorDecor) | Prefix (replaces it) | MirrorDecor | Never releases the mirror's texture while a camera uses it |
 | `CreepyBrackens.Patches.BrackenUpdatePatch:UpdatePatch` (CreepyBrackens; an async method, so its state machine's `MoveNext`) | Transpiler | CreepyBrackens | The sound's address, once built, goes through `Brackens.Safety.RealAddress`: unchanged if that file exists, otherwise the sound next to CreepyBrackens.dll |
 | Not patched, changed once at start: MemeSoundboard's shop item info `TerminalNode` (via LethalLib's `Items.shopItems`), MirrorDecor's prefab camera (`targetTexture` cleared, `MirrorCameraTarget` added) | Data | MemeSoundboard, MirrorDecor | See those parts |
+| `ProgressiveDeadlineMod.Patches.ProfitQuotaPatch:ProgressiveDeadline` (ProgressiveDeadline, its postfix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when no new quota started (MoneyForKills skipped the game's method), so the deadline isn't set back |
+| `MysteryDice.Patches.TimeOfDayPatch:OnNewProfitQuota` (Emergency Dice, its postfix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when no new quota started, so "Increased Rate" lasts the quota |
+| `MoreShipUpgrades.Patches.RoundComponents.TimeOfDayPatcher:SetNewProfitQuotaPrefix` (Lategame Upgrades, its prefix on `SetNewProfitQuota`) | Prefix (first) | Quota | Skipped when MoneyForKills' `MoneyPatch:ResetQuota` (called, not patched) says it keeps the quota, so the quota's Player Credits come once |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
 ## Settings
@@ -887,7 +936,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
@@ -1019,6 +1068,21 @@ FasterItemDropship's fix where its error really happens (the big pack couldn't h
 terminal, is read from its code, not seen), routing to the moon `route random` picked, `route randomfilterweather` (the parse found
 no page in both versions, so it isn't a change), and two players.
 
+### Quota (2026-12-04, simulation only, not in game)
+Lethal Company was in use, so the part hasn't been run in the game. What was checked:
+- The four mods' code, decompiled from the versions in the table (above), and the v81 game's `TimeOfDay.SetNewProfitQuota` and
+  `StartOfRound.EndOfGame`. HarmonyX 2.9's `HarmonyManipulator` (from BepInEx's `0Harmony.dll`) runs every prefix even after one
+  returns false, and every postfix, which is why the three mods still act.
+- `tools/quota/sim`: the real HarmonyX 2.9 (BepInEx's own DLLs, on .NET Framework 4.8) patching stand-in classes with the same
+  patch shapes (MoneyForKills' prefix and postfix copied from its code; ProgressiveDeadline's, Lategame Upgrades' and Emergency
+  Dice's in shape), eight days of selling 100 a day with the quota met on day 2. Without the part: the deadline stays at 2 days
+  forever, Player Credits come every day (3,500 by day 8), the dice bonus ends on day 2. With it: the deadline comes on day 3 and
+  every second day after (ProgressiveDeadline's 2 days), ProgressiveDeadline runs only for the 3 real new quotas, Player Credits
+  come once per quota (1,010), and the dice bonus lasts until day 3. `dotnet run -c Release --project tools/quota/sim` prints
+  `ALL CHECKS PASSED`. Two mistakes it caught in the first build: Lategame Upgrades' parameter is named `__instance` in a static
+  method, which Harmony fills with null (now read from `TimeOfDay.Instance`), and the inlining noted under [Quota](#quota).
+- Builds in Debug and Release with 0 warnings.
+
 ### What was checked for this mod (2026-12-02, without the game)
 - It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`
   decompiles it and looks).
@@ -1046,7 +1110,7 @@ no page in both versions, so it isn't a change), and two players.
 ### Not tested
 - **Anything in the game but the suits part's run above:** what the other parts do once started, the `harmonize` menu, the old commands under it, copying the old settings,
   turning a part off when its older harmonizer is installed (done only for the MemeSoundboard and MirrorDecor v81 Patches, run D),
-  turning off a 0.1.3 part in the settings, RouteRandomRedexed's part switching itself off on a version with text (no such version yet),
+  turning off a 0.1.3 part in the settings, the 0.1.4 quota part (simulation only), RouteRandomRedexed's part switching itself off on a version with text (no such version yet),
   and one part going wrong while the others keep working.
 - **More than one player,** and playing by hand.
 - Everything each part's own tables and notes above mark as not tested.
