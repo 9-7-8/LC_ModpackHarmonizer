@@ -39,6 +39,7 @@ checked any of these by hand or with two players yet.**
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
+| [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
@@ -63,7 +64,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has twenty-seven parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has twenty-eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -87,10 +88,10 @@ It has twenty-seven parts. The first three are older harmonizers of ours, with t
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
-| [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation) | (new, unreleased) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text (checked alongside Facility Meltdown) |
+| [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the twenty-seven parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the twenty-eight parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1115,9 +1116,11 @@ blur and apparatus value are unchanged.
 Lethal Radiation were read side by side (decompiled, 2026-12-05). They don't patch the same methods in a way that breaks either:
 both add to `LungProp.EquipItem` (Facility Meltdown starts the meltdown, Lethal Radiation marks the apparatus as pulled), and both
 run. Pulling the apparatus starts both: the meltdown countdown and explosion, and radiation damage and blur, which add up (each mod's
-own effect, kept as they are). One overlap is left as it is: both can set the apparatus' value. Facility Meltdown sets it by default
-(240, times its weather multiplier); Lethal Radiation only when its "override apparatus value" setting is turned on (default off), and
-then its value is the one that counts, because it runs later.
+own effect, kept as they are). Both can set the apparatus' value: Facility Meltdown by default (240, times WeatherRegistry's
+multiplier, in a `LungProp.Start` prefix); Lethal Radiation only when its "override apparatus value" setting is turned on (default
+off, 80), in a `LungProp.Start` postfix that always won. Her rule (2026-12-05): "The higher value wins". This part takes Lethal
+Radiation's `LungProp.Start` postfix out and adds its own: with Facility Meltdown's override on, the higher of the two values stays;
+without Facility Meltdown (or with its override off), Lethal Radiation's value is set as before. Checked: one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): with Lethal Radiation's override on at 80, a spawned apparatus kept Facility Meltdown's 240; the case where Lethal Radiation's value is higher wasn't seen in the game (no apparatus on that map).
 
 | Mod | Version | Plugin | Checked |
 |---|---|---|---|
@@ -1125,6 +1128,26 @@ then its value is the one that counts, because it runs later.
 
 Setting **Lethal Radiation - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Radiation.cs`.
 <!-- /part: lethalradiation -->
+
+## Fairer Fire Exits
+<!-- part: fairerfireexits -->
+[Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) 2.0.2 (MikuOreo, plugin
+`OreoM.FairerFireExits`): moves fire exits deeper into the building. Her answer (queue 5cd, 2026-12-05): "Harmonizer patch".
+
+**The problem.** Its prefix on `GameNetworkManager.Disconnect` calls `FFENetworkManager.DespawnNetworkHandler`, which reads
+`NetworkManager.Singleton.IsServer`. When the game is closed while hosting, `Disconnect` runs from `GameNetworkManager.OnApplicationQuit`
+after Netcode's `NetworkManager` is already gone: a `NullReferenceException` ("Error while disconnecting"). The game catches it, so
+it's one error in the log on the way out.
+
+**What this part does.** A prefix on `DespawnNetworkHandler` skips it when there's no `NetworkManager` (or no handler to despawn); then
+there's nothing spawned to take down. Otherwise it runs as before. Nothing else in Fairer Fire Exits changes.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | `OreoM.FairerFireExits` | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
+
+Setting **Fairer Fire Exits - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/FireExits.cs`.
+<!-- /part: fairerfireexits -->
 
 ## v81 call fixer
 <!-- part: callfix -->
@@ -1285,7 +1308,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
 
@@ -1360,6 +1383,7 @@ mod's own Harmony name.
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
 | `RoundManager.SpawnRandomOutsideEnemy` | Prefix (last), Finalizer | Outside spawn hold | Before the hour, dangerous outside monsters are `spawningDisabled` for that call only |
+| `LungProp.Start` | Postfix (in place of Lethal Radiation's, which it takes out) | Lethal Radiation | With Lethal Radiation's value override on: the higher of its value and Facility Meltdown's stays (Lethal Radiation's alone without Facility Meltdown's override) |
 | `EntranceTeleport.Update` | Postfix (in place of Lethal Radiation's, which it takes out) | Lethal Radiation | Outside entrances: "[Radiation detected!]" while the apparatus is out and no monster is near; otherwise the game's own tip |
 | `ExtensionLadderItem.ItemActivate` | Transpiler | Symbiosis (only with Symbiosis installed) | `playerHeldBy.DiscardHeldObject()` skipped when no player holds the ladder (a hoarding bug used it) |
 | `EnemyAI.Start` | Postfix | Outside spawn hold | Host, before the hour: a dangerous monster that appears outside (not near a player, not from the scene) is despawned the next frame (decided then, after DawnLib's `Start` hook has set the type's outside mark back) |
@@ -1368,6 +1392,7 @@ mod's own Harmony name.
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
 | `LethalCasino.Patches.MenuManagerPatch.StartPatch`, `LethalCasino.Custom.Roulette.PlaceBetClientRpc` (Lethal Casino) | Prefix (replaces it), Transpiler | Lethal Casino | v81's `DisplayMenuNotification`; our bet list without `loadingDarkenScreen` |
+| `FairerFireExits.Networking.FFENetworkManager.DespawnNetworkHandler` (Fairer Fire Exits) | Prefix | Fairer Fire Exits | Skipped when Netcode's `NetworkManager` is gone (game closing) |
 | `Symbiosis.ModBehaviours.Mod_HoarderBug.PostKillEnemy`, `Symbiosis.ModBehaviours.Mod_ExtensionLadder.PreItemActivate` (Symbiosis) | Transpiler | Symbiosis | Their calls to `HoarderBugAI.DropItemAndCallDropRPC` and `DropItem` (private in v81) go through a helper that calls the same method |
 | `DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` (Stealthy Masks) | Prefix (from the preloader, when DramaMask loads) | v81 call fixer | Its loop check loads v81's loop counter |
 | `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll` or `AnomalousDucks.dll` from the plugins folder loads the fixed copy instead |
@@ -1384,7 +1409,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Outside spawn hold - General**: `Enabled` (on), and three that count at once: `Hold until hour` (default 11), `Also hold`, `Never hold`.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
