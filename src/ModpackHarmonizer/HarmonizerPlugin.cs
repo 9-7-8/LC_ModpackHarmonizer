@@ -65,6 +65,7 @@ namespace ModpackHarmonizer
     [BepInDependency(RouteRandom.Plugin.RouteRandomGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Quota.Plugin.ProgressiveDeadlineGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Quota.Plugin.EmergencyDiceGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency(Clownfish.Plugin.SurfacedGuid, BepInDependency.DependencyFlags.SoftDependency)]
     // our old v81 Patches of those two: if one is installed too, it loads first, so the matching part sees it and stays off
     [BepInDependency(Soundboard.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Mirror.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
@@ -73,7 +74,7 @@ namespace ModpackHarmonizer
         public const string Guid = "nine78.modpackharmonizer", Name = "Modpack Harmonizer", Version = "0.1.5";
         /// <summary>Every network message's name starts with this, then the part's name.</summary>
         internal const string NetPrefix = "ModpackHarmonizer.";
-        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, tweaks several mods share, suit packs (the same suit IDs for everyone, and the rack order), save hooks that fail while the game quits, FastStartup in big packs, and small v81 fixes for MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship and RouteRandomRedexed, MoneyForKills keeping the quota until the deadline with ProgressiveDeadline, Lategame Upgrades and Emergency Dice, and MoneyForKills paying only for real deaths. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
+        internal const string Description = "Makes the mods in a modpack work together: firing and team wipes, killing enemies, tweaks several mods share, suit packs (the same suit IDs for everyone, and the rack order), save hooks that fail while the game quits, FastStartup in big packs, and small v81 fixes for MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship and RouteRandomRedexed, MoneyForKills keeping the quota until the deadline with ProgressiveDeadline, Lategame Upgrades and Emergency Dice, MoneyForKills paying only for real deaths, and Surfaced clownfish effects that stayed for good. Does nothing on its own; most choices are made at the ship terminal (\"" + HarmonizeMenu.Command + "\").";
         internal static ManualLogSource Log;
 
         void Awake()
