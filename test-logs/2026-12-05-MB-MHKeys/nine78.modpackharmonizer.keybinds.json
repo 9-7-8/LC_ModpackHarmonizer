@@ -1,0 +1,36 @@
+{
+  "Seen": [
+    "inpututils|com.malco.lethalcompany.moreshipupgrades|com.malco.lethalcompany.moreshipupgrades.IngameKeybinds|NvgKey|0",
+    "inpututils|com.malco.lethalcompany.moreshipupgrades|com.malco.lethalcompany.moreshipupgrades.IngameKeybinds|ShowAlternativeCounterKey|0",
+    "inpututils|com.tavin.dingupet|com.tavin.dingupet.DinguInput|ChamarDingu|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|EmoteWheel|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|Left|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|Right|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|RandomEmote|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|JoinEmote|0",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|ThirdPersonToggle|0",
+    "inpututils|FlipMods.ReservedItemSlotCore|FlipMods.ReservedItemSlotCore.IngameKeybinds|FocusReservedHotbarHotkey|0",
+    "inpututils|FlipMods.ReservedItemSlotCore|FlipMods.ReservedItemSlotCore.IngameKeybinds|ToggleFocusReservedHotbarHotkey|0",
+    "inpututils|FlipMods.ReservedFlashlightSlot|FlipMods.ReservedFlashlightSlot.IngameKeybinds|ToggleFlashlightHotkey|0",
+    "inpututils|FlipMods.ReservedWalkieSlot|FlipMods.ReservedWalkieSlot.IngameKeybinds|ActivateWalkieHotkey|0",
+    "inpututils|FlipMods.ReservedWeaponSlot|FlipMods.ReservedWeaponSlot.IngameKeybinds|ToggleWeaponSlotHotkey|0",
+    "inpututils|quackandcheese.togglemute|quackandcheese.togglemute.ToggleMuteInputActions|ToggleMuteKey|0",
+    "config|nine78.companyrnd|Interface|HeadlampKey",
+    "config|nine78.companyrnd|Interface|EffectsKey",
+    "config|nine78.pegasusinajar|Saddlebags|BagKey",
+    "config|nine78.pegasusinajar|Saddlebags|UnloadKey",
+    "config|Orion.DontBlink|DontBlink|Blink Manual Key",
+    "inpututils|SlapitNow.LethalHands|SlapitNow.LethalHands.SquareUpInput|SquareUpKey|0"
+  ],
+  "Picks": {
+    "inpututils|com.malco.lethalcompany.moreshipupgrades|com.malco.lethalcompany.moreshipupgrades.IngameKeybinds|NvgKey|0": "c",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|EmoteWheel|0": "3",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|RandomEmote|0": "4",
+    "inpututils|com.weliveinasociety.CustomEmotesAPI|com.weliveinasociety.CustomEmotesAPI.EmotesInputSettings|JoinEmote|0": "5",
+    "inpututils|FlipMods.ReservedWeaponSlot|FlipMods.ReservedWeaponSlot.IngameKeybinds|ToggleWeaponSlotHotkey|0": "backquote",
+    "config|nine78.companyrnd|Interface|EffectsKey": "y",
+    "config|nine78.pegasusinajar|Saddlebags|BagKey": "6",
+    "config|Orion.DontBlink|DontBlink|Blink Manual Key": "n",
+    "inpututils|SlapitNow.LethalHands|SlapitNow.LethalHands.SquareUpInput|SquareUpKey|0": "7"
+  }
+}

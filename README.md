@@ -64,7 +64,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has twenty-eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has twenty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -89,9 +89,10 @@ It has twenty-eight parts. The first three are older harmonizers of ours, with t
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
 | [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
+| [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the twenty-eight parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the twenty-nine parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1149,6 +1150,66 @@ there's nothing spawned to take down. Otherwise it runs as before. Nothing else 
 Setting **Fairer Fire Exits - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/FireExits.cs`.
 <!-- /part: fairerfireexits -->
 
+## Keybinds
+<!-- part: keybinds -->
+Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
+keep the flashlight as F", and for where a moved key goes: "as close to the S key as possible. People usually play with only their
+left hand on the keyboard, so you want to rebind to keys they can hit with their left hand, if possible. You'll create a list of what
+keys are already used by vanilla lethal company, what keys are used by our core mods, and then try to always keep those the same, and
+force new mods after that to respect those and pick new keys."
+
+**The problem.** Mods pick their keys without knowing about each other. In the friends pack (2026-12-05): LethalEmotesAPI's random
+emote on F (the flashlight slot), its emote wheel on C (Don't Blink's manual blink and, with this part, night vision), J for
+LethalHands, DinguPet and Company R&D, B for the game's build mode and Pegasus' bag, Lategame Upgrades' night vision on Left Alt
+(ReservedItemSlotCore's hotbar swap).
+
+**Fixed keys.** These never move:
+- The game's own keys, as the player set them: W A S D, Space, Shift, Ctrl, E, Q, G, R, Z, T (push-to-talk), 1, 2 (emotes),
+  B, V, X (build mode: build, confirm, store), Tab, /, Enter, Escape, left and right mouse, the scroll wheel. Left out: H
+  (`SpeedCheat`, which only acts with Sprint held) and C (`SetFreeCamera`, which does nothing in v81).
+- The core mods' keys (setting **Core mods**, Modpack Builder's Core essentials; her answers 2026-12-05), in this order, so the
+  earlier one keeps its key when two clash: ReservedItemSlotCore (Left Alt swap hotbars, Right Alt toggle), ReservedFlashlightSlot
+  (F), ReservedWalkieSlot (X), Lategame Upgrades (night vision Left Alt, which so moves to C; its Left Shift currency counter
+  shares Sprint and is left as it is, her answer). A core mod's key that shares a game key is left as it is.
+
+**What this part does.** At the main menu (and again when a game starts, for mods that bind their key settings late, and whenever
+InputUtils reloads a mod's controls), it reads every key: each mod's InputUtils actions (keyboard and mouse bindings) and every key
+setting in other mods' configs (`KeyCode`, InputSystem `Key`, a `KeyboardShortcut` without modifiers, or a text setting
+named "...Key" holding one letter, like Company R&D's `HeadlampKey = H`; such a key only moves to another letter). Then, in the order it first
+saw them (remembered in `BepInEx/config/nine78.modpackharmonizer.keybinds.json`, so a mod added later is the one that moves), each
+key that's taken moves to the first free key of: the left hand's keys (` 1-5 Q-T A-G Z-B) by distance from S, then the rest by
+distance from S. With the game's and core keys taken that's C, 3, 4, 5, `, then 6, Y, H, N, 7, ...
+- It only moves keys still at the mod's default (or at its own earlier pick). A key the player set is never touched, only reported.
+- Mouse buttons are never moved (there are too few); their clashes are only reported.
+- InputUtils keys move with a binding override (applied every start; InputUtils saves it only if the player saves their controls).
+  Config keys are set in the mod's config, so they stay.
+- **Mods left alone** (setting): mods whose keys only act in their own screen or with other keys held: Interactive Terminal API
+  (cursor keys in its terminal screens), SpectateEnemies (while spectating), Emergency Dice (fly keys meant to be Space/Ctrl),
+  QuickQuitToMenu (Ctrl+Shift+Alt+Q).
+- The terminal page (`harmonize`, Keybinds) lists what moved and what was left, and why. The log says the same.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/), [ReservedFlashlightSlot](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedFlashlightSlot/), [ReservedWalkieSlot](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedWalkieSlot/) | as in the friends pack, 2026-12-05 | `FlipMods.ReservedItemSlotCore`, `FlipMods.ReservedFlashlightSlot`, `FlipMods.ReservedWalkieSlot` | Core: kept Left Alt, Right Alt, F and X (X shares build mode's store key, left as it is) |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | as in the friends pack | `com.malco.lethalcompany.moreshipupgrades` | Core: night vision Left Alt -> C (her answer); currency counter Left Shift left as it is (her answer) |
+| [LethalEmotesAPI](https://thunderstore.io/c/lethal-company/p/Gemumoddo/LethalEmotesAPI/) | 1.18.0 | `com.weliveinasociety.CustomEmotesAPI` | Emote wheel C -> 3, random emote F -> 4, join V -> 5; the wheel's mouse buttons reported only |
+| [ReservedWeaponSlot](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedWeaponSlot/) | as in the friends pack | `FlipMods.ReservedWeaponSlot` | Toggle T (push-to-talk) -> ` (her answer: not core) |
+| [Pegasus in a Jar](https://thunderstore.io/c/lethal-company/p/9_7_8/PegasusInAJar/) | as in the friends pack | `nine78.pegasusinajar` | Bag key B (build mode) -> 6, in its config (her answer); unload U kept |
+| [Company R&D](https://thunderstore.io/c/lethal-company/p/9_7_8/CompanyRnD/) | 0.5.5 | `nine78.companyrnd` | Effects key J -> Y (text setting); headlamp H kept |
+| [Don't Blink](https://thunderstore.io/c/lethal-company/p/CptDristyler/DontBlinkV81/) | as in the friends pack | `Orion.DontBlink` | Manual blink C -> N, in its config |
+| [DinguPet](https://thunderstore.io/c/lethal-company/p/SEXO67/DinguPet/), [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | as in the friends pack | `com.tavin.dingupet`, `SlapitNow.LethalHands` | DinguPet keeps J (seen first); LethalHands' square up J -> 7 |
+| [ToggleMute](https://thunderstore.io/c/lethal-company/p/quackandcheese/ToggleMute/), [QuickQuitToMenu](https://thunderstore.io/c/lethal-company/p/taffyko/QuickQuitToMenu/), [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Interactive_Terminal_API/), [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | as in the friends pack | | M kept; QuickQuit and Interactive Terminal API left alone; nothing of Brutal Company Minus' clashed |
+
+All in one-player game runs on 2026-12-05 with Blame Finder ([log](test-logs/2026-12-05-MB-MHKeys), with the remembered picks
+`nine78.modpackharmonizer.keybinds.json`): no error from this part (the 4 errors were Brutal Company Minus' own "Failed to destroy
+network objects"), and each moved key checked in the log and in the mods' configs. Two earlier runs found two bugs, fixed before
+this one: config keys weren't read when BepInEx's manager object is destroyed (`HideManagerGameObject = false`;
+[log](test-logs/2026-12-05-MB-MHKeys-noconfig)), and text key settings weren't read, so LethalHands moved onto Company R&D's H
+([log](test-logs/2026-12-05-MB-MHKeys-nostring)).
+
+Settings **Keybinds - General**: `Enabled`, `Core mods`, `Mods left alone`. Files: `src/ModpackHarmonizer/Keybinds/`.
+<!-- /part: keybinds -->
+
 ## v81 call fixer
 <!-- part: callfix -->
 **The problem.** Some older mods call game methods whose parameters v81 changed. C# fills in optional parameters when a mod is
@@ -1309,6 +1370,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
+| `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
 
@@ -1340,6 +1402,7 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `EnemyAI::KillEnemyOnOwnerClient` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Notes `overrideDestroy` for the calls inside it. Changes nothing |
 | `SandWormAI::OnCollideWithEnemy`, `KillLocalPlayer::OnTriggerEnter` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Marks the calls inside them as killed by something (the Earth Leviathan, a kill trigger). Changes nothing |
 | `TimeOfDay::SetNewProfitQuota` | Prefix (first), Finalizer | Quota | MoneyForKills + ProgressiveDeadline, Lategame Upgrades or Emergency Dice | Notes `timesFulfilledQuota` on the host (and clears the note). Changes nothing |
+| `MenuManager::Start`, `StartOfRound::Start` | Postfix | Keybinds | always | Reads every key and moves clashing ones (see Keybinds) |
 | `HUDManager::ApplyPenalty` | Transpiler (last) | Death fines | CustomDeathPenalty + Lategame Upgrades | The fine for each dead player: CustomDeathPenalty's, then Life Insurance on top (the lower of its two ways); Lategame Upgrades' own call there is taken out |
 
 ### The supported mods' patches it switches
@@ -1411,6 +1474,7 @@ sections that start with the part's name:
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
   **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
+- **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
 - **Outside spawn hold - General**: `Enabled` (on), and three that count at once: `Hold until hour` (default 11), `Also hold`, `Never hold`.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
@@ -1575,6 +1639,10 @@ Lethal Company was in use, so the part hasn't been run in the game. What was che
   nothing; player and landmine kills pay once on both games; the Earth Leviathan, a kill trigger and a `destroyOnDeath` enemy pay
   once and both games end with the same credits. `dotnet run -c Release --project tools/killmoney/sim` prints `ALL CHECKS PASSED`.
 - Builds in Debug and Release with 0 warnings.
+
+### Keybinds (2026-12-05, automated smoke runs, one player)
+Three runs of a test profile with the friends pack's key mods and Blame Finder (see [Keybinds](#keybinds) for each key). The
+last ([log](test-logs/2026-12-05-MB-MHKeys)) moved every clashing key and left none clashing; no error from Modpack Harmonizer.
 
 ### What was checked for this mod (2026-12-02, without the game)
 - It builds with no warnings or errors, in Debug and Release. The Release DLL has no test code (`tools/package_release.py --check`

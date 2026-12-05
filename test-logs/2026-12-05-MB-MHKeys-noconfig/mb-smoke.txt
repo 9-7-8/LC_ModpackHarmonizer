@@ -1,0 +1,20 @@
+DONE
+0 exceptions, 4 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.9 s  OK   reached the main menu
+   40.0 s  OK   new save, in the ship
+   83.5 s  OK   landed on 41 Experimentation (interior built: True)
+  106.6 s  OK   died
+  138.1 s  OK   ship took off, back in orbit
+  158.1 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    
+[dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
+    

@@ -17,7 +17,7 @@ namespace ModpackHarmonizer.Keybinds
     /// - the game's own keys: every keyboard and mouse binding of the game's input actions, as the player has set them (SpeedCheat, which
     ///   only acts with Sprint held, and SetFreeCamera, which does nothing in v81, are left out);
     /// - every InputUtils key (LcInputActions of every mod, the keyboard/mouse binding of each action);
-    /// - every key setting in other mods' BepInEx configs (KeyCode, InputSystem Key, or a KeyboardShortcut without modifiers).
+    /// - every key setting in other mods' BepInEx configs (KeyCode, InputSystem Key, a KeyboardShortcut without modifiers, or a text setting named "...Key" holding one letter).
     /// The game's keys and the core mods' keys (setting "Core mods", in order) are fixed. Every other key, in the order this part first
     /// saw them (remembered in BepInEx/config/nine78.modpackharmonizer.keybinds.json; new ones after, in the order they are found: InputUtils keys in load order, then config keys), keeps its key
     /// if it's free, and otherwise moves to the free key nearest S, left hand first (her rule, queue 5cf). A key is only moved while it
@@ -57,7 +57,7 @@ namespace ModpackHarmonizer.Keybinds
         }
 
         static bool running;
-        static string lastSummary;
+        static readonly HashSet<string> logged = new HashSet<string>();
 
         static void AfterInputUtilsLoad() { if (Checked && !running) Run(); }
 
@@ -189,6 +189,8 @@ namespace ModpackHarmonizer.Keybinds
                 if (key == "backquote") return Key.Backquote;
                 return null;
             }
+            // a text setting named like a key ("...Key") holding one letter, e.g. Company R&D's HeadlampKey = H: only letters, written back the same way
+            if (t == typeof(string)) return key.Length == 1 && char.IsLetter(key[0]) ? key.ToUpperInvariant() : null;
             if (t == typeof(KeyboardShortcut))
             {
                 var code = ToValue(typeof(KeyCode), key);
@@ -205,6 +207,9 @@ namespace ModpackHarmonizer.Keybinds
                 case KeyCode k: return k == KeyCode.None ? null : FromKeyCode(k);
                 case Key k: return k == Key.None ? null : FromKey(k);
                 case KeyboardShortcut s: return s.Modifiers.Any() || s.MainKey == KeyCode.None ? null : FromKeyCode(s.MainKey);
+                case string t:
+                    t = t.Trim();
+                    return e.Definition.Key.EndsWith("Key", StringComparison.OrdinalIgnoreCase) && t.Length == 1 && char.IsLetter(t[0]) && t[0] < 128 ? t.ToLowerInvariant() : null;
             }
             return null;
         }
@@ -259,7 +264,7 @@ namespace ModpackHarmonizer.Keybinds
                             if (k == null) continue;
                             slots.Add(new InputUtilsSlot
                             {
-                                Owner = plugin.GUID, OwnerName = plugin.Name, Name = string.IsNullOrEmpty(b.name) ? action.name : b.name,
+                                Owner = plugin.GUID, OwnerName = plugin.Name, Name = OneLine(string.IsNullOrEmpty(b.name) ? action.name : b.name),
                                 Id = $"inpututils|{plugin.GUID}|{map.name}|{action.name}|{i}", Key = k, Action = action, Index = i,
                             });
                         }
@@ -267,23 +272,26 @@ namespace ModpackHarmonizer.Keybinds
             return slots;
         }
 
+        static string OneLine(string s) => s.Replace("\r", "").Replace("\n", " ");
+
         static List<Slot> ConfigSlots()
         {
             var slots = new List<Slot>();
             foreach (var info in Chainloader.PluginInfos.Values)
             {
-                if (info?.Instance == null || info.Metadata.GUID.StartsWith(HarmonizerPlugin.Guid)) continue;
+                // not Unity's == null: with HideManagerGameObject off the game destroys BepInEx's manager object, but the plugins and their configs live on
+                if (ReferenceEquals(info?.Instance, null) || info.Metadata.GUID.StartsWith(HarmonizerPlugin.Guid)) continue;
                 ConfigFile cfg;
                 try { cfg = info.Instance.Config; } catch { continue; }
                 foreach (var kv in cfg)
                 {
                     var e = kv.Value;
-                    if (e.SettingType != typeof(KeyCode) && e.SettingType != typeof(Key) && e.SettingType != typeof(KeyboardShortcut)) continue;
+                    if (e.SettingType != typeof(KeyCode) && e.SettingType != typeof(Key) && e.SettingType != typeof(KeyboardShortcut) && e.SettingType != typeof(string)) continue;
                     var key = ConfigKey(e);
                     if (key == null) continue;
                     slots.Add(new ConfigSlot
                     {
-                        Owner = info.Metadata.GUID, OwnerName = info.Metadata.Name, Name = kv.Key.Key,
+                        Owner = info.Metadata.GUID, OwnerName = info.Metadata.Name, Name = OneLine(kv.Key.Key),
                         Id = $"config|{info.Metadata.GUID}|{kv.Key.Section}|{kv.Key.Key}", Key = new HashSet<string> { key }, Entry = e,
                     });
                 }
@@ -352,9 +360,7 @@ namespace ModpackHarmonizer.Keybinds
                     Moved.Add($"{s.Label}: {from} -> {Show(to)} ({from} is {clash})");
                     Plugin.Log.LogInfo($"Moved {s.Label} from {from} to {Show(to)}: {from} is {clash}.");
                 }
-                string summary = string.Join("|", Moved) + "#" + string.Join("|", Left);
-                if (summary != lastSummary) foreach (var l in Left) Plugin.Log.LogInfo("Left as it is: " + l);
-                lastSummary = summary;
+                foreach (var l in Left) if (logged.Add(l)) Plugin.Log.LogInfo("Left as it is: " + l);
                 Save(state);
                 Checked = true;
             }

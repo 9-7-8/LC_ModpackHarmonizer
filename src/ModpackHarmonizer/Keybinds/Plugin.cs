@@ -18,8 +18,8 @@ namespace ModpackHarmonizer.Keybinds
         internal static string Section(string section) => Part.SectionName(Title, section);
 
         /// <summary>The core mods with keys of their own (Modpack Builder's Core essentials, 2026-12-05), in order: on a clash between two of
-        /// them, the earlier keeps its key. ReservedFlashlightSlot keeps the flashlight on F (her words).</summary>
-        internal const string DefaultCore = "FlipMods.ReservedItemSlotCore, FlipMods.ReservedFlashlightSlot, com.malco.lethalcompany.moreshipupgrades";
+        /// them, the earlier keeps its key. ReservedFlashlightSlot keeps the flashlight on F (her words); ReservedWalkieSlot keeps the walkie on X (her answer, 2026-12-05).</summary>
+        internal const string DefaultCore = "FlipMods.ReservedItemSlotCore, FlipMods.ReservedFlashlightSlot, FlipMods.ReservedWalkieSlot, com.malco.lethalcompany.moreshipupgrades";
 
         /// <summary>Mods whose keys only work in their own screen or as a combination, so they don't clash with play: Interactive Terminal
         /// API's keys move the cursor in its terminal screens (W/S/A/D, Enter, Escape there are what a player expects), SpectateEnemies' only act while
@@ -33,7 +33,7 @@ namespace ModpackHarmonizer.Keybinds
         internal static void Start(ConfigFile config)
         {
             Enabled = config.Bind(Section("General"), "Enabled", true,
-                "When two mods (or a mod and the game) use the same key, the newer mod's key is moved to a free key near S that the left hand can reach (C, 3, 4, 5, ...). The game's own keys and the core mods' keys (the flashlight on F, hotbar swap on Left Alt) never move, and keys you changed yourself are never touched. It only moves keys that are still at the mod's default, and remembers its picks, so a mod added later moves instead of one you already know. Works from the next game start.");
+                "When two mods (or a mod and the game) use the same key, the newer mod's key is moved to a free key near S that the left hand can reach (C, 3, 4, 5, ...). The game's own keys and the core mods' keys (the flashlight on F, the walkie on X, hotbar swap on Left Alt) never move, and keys you changed yourself are never touched. It only moves keys that are still at the mod's default, and remembers its picks, so a mod added later moves instead of one you already know. Works from the next game start.");
             Core = config.Bind(Section("General"), "Core mods", DefaultCore,
                 "Plugin GUIDs (comma-separated) of the mods whose keys never move, like the game's own. On a clash between two of them, the one earlier in this list keeps its key.");
             LeftAlone = config.Bind(Section("General"), "Mods left alone", DefaultLeftAlone,
