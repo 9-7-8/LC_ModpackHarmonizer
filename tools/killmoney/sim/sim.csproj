@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Simulation of the kill money part (compiles its real Safety.cs and Rule.cs) with the HarmonyX from a BepInEx profile (stand-in classes; no game needed). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion>
+    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01</Profile>
+    <Core>$(Profile)\BepInEx\core</Core>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="0Harmony"><HintPath>$(Core)\0Harmony.dll</HintPath></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(Core)\MonoMod.RuntimeDetour.dll</HintPath></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>$(Core)\MonoMod.Utils.dll</HintPath></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(Core)\Mono.Cecil.dll</HintPath></Reference>
+    <Compile Include="..\..\..\src\ModpackHarmonizer\KillMoney\Safety.cs" Link="Safety.cs" />
+    <Compile Include="..\..\..\src\ModpackHarmonizer\KillMoney\Rule.cs" Link="Rule.cs" />
+  </ItemGroup>
+</Project>

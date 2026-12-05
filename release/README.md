@@ -64,6 +64,13 @@ this does the same.
 - Lategame Upgrades gives the quota's Player Credits once per quota (not again every day), and Emergency Dice's "Increased Rate"
   lasts the whole quota, as it says.
 
+**Money for kills** (MoneyForKills)
+- **Getting paid every evening for Manticoils you never touched?** MoneyForKills paid a bounty whenever the game removed an
+  enemy, so daytime birds, Tulip Snakes and bees flying away at dusk paid more than real kills. Now only a **real death** pays,
+  whatever killed it (you, a trap, a landmine, another monster), and each enemy pays **once**.
+- Bounties for enemies the game removes on the host only (eaten by the Earth Leviathan, for example) now reach everyone's
+  credits, not just the host's.
+
 **Small v81 fixes** (MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed)
 - No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
 - **Golden Cheese not showing up on your scanner?** Tokucade Scrap's cheese can be scanned now, with its value, like the rest.
@@ -86,7 +93,7 @@ our three older harmonizers put together, plus the new suits part and the small 
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
-The 0.1.4 quota fix has only been checked in a simulation, not in the game yet.
+The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
 
 <details><summary>Test runs for the 0.1.3 fixes (automated, one player)</summary>
 
