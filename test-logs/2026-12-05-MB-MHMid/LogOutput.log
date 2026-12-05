@@ -28,7 +28,7 @@
 [Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
 [Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
 [Warning:HoarderBugUseItems v81 Patch] HoarderBugUseItems isn't installed; nothing to do.
-[Info   : LazyMoons] Added 0 new or updated moon files to LLL's list without loading them (0 left to LLL, 6 ms).
+[Info   : LazyMoons] Added 0 new or updated moon files to LLL's list without loading them (0 left to LLL, 7 ms).
 [Info   :     Trace] [LethalLevelLoader.Patcher] Initializing...
 [Info   :InjectionLibrary] Preloader Started
 [Info   :SCP3166Fix] Preloader initialized. Scanning for ProjectSCP.SCP3166.dll...
@@ -138,6 +138,7 @@
 [Info   :   BepInEx] Loading [Buyable Knives 1.0.0]
 [Info   :Buyable Knives] Plugin Buyable Knives is loaded with version 1.0.0!
 [Info   :   BepInEx] Loading [MH Diag 0.0.1]
+[Info   :   MH Diag] DIAG FINES probe set (Life Insurance type True)
 [Info   :   BepInEx] Loading [Buyable Shotgun 1.3.0]
 [Info   :Buyable Shotgun] Plugin Buyable Shotgun is loaded with version 1.3.0!
 [Info   :   BepInEx] Loading [Buyable Shotgun Shells 1.3.0]
@@ -181,8 +182,7 @@
 [Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
 [Info   :Modpack Harmonizer/Clownfish] Patched 8 clownfish effect coroutines, Surfaced.NemoAI.OnDisable and StartOfRound.ReviveDeadPlayers: clownfish effects can no longer stay for good.
 [Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish 0.1.5 loaded
-[Error  :Modpack Harmonizer/MoonPage] The moon page part couldn't be set up, so it's off. The moons page is as before: System.MissingFieldException: BrutalCompanyMinus.Configuration.useWeatherMultipliers / enableTerminalText (a Brutal Company Minus version this part doesn't know)
-  at ModpackHarmonizer.MoonPage.Safety.Setup (HarmonyLib.Harmony harmony) [0x00076] in <61955695ba0f4141b2d942b417d29e12>:IL_0076 
+[Info   :Modpack Harmonizer/MoonPage] Patched Terminal.TextPostProcess: the moons page explains Brutal Company Minus' numbers in one line at the top.
 [Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page 0.1.5 loaded
 [Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
 [Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.5 loaded
@@ -196,7 +196,7 @@
 [Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer: Observer isn't installed, nothing to do
 [Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666: SCP-4666 isn't installed, nothing to do
 [Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino: Lethal Casino isn't installed, nothing to do
-[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: on; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: off; Death fines: on; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: off
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: on; Moon page: on; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: off; Death fines: on; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: off
 [Info   :   BepInEx] Loading [Scopophobia 1.3.5]
 [Info   :Scopophobia] Scopophobia | SCP-096 has entered the facility. All remaining personnel proceed with caution.
 [Info   :   BepInEx] Loading [TerminalConflictFix 1.2.2]
@@ -207,9 +207,9 @@
 [Info   :LethalLevelLoader] LethalLib found! Enabling compatibility patches...
 [Info   :LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
 [Info   :BrutalCompanyMinus] Scopophobia is present. Shy Guy and NoShyGuy event will now occur.
-[Info   :Blame Finder] Indexed 28 plugins in 35 ms on the main thread.
-[Warning:Blame Finder] MissingFieldException (first seen starting up): most likely Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.4), first mod code in the stack. Full list: BepInEx/BlameFinder-report.txt
-[Info   :Blame Finder] Missing method scan: 29 DLLs checked in 0.35 s on a background thread, 0 problem(s).
+[Warning:  HarmonyX] AccessTools.TypeByName: Could not find type named LethalCasino.Custom.Roulette
+[Info   :Blame Finder] Indexed 28 plugins in 23 ms on the main thread.
+[Info   :Blame Finder] Missing method scan: 29 DLLs checked in 0.38 s on a background thread, 0 problem(s).
 [Info   :Company R&D] Made Breaching Hammer from the vanilla Shovel.
 [Info   :Company R&D] Made Frag Grenade from the vanilla Stun grenade.
 [Info   :Company R&D] Made Portable Mine from the vanilla Stun grenade.
@@ -699,7 +699,7 @@ ____________________________
 * Shovel  //  Price: $30
 * Lockpicker  //  Price: $20
 * Pro-flashlight  //  Price: $28
-* Stun grenade  //  Price: $30
+* Stun grenade  //  Price: $9   (70% OFF!)
 * Boombox  //  Price: $60
 * TZP-Inhalant  //  Price: $80
 * Zap gun  //  Price: $400
@@ -726,11 +726,11 @@ SHIP UPGRADES:
 The selection of ship decor rotates per-quota. Be sure to check back next week:
 ------------------------------
 
+Classic painting  //  Price: $400
+Jack-o-Lantern  //  Price: $50
 Record player  //  Price: $120
-Electric chair  //  Price: $140
-Purple suit  //  Price: $70
-Hazard suit  //  Price: $90
-Shower  //  Price: $180
+Bee suit  //  Price: $110
+Television  //  Price: $130
 
 
 [Info   :   MH Diag] DIAG HOURS numberOfHours=18 lengthOfHours=60 batch=2
@@ -793,7 +793,39 @@ Shower  //  Price: $180
 [Info   :   MH Diag] DIAG LEVEL '44 Liquidation' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 13 | outside: Bruce:0
 [Info   :   MH Diag] DIAG LEVEL '5 Embrion' outsideChance (0,-2.89) (0.41,-0.42) (0.7,8.44) (1,-3.17) | perHour -2.89 -2.8 -2.63 -2.39 -2.08 -1.72 -1.27 -0.68 0.52 2.62 4.86 6.75 8.02 8.44 7.05 3.99 0.32 -2.44 -3.18 | daytimeChance (0,4) (1,1) | maxOutsidePower 70 | outside: MouthDog:3, ForestGiant:3, Earth Leviathan:9, RadMech:100, Bruce:0
 [Info   :BrutalCompanyMinus] Text dosen't contain '[planetTime]' modifying terminal text using ModifyTextNonVanilla()
+[Info   :Modpack Harmonizer/MoonPage] Added the line about Brutal Company Minus' numbers to the moons page.
 [Info   :   MH Diag] DIAG moons page:
+
+
+(xA, xB) by a moon: its weather today makes scrap worth A times as much, and B times as many pieces.
+Welcome to the exomoons catalogue.
+To route the autopilot to a moon, use the word ROUTE.
+To learn about any moon, use INFO.
+____________________________
+
+* The Company building //  Buying at 30%.
+
+* Experimentation( x1.00, x1.00) 
+
+* Assurance( x1.00, x1.00) 
+
+* Vow( x1.00, x1.00) 
+
+* March( x1.00, x1.00) 
+
+* Adamance( x1.00, x1.00) 
+
+* Offense( x1.00, x1.00) 
+
+* Rend( x1.00, x1.00) 
+
+* Dine( x1.00, x1.00) 
+
+* Titan( x1.00, x1.00) 
+
+
+[Info   :BrutalCompanyMinus] Text dosen't contain '[planetTime]' modifying terminal text using ModifyTextNonVanilla()
+[Info   :   MH Diag] DIAG moons page WITHOUT the moon page part:
 
 
 Welcome to the exomoons catalogue.
@@ -808,21 +840,22 @@ ____________________________
 
 * Assurance( x1.00, x1.00) 
 
-* Vow (Foggy) (x1.15, x1.10)
+* Vow( x1.00, x1.00) 
 
 * March( x1.00, x1.00) 
 
 * Adamance( x1.00, x1.00) 
 
-* Offense (Rainy) (x1.10, x1.00)
+* Offense( x1.00, x1.00) 
 
-* Rend (Eclipsed) (x1.35, x1.20)
+* Rend( x1.00, x1.00) 
 
-* Dine (Flooded) (x1.25, x1.15)
+* Dine( x1.00, x1.00) 
 
 * Titan( x1.00, x1.00) 
 
 
+[Info   :Modpack Harmonizer/MoonPage] Patched Terminal.TextPostProcess: the moons page explains Brutal Company Minus' numbers in one line at the top.
 [Info   :   MH Diag] DIAG 'buy shotgun' -> ShotgunBuyNode1 buyItemIndex=18 item='Shotgun/BuyableShotgun' text='You have requested to order Shotgun. Amount: [variableAmount]. Total cost of ite'
 [Info   :   MH Diag] DIAG 'info shotgun' -> ShotgunInfoNode buyItemIndex=-1 item='-' text='Nutcracker's Shotgun. Can hold 2 shells. Recommended to keep safety on while not'
 [Info   :   MH Diag] DIAG 'buy kitchen knife' -> Kitchen-knifeBuyNode1 buyItemIndex=17 item='Kitchen knife/BuyableKnife' text='You have requested to order Kitchen knife. Amount: [variableAmount]. Total cost '
@@ -850,9 +883,13 @@ ____________________________
 [Info   :BrutalCompanyMinus] Set eventType weight for Good to 1482
 [Info   :BrutalCompanyMinus] Set eventType weight for VeryGood to 441
 [Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
-[Info   :BrutalCompanyMinus] Event chosen: GrabbableLandmines
-[Info   :BrutalCompanyMinus] Event chosen: Butlers
-[Info   :BrutalCompanyMinus] Event chosen: SmallDelivery
+[Info   :BrutalCompanyMinus] Event chosen: Warzone
+[Info   :BrutalCompanyMinus] Event chosen: HolidaySeason
+[Info   :BrutalCompanyMinus] Additional events: Turrets
+[Info   :BrutalCompanyMinus] Additional events: Landmines
+[Info   :BrutalCompanyMinus] Additional events: OutsideTurrets
+[Info   :BrutalCompanyMinus] Additional events: OutsideLandmines
+[Info   :BrutalCompanyMinus] Additional events: Trees
 [Info   :BrutalCompanyMinus] MapMultipliers = [scrapValueMultiplier: 1,     scrapAmountMultiplier: 1,     currentLevel.factorySizeMultiplier:1]
 [Info   :BrutalCompanyMinus] Inside Spawn Curve
 [Info   :BrutalCompanyMinus] Time:-0.0003826756 + $Value:-3
@@ -888,36 +925,47 @@ Found Fire Escape GlobalProp: (ID: 1231), Modifying Spawn rate Count From (1,1) 
 
 
 [Info   :LethalLevelLoader] Created New Day History Log! PlanetName: Experimentation ,Facility ,Quota: 0 , Day: 1 , Weather: None
+[Info   :BrutalCompanyMinus] Spawning: TurretContainer, Count:8
+[Info   :BrutalCompanyMinus] Spawning: Landmine, Count:32
 [Info   :impulse.CustomDeathPenalty] EnemyFactor: 1
 [Info   :impulse.CustomDeathPenalty] Dynamic Scrap is either disabled or you are on the Company Moon.
-[Info   :Company R&D] No broken robot on this moon: added one ($69)
-[Info   :   MH Diag] DIAG SPAWN 'Butler' at y=-220 t=0.00 by Spawn.DoSpawnInsideEnemies < Manager.OnRefreshEnemyVents < RoundManager.DMD<RoundManager::RefreshEnemyVents> < <LoadNewLevelWait>d__167.MoveNext < SetupCoroutine.InvokeMoveNext
-[Info   :Company R&D] Robot colour 'azure-crimson-apricot' ready (upload 68 ms)
+[Info   :BrutalCompanyMinus] Transmuting 5 scrap.
+[Info   :Company R&D] No broken robot on this moon: added one ($81)
+[Info   :   MH Diag] DIAG SPAWN 'Nutcracker' at y=-220 t=0.00 by Spawn.DoSpawnInsideEnemies < Manager.OnRefreshEnemyVents < RoundManager.DMD<RoundManager::RefreshEnemyVents> < <LoadNewLevelWait>d__167.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Hoarding bug' at y=-207 t=0.00 by Spawn.DoSpawnInsideEnemies < Manager.OnRefreshEnemyVents < RoundManager.DMD<RoundManager::RefreshEnemyVents> < <LoadNewLevelWait>d__167.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :Company R&D] Robot colour 'pink-petals-soothing-green' ready (upload 38 ms)
+[Info   :   MH Diag] DIAG SPAWN 'Manticoil' at y=5 t=0.09 by RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.SpawnDaytimeEnemiesOutside < RoundManager.DMD<RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies> < RoundManager.DMD<RoundManager::Update>
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=-4 t=0.09 by RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.SpawnDaytimeEnemiesOutside < RoundManager.DMD<RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies> < RoundManager.DMD<RoundManager::Update>
+[Info   :   MH Diag] DIAG SPAWN 'Urchin' at y=4 t=0.09 by RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.SpawnDaytimeEnemiesOutside < RoundManager.DMD<RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies> < RoundManager.DMD<RoundManager::Update>
+[Info   :   MH Diag] DIAG SPAWN 'Urchin' at y=-2 t=0.09 by RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.SpawnDaytimeEnemiesOutside < RoundManager.DMD<RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies> < RoundManager.DMD<RoundManager::Update>
+[Info   :   MH Diag] DIAG SPAWN 'Urchin' at y=-2 t=0.09 by RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.SpawnDaytimeEnemiesOutside < RoundManager.DMD<RoundManager::AdvanceHourAndSpawnNewBatchOfEnemies> < RoundManager.DMD<RoundManager::Update>
+[Info   :BrutalCompanyMinus] Spawning: GiantPumpkin, Count:21
+[Info   :BrutalCompanyMinus] Spawning: tree, Count:202
 [Info   :   MH Diag] DIAG clownfish fix installed: True
 [Info   :   MH Diag] DIAG === WITHOUT the fix ===
 [Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__9.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T1 before speed 4.6 jump 13 grab 3 | with speed+jump buffs speed 12.6 jump 21 grab 3
 [Info   :   MH Diag] DIAG T1 fish destroyed during speed+jump buffs: speed 12.6 jump 21 grab 3  (should equal before)
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.12 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__9.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T2 before speed 12.6 jump 21 grab 3 | with death boost speed 22.6 jump 29 grab 3
 [Info   :   MH Diag] DIAG T2 fish destroyed during death boost: speed 22.6 jump 29 grab 3  (should equal before)
 [Info   :   MH Diag] DIAG resetting to the start values by hand after the run without the fix (was speed 22.6 jump 29 grab 3)
 [Info   :Modpack Harmonizer/Clownfish] Patched 8 clownfish effect coroutines, Surfaced.NemoAI.OnDisable and StartOfRound.ReviveDeadPlayers: clownfish effects can no longer stay for good.
 [Info   :   MH Diag] DIAG === WITH the fix ===
 [Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__9.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T1 before speed 4.6 jump 13 grab 3 | with speed+jump buffs speed 12.6 jump 21 grab 3
 [Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseMovementSpeed from Player #0 (its clownfish went away before the effect ended): speed -8, jump 0, reach 0
 [Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseJumpHeight from Player #0 (its clownfish went away before the effect ended): speed 0, jump -8, reach 0
 [Info   :   MH Diag] DIAG T1 fish destroyed during speed+jump buffs: speed 4.6 jump 13 grab 3  (should equal before)
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__8.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.13 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Fish>d__9.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T2 before speed 4.6 jump 13 grab 3 | with death boost speed 14.6 jump 21 grab 3
 [Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoFishDeathBoost from Player #0 (its clownfish went away before the effect ended): speed -10, jump -8, reach 0
 [Info   :   MH Diag] DIAG T2 fish destroyed during death boost: speed 4.6 jump 13 grab 3  (should equal before)
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__2.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T3 reach effect with its coroutine stopped (fish stays): speed 4.6 jump 13 grab 10  (reach stays +7 until the round ends)
-[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG SPAWN 'Nemo' at y=0 t=0.14 by RoundManager.DMD<RoundManager::SpawnEnemyGameObject> < Runner.SpawnNemo < <Run>d__2.MoveNext < SetupCoroutine.InvokeMoveNext
 [Info   :   MH Diag] DIAG T4 moved fish up 6 m: agent enabled True, on navmesh True, moveTowardsDestination True
 [Info   :   MH Diag] DIAG T4 after 3 s: on navmesh True, height above start 0.0
 [Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
@@ -928,11 +976,15 @@ Found Fire Escape GlobalProp: (ID: 1231), Modifying Spawn rate Count From (1,1) 
 [Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
 [Info   :BrutalCompanyMinus] Executing OnShipLeave for all events()
 [Error  :BrutalCompanyMinus] Failed to destroy network objects.
-[Error  :BrutalCompanyMinus] Failed to destroy network objects.
 [Info   :BrutalCompanyMinus] Restoring un-modified level enemy spawns on current level.
 [Info   :   MH Diag] DIAG after death: speed 4.6 jump 13 grab 10
 [Info   :impulse.CustomDeathPenalty] On Company moon, no quota multiplier applied
 [Info   :Modpack Harmonizer/Clownfish] Took back clownfish DoIncreaseReach from Player #0 (its clownfish went away before the effect ended): speed 0, jump 0, reach -7
+[Info   :   MH Diag] DIAG FINES real call: dead 1, recovered 1, credits now 60; CDP fine 0.1; text '1 casualties: -0% / (1 bodies recovered) / Unrecovered bodies: 0 / Quota has increased from 0 to 0' 'DUE: $0'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0: 860 left; text '2 casualties: -10% / (1 bodies recovered) / Unrecovered bodies: 0 / Quota has increased from 0 to 0'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0.25: 930 left; text '2 casualties: -5% / (1 bodies recovered) / Unrecovered bodies: 0 / Quota has increased from 0 to 0'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 0.5: 1000 left; text '2 casualties: -0% / (1 bodies recovered) / Unrecovered bodies: 0 / Quota has increased from 0 to 0'
+[Info   :   MH Diag] DIAG FINES 1000 credits, 2 dead, 1 recovered, Life Insurance cut 1: 1000 left; text '2 casualties: -0% / (1 bodies recovered) / Unrecovered bodies: 0 / Quota has increased from 0 to 0'
 [Info   :BrutalCompanyMinus] Set eventType weight for VeryBad to 245
 [Info   :BrutalCompanyMinus] Set eventType weight for Bad to 1718
 [Info   :BrutalCompanyMinus] Set eventType weight for Neutral to 1145
@@ -941,3 +993,6 @@ Found Fire Escape GlobalProp: (ID: 1231), Modifying Spawn rate Count From (1,1) 
 [Info   :BrutalCompanyMinus] Set eventType weight for Remove to 703
 [Info   :   MH Diag] DIAG start values were speed 4.6 jump 13 grab 3
 [Info   :   MH Diag] DIAG in orbit, alive: speed 4.6 jump 13 grab 3
+[Info   :Buyable Knives] Server disconnect
+[Info   :Buyable Shotgun] Server disconnect
+[Info   :Buyable Shotgun Shells] Server disconnect

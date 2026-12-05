@@ -1,24 +1,19 @@
 DONE
-0 exceptions, 5 errors
+0 exceptions, 3 errors
 BepInEx.cfg WriteUnityLog is off: Unity errors logged before the smoke test loaded aren't counted
 0 error(s) logged before the smoke test loaded (read from LogOutput.log)
 
-   15.3 s  OK   reached the main menu
-   39.7 s  OK   new save, in the ship
-   83.4 s  OK   landed on 41 Experimentation (interior built: True)
-  106.4 s  OK   died
-  138.0 s  OK   ship took off, back in orbit
-  158.0 s  OK   alive again in orbit
+   15.6 s  OK   reached the main menu
+   39.8 s  OK   new save, in the ship
+   82.0 s  OK   landed on 41 Experimentation (interior built: True)
+  105.1 s  OK   died
+  136.6 s  OK   ship took off, back in orbit
+  156.6 s  OK   alive again in orbit
 
 --- errors and exceptions ---
-[loading] Error from Modpack Harmonizer/MoonPage: The moon page part couldn't be set up, so it's off. The moons page is as before: System.MissingFieldException: BrutalCompanyMinus.Configuration.useWeatherMultipliers / enableTerminalText (a Brutal Company Minus version this part doesn't know)
-  at ModpackHarmonizer.MoonPage.Safety.Setup (HarmonyLib.Harmony harmony) [0x00076] in <61955695ba0f4141b2d942b417d29e12>:IL_0076 
-    
 [landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
     
 [landing] Error from BrutalCompanyMinus: Failed to destroy network objects.
-    
-[dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
     
 [dying] Error from BrutalCompanyMinus: Failed to destroy network objects.
     
