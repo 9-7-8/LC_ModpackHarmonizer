@@ -1083,12 +1083,12 @@ with a player holding it (the only way the game itself gets there) nothing chang
 **Symbiosis and FairAI otherwise.** Their code was read side by side (decompiled, 2026-12-05): they patch different methods
 (FairAI replaces `HoarderBugAI.HitEnemy` and adds turret, landmine and quicksand patches; Symbiosis/NuclearLibrary patch
 `EnemyAI.DoAIInterval`, `EnemyAI.KillEnemy`, `HoarderBugAI.DropItem`, `GrabbableObject.ItemActivate` and the `Start` methods), and
-a bug FairAI kills still goes through `KillEnemy`, where Symbiosis' drop runs. Nothing else clashes.
+a bug FairAI kills still goes through `KillEnemy`, where Symbiosis' drop runs. Nothing else clashes. FairAI 1.6.1 was in all three runs;
+this part doesn't change it.
 
 | Mod | Version | Plugin | Checked |
 |---|---|---|---|
 | [Symbiosis](https://thunderstore.io/c/lethal-company/p/NiceHairs/Symbiosis/) | 1.0.8 | `niceh.Symbiosis` | one-player game run with FairAI 2026-12-05 ([before](test-logs/2026-12-05-MB-MHSymb-nofix): a landmine killed a bug carrying a spray can, `MethodAccessException`, the can stayed on the dead bug; [ladder error found](test-logs/2026-12-05-MB-MHSymb-fix1); [with the part](test-logs/2026-12-05-MB-MHSymb)): a bug killed holding a spray can dropped it, a bug used an extension ladder (dropped and set up, no error), FairAI's turret killed a bug holding a can and the can dropped; Symbiosis' item use ran; 0 errors |
-| [FairAI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) | 1.6.1 | `GoldenKitten.FairAI` | In the same runs (not changed by this part) |
 
 Setting **Symbiosis - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Symbiosis.cs`.
 <!-- /part: symbiosis -->
@@ -1122,7 +1122,6 @@ then its value is the one that counts, because it runs later.
 | Mod | Version | Plugin | Checked |
 |---|---|---|---|
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | `LethalRadiation` | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
-| [Facility Meltdown](https://thunderstore.io/c/lethal-company/p/loaforc/FacilityMeltdown/) | 2.7.5 | `me.loaforc.facilitymeltdown` | In the same run (not changed by this part) |
 
 Setting **Lethal Radiation - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Radiation.cs`.
 <!-- /part: lethalradiation -->
