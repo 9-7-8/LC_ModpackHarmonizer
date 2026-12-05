@@ -252,7 +252,60 @@ namespace ModpackHarmonizer.Preloader
             foreach (var t in mod.GetTypes())
                 foreach (var m in t.Methods.Where(x => x.HasBody))
                     if (AddTranspilerArgument(m)) made.Add("transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument");
+            foreach (var t in mod.GetTypes().ToList())
+                if (RegisterRpcsTheV81Way(mod, t)) made.Add("RPC list registered the v81 way");
             return made;
+        }
+
+        /// <summary>Mods built with an old NetcodePatcher register their RPC handlers in a <c>[RuntimeInitializeOnLoadMethod]</c>
+        /// <c>InitializeRPCS_X()</c> with <c>NetworkManager.__rpc_func_table.Add(hash, handler)</c>. v81's Netcode still has that table but
+        /// never reads it: an RPC arriving looks in <c>NetworkBehaviour.__rpc_func_table[type]</c>, which each type fills once in its
+        /// <c>__initializeRpcs()</c> override. These mods have none, so every one of their RPCs throws <c>KeyNotFoundException</c> on the
+        /// receiving side (Anomalous Ducks' <c>DefaultADuck.SyncSeedServerRpc</c> in the 2026-12-04 MB-MHSmall run; DramaMask's
+        /// NetworkHandler has three). This adds that override to the type: it registers the same handlers with <c>__registerRpc</c>, then
+        /// calls the base class's <c>__initializeRpcs</c> (so the game's own RPCs, EnemyAI's, still register). The old method stays.</summary>
+        static bool RegisterRpcsTheV81Way(ModuleDefinition mod, TypeDefinition t)
+        {
+            var init = t.Methods.FirstOrDefault(m => m.IsStatic && m.HasBody && m.Name.StartsWith("InitializeRPCS_"));
+            if (init == null || t.Methods.Any(m => m.Name == "__initializeRpcs")) return false;
+            var rpcs = new List<(Instruction Hash, MethodReference Handler, MethodReference Ctor)>();
+            var ins = init.Body.Instructions;
+            for (int i = 0; i + 5 < ins.Count; i++)
+                if (ins[i].OpCode == OpCodes.Ldsfld && ins[i].Operand is FieldReference f && f.Name == "__rpc_func_table" && f.DeclaringType.Name == "NetworkManager"
+                    && LdcValue(ins[i + 1]) != -1 && ins[i + 1].OpCode == OpCodes.Ldc_I4 && ins[i + 2].OpCode == OpCodes.Ldnull && ins[i + 3].OpCode == OpCodes.Ldftn
+                    && ins[i + 4].OpCode == OpCodes.Newobj && ins[i + 5].Operand is MethodReference add && add.Name == "Add")
+                    rpcs.Add((ins[i + 1], (MethodReference)ins[i + 3].Operand, (MethodReference)ins[i + 4].Operand));
+            if (rpcs.Count == 0) return false;
+            // the nearest base class that has __initializeRpcs (EnemyAI's override, or NetworkBehaviour's own)
+            MethodReference baseInit = null, register = null;
+            for (var b = t.BaseType?.Resolve(); b != null && (baseInit == null || register == null); b = b.BaseType?.Resolve())
+            {
+                baseInit ??= b.Methods.FirstOrDefault(m => m.Name == "__initializeRpcs" && !m.IsStatic && m.Parameters.Count == 0);
+                if (b.FullName == "Unity.Netcode.NetworkBehaviour")
+                    register = b.Methods.FirstOrDefault(m => m.Name == "__registerRpc" && m.Parameters.Count == 3);
+            }
+            if (baseInit == null || register == null) return false;
+            var method = new MethodDefinition("__initializeRpcs", Mono.Cecil.MethodAttributes.Family | Mono.Cecil.MethodAttributes.Virtual | Mono.Cecil.MethodAttributes.HideBySig, mod.TypeSystem.Void);
+            var il = method.Body.GetILProcessor();
+            var registerRef = mod.ImportReference(register);
+            foreach (var r in rpcs)
+            {
+                // the RPC's own name, from the method that sends with that hash (only used by Netcode's logs); else the handler's
+                uint hash = unchecked((uint)(int)r.Hash.Operand);
+                string name = t.Methods.Where(m => m.HasBody && !m.IsStatic).FirstOrDefault(m => m.Body.Instructions.Any(x => x.OpCode == OpCodes.Ldc_I4 && unchecked((uint)(int)x.Operand) == hash))?.Name ?? r.Handler.Name;
+                il.Emit(OpCodes.Ldarg_0);
+                il.Emit(OpCodes.Ldc_I4, (int)hash);
+                il.Emit(OpCodes.Ldnull);
+                il.Emit(OpCodes.Ldftn, r.Handler);
+                il.Emit(OpCodes.Newobj, r.Ctor);
+                il.Emit(OpCodes.Ldstr, name);
+                il.Emit(OpCodes.Call, registerRef);
+            }
+            il.Emit(OpCodes.Ldarg_0);
+            il.Emit(OpCodes.Call, mod.ImportReference(baseInit));
+            il.Emit(OpCodes.Ret);
+            t.Methods.Add(method);
+            return true;
         }
 
         /// <summary>DramaMask's ClaySurgeonAI.DoAIInterval transpiler (DoAIIntervalPatch.HandleNonTargetablePlayer) writes a call to
