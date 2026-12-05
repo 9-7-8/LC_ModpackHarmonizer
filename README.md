@@ -202,7 +202,10 @@ are never touched, wherever a mod puts them. The log line for a held monster say
   way the game itself skips a monster), and a finalizer sets it back. The game then picks among the rest, or spawns nothing.
 - **Any other way a mod brings a monster in:** a postfix on `EnemyAI.Start`. Before the hour, a dangerous monster that appears
   outside (above y = -80, the game's own outside test) is despawned on the next frame (the game's own `OnDestroy` then takes it off
-  the enemy list and gives its spawn power back). Not held: monsters placed in the moon's scene, monsters that appear within 10 m of a
+  the enemy list and gives its spawn power back). Whether it's an outside, dangerous monster is decided on that next frame, not in the
+  postfix: DawnLib's own hook on `EnemyAI.Start` (`EnsureCorrectEnemyVariables`) marks the monster's type as an outside one for as long
+  as `Start` runs whenever it stands nearer an outside AI node, and sets the mark back afterwards; read during `Start`, that borrowed
+  mark held the Observer (an inside monster a test plugin had spawned outside) in the 2026-12-05 rerun. Not held: monsters placed in the moon's scene, monsters that appear within 10 m of a
   player or a body (a die roll, a mask taking a body over: something a player set off), and anything on the Company moon or in orbit.
 
 **Which outside monsters count as dangerous** (Claude's reading of each one's code; an outside monster not listed is held unless the game marks it a daytime creature):
@@ -1239,7 +1242,7 @@ mod's own Harmony name.
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
 | `RoundManager.SpawnRandomOutsideEnemy` | Prefix (last), Finalizer | Outside spawn hold | Before the hour, dangerous outside monsters are `spawningDisabled` for that call only |
-| `EnemyAI.Start` | Postfix | Outside spawn hold | Host, before the hour: a dangerous monster that appears outside (not near a player, not from the scene) is despawned the next frame |
+| `EnemyAI.Start` | Postfix | Outside spawn hold | Host, before the hour: a dangerous monster that appears outside (not near a player, not from the scene) is despawned the next frame (decided then, after DawnLib's `Start` hook has set the type's outside mark back) |
 | `SCP3199.SCP3199.SCP3199AI.Start` (SCP-3199) | Transpiler | SCP-3199 | Takes out the undefined `"treat"` tag's two lines |
 | `SCP966.Ai.Scp966.DoAIInterval`, `.SendIfTargetHasLowStamServerRpc`, `.HitEnemy` (SCP-966) | Prefix, Prefix, Transpiler | SCP-966 | No attack without a target |
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |

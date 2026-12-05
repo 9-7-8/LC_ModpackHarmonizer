@@ -53,23 +53,30 @@ namespace ModpackHarmonizer.OutsideHold
 
         static HashSet<string> Parse(string s) => new HashSet<string>((s ?? "").Split(',').Select(x => x.Trim()).Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase);
 
-        internal static bool IsDangerous(EnemyType type)
+        internal static bool IsDangerous(EnemyType type) => HoldReason(type) != null;
+
+        /// <summary>Why a monster is held (for the log), or null if it isn't. Read it after the monster's EnemyAI.Start has returned, never
+        /// during it: DawnLib's hook on EnemyAI.Start (EnsureCorrectEnemyVariables) sets the type's isOutsideEnemy to true for the length of
+        /// Start whenever the monster stands nearer an outside AI node, and sets it back afterwards. A Start postfix sees that borrowed flag;
+        /// that's how the 2026-12-05 rerun held the Observer, an inside monster that a test plugin had spawned outside.</summary>
+        internal static string HoldReason(EnemyType type)
         {
-            if (type == null) return false;
+            if (type == null) return null;
             if (lastAlso != Plugin.AlsoHold.Value) { lastAlso = Plugin.AlsoHold.Value; also = Parse(lastAlso); }
             if (lastNever != Plugin.NeverHold.Value) { lastNever = Plugin.NeverHold.Value; never = Parse(lastNever); }
             string name = type.enemyName ?? type.name;
-            if (never.Contains(name) || never.Contains(type.name)) return false;
-            if (also.Contains(name) || also.Contains(type.name)) return true;
-            if (!IsOutsideMonster(type)) return false;
-            if (Known.TryGetValue(name, out var k)) return k.Hold;
-            return !type.isDaytimeEnemy;
+            if (never.Contains(name) || never.Contains(type.name)) return null;
+            if (also.Contains(name) || also.Contains(type.name)) return "listed in Also hold";
+            string outside = OutsideReason(type);
+            if (outside == null) return null;
+            if (Known.TryGetValue(name, out var k)) return k.Hold ? $"an outside monster ({outside}) that hunts and hurts players" : null;
+            return type.isDaytimeEnemy ? null : $"an outside monster ({outside}), not a daytime one";
         }
 
         /// <summary>An outside monster: marked outside or daytime by its mod, or able to spawn from some moon's outside or daytime list
         /// (in it with a weight above 0). Moons' lists hold monsters with weight 0 that can't spawn there (SCP-4666 sits in every moon's
-        /// outside list at 0), so a 0 weight doesn't count. The 2026-12-05 run held the Observer, an inside monster, probably that way
-        /// (not confirmed); the log line now says why a held monster counted as an outside one.</summary>
+        /// outside list at 0), so a 0 weight doesn't count. Like <see cref="HoldReason"/>, read it after EnemyAI.Start
+        /// has returned.</summary>
         internal static bool IsOutsideMonster(EnemyType type) => OutsideReason(type) != null;
 
         /// <summary>Why a monster counts as an outside one (for the log), or null if it doesn't.</summary>

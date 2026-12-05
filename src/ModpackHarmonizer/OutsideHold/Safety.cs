@@ -105,8 +105,9 @@ namespace ModpackHarmonizer.OutsideHold
                 var obj = __instance.thisNetworkObject ?? __instance.NetworkObject;
                 if (obj == null || !obj.IsSpawned || obj.IsSceneObject == true) return;
                 Vector3 at = __instance.transform.position;
-                if (at.y <= OutsideY || __instance.isEnemyDead || !Danger.IsDangerous(__instance.enemyType)) return;
-                if (NearAPlayer(at)) return;
+                if (at.y <= OutsideY || __instance.isEnemyDead || NearAPlayer(at)) return;
+                // Whether it's dangerous is decided a frame later, in Remove: during Start, DawnLib lends the type an outside flag
+                // (see Danger.HoldReason).
                 __instance.StartCoroutine(Remove(__instance, hour));
             }
             catch (Exception e) { Plugin.Log.LogError($"Checking a new monster went wrong; it stays: {e}"); }
@@ -132,8 +133,10 @@ namespace ModpackHarmonizer.OutsideHold
             {
                 if (enemy == null) yield break;
                 var obj = enemy.thisNetworkObject ?? enemy.NetworkObject;
-                if (obj == null || !obj.IsSpawned) yield break;
-                Plugin.Log.LogInfo($"Kept '{enemy.enemyType?.enemyName}' out: it appeared outside at {Clock(hour)}, before {Plugin.Until.Value}:00 (a mod other than the game's outside spawning brought it; it counts as an outside monster: {Danger.OutsideReason(enemy.enemyType) ?? "listed in Also hold"}).");
+                if (obj == null || !obj.IsSpawned || enemy.isEnemyDead) yield break;
+                string why = Danger.HoldReason(enemy.enemyType);
+                if (why == null) yield break;
+                Plugin.Log.LogInfo($"Kept '{enemy.enemyType?.enemyName}' out: it appeared outside at {Clock(hour)}, before {Plugin.Until.Value}:00 (a mod other than the game's outside spawning brought it; held because it's {why}).");
                 obj.Despawn(true);
             }
             catch (Exception e) { Plugin.Log.LogError($"Removing an early monster went wrong; it stays: {e}"); }
