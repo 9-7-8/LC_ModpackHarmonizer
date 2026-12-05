@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4
+
+- New **Quota** part, for MoneyForKills (which keeps the quota until the deadline instead of starting a new one as soon as it's met):
+  - ProgressiveDeadline no longer sets a new deadline every day the quota is already met, so the deadline comes again (it showed "1 day left to meet quota" day after day)
+  - Lategame Upgrades gives the quota's Player Credits (and its item progression upgrade) once per quota, not again every such day
+  - Emergency Dice's "Increased Rate" lasts the whole quota instead of ending the first day the quota is met
+- It acts only when MoneyForKills and at least one of those mods are installed, and has an on/off setting (on by default). Checked in a simulation only, not in the game yet
+
 ## 0.1.3
 
 - New **Tokucade Scrap** part: its Golden Cheese gets a scan node like the other Tokucade items, so it can be scanned and the game no longer logs "Scan node is missing for item!: goldencheese(Clone)" when one spawns

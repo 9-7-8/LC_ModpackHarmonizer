@@ -57,6 +57,9 @@ namespace ModpackHarmonizer
                 Begin = Dropship.Plugin.Start, TurnOff = Dropship.Plugin.TurnOff, Off = () => Dropship.Safety.Off, Menu = () => new Dropship.Menu() },
             new Part { Title = RouteRandom.Plugin.Title, Guid = RouteRandom.Plugin.Guid,
                 Begin = RouteRandom.Plugin.Start, TurnOff = RouteRandom.Plugin.TurnOff, Off = () => RouteRandom.Safety.Off, Menu = () => new RouteRandom.Menu() },
+            // added 2026-12-04 (0.1.4): MoneyForKills keeps the quota; the mods that act on a new quota wait for a real one
+            new Part { Title = Quota.Plugin.Title, Guid = Quota.Plugin.Guid,
+                Begin = Quota.Plugin.Start, TurnOff = Quota.Plugin.TurnOff, Off = () => Quota.Safety.Off, Menu = () => new Quota.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
