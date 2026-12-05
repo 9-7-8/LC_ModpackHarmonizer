@@ -76,6 +76,11 @@ this does the same.
 - Lategame Upgrades gives the quota's Player Credits once per quota (not again every day), and Emergency Dice's "Increased Rate"
   lasts the whole quota, as it says.
 
+**Deadline mods together** (Configurable Quota, ProgressiveDeadline, ExtraDaysToDeadline, Extend Deadline)
+- **Deadline jumping around, or "3 days left" with 4 left?** Only one deadline counts now: ExtraDaysToDeadline steps aside for
+  the other deadline mods, and with Configurable Quota and ProgressiveDeadline the longer deadline wins.
+- Two ways to buy extra days? Only ExtraDaysToDeadline's `buyday` stays (the cheaper one).
+
 **Money for kills** (MoneyForKills)
 - **Getting paid every evening for Manticoils you never touched?** MoneyForKills paid a bounty whenever the game removed an
   enemy, so daytime birds, Tulip Snakes and bees flying away at dusk paid more than real kills. Now only a **real death** pays,

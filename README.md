@@ -64,7 +64,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has twenty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has thirty parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -89,10 +89,11 @@ It has twenty-nine parts. The first three are older harmonizers of ours, with th
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
 | [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
+| [Deadline](#deadline) | (new, unreleased) | Deadline mods with each other: ExtraDaysToDeadline steps aside, Configurable Quota and ProgressiveDeadline's longer deadline wins, one buy-days command |
 | [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the twenty-nine parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the thirty parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -777,6 +778,53 @@ Files: `src/ModpackHarmonizer/Quota/`.
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) (`Theronguard.EmergencyDice`) | 1.14.2 | Its decompiled code; the simulation. Not in game |
 <!-- /part: quota -->
 
+## Deadline
+<!-- part: deadline -->
+Her answers (queue 5cb part 2, 2026-12-05): "Patch it" (one deadline, the longer one) and "Turn one command off" (one way to buy
+extra days). Found in a one-player run of the quota mods together ([log](test-logs/2026-12-05-MB-MHQuota-nofix)).
+
+**The problem.**
+- Three mods set the deadline when a new quota starts, and the last one by load order won.
+  [Configurable Quota](https://thunderstore.io/c/lethal-company/p/seechela/Configurable_Quota/) 2.0.0 sets it in its prefix on
+  `TimeOfDay.SetNewProfitQuota` (which replaces the game's method), and
+  [ProgressiveDeadline](https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline/) 2.0.0 and
+  [ExtraDaysToDeadline](https://thunderstore.io/c/lethal-company/p/Anubis/ExtraDaysToDeadline/) 2.2.2 set it again in their postfixes.
+  ExtraDaysToDeadline's `ResetDeadline` means to leave the deadline alone when another deadline mod is installed, but its test is
+  "not A or not B or ...", which is true unless all of them are installed, so it always set 3 days.
+- In the run the days counter once said 3 while 4 days were left (ProgressiveDeadline sets the time left but not the counter), and
+  Configurable Quota's 3 starting days became ProgressiveDeadline's 2.
+- [Extend Deadline](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Extend_Deadline/) 1.0.4 (`extend deadline`) and
+  ExtraDaysToDeadline (`buyday`) both sell extra days at the terminal, each with its own enemy spawn workaround for long deadlines.
+
+**What this part does** (host only; each piece only when its mods are installed):
+- **ExtraDaysToDeadline steps aside** when Configurable Quota or ProgressiveDeadline (or one of the mods its own check lists:
+  DynamicDeadline, Brutal Company, Brutal Company Plus) is installed: its `SetNewProfitQuota` postfix is taken off the game's method.
+  Its `buyday`, its ship reset when fired and its enemy spawn workaround stay.
+- **Configurable Quota and ProgressiveDeadline: the longer deadline wins** (her rule: when in doubt, easier). At each new quota a
+  prefix of ours notes `timesFulfilledQuota`, a postfix of ours that runs first notes the time left Configurable Quota chose, and a
+  postfix that runs last keeps the longer of that and ProgressiveDeadline's. At the start of a run (no day spent, no quota met), after
+  `StartOfRound.SetTimeAndPlanetToSavedSettings`, Configurable Quota's starting days (its own `GetDeadlineSelection` and
+  `GetDeadlineBonus`) against ProgressiveDeadline's. Then the days counter is set from the time left
+  (`TimeOfDay.UpdateProfitQuotaCurrentTime`), the time is sent to everyone (`SyncTimeClientRpc`, which ProgressiveDeadline follows for
+  its buying rate), Configurable Quota's days sync is sent, and ProgressiveDeadline's saved `deadlineAmount` gets the same days, so a
+  reload keeps them. Nothing happens when no new quota started (MoneyForKills keeping the quota, Configurable Quota's rollover hold).
+- **One buy-days command:** with Extend Deadline and ExtraDaysToDeadline both installed, Extend Deadline's terminal parser and its
+  enemy spawn workaround are taken off; ExtraDaysToDeadline's `buyday` stays. Why that one (her rule: what a player expects, else
+  easier): it is cheaper (about half the current quota per day, against a flat 800), and the better known of the two (on
+  2026-12-05: 292,577 downloads and a rating of 21, against 260,987 and 7). The log says so when the game starts.
+- The Tweaks part no longer reports the `deadline-length` and `extra-deadline-days` clashes when this part handles them.
+- Taken-off patches stay off until the next game start. Any error of ours leaves the deadline as the mods set it.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Configurable Quota](https://thunderstore.io/c/lethal-company/p/seechela/Configurable_Quota/) | 2.0.0 | `com.seeya.configurablequota` | one-player game run 2026-12-05 with the other 13 quota mods and Blame Finder ([log](test-logs/2026-12-05-MB-MHQuota)): starting deadline 3 days (Configurable Quota) instead of 2; four new quotas kept the longer (3, 3, 3, 4 days) with the days counter matching; the patches taken off were gone from the game's methods; no errors except ExtraDaysToDeadline's own "Could not find save file" on a new save |
+| [ProgressiveDeadline](https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline/) | 2.0.0 | `LethalOrg.ProgressiveDeadline` | one-player game run 2026-12-05 with the other 13 quota mods and Blame Finder ([log](test-logs/2026-12-05-MB-MHQuota)): starting deadline 3 days (Configurable Quota) instead of 2; four new quotas kept the longer (3, 3, 3, 4 days) with the days counter matching; the patches taken off were gone from the game's methods; no errors except ExtraDaysToDeadline's own "Could not find save file" on a new save |
+| [ExtraDaysToDeadline](https://thunderstore.io/c/lethal-company/p/Anubis/ExtraDaysToDeadline/) | 2.2.2 | `ExtraDaysToDeadline` | one-player game run 2026-12-05 with the other 13 quota mods and Blame Finder ([log](test-logs/2026-12-05-MB-MHQuota)): starting deadline 3 days (Configurable Quota) instead of 2; four new quotas kept the longer (3, 3, 3, 4 days) with the days counter matching; the patches taken off were gone from the game's methods; no errors except ExtraDaysToDeadline's own "Could not find save file" on a new save |
+| [Extend Deadline](https://thunderstore.io/c/lethal-company/p/WhiteSpike/Extend_Deadline/) | 1.0.4 | `com.github.WhiteSpike.ExtendDeadline` | one-player game run 2026-12-05 with the other 13 quota mods and Blame Finder ([log](test-logs/2026-12-05-MB-MHQuota)): starting deadline 3 days (Configurable Quota) instead of 2; four new quotas kept the longer (3, 3, 3, 4 days) with the days counter matching; the patches taken off were gone from the game's methods; no errors except ExtraDaysToDeadline's own "Could not find save file" on a new save |
+
+Setting **Deadline - General / Enabled**. Files: `src/ModpackHarmonizer/Deadline/`.
+<!-- /part: deadline -->
+
 ## Kill money
 <!-- part: killmoney -->
 **The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection, plugin `Jack.MoneyForKills`) pays its bounty in a postfix on
@@ -1370,7 +1418,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1405,6 +1453,8 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `SandWormAI::OnCollideWithEnemy`, `KillLocalPlayer::OnTriggerEnter` | Prefix (first), Finalizer | Kill money | with MoneyForKills | Marks the calls inside them as killed by something (the Earth Leviathan, a kill trigger). Changes nothing |
 | `TimeOfDay::SetNewProfitQuota` | Prefix (first), Finalizer | Quota | MoneyForKills + ProgressiveDeadline, Lategame Upgrades or Emergency Dice | Notes `timesFulfilledQuota` on the host (and clears the note). Changes nothing |
 | `MenuManager::Start`, `StartOfRound::Start` | Postfix | Keybinds | always | Reads every key and moves clashing ones (see Keybinds) |
+| `TimeOfDay::SetNewProfitQuota` | Prefix (first), Postfix (first), Postfix (last), Finalizer | Deadline | Configurable Quota + ProgressiveDeadline | Notes the quota count and Configurable Quota's deadline; keeps the longer deadline, sets the days counter, syncs |
+| `StartOfRound::SetTimeAndPlanetToSavedSettings` | Postfix (last) | Deadline | Configurable Quota + ProgressiveDeadline | Start of a run: the longer starting deadline |
 | `HUDManager::ApplyPenalty` | Transpiler (last) | Death fines | CustomDeathPenalty + Lategame Upgrades | The fine for each dead player: CustomDeathPenalty's, then Life Insurance on top (the lower of its two ways); Lategame Upgrades' own call there is taken out |
 
 ### The supported mods' patches it switches
@@ -1476,6 +1526,7 @@ sections that start with the part's name:
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
   **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
+- **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
 - **Outside spawn hold - General**: `Enabled` (on), and three that count at once: `Hold until hour` (default 11), `Also hold`, `Never hold`.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
@@ -1641,6 +1692,10 @@ Lethal Company was in use, so the part hasn't been run in the game. What was che
   nothing; player and landmine kills pay once on both games; the Earth Leviathan, a kill trigger and a `destroyOnDeath` enemy pay
   once and both games end with the same credits. `dotnet run -c Release --project tools/killmoney/sim` prints `ALL CHECKS PASSED`.
 - Builds in Debug and Release with 0 warnings.
+
+### Deadline (2026-12-05, automated smoke runs, one player)
+The quota mods together before ([log](test-logs/2026-12-05-MB-MHQuota-nofix)) and with the part ([log](test-logs/2026-12-05-MB-MHQuota)); see
+[Deadline](#deadline).
 
 ### Keybinds (2026-12-05, automated smoke runs, one player)
 Three runs of a test profile with the friends pack's key mods and Blame Finder (see [Keybinds](#keybinds) for each key). The

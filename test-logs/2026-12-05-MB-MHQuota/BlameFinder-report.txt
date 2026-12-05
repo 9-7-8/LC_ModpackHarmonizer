@@ -1,13 +1,12 @@
 Blame Finder 0.1.1 report
-Written 2026-12-05 12:25:08, 2 min 30 s after the game started. Now: quitting.
+Written 2026-12-05 12:38:16, 2 min 33 s after the game started. Now: quitting.
 Game version: v81. BepInEx plugins loaded: 27.
 Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
 best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
 
 SUMMARY
-  Modpack Harmonizer (9_7_8-Modpack_Harmonizer): 3 distinct errors, 3 times
   ExtraDaysToDeadline (Anubis-ExtraDaysToDeadline 2.2.2): 1 distinct error, 3 times
-  In total: 6 errors (4 distinct).
+  In total: 3 errors (1 distinct).
 
 MISSING METHODS, FIELDS AND TYPES (startup scan)
   Checked 27 DLLs in 0.2 s.
@@ -21,52 +20,8 @@ BAD DATA (left by one mod, often tripped over by another)
 
 ERRORS BY MOD
 
-=== Modpack Harmonizer (9_7_8-Modpack_Harmonizer): 3 distinct errors, 3 times
-[1] Mod clash (extra-deadline-days): Two mods that sell extra deadline days, each with its ow… in MenuPatch.Postfix: 1 time, first seen starting up at 12:22:42
-    Error from log source "Modpack Harmonizer/Tweaks": Mod clash (extra-deadline-days): Two mods that sell extra deadline days, each with its own enemy spawn workaround. Keep one. Installed: Extend Deadline, ExtraDaysToDeadline.
-    Why: most likely Modpack Harmonizer: first mod code in the stack when it was logged
-    Also in the stack: LethalLib (Evaisa-LethalLib 1.2.0)
-    Hooking MenuManager.Start in this stack: LethalLib
-    Mods patching MenuPatch.Postfix: Modpack Harmonizer (finalizer)
-    Mods patching MenuManager.Start: LethalConfig (postfix), LethalCasino (postfix), Modpack Harmonizer (postfix)
-    Stack when it was logged (Unity gave none; Blame Finder took it):
-      ModpackHarmonizer.Tweaks.Clashes.ReportOnce (captured)
-      ModpackHarmonizer.Tweaks.MenuPatch.DMD<ModpackHarmonizer.Tweaks.MenuPatch::Postfix> (captured)
-      MenuManager.DMD<MenuManager::Start> (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Trampoline<MenuManager::Start>?1881515356 (captured)
-      LethalLib.Modules.Utilities.MenuManager_Start (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Hook<MenuManager::Start>?1575420152 (captured)
-[2] Mod clash (deadline-length): More than one mod sets the deadline length; which one wins d… in MenuPatch.Postfix: 1 time, first seen starting up at 12:22:42
-    Error from log source "Modpack Harmonizer/Tweaks": Mod clash (deadline-length): More than one mod sets the deadline length; which one wins depends on load order (ProgressiveDeadline also always sets the Company buy rate). Keep one. Installed: Progressive Deadline, Configurable Quota, ExtraDaysToDeadline.
-    Why: most likely Modpack Harmonizer: first mod code in the stack when it was logged
-    Also in the stack: LethalLib (Evaisa-LethalLib 1.2.0)
-    Hooking MenuManager.Start in this stack: LethalLib
-    Mods patching MenuPatch.Postfix: Modpack Harmonizer (finalizer)
-    Mods patching MenuManager.Start: LethalConfig (postfix), LethalCasino (postfix), Modpack Harmonizer (postfix)
-    Stack when it was logged (Unity gave none; Blame Finder took it):
-      ModpackHarmonizer.Tweaks.Clashes.ReportOnce (captured)
-      ModpackHarmonizer.Tweaks.MenuPatch.DMD<ModpackHarmonizer.Tweaks.MenuPatch::Postfix> (captured)
-      MenuManager.DMD<MenuManager::Start> (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Trampoline<MenuManager::Start>?1881515356 (captured)
-      LethalLib.Modules.Utilities.MenuManager_Start (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Hook<MenuManager::Start>?1575420152 (captured)
-[3] 2 mod clash(es) that no setting can fix (see above). The game carries on; remove one of t… in MenuPatch.Postfix: 1 time, first seen starting up at 12:22:42
-    Error from log source "Modpack Harmonizer/Tweaks": 2 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
-    Why: most likely Modpack Harmonizer: first mod code in the stack when it was logged
-    Also in the stack: LethalLib (Evaisa-LethalLib 1.2.0)
-    Hooking MenuManager.Start in this stack: LethalLib
-    Mods patching MenuPatch.Postfix: Modpack Harmonizer (finalizer)
-    Mods patching MenuManager.Start: LethalConfig (postfix), LethalCasino (postfix), Modpack Harmonizer (postfix)
-    Stack when it was logged (Unity gave none; Blame Finder took it):
-      ModpackHarmonizer.Tweaks.Clashes.ReportOnce (captured)
-      ModpackHarmonizer.Tweaks.MenuPatch.DMD<ModpackHarmonizer.Tweaks.MenuPatch::Postfix> (captured)
-      MenuManager.DMD<MenuManager::Start> (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Trampoline<MenuManager::Start>?1881515356 (captured)
-      LethalLib.Modules.Utilities.MenuManager_Start (captured)
-      MonoMod.Utils.DynamicMethodDefinition.Hook<MenuManager::Start>?1575420152 (captured)
-
 === ExtraDaysToDeadline (Anubis-ExtraDaysToDeadline 2.2.2): 1 distinct error, 3 times
-[4] Could not find save file. Using defaults configuration for save files: 3 times, first seen in orbit at 12:23:09
+[1] Could not find save file. Using defaults configuration for save files: 3 times, first seen in orbit at 12:36:15
     Error from log source "ExtraDaysToDeadline": Could not find save file. Using defaults configuration for save files
     Why: most likely ExtraDaysToDeadline: first mod code in the stack when it was logged
     Stack when it was logged (Unity gave none; Blame Finder took it):
@@ -96,7 +51,7 @@ PLUGINS (27)
   LethalNetworkAPI 3.4.2 (LethalNetworkAPI) from xilophor-LethalNetworkAPI 3.4.2
   MH Diag 0.0.1 (local.mhdiag) from MHDiag
   Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
-  Modpack Harmonizer 0.1.7 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer
+  Modpack Harmonizer 0.1.8 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer
   NoQuota 1.0.0 (alexthedragon.noquotamod) from AlexTheDragonnn-NoQuota 1.0.1
   Progressive Deadline 2.0.0 (LethalOrg.ProgressiveDeadline) from LethalOrg-ProgressiveDeadline 2.0.0
   RuntimeNetcodeRPCValidator 0.2.5 (NicholaScott.BepInEx.RuntimeNetcodeRPCValidator) from Ozone-Runtime_Netcode_Patcher 0.2.5
