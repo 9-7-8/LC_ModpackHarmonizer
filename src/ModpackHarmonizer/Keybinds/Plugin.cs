@@ -23,9 +23,10 @@ namespace ModpackHarmonizer.Keybinds
 
         /// <summary>Mods whose keys only work in their own screen or as a combination, so they don't clash with play: Interactive Terminal
         /// API's keys move the cursor in its terminal screens (W/S/A/D, Enter, Escape there are what a player expects), SpectateEnemies' only act while
-        /// spectating (E, right mouse), Emergency Dice's fly keys are meant to be Space/Ctrl like jump and crouch, and QuickQuitToMenu's
+        /// spectating (E, right mouse), Emergency Dice's fly keys are meant to be Space/Ctrl like jump and crouch, Sell Bodies' GameBoy keys only act while it's held
+        /// (Load Cartridge on E, like a held item's own E; her answer "Keep E", 2026-12-05), and QuickQuitToMenu's
         /// key only acts with Ctrl+Shift+Alt held.</summary>
-        internal const string DefaultLeftAlone = "WhiteSpike.InteractiveTerminalAPI, Taffyko.LethalCompany.QuickQuitToMenu, SpectateEnemy, Theronguard.EmergencyDice";
+        internal const string DefaultLeftAlone = "WhiteSpike.InteractiveTerminalAPI, Taffyko.LethalCompany.QuickQuitToMenu, SpectateEnemy, Theronguard.EmergencyDice, Entity378.sellbodies";
 
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<string> Core, LeftAlone;
@@ -37,7 +38,7 @@ namespace ModpackHarmonizer.Keybinds
             Core = config.Bind(Section("General"), "Core mods", DefaultCore,
                 "Plugin GUIDs (comma-separated) of the mods whose keys never move, like the game's own. On a clash between two of them, the one earlier in this list keeps its key.");
             LeftAlone = config.Bind(Section("General"), "Mods left alone", DefaultLeftAlone,
-                "Plugin GUIDs (comma-separated) of mods whose keys only work in their own screen or with other keys held, so they never clash with play and are never moved or counted (Interactive Terminal API's menu keys, SpectateEnemies' spectator keys, Emergency Dice's fly keys on Space/Ctrl, QuickQuitToMenu's Ctrl+Shift+Alt+Q).");
+                "Plugin GUIDs (comma-separated) of mods whose keys only work in their own screen or with other keys held, so they never clash with play and are never moved or counted (Interactive Terminal API's menu keys, SpectateEnemies' spectator keys, Emergency Dice's fly keys on Space/Ctrl, Sell Bodies' GameBoy keys while it's held, QuickQuitToMenu's Ctrl+Shift+Alt+Q).");
             LethalConfigSupport.TryRegister(config, null, Log);
             if (!Enabled.Value) { Safety.Off = "It's OFF in the settings, so keys that clash stay as the mods set them (from the next game start)."; Log.LogInfo($"{Name}: off in the settings"); return; }
             Safety.Setup(new Harmony(Guid));
