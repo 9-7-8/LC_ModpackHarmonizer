@@ -1,0 +1,14 @@
+DONE
+0 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.4 s  OK   reached the main menu
+   41.0 s  OK   new save, in the ship
+   82.2 s  OK   landed on 41 Experimentation (interior built: True)
+  130.3 s  OK   died
+  161.7 s  OK   ship took off, back in orbit
+  181.7 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[on the moon] Error from MH Diag: DIAG SYMB C ladder use threw: NullReferenceException: Object reference not set to an instance of an object
+    
