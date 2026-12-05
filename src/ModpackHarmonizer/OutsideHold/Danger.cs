@@ -66,25 +66,36 @@ namespace ModpackHarmonizer.OutsideHold
             return !type.isDaytimeEnemy;
         }
 
-        /// <summary>An outside monster: marked outside or daytime by its mod, or in any moon's outside or daytime spawn list.</summary>
-        internal static bool IsOutsideMonster(EnemyType type)
+        /// <summary>An outside monster: marked outside or daytime by its mod, or able to spawn from some moon's outside or daytime list
+        /// (in it with a weight above 0). Moons' lists hold monsters with weight 0 that can't spawn there (SCP-4666 sits in every moon's
+        /// outside list at 0), so a 0 weight doesn't count. The 2026-12-05 run held the Observer, an inside monster, probably that way
+        /// (not confirmed); the log line now says why a held monster counted as an outside one.</summary>
+        internal static bool IsOutsideMonster(EnemyType type) => OutsideReason(type) != null;
+
+        /// <summary>Why a monster counts as an outside one (for the log), or null if it doesn't.</summary>
+        internal static string OutsideReason(EnemyType type)
         {
-            if (type.isOutsideEnemy || type.isDaytimeEnemy) return true;
+            if (type == null) return null;
+            if (type.isOutsideEnemy) return "marked as an outside monster";
+            if (type.isDaytimeEnemy) return "marked as a daytime monster";
             var levels = StartOfRound.Instance?.levels;
-            if (levels == null) return false;
+            if (levels == null) return null;
             foreach (var level in levels)
             {
                 if (level == null) continue;
-                if (Listed(level.OutsideEnemies, type) || Listed(level.DaytimeEnemies, type)) return true;
+                int w = Weight(level.OutsideEnemies, type);
+                if (w > 0) return $"in {level.PlanetName}'s outside spawns (weight {w})";
+                w = Weight(level.DaytimeEnemies, type);
+                if (w > 0) return $"in {level.PlanetName}'s daytime spawns (weight {w})";
             }
-            return false;
+            return null;
         }
 
-        static bool Listed(List<SpawnableEnemyWithRarity> list, EnemyType type)
+        static int Weight(List<SpawnableEnemyWithRarity> list, EnemyType type)
         {
-            if (list == null) return false;
-            foreach (var s in list) if (s != null && s.enemyType == type) return true;
-            return false;
+            if (list == null) return 0;
+            foreach (var s in list) if (s != null && s.enemyType == type && s.rarity > 0) return s.rarity;
+            return 0;
         }
     }
 }
