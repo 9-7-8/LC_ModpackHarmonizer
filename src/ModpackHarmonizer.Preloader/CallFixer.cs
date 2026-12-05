@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        const string FixerVersion = "1";
+        const string FixerVersion = "2";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
         public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -249,7 +249,77 @@ namespace ModpackHarmonizer.Preloader
                         { ins[i].OpCode = OpCodes.Ldc_I4_0; ins[i].Operand = null; made.Add("host use no longer skipped every other time"); }
                 }
             }
+            foreach (var t in mod.GetTypes())
+                foreach (var m in t.Methods.Where(x => x.HasBody))
+                    if (AddTranspilerArgument(m)) made.Add("transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument");
             return made;
+        }
+
+        /// <summary>DramaMask's ClaySurgeonAI.DoAIInterval transpiler (DoAIIntervalPatch.HandleNonTargetablePlayer) writes a call to
+        /// <c>AccessTools.Method(typeof(EnemyAI), "PlayerIsTargetable")</c> after pushing three arguments. On v81 that finds the 4-parameter
+        /// method, so the patched method is invalid IL and Harmony throws while patching. DramaMask patches its classes one by one with no
+        /// catch, so every class after that one (Baboon hawk sight, and NetworkHandlerManager, which makes its NetworkHandler) is never
+        /// patched: NetworkHandler.Instance stays null, its PlayerControllerB.Update postfix throws every frame, and its DropAllHeldItems
+        /// prefix throws inside KillPlayer, so a death never finishes. This adds <c>new CodeInstruction(OpCodes.Ldc_I4_1, null)</c>
+        /// (checkForMineshaftStartTile = true, v81's default) just before that call in the array the transpiler builds. Only that exact
+        /// shape is changed: a <c>CodeInstruction[]</c> built element by element whose element is <c>(OpCodes.Call or Callvirt,
+        /// AccessTools.Method(typeof(EnemyAI), "PlayerIsTargetable", null, null))</c> with exactly three loads before it.</summary>
+        static bool AddTranspilerArgument(MethodDefinition m)
+        {
+            var ins = m.Body.Instructions;
+            int str = -1;
+            for (int i = 0; i < ins.Count; i++)
+                if (ins[i].OpCode == OpCodes.Ldstr && (string)ins[i].Operand == "PlayerIsTargetable"
+                    && i >= 4 && ins[i - 2].OpCode == OpCodes.Ldtoken && ins[i - 2].Operand is TypeReference tr && tr.FullName == "EnemyAI")
+                { str = i; break; }
+            if (str < 0) return false;
+            // element start: dup; ldc.i4 k; ldsfld OpCodes::Call; ldtoken EnemyAI; call GetTypeFromHandle; ldstr ...
+            int start = str - 5;
+            if (start < 2 || ins[start].OpCode != OpCodes.Dup || !(ins[start + 2].Operand is FieldReference callOp)
+                || (callOp.Name != "Call" && callOp.Name != "Callvirt")) return false;
+            int k = LdcValue(ins[start + 1]);
+            // the array: ldc.i4 n; newarr CodeInstruction, before the element
+            int arr = -1;
+            for (int i = start - 1; i > 0; i--)
+                if (ins[i].OpCode == OpCodes.Newarr && ((TypeReference)ins[i].Operand).Name == "CodeInstruction") { arr = i; break; }
+            if (arr < 1 || k < 0) return false;
+            int n = LdcValue(ins[arr - 1]);
+            // the elements: each "dup; ldc.i4 index; ... stelem.ref" in order, up to the call that takes the array
+            var elems = new List<int>();
+            int end = arr + 1;
+            while (end + 1 < ins.Count && ins[end].OpCode == OpCodes.Dup && LdcValue(ins[end + 1]) == elems.Count)
+            {
+                elems.Add(end);
+                int j = end + 2;
+                while (j < ins.Count && ins[j].OpCode != OpCodes.Stelem_Ref) j++;
+                end = j + 1;
+            }
+            if (n != elems.Count || k >= n || elems[k] != start || k != 4) return false;
+            // the three arguments before it must be plain loads (Ldarg_0, Ldloc_0, Ldc_I4_0 ...) and nothing else: exactly the 3-argument form
+            for (int e = 1; e < 4; e++)
+                if (!(ins[elems[e] + 2].Operand is FieldReference f) || !(f.Name.StartsWith("Ld"))) return false;
+            var ldc0 = elems.Select(e => ins[e + 2].Operand).OfType<FieldReference>().FirstOrDefault(f => f.Name == "Ldc_I4_0");
+            var ctor = ins[elems[0] + 4].Operand as MethodReference;
+            if (ldc0 == null || ctor == null || ins[elems[0] + 3].OpCode != OpCodes.Ldnull || ins[elems[0] + 4].OpCode != OpCodes.Newobj) return false;
+            var il = m.Body.GetILProcessor();
+            // renumber the call's element and the ones after it, make the array one longer, and put the new element in front of the call
+            for (int e = k; e < n; e++) { var at = ins[elems[e] + 1]; at.OpCode = OpCodes.Ldc_I4; at.Operand = e + 1; }
+            ins[arr - 1].OpCode = OpCodes.Ldc_I4; ins[arr - 1].Operand = n + 1;
+            var ldc1 = new FieldReference("Ldc_I4_1", ldc0.FieldType, ldc0.DeclaringType);
+            var before = ins[start];
+            foreach (var x in new[] { il.Create(OpCodes.Dup), il.Create(OpCodes.Ldc_I4, k), il.Create(OpCodes.Ldsfld, ldc1),
+                                      il.Create(OpCodes.Ldnull), il.Create(OpCodes.Newobj, ctor), il.Create(OpCodes.Stelem_Ref) })
+                il.InsertBefore(before, x);
+            return true;
+        }
+
+        static int LdcValue(Instruction i)
+        {
+            if (i.OpCode == OpCodes.Ldc_I4 && i.Operand is int v) return v;
+            if (i.OpCode == OpCodes.Ldc_I4_S && i.Operand is sbyte s) return s;
+            var c = i.OpCode.Code;
+            if (c >= Code.Ldc_I4_0 && c <= Code.Ldc_I4_8) return c - Code.Ldc_I4_0;
+            return -1;
         }
 
         static AssemblyNameReference AddRef(ModuleDefinition mod, IAssemblyResolver resolver, string name)
