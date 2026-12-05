@@ -67,6 +67,10 @@ namespace ModpackHarmonizer
     [BepInDependency(Quota.Plugin.EmergencyDiceGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Clownfish.Plugin.SurfacedGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(MoonPage.Plugin.BrutalGuid, BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ProjectSCP.SCP3199", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ProjectSCP.SCP966", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("Reiko888.Observer", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ProjectSCP.SCP4666", BepInDependency.DependencyFlags.SoftDependency)]
     // our old v81 Patches of those two: if one is installed too, it loads first, so the matching part sees it and stays off
     [BepInDependency(Soundboard.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency(Mirror.Plugin.OldGuid, BepInDependency.DependencyFlags.SoftDependency)]
