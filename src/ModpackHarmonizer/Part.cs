@@ -69,6 +69,9 @@ namespace ModpackHarmonizer
             // added 2026-12-04 night (unreleased): one line on the moons page explaining Brutal Company Minus' numbers (her ask)
             new Part { Title = MoonPage.Plugin.Title, Guid = MoonPage.Plugin.Guid,
                 Begin = MoonPage.Plugin.Start, TurnOff = MoonPage.Plugin.TurnOff, Off = () => MoonPage.Safety.Off, Menu = () => new MoonPage.Menu() },
+            // added 2026-12-04 night (unreleased): enemies left off the navmesh are put back on it (her choice: all enemies, all moons)
+            new Part { Title = OffMesh.Plugin.Title, Guid = OffMesh.Plugin.Guid,
+                Begin = OffMesh.Plugin.Start, TurnOff = OffMesh.Plugin.TurnOff, Off = () => OffMesh.Safety.Off, Menu = () => new OffMesh.Menu() },
         };
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
