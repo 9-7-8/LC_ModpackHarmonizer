@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.7
 
-- New small fixes, one part each: **Symbiosis** (on v81 a hoarding bug that died holding an item kept it, with an error; common with FairAI's turrets and mines; a bug using an extension ladder threw errors too), **Lethal Radiation** (its entrance text hid the game's "[Near activity detected!]" warning, and the radiation text showed at only some entrances or flickered; checked alongside Facility Meltdown)
+- New small fixes, one part each: **Symbiosis** (on v81 a hoarding bug that died holding an item kept it, with an error; common with FairAI's turrets and mines; a bug using an extension ladder threw errors too), **Lethal Radiation** (its entrance text hid the game's "[Near activity detected!]" warning, and the radiation text showed at only some entrances or flickered; checked alongside Facility Meltdown), **Fairer Fire Exits** (an error when the game was closed while hosting)
+- **Lethal Radiation with Facility Meltdown:** when both set the apparatus' value (Lethal Radiation's override is off by default), the higher value wins; before, Lethal Radiation's always did
 - Each has an on/off setting (on by default) and does nothing without its mod. Automated one-player game runs only
 
 ## 0.1.6
