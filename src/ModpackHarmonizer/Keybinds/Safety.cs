@@ -19,7 +19,7 @@ namespace ModpackHarmonizer.Keybinds
     /// - every InputUtils key (LcInputActions of every mod, the keyboard/mouse binding of each action);
     /// - every key setting in other mods' BepInEx configs (KeyCode, InputSystem Key, or a KeyboardShortcut without modifiers).
     /// The game's keys and the core mods' keys (setting "Core mods", in order) are fixed. Every other key, in the order this part first
-    /// saw them (remembered in BepInEx/config/nine78.modpackharmonizer.keybinds.json; new ones after, by plugin GUID), keeps its key
+    /// saw them (remembered in BepInEx/config/nine78.modpackharmonizer.keybinds.json; new ones after, in the order they are found: InputUtils keys in load order, then config keys), keeps its key
     /// if it's free, and otherwise moves to the free key nearest S, left hand first (her rule, queue 5cf). A key is only moved while it
     /// is at the mod's default (or at the key this part picked before): keys the player set are never touched, only reported. InputUtils
     /// keys move with a binding override (not saved by us; InputUtils saves it if the player saves their controls); config keys are set
