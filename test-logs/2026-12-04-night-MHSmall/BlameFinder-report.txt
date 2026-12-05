@@ -1,0 +1,88 @@
+Blame Finder 0.1.1 report
+Written 2026-12-04 23:51:11, 14 min 53 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 25.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Stealthy Masks (necrowing-DramaMask-2.1.4 2.1.4): 2 distinct errors, 49,944 times
+  AnomalousDucks (Sconeys-AnomalousDucks-1.1.5 1.1.5): 1 distinct error, 1 time
+  In total: 49,945 errors (3 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 26 DLLs in 0.4 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): ScarySpringMan.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/ScarySpringMan/6B3C1A527839592D/ScarySpringMan.dll), DramaMask.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/DramaMask/38C6D239CD250795/DramaMask.dll), AnomalousDucks.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/AnomalousDucks/E213ED551601CCA5/AnomalousDucks.dll).
+  LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3):
+    calls MenuManager.DisplayMenuNotification(string, string), which this game version doesn't have (used in MenuManagerPatch.CheckModConflicts)
+    uses HUDManager.loadingDarkenScreen (field), which this game version doesn't have (used in Roulette.UpdateLocalPlayerBetHUD)
+  SCP4666 (ProjectSCP-SCP4666-1.2.0 1.2.0):
+    calls NetworkHandler.ChangePlayerSizeRpc(ulong, float), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in ChildSackBehavior.OnPlayerDeath)
+    calls Utils.SpawnItem(NamespacedKey<DawnItemInfo>, Vector3, Quaternion, Transform, bool), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in <<Activate>g__ActivateCoroutine|13_0>d.MoveNext, SCP4666AI.KillEnemy)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== Stealthy Masks (necrowing-DramaMask-2.1.4 2.1.4): 2 distinct errors, 49,944 times
+[1] NullReferenceException in PlayerControllerB.Update: 49,943 times, first seen in orbit at 23:36:49
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Stealthy Masks: first mod code in the stack
+    Mods patching PlayerControllerB.Update: Stealthy Masks (postfix), LethalCasino (postfix)
+    Stack:
+      DramaMask.Patches.PlayerControllerBPatch.UpdatePatch.Postfix (GameNetcodeStuff.PlayerControllerB __instance) (at <b76ca67296c34b89b16e2c7e020665e6>:IL_0062)
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB.DMD<GameNetcodeStuff.PlayerControllerB::Update>(GameNetcodeStuff.PlayerControllerB)
+[2] NullReferenceException in PlayerControllerB.DropAllHeldItems: 1 time, first seen on the moon (41 Experimentation) at 23:37:53
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely Stealthy Masks: first mod code in the stack
+    Also in the stack: Modpack Builder smoke test (ModpackBuilderSmokeTest)
+    Mods patching PlayerControllerB.DropAllHeldItems: Stealthy Masks (prefix), Stealthy Masks (postfix), Stealthy Masks (transpiler)
+    Mods patching PlayerControllerB.KillPlayer: Stealthy Masks (postfix), SCP4666 (postfix)
+    Stack:
+      DramaMask.Patches.PlayerControllerBPatch.DropAllHeldItemsPatch.Prefix (GameNetcodeStuff.PlayerControllerB __instance, System.Boolean itemsFall, System.Boolean disconnecting) (at <b76ca67296c34b89b16e2c7e020665e6>:IL_002D)
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB.DMD<GameNetcodeStuff.PlayerControllerB::DropAllHeldItems>(GameNetcodeStuff.PlayerControllerB,bool,bool,bool,bool,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3,UnityEngine.Vector3)
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB.DMD<GameNetcodeStuff.PlayerControllerB::KillPlayer>(GameNetcodeStuff.PlayerControllerB,UnityEngine.Vector3,bool,CauseOfDeath,int,UnityEngine.Vector3,bool)
+      ModpackBuilderSmokeTest.SmokeTest+Driver+<Run>d__75.MoveNext () (at <d7357d21b7b74282b5e8a0471e95f8e1>:IL_0717)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+=== AnomalousDucks (Sconeys-AnomalousDucks-1.1.5 1.1.5): 1 distinct error, 1 time
+[3] KeyNotFoundException: 1 time, first seen on the moon (41 Experimentation) at 23:37:41
+    Exception from Unity's log: KeyNotFoundException: The given key '688727343' was not present in the dictionary.
+    Why: most likely AnomalousDucks: first mod code in the stack
+    Stack:
+      System.Collections.Generic.Dictionary`2[TKey,TValue].get_Item (TKey key) (at <1071a2cb0cb3433aae80a793c277a048>:IL_001E)
+      Unity.Netcode.RpcMessageHelpers.Handle (Unity.Netcode.NetworkContext& context, Unity.Netcode.RpcMetadata& metadata, Unity.Netcode.FastBufferReader& payload, Unity.Netcode.__RpcParams& rpcParams) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_009B)
+      Rethrow as Exception: Unhandled RPC exception!
+      UnityEngine.Debug:LogException(Exception)
+      Unity.Netcode.RpcMessageHelpers:Handle(NetworkContext&, RpcMetadata&, FastBufferReader&, __RpcParams&)
+      Unity.Netcode.ServerRpcMessage:Handle(NetworkContext&)
+      Unity.Netcode.NetworkBehaviour:__endSendServerRpc(FastBufferWriter&, UInt32, ServerRpcParams, RpcDelivery)
+      AnomalousDucks.src.DefaultADuck:SyncSeedServerRpc()
+
+PLUGINS (25)
+  AnomalousDucks 2.1.7 (sconeys.AnomalousDucks) from Sconeys-AnomalousDucks-1.1.5 1.1.5
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalCasino 1.1.3 (mrgrm7.LethalCasino) from mrgrm7-LethalCasino-1.1.3 1.1.3
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH Diag 0.0.1 (local.mhdiag) from MHDiag
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.5 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.4
+  Observer 2.1.0 (Reiko888.Observer) from Reiko88-Observer-2.1.0 2.1.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  PSCPLibrary 0.1.1 (ProjectSCP.PSCPLibrary) from ProjectSCP-PSCPLibrary 0.1.1
+  PSCPLibrary.IT 1.0.0 (ProjectSCP.PSCPLibrary.IT) from ProjectSCP-PSCPLibrary 0.1.1
+  Scary Coil Head 1.0.1 (Goobius.ScaryCoilHead) from Goobius-Scary_Coil_Head-1.0.1
+  SCP3199 1.0.3 (ProjectSCP.SCP3199) from ProjectSCP-SCP3199-1.0.3 1.0.3
+  SCP4666 1.2.0 (ProjectSCP.SCP4666) from ProjectSCP-SCP4666-1.2.0 1.2.0
+  SCP966 1.1.7 (ProjectSCP.SCP966) from ProjectSCP-SCP966-1.1.7 1.1.7
+  SnowyLib 1.28.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.28.0
+  Solid's Library 1.2.1 (solidlib) from SolidStone-SolidLib 1.3.1
+  Stealthy Masks 2.1.4 (DramaMask) from necrowing-DramaMask-2.1.4 2.1.4

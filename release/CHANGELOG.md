@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- New **Surfaced clownfish** part: a clownfish's effects (speed, jump, reach, input locks, its death boost) are taken back exactly when the fish is destroyed or the round ends, instead of staying for good
+- New **Moon page** part: with Brutal Company Minus' terminal text on, one line at the top of the moons page says what its `(xA, xB)` numbers mean (her ask)
+- New **Enemies off the navmesh** part: any enemy on any moon that ends up off the walkable area while walking is put back on the nearest walkable spot (within 10 m), instead of standing still and logging "Agent not on nav mesh" (her choice: all enemies, all moons)
+- New **Outside spawn hold** part: dangerous outside monsters from any mod (they go after players and hurt them) can't arrive before the hour vanilla's own outside monsters first can (11:00; none in an eclipse, as in vanilla). Inside monsters are never touched. On by default; settings for the hour and two override lists (her words: "by default they don't / cant't spawn in until the vanilla time")
+- New small fixes, one part each: **SCP-3199** (its AI never started), **SCP-966** (froze with an error when another monster hit it), **Observer** (atmosphere sound error), **SCP-4666** (every death threw an error with SnowyLib 1.28.0), **Lethal Casino** (main menu and roulette on v81; lethal_coder's Casino v81 Patch is no longer needed, and still fine with it)
+- New **v81 call fixer** (in the preloader): Scary Coil Head, Stealthy Masks (DramaMask) and Anomalous Ducks load as a fixed copy with the game calls v81 changed swapped for v81's; their own files aren't touched. It also registers old-style network messages (RPCs) the way v81 reads them (Anomalous Ducks, DramaMask), and fixes DramaMask's Clay Surgeon patch, whose failure stopped the rest of DramaMask from loading (an error every frame, deaths that never finished)
+- Each new part has an on/off setting (on by default) and does nothing without its mod. None of these is released yet; one automated one-player game run so far (test-logs/2026-12-04-night-MHSmall), no two-player test
+
 ## 0.1.5
 
 - New **Kill money** part, for MoneyForKills, which paid its bounty for every enemy the game removed, not only for kills:

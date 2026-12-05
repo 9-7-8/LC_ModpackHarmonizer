@@ -1,0 +1,397 @@
+[Message:   BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+[Info   :   BepInEx] Running under Unity v2022.3.62.7762112
+[Info   :   BepInEx] CLR runtime version: 4.0.30319.42000
+[Info   :   BepInEx] Supports SRE: True
+[Info   :   BepInEx] System platform: Bits64, Windows
+[Message:   BepInEx] Preloader started
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.Preloader 5.4.23.5]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.AutoHookGenPatcher 1.1.1.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [MonkeyInjectionLibrary 1.0.3.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [0.com.github.MonoDetour.BepInEx.5 0.7.19.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [ModpackHarmonizer.Preloader 0.1.5.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [FixPluginTypesSerialization 1.0.0.0]
+[Info   :   BepInEx] Loaded 1 patcher method from [BepInEx.MonoMod.HookGenPatcher 1.2.1.0]
+[Info   :   BepInEx] 7 patcher plugins loaded
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_BepInEx.dll
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Unity.TextMeshPro.dll
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Assembly-CSharp.dll
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_DunGen.dll
+[Info   :   Console] [MonoMod] 
+[Info   :   Console] Reading input file into module.
+[Info   :AutoHookGenPatcher] [RunHookGen] Starting HookGenerator for MMHOOK_Unity.Netcode.Runtime.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Unity.TextMeshPro.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_BepInEx.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_DunGen.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Unity.Netcode.Runtime.dll
+[Info   :AutoHookGenPatcher] [RunHookGen] HookGen done for MMHOOK_Assembly-CSharp.dll
+[Info   :HookGenPatcher] Previous MMHOOK location found. Using that location to save instead.
+[Info   :HookGenPatcher] Already ran for this version, reusing that file.
+[Info   :FixPluginTypesSerialization] Running under Unity v2022.3.62
+[Info   :FixPluginTypesSerialization] Found offsets for current version, using them.
+[Info   :Modpack Harmonizer/v81 call fixer] Scary Coil Head 1.0.0.0: fixed for v81 (3 × EnemyAI.PlayerIsTargetable, 2 × PlayerControllerB.HasLineOfSightToPosition); cached as 6B3C1A527839592D.
+[Info   :Modpack Harmonizer/v81 call fixer] Stealthy Masks (DramaMask) 2.1.4.0: fixed for v81 (1 × DunGen.CoroutineHelper moved to DunGen.dll, 1 × patch retargeted to GrabbableObject.ActivateItemRpc, 1 × host use no longer skipped every other time); cached as 38C6D239CD250795.
+[Info   :Modpack Harmonizer/v81 call fixer] Anomalous Ducks 2.1.7.0: fixed for v81 (6 × EnemyAI.PlayerIsTargetable, 8 × PlayerControllerB.HasLineOfSightToPosition, 6 × EnemyAI.TargetClosestPlayer); cached as E213ED551601CCA5.
+[Info   :InjectionLibrary] Preloader Started
+[Info   :   BepInEx] Patching [UnityEngine.CoreModule] with [BepInEx.Chainloader]
+[Info   :InjectionLibrary] Searching assemblies with injections
+[Warning:InjectionLibrary] Assembly "TeamXiaolan-DawnLib\DawnLib\com.github.teamxiaolan.dawnlib.interfaces.dll" does not have a InjectionIdentifierAttribute, this is deprecated behavior and will be removed in a future release.
+[Info   :InjectionLibrary] Extracting injections
+[Info   :InjectionLibrary] Found 1 assemblies that require Injections
+[Info   :   BepInEx] Patching [Assembly-CSharp] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching Assembly-CSharp.dll
+[Info   :   BepInEx] Patching [DunGen] with [InjectionLibrary.Preloader]
+[Info   :InjectionLibrary] Patching DunGen.dll
+[Info   :InjectionLibrary] Preloader Finished
+[Message:   BepInEx] Preloader finished
+[Message:   BepInEx] Chainloader ready
+[Message:   BepInEx] Chainloader started
+[Info   :   BepInEx] 25 plugins to load
+[Info   :   BepInEx] Loading [LethalConfig 1.4.6]
+[Info   :ainavt.lc.lethalconfig] LethalConfig loaded!
+[Info   :   BepInEx] Loading [PathfindingLib 2.4.2]
+[Info   :   BepInEx] Loading [DawnLib 0.9.27]
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'BoundedRange'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'AnimationCurve'
+[Info   :   DawnLib] [ExtendedTOML] Registered converter for 'NamespacedKey'
+[Info   :   BepInEx] Loading [DawnLib.Compatibility 0.9.27]
+[Info   :DawnLib.Compatibility] com.github.teamxiaolan.dawnlib.compatibility v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [DawnLib.DuskMod 0.9.27]
+[Info   :DawnLib.DuskMod] Doing patches
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceAudioClips', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Running transpiler 'DynamicallyReplaceItemProperties', this transpiler runs on a lot of functions, so this may take a second!
+[Info   :DawnLib.DuskMod] Done 'DynamicallyReplaceAudioClips' patching!
+[Info   :DawnLib.DuskMod] Loading assets
+[Info   :DawnLib.DuskMod] Registering auto DuskMods!
+[Info   :DawnLib.DuskMod] com.github.teamxiaolan.dawnlib.dusk v0.9.27 has loaded!
+[Info   :   BepInEx] Loading [Lethal Company Input Utils 0.7.14]
+[Info   :Lethal Company Input Utils] Registered InputUtilsExtendedMouse Layout Override!
+[Info   :Lethal Company Input Utils] InputUtils 0.7.14 has finished loading!
+[Info   :   BepInEx] Loading [CSync 5.0.1]
+[Info   :     CSync] CSync successfully applied patches.
+[Info   :   BepInEx] Loading [LethalLib 1.2.0]
+[Info   : LethalLib] LethalLib loaded!!
+[Info   :   BepInEx] Loading [Stealthy Masks 2.1.4]
+[Info   :Stealthy Masks] Plugin DramaMask (2.1.4) is loading...
+[Info   :Stealthy Masks] Registered enemy [HoarderBugAI] to not be hidden from
+[Info   :Stealthy Masks] Registered enemy [ForestGiantAI] to be hidden from
+[Info   :Stealthy Masks] Loading assets...
+[Info   :Stealthy Masks] Loading assets complete!
+[Info   :Stealthy Masks] Patching...
+[Info   :   BepInEx] Loading [Scary Coil Head 1.0.1]
+[Warning:ainavt.lc.lethalconfig] Ignoring duplicated config "Scary Coil Head/General/Can Attack"
+[Info   :Goobius.ScaryCoilHead] Scary Spring Man is ALIVE :)
+[Info   :   BepInEx] Loading [MH Diag 0.0.1]
+[Info   :   BepInEx] Loading [Modpack Builder smoke test 1.0.0]
+[Info   :   BepInEx] Loading [LethalCasino 1.1.3]
+[Info   :mrgrm7.LethalCasino] Using master config difficulty=FUN
+[Info   :mrgrm7.LethalCasino] Asset bundle loaded successfully
+[Info   :LethalCasino] mrgrm7.LethalCasino v1.1.3 has loaded!
+[Info   :   BepInEx] Loading [Blame Finder 0.1.1]
+[Info   :Blame Finder] Blame Finder 0.1.1 loaded. Report: BepInEx/BlameFinder-report.txt
+[Info   :   BepInEx] Loading [Interactive Terminal API 1.3.3]
+[Info   :Interactive Terminal API] Game managers have been patched
+[Info   :Interactive Terminal API] Interactive Terminal API 1.3.3 has been loaded successfully.
+[Info   :   BepInEx] Loading [SCP3199 1.0.3]
+[Info   :   SCP3199] Plugin ProjectSCP.SCP3199 is loaded!
+[Info   :   BepInEx] Loading [SCP966 1.1.7]
+[Info   :    SCP966] Plugin ProjectSCP.SCP966 is loaded!
+[Info   :   BepInEx] Loading [Observer 2.1.0]
+[Info   :  Observer] Plugin Observer is loaded!
+[Info   :   BepInEx] Loading [SnowyLib 1.28.0]
+[Info   :  SnowyLib] Snowlance.SnowyLib v1.28.0 has loaded!
+[Info   :   BepInEx] Loading [PSCPLibrary 0.1.1]
+[Info   :PSCPLibrary] ProjectSCP.PSCPLibrary v0.1.1 has loaded!
+[Info   :   BepInEx] Loading [SCP4666 1.2.0]
+[Info   :   SCP4666] ProjectSCP.SCP4666 v1.2.0 has loaded!
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.5]
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.5 loaded
+[Info   :Modpack Harmonizer/Kills] None of the mods it supports are installed, so it does nothing.
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.5 loaded
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits: More Suits isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving: nothing to do
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish: Surfaced isn't installed, nothing to do
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page: Brutal Company Minus isn't installed, nothing to do
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.5 loaded
+[Info   :Modpack Harmonizer/OutsideHold] Patched RoundManager.SpawnRandomOutsideEnemy and EnemyAI.Start: dangerous monsters wait for their hour outside.
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold 0.1.5 loaded
+[Info   :Modpack Harmonizer/CallFix] Scary Coil Head: loads its v81-fixed copy (3 × EnemyAI.PlayerIsTargetable, 2 × PlayerControllerB.HasLineOfSightToPosition)
+[Info   :Modpack Harmonizer/CallFix] Stealthy Masks (DramaMask): loads its v81-fixed copy (1 × DunGen.CoroutineHelper moved to DunGen.dll, 1 × patch retargeted to GrabbableObject.ActivateItemRpc, 1 × host use no longer skipped every other time)
+[Info   :Modpack Harmonizer/CallFix] Anomalous Ducks: loads its v81-fixed copy (6 × EnemyAI.PlayerIsTargetable, 8 × PlayerControllerB.HasLineOfSightToPosition, 6 × EnemyAI.TargetClosestPlayer)
+[Info   :Modpack Harmonizer/scp3199] Patched SCP3199AI.Start: no undefined "treat" tag.
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199 0.1.5 loaded
+[Info   :Modpack Harmonizer/scp966] Patched Scp966.DoAIInterval, SendIfTargetHasLowStamServerRpc and HitEnemy: no attack without a target.
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966 0.1.5 loaded
+[Info   :Modpack Harmonizer/observer] Patched ObserversAI.PlayAtmosphereClientRpc: every chaser has the Observer's sound source.
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer 0.1.5 loaded
+[Info   :Modpack Harmonizer/scp4666] Patched SCP-4666's KillPlayer postfix: it calls SnowyLib's ChangePlayerSizeRpc the 1.28.0 way.
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666 0.1.5 loaded
+[Info   :Modpack Harmonizer/casino] Patched Lethal Casino's main-menu check and roulette bet list for v81.
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino 0.1.5 loaded
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.5 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: off; Saving: off; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Kill money: off; Surfaced clownfish: off; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: on; v81 call fixer: on; SCP-3199: on; SCP-966: on; Observer: on; SCP-4666: on; Lethal Casino: on
+[Info   :   BepInEx] Loading [PSCPLibrary.IT 1.0.0]
+[Info   :PSCPLibrary.IT] ProjectSCP.PSCPLibrary.IT v1.0.0 has loaded!
+[Info   :   BepInEx] Loading [AnomalousDucks 2.1.7]
+[Info   :AnomalousDucks] Plugin AnomalousDucks is loaded!
+[Info   :   BepInEx] Loading [Solid's Library 1.2.1]
+[Info   :Solid's Library] Initializing Library
+[Info   :Solid's Library] [Registry] Initializing GameObject registry holder
+[Info   :Solid's Library] [Registry] Initializing AudioClip registry holder
+[Info   :Solid's Library] [Registry] Initializing Material registry holder
+[Info   :Solid's Library] [Registry] Initializing Item registry holder
+[Info   :Solid's Library] [Registry] Initializing EnemyType registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableOutsideObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing SpawnableMapObjectDef registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalNode registry holder
+[Info   :Solid's Library] [Registry] Initializing TerminalKeyword registry holder
+[Message:   BepInEx] Chainloader startup complete
+[Info   :Blame Finder] Indexed 25 plugins in 48 ms on the main thread.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) calls MenuManager.DisplayMenuNotification(string, string), which this game version doesn't have (used in MenuManagerPatch.CheckModConflicts). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] LethalCasino (mrgrm7-LethalCasino-1.1.3 1.1.3) uses HUDManager.loadingDarkenScreen (field), which this game version doesn't have (used in Roulette.UpdateLocalPlayerBetHUD). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] SCP4666 (ProjectSCP-SCP4666-1.2.0 1.2.0) calls NetworkHandler.ChangePlayerSizeRpc(ulong, float), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in ChildSackBehavior.OnPlayerDeath). If that code runs, it fails; the mod needs an update.
+[Warning:Blame Finder] SCP4666 (ProjectSCP-SCP4666-1.2.0 1.2.0) calls Utils.SpawnItem(NamespacedKey<DawnItemInfo>, Vector3, Quaternion, Transform, bool), which the installed SnowyLib (Snowlance-SnowyLib 1.28.0) doesn't have (used in <<Activate>g__ActivateCoroutine|13_0>d.MoveNext, SCP4666AI.KillEnemy). If that code runs, it fails; the mod needs an update.
+[Info   :Blame Finder] Missing method scan checked these as the game loaded them, not as they are on disk: ScarySpringMan.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/ScarySpringMan/6B3C1A527839592D/ScarySpringMan.dll), DramaMask.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/DramaMask/38C6D239CD250795/DramaMask.dll), AnomalousDucks.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/AnomalousDucks/E213ED551601CCA5/AnomalousDucks.dll).
+[Info   :Blame Finder] Missing method scan: 26 DLLs checked in 0.37 s on a background thread, 4 problem(s).
+[Info   :mrgrm7.LethalCasino] Adding slot machine to network prefab
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   : LethalLib] Adding 0 unlockables to unlockables list
+[Info   : LethalLib] Adding 0 items to terminal
+[Info   :mrgrm7.LethalCasino] RoundManagerPatch has awoken
+[Message:mrgrm7.LethalCasino] Awaking CasinoManager
+[Message:mrgrm7.LethalCasino] CasinoManager is awake
+[Info   :MB terminal check] before Terminal.Start: checked 159 keywords
+[Info   : LethalLib] Found 2 prefabs to fix
+[Warning:   DawnLib] Duplicate item found in level 220 Assurance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 56 Vow with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] Duplicate item found in level 20 Adamance with name BottleBin, adding weight to previous entry to avoid issues.
+[Warning:   DawnLib] box (CardboardBox) didn't have a spawn prefab?
+[Warning:   DawnLib] Unlockable: unknown_lib:kirby doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:knuckles doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:luigi doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:mario doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:minion doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:skeleton doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:slayer doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:smile doesn't exist anymore (mod removed?); skipping.
+[Warning:   DawnLib] Unlockable: unknown_lib:tailored_suit doesn't exist anymore (mod removed?); skipping.
+[Info   :Stealthy Masks] Registered enemy [HoarderBugAI] to not be hidden from
+[Info   :Stealthy Masks] Registered enemy [ForestGiantAI] to be hidden from
+[Warning:Modpack Harmonizer/Firing] Not supported: LethalCasino. They might conflict with other mods. We haven't switched off their patches.
+[Warning:DawnLib.DuskMod] Unlockable: Light switch doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Bunkbeds doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: File Cabinet doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Cupboard doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:DawnLib.DuskMod] Unlockable: Terminal doesn't have a prefab nor does it spawn as one, this means that you cannot replace this unlockable.
+[Warning:Blame Finder] NullReferenceException in PlayerControllerB.Update (first seen in orbit): most likely Stealthy Masks (necrowing-DramaMask-2.1.4 2.1.4), first mod code in the stack; mods patching PlayerControllerB.Update: Stealthy Masks (postfix), LethalCasino (postfix). Full list: BepInEx/BlameFinder-report.txt
+[Info   :Solid's Library] Created SolidLibUtils. Scene is: 'SampleSceneRelay'
+[Info   :Stealthy Masks] StatusEffectHUD adjusted
+[Info   :Stealthy Masks] WeightUI adjusted
+[Info   :Stealthy Masks] StealthMeter initialised (Vanilla)
+[Info   :MB terminal check] after Terminal.Start: checked 162 keywords
+[Info   :   MH Diag] DIAG buyableItemsList:
+  [0] 'Walkie-talkie' asset 'WalkieTalkie' $10 lethal_company:walkietalkie shop=True infoItem=self
+  [1] 'Flashlight' asset 'Flashlight' $15 lethal_company:flashlight shop=True infoItem=self
+  [2] 'Shovel' asset 'Shovel' $30 lethal_company:shovel shop=True infoItem=self
+  [3] 'Lockpicker' asset 'LockPicker' $20 lethal_company:lockpicker shop=True infoItem=self
+  [4] 'Pro-flashlight' asset 'ProFlashlight' $28 lethal_company:proflashlight shop=True infoItem=self
+  [5] 'Stun grenade' asset 'StunGrenade' $30 lethal_company:stun_grenade shop=True infoItem=self
+  [6] 'Boombox' asset 'Boombox' $60 lethal_company:boombox shop=True infoItem=self
+  [7] 'TZP-Inhalant' asset 'TZPInhalant' $80 lethal_company:tzpinhalant shop=True infoItem=self
+  [8] 'Zap gun' asset 'ZapGun' $400 lethal_company:zap_gun shop=True infoItem=self
+  [9] 'Jetpack' asset 'Jetpack' $900 lethal_company:jetpack shop=True infoItem=self
+  [10] 'Extension ladder' asset 'ExtensionLadder' $60 lethal_company:extension_ladder shop=True infoItem=self
+  [11] 'Radar-booster' asset 'RadarBooster' $60 lethal_company:radarbooster shop=True infoItem=self
+  [12] 'Spray paint' asset 'SprayPaint' $50 lethal_company:spray_paint shop=True infoItem=self
+  [13] 'Weed killer' asset 'WeedKillerBottle' $20 lethal_company:weed_killer shop=True infoItem=self
+  [14] 'Belt bag' asset 'BeltBag' $45 lethal_company:belt_bag shop=True infoItem=self
+
+[Info   :   MH Diag] DIAG store page:
+Welcome to the Company store. 
+Use words BUY and INFO on any item. 
+Order tools in bulk by typing a number.
+____________________________
+
+
+* Walkie-talkie  //  Price: $10
+* Flashlight  //  Price: $15
+* Shovel  //  Price: $30
+* Lockpicker  //  Price: $20
+* Pro-flashlight  //  Price: $28
+* Stun grenade  //  Price: $30
+* Boombox  //  Price: $60
+* TZP-Inhalant  //  Price: $80
+* Zap gun  //  Price: $400
+* Jetpack  //  Price: $900
+* Extension ladder  //  Price: $60
+* Radar-booster  //  Price: $60
+* Spray paint  //  Price: $50
+* Weed killer  //  Price: $20
+* Belt bag  //  Price: $45
+
+* Cruiser  //  Price: $370
+
+SHIP UPGRADES:
+* Inverse Teleporter    //    Price: $425
+* Loud horn    //    Price: $100
+* Signal translator    //    Price: $255
+* Teleporter    //    Price: $375
+The selection of ship decor rotates per-quota. Be sure to check back next week:
+------------------------------
+
+Welcome mat  //  Price: $40
+Hazard suit  //  Price: $90
+Sofa chair  //  Price: $150
+Green suit  //  Price: $60
+Jack-o-Lantern  //  Price: $50
+
+
+[Info   :   MH Diag] DIAG HOURS numberOfHours=18 lengthOfHours=60 batch=2
+[Info   :   MH Diag] DIAG ENEMY 'AnomalousDuck' (DuckyAI) outsideFlag=False daytimeFlag=False power=0 max=1 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,1) (1,0) | perHour 1 0.99 0.97 0.93 0.87 0.81 0.74 0.66 0.58 0.5 0.42 0.34 0.26 0.19 0.13 0.07 0.03 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Baboon hawk' (BaboonHawk) outsideFlag=True daytimeFlag=False power=0.5 max=15 falloff=True lists: outside 6 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Blob' (Blob) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (0.59,1) (1,0.96) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 0.99 0.99 0.98 0.97 0.96 0.96
+[Info   :   MH Diag] DIAG ENEMY 'Bunker Spider' (SandSpider) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Bush Wolf' (BushWolf) outsideFlag=True daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.19,1) (1,0) | perHour 1 1 1 1 1 1 0.99 0.97 0.95 0.92 0.88 0.82 0.76 0.68 0.58 0.46 0.33 0.17 0
+[Info   :   MH Diag] DIAG ENEMY 'Butler' (Butler) outsideFlag=False daytimeFlag=False power=2 max=7 falloff=False lists: outside 0 inside 3 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Butler Bees' (ButlerBees) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Bloom' (CadaverBloom) outsideFlag=False daytimeFlag=False power=3 max=8 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Cadaver Growths' (CadaverGrowths) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 4 daytime 0 | curve (0,1) (0.84,0.71) (1,0) | perHour 1 1 1 1 1 1 0.99 0.98 0.97 0.95 0.93 0.9 0.87 0.82 0.77 0.71 0.57 0.29 0
+[Info   :   MH Diag] DIAG ENEMY 'Centipede' (Centipede) outsideFlag=False daytimeFlag=False power=1 max=4 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Clay Surgeon' (ClaySurgeon) outsideFlag=False daytimeFlag=False power=1 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,0) | perHour 1 0.89 0.79 0.7 0.61 0.53 0.45 0.38 0.32 0.26 0.21 0.16 0.12 0.09 0.06 0.03 0.02 0.01 0
+[Info   :   MH Diag] DIAG ENEMY 'Crawler' (Crawler) outsideFlag=False daytimeFlag=False power=3 max=4 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,0.97) (1,1) | perHour 0.97 0.98 0.98 0.98 0.99 0.99 0.99 0.99 0.99 0.99 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Docile Locust Bees' (DocileLocustBees) outsideFlag=True daytimeFlag=True power=1 max=5 falloff=True lists: outside 0 inside 0 daytime 6 | curve (0,0.53) (0.52,1.01) (1,0) | perHour 0.53 0.58 0.65 0.71 0.78 0.84 0.9 0.95 0.99 1.01 1 0.94 0.84 0.7 0.54 0.38 0.22 0.09 0
+[Info   :   MH Diag] DIAG ENEMY 'Earth Leviathan' (SandWorm) outsideFlag=True daytimeFlag=False power=2 max=3 falloff=False lists: outside 10 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Feiopar' (Puma) outsideFlag=True daytimeFlag=False power=2 max=6 falloff=True lists: outside 2 inside 0 daytime 0 | curve (0,1.15) (0.8,1.03) (1,0.8) | perHour 1.15 1.14 1.13 1.12 1.12 1.11 1.1 1.09 1.08 1.07 1.07 1.06 1.05 1.04 1.03 1.02 0.96 0.88 0.8
+[Info   :   MH Diag] DIAG ENEMY 'Flowerman' (Flowerman) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,0.46) (0.24,0.56) (0.57,0.94) (1,1) | perHour 0.46 0.47 0.48 0.51 0.54 0.6 0.68 0.76 0.84 0.9 0.94 0.94 0.95 0.96 0.96 0.97 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'ForestGiant' (ForestGiant) outsideFlag=True daytimeFlag=False power=3 max=3 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,0.5) (0.1,0.68) (0.17,1) (1,1) | perHour 0.5 0.6 0.73 0.97 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'GiantKiwi' (GiantKiwi) outsideFlag=True daytimeFlag=True power=4 max=1 falloff=False lists: outside 0 inside 0 daytime 3 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Girl' (DressGirl) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 8 daytime 0 | curve (0,0.98) (0.22,1) (1,1) | perHour 0.98 0.98 0.99 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Hoarding bug' (HoarderBug) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=False lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Jester' (Jester) outsideFlag=False daytimeFlag=False power=3 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,0.81) (1,1) | perHour 0.81 0.84 0.87 0.89 0.9 0.92 0.93 0.94 0.95 0.95 0.96 0.96 0.96 0.97 0.97 0.98 0.98 0.99 1
+[Info   :   MH Diag] DIAG ENEMY 'Lasso' (LassoMan) outsideFlag=False daytimeFlag=False power=2 max=2 falloff=False lists: outside 0 inside 6 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Maneater' (CaveDweller) outsideFlag=False daytimeFlag=False power=2 max=1 falloff=False lists: outside 0 inside 7 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Manticoil' (Doublewing) outsideFlag=True daytimeFlag=True power=1 max=16 falloff=False lists: outside 0 inside 0 daytime 7 | curve (0,1) (0.5,1.01) (0.76,0.72) (1,0) | perHour 1 1 1 1 1 1 1 1 1.01 1.01 0.93 0.88 0.84 0.78 0.69 0.58 0.44 0.26 0
+[Info   :   MH Diag] DIAG ENEMY 'Masked' (MaskedPlayerEnemy) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 5 daytime 0 | curve (0,0.96) (1,0.99) | perHour 0.96 0.97 0.97 0.98 0.98 0.99 0.99 0.99 0.99 0.99 1 1 0.99 0.99 0.99 0.99 0.99 0.99 0.99
+[Info   :   MH Diag] DIAG ENEMY 'MouthDog' (MouthDog) outsideFlag=True daytimeFlag=False power=2 max=8 falloff=False lists: outside 11 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Nutcracker' (Nutcracker) outsideFlag=False daytimeFlag=False power=1 max=10 falloff=True lists: outside 0 inside 11 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Observer' (ObserversEnemy) outsideFlag=False daytimeFlag=False power=1 max=6 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Puffer' (Puffer) outsideFlag=False daytimeFlag=False power=1 max=2 falloff=False lists: outside 0 inside 12 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'RadMech' (RadMech) outsideFlag=True daytimeFlag=False power=3 max=20 falloff=False lists: outside 8 inside 0 daytime 0 | curve (0,0.24) (1,1.18) | perHour 0.24 0.25 0.28 0.32 0.37 0.43 0.5 0.57 0.64 0.72 0.79 0.87 0.94 1 1.06 1.11 1.15 1.17 1.18
+[Info   :   MH Diag] DIAG ENEMY 'Red Locust Bees' (RedLocustBees) outsideFlag=True daytimeFlag=True power=1 max=6 falloff=False lists: outside 0 inside 0 daytime 6 | curve (0,1) (0.11,1) (0.14,0) (1,0) | perHour 1 1 0.97 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[Info   :   MH Diag] DIAG ENEMY 'Red pill' (RedPillEnemyType) outsideFlag=False daytimeFlag=False power=2 max=0 falloff=False lists: outside 0 inside 0 daytime 0 | curve (0,1) (0.11,0.67) (0.99,0) | perHour 1 0.81 0.66 0.57 0.48 0.42 0.36 0.31 0.27 0.24 0.22 0.19 0.17 0.15 0.13 0.1 0.07 0.04 0
+[Info   :   MH Diag] DIAG ENEMY 'scp3199' (Scp3199) outsideFlag=True daytimeFlag=False power=1 max=2 falloff=False lists: outside 13 inside 0 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'SCP-4666' (SCP4666) outsideFlag=True daytimeFlag=False power=4 max=1 falloff=False lists: outside 13 inside 0 daytime 13 | curve (0,1) (1,0) | perHour 1 0.94 0.89 0.83 0.78 0.72 0.67 0.61 0.56 0.5 0.44 0.39 0.33 0.28 0.22 0.17 0.11 0.06 0
+[Info   :   MH Diag] DIAG ENEMY 'SCP966' (Scp966Enemy) outsideFlag=False daytimeFlag=False power=2 max=3 falloff=False lists: outside 0 inside 13 daytime 0 | curve (0,0.71) (0.52,0.63) (1,1) | perHour 0.71 0.7 0.7 0.69 0.67 0.66 0.65 0.64 0.63 0.63 0.63 0.64 0.65 0.68 0.71 0.76 0.82 0.9 1
+[Info   :   MH Diag] DIAG ENEMY 'Spring' (SpringMan) outsideFlag=False daytimeFlag=False power=1 max=5 falloff=False lists: outside 0 inside 10 daytime 0 | curve (0,1) (1,1) | perHour 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+[Info   :   MH Diag] DIAG ENEMY 'Stingray' (Stingray) outsideFlag=False daytimeFlag=False power=0.5 max=6 falloff=True lists: outside 0 inside 10 daytime 0 | curve (0,1) (0.24,1) (0.83,0.87) (1,0.62) | perHour 1 1 1 1 1 1 1 0.99 0.99 0.98 0.98 0.96 0.95 0.92 0.9 0.86 0.82 0.74 0.62
+[Info   :   MH Diag] DIAG ENEMY 'Tulip Snake' (FlowerSnake) outsideFlag=True daytimeFlag=True power=0.5 max=12 falloff=True lists: outside 0 inside 0 daytime 5 | curve (0,0.49) (0.29,0.85) (1,1) | perHour 0.49 0.57 0.65 0.73 0.8 0.84 0.87 0.9 0.92 0.94 0.95 0.96 0.97 0.98 0.99 0.99 1 1 1
+[Info   :   MH Diag] DIAG LEVEL '41 Experimentation' outsideChance (0,-3) (0.71,-0.66) (1.01,5.36) | perHour -3 -2.97 -2.92 -2.85 -2.76 -2.66 -2.53 -2.37 -2.19 -1.97 -1.71 -1.4 -1.02 -0.55 -0.01 0.58 1.28 2.27 4.6 | daytimeChance (0,2.27) (0.39,-0.01) (0.68,-7.02) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:75, ForestGiant:1, Earth Leviathan:56, RadMech:3, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '220 Assurance' outsideChance (0,-2.89) (0.29,-1.18) (0.76,0.77) (1.01,5.36) | perHour -2.89 -2.65 -2.25 -1.85 -1.51 -1.24 -1.07 -0.94 -0.83 -0.71 -0.56 -0.36 -0.07 0.36 1.07 2.04 3.19 4.37 5.29 | daytimeChance (0,3.08) (0.56,-5.01) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:78, ForestGiant:1, Earth Leviathan:95, Baboon hawk:20, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '56 Vow' outsideChance (0,-2.67) (0.44,-1.05) (0.6,0.75) (0.81,1.78) (1.01,5.36) | perHour -2.67 -2.65 -2.55 -2.41 -2.22 -2 -1.73 -1.41 -1.03 -0.48 0.23 0.87 1.26 1.48 1.65 1.98 2.64 3.72 5.2 | daytimeChance (0,2.68) (0.2,3.75) (0.56,-2.5) (1,-14.82) | maxOutsidePower 6 | outside: ForestGiant:100, MouthDog:3, Earth Leviathan:7, Baboon hawk:22, Feiopar:100, RadMech:1, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '71 Gordion' outsideChance (0,-3) (0.15,-2.9) (0.87,4.18) (1,15) | perHour -3 -3 -3 -2.83 -2.6 -2.29 -1.91 -1.47 -0.97 -0.41 0.19 0.84 1.52 2.23 2.96 3.71 4.72 8.34 15 | daytimeChance  | maxOutsidePower 0 | outside: scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '61 March' outsideChance (0,-3.07) (0.54,-0.65) (0.83,3.23) (1.01,5.36) | perHour -3.07 -3.03 -2.91 -2.74 -2.54 -2.31 -2.04 -1.73 -1.38 -0.96 -0.46 0.19 0.97 1.85 2.72 3.24 3.45 3.91 5.14 | daytimeChance (0,1.3) (0.13,5) (0.56,-2.5) (1,-14.82) | maxOutsidePower 12 | outside: ForestGiant:64, MouthDog:49, Earth Leviathan:10, Baboon hawk:35, Feiopar:28, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '20 Adamance' outsideChance (0,-3.29) (0.38,-2.43) (0.59,-0.19) (1,3.79) | perHour -3.29 -3.25 -3.2 -3.12 -3 -2.84 -2.64 -2.4 -1.97 -1.32 -0.6 0.03 0.63 1.25 1.9 2.56 3.13 3.51 3.79 | daytimeChance (0,5.41) (0.88,-0.01) (0.99,0.04) | maxOutsidePower 11 | outside: ForestGiant:14, MouthDog:19, Earth Leviathan:6, RadMech:3, Baboon hawk:52, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '85 Rend' outsideChance (0,-2.89) (0.63,-0.25) (1.01,5.36) | perHour -2.89 -2.84 -2.73 -2.55 -2.29 -1.96 -1.6 -1.24 -0.93 -0.66 -0.46 -0.3 -0.14 0.21 0.83 1.78 3.12 4.55 5.34 | daytimeChance (0,1) (1,1) | maxOutsidePower 6 | outside: ForestGiant:60, MouthDog:74, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '7 Dine' outsideChance (0,-4.32) (0.2,-2.42) (0.51,-0.75) (0.89,6.56) (1,8.4) | perHour -4.32 -3.92 -3.3 -2.71 -2.3 -2.01 -1.71 -1.41 -1.11 -0.82 -0.51 -0.11 0.43 1.21 2.38 4.2 6.62 7.51 8.4 | daytimeChance (0,4) (1,1) | maxOutsidePower 9 | outside: ForestGiant:100, MouthDog:19, RadMech:3, Earth Leviathan:10, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '21 Offense' outsideChance (0,-2.89) (0.42,-1.07) (1.01,5.39) | perHour -2.89 -2.84 -2.75 -2.62 -2.44 -2.22 -1.91 -1.47 -0.73 -0.13 0.28 0.59 0.87 1.13 1.42 1.78 2.29 3.1 4.97 | daytimeChance (0,-8.73) (0.48,-7.94) (1,-14.82) | maxOutsidePower 8 | outside: MouthDog:100, ForestGiant:9, Earth Leviathan:37, Baboon hawk:60, RadMech:5, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '8 Titan' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 7 | outside: ForestGiant:32, MouthDog:80, Earth Leviathan:4, RadMech:7, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '68 Artifice' outsideChance (0,-2.89) (0.32,-0.47) (0.79,5.16) (1,2.41) | perHour -2.89 -2.73 -2.39 -1.95 -1.46 -0.92 -0.35 0.38 1.38 2.57 3.58 4.26 4.69 4.96 5.13 4.88 4.05 3.16 2.41 | daytimeChance (0,2.28) (0.2,1.27) (0.54,-4.37) (1,-14.82) | maxOutsidePower 13 | outside: ForestGiant:23, MouthDog:19, Earth Leviathan:6, RadMech:45, Baboon hawk:7, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '44 Liquidation' outsideChance (0,-2.89) (0.54,-0.02) (1.01,5.36) | perHour -2.89 -2.82 -2.64 -2.42 -2.16 -1.88 -1.56 -1.22 -0.83 -0.41 0.08 0.59 1.12 1.66 2.22 2.83 3.53 4.36 5.27 | daytimeChance  | maxOutsidePower 13 | outside: scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG LEVEL '5 Embrion' outsideChance (0,-2.89) (0.41,-0.42) (0.7,8.44) (1,-3.17) | perHour -2.89 -2.8 -2.63 -2.39 -2.08 -1.72 -1.27 -0.68 0.52 2.62 4.86 6.75 8.02 8.44 7.05 3.99 0.32 -2.44 -3.18 | daytimeChance (0,4) (1,1) | maxOutsidePower 70 | outside: MouthDog:3, ForestGiant:3, Earth Leviathan:9, RadMech:100, scp3199:40, SCP-4666:0
+[Info   :   MH Diag] DIAG moons page:
+
+
+Welcome to the exomoons catalogue.
+To route the autopilot to a moon, use the word ROUTE.
+To learn about any moon, use INFO.
+____________________________
+
+* The Company building //  Buying at 30%.
+
+* Experimentation 
+* Assurance (Rainy)
+* Vow (Stormy)
+
+* March (Foggy)
+* Adamance 
+* Offense (Rainy)
+
+* Rend 
+* Dine 
+* Titan 
+
+[Info   :   MH Diag] DIAG 'buy shotgun' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+[Info   :   MH Diag] DIAG 'info shotgun' -> ShovelInfo buyItemIndex=-1 item='-' text=' For digging! The Company does not condone violence or harm to local ecosystems.'
+[Info   :   MH Diag] DIAG 'buy kitchen knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+[Info   :   MH Diag] DIAG 'buy knife' -> ParserError1 buyItemIndex=-1 item='-' text='[There was no action supplied with the word.]  '
+[Info   :   MH Diag] DIAG 'buy shotgun shell' -> buyShovel buyItemIndex=2 item='Shovel/Shovel' text='You have requested to order shovels. Amount: [variableAmount].  Total cost of it'
+[Info   :MB terminal check] before Terminal.Start: checked 162 keywords
+[Info   :MB terminal check] after Terminal.Start: checked 162 keywords
+[Info   :   MH Diag] DIAG SPAWN 'Red Locust Bees' at y=-2 t=0.09 by NetworkObject.Spawn < RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.DMD<RoundManager::SpawnDaytimeEnemiesOutside> < RoundManager.AdvanceHourAndSpawnNewBatchOfEnemies < RoundManager.Update
+[Info   :   MH Diag] DIAG SPAWN 'Manticoil' at y=-3 t=0.09 by NetworkObject.Spawn < RoundManager.DMD<RoundManager::SpawnRandomDaytimeEnemy> < RoundManager.DMD<RoundManager::SpawnDaytimeEnemiesOutside> < RoundManager.AdvanceHourAndSpawnNewBatchOfEnemies < RoundManager.Update
+[Info   :  Observer] Added scrap with ID 89 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 90 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 91 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 92 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 93 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 94 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 95 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 96 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 97 to SpawnedScrapReg
+[Info   :  Observer] Added scrap with ID 98 to SpawnedScrapReg
+[Info   :   MH Diag] DIAG SPAWN 'scp3199' at y=0 t=0.12 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF SCP3199 spawned: True (scp3199)
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'scp3199' out: it appeared outside at 8:09, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'SCP966' at y=0 t=0.12 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF SCP966 spawned: True (SCP966)
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'SCP966' out: it appeared outside at 8:12, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'Nutcracker' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Gnome spawned: True ()
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'Nutcracker' out: it appeared outside at 8:15, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'Blob' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF FlashGnome spawned: True ()
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'Blob' out: it appeared outside at 8:17, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'AnomalousDuck' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Duck spawned: True (AnomalousDuck)
+[Info   :AnomalousDucks] Duck Spawned
+[Warning:Blame Finder] KeyNotFoundException (first seen on the moon (41 Experimentation)): most likely AnomalousDucks (Sconeys-AnomalousDucks-1.1.5 1.1.5), first mod code in the stack. Full list: BepInEx/BlameFinder-report.txt
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'AnomalousDuck' out: it appeared outside at 8:20, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'Spring' at y=0 t=0.13 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF CoilHead spawned: True (Spring)
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'Spring' out: it appeared outside at 8:23, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :   MH Diag] DIAG SPAWN 'Observer' at y=0 t=0.14 by RoundManager.SpawnEnemyGameObject < <Run>d__1.MoveNext < SetupCoroutine.InvokeMoveNext
+[Info   :   MH Diag] DIAG MF Observer spawned: True (Observer)
+[Info   :  Observer] Observer Spawned
+[Info   :  Observer] Variant 2 active.
+[Info   :  Observer] Spawning Spectre at (-68.55, 13.98, -14.77) to watch the door.
+[Info   :Modpack Harmonizer/OutsideHold] Kept 'Observer' out: it appeared outside at 8:26, before 12:00 (a mod other than the game's outside spawning brought it).
+[Info   :  Observer] Scrap list cleared for new round
+[Info   :   MH Diag] DIAG clownfish fix installed: False
+[Info   :   MH Diag] DIAG fish start: speed 4.6 jump 13 grab 3
+[Warning:   MH Diag] DIAG no Nemo enemy type
+[Info   :   MH Diag] DIAG resetting to the start values by hand after the run without the fix (was speed 4.6 jump 13 grab 3)
+[Warning:   MH Diag] DIAG no Nemo enemy type
+[Warning:Blame Finder] NullReferenceException in PlayerControllerB.DropAllHeldItems (first seen on the moon (41 Experimentation)): most likely Stealthy Masks (necrowing-DramaMask-2.1.4 2.1.4), first mod code in the stack; also in the stack: Modpack Builder smoke test (ModpackBuilderSmokeTest); mods patching PlayerControllerB.DropAllHeldItems: Stealthy Masks (prefix), Stealthy Masks (postfix), Stealthy Masks (transpiler); mods patching PlayerControllerB.KillPlayer: Stealthy Masks (postfix), SCP4666 (postfix). Full list: BepInEx/BlameFinder-report.txt
+[Info   :   MH Diag] DIAG after death: speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG start values were speed 4.6 jump 13 grab 3
+[Info   :   MH Diag] DIAG in orbit, alive: speed 4.6 jump 13 grab 3
+[Info   :mrgrm7.LethalCasino] Player disconnected.
+[Info   :  Observer] Scrap list cleared for new round
+[Info   :  Observer] Lobby disconnected: Cleared Observer scrap memory and targets.
