@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.6
 
 - New **Surfaced clownfish** part: a clownfish's effects (speed, jump, reach, input locks, its death boost) are taken back exactly when the fish is destroyed or the round ends, instead of staying for good
 - New **Moon page** part (fixed 2026-12-05: it turned itself off when Brutal Company Minus bound its settings late): with Brutal Company Minus' terminal text on, one line at the top of the moons page says what its `(xA, xB)` numbers mean (her ask)
@@ -10,7 +10,7 @@
 - New **v81 call fixer** (in the preloader): Scary Coil Head, Stealthy Masks (DramaMask) and Anomalous Ducks load as a fixed copy with the game calls v81 changed swapped for v81's; their own files aren't touched. It also registers old-style network messages (RPCs) the way v81 reads them (Anomalous Ducks, DramaMask), and fixes DramaMask's Clay Surgeon patch, whose failure stopped the rest of DramaMask from loading (an error every frame, deaths that never finished)
 - New **Death fines** part: with CustomDeathPenalty and Lategame Upgrades, CustomDeathPenalty's fine counts until Life Insurance is bought, then Life Insurance is applied on top of it, whichever way charges less. Before, Life Insurance did nothing when CustomDeathPenalty loaded first. Checked in a simulation and one automated one-player game run
 - **Outside spawn hold**: the Giant Sapsucker and the Hoarding bug (where a moon lists it outside) are held too; Red Locust Bees, Spore Lizard and Tulip Snake still aren't
-- Each new part has an on/off setting (on by default) and does nothing without its mod. None of these is released yet; one automated one-player game run so far (test-logs/2026-12-04-night-MHSmall), no two-player test
+- Each new part has an on/off setting (on by default) and does nothing without its mod. Each was checked in automated one-player game runs (test-logs/2026-12-04-night-MHSmall and the 2026-12-05 runs; see Testing in the README), no two-player test yet
 
 ## 0.1.5
 
