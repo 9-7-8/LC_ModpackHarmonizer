@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.8
+
+- New **Keybinds** part: when two mods (or a mod and the game) use the same key, the newer mod's key moves to a free key near S
+  that the left hand can reach (C, 3, 4, 5, `, then the nearest others). The game's keys and the core mods' keys never move:
+  ReservedItemSlotCore (Left Alt, Right Alt), ReservedFlashlightSlot (F), ReservedWalkieSlot (X), Lategame Upgrades (its night
+  vision moves from Left Alt to C; its Left Shift counter stays). Keys the player set are never touched; mouse buttons are only
+  reported. It reads InputUtils keys and key settings in other mods' configs, and remembers its picks, so a mod added later is the
+  one that moves. Settings: `Enabled`, `Core mods`, `Mods left alone`. Checked in automated one-player game runs only
+
 ## 0.1.7
 
 - New small fixes, one part each: **Symbiosis** (on v81 a hoarding bug that died holding an item kept it, with an error; common with FairAI's turrets and mines; a bug using an extension ladder threw errors too), **Lethal Radiation** (its entrance text hid the game's "[Near activity detected!]" warning, and the radiation text showed at only some entrances or flickered; checked alongside Facility Meltdown), **Fairer Fire Exits** (an error when the game was closed while hosting)

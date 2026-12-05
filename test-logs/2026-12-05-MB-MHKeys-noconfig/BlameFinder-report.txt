@@ -1,0 +1,59 @@
+Blame Finder 0.1.1 report
+Written 2026-12-05 12:04:34, 2 min 31 s after the game started. Now: quitting.
+Game version: v81. BepInEx plugins loaded: 24.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
+  In total: 4 errors (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 25 DLLs in 0.3 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+ERRORS BY MOD
+
+=== BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
+[1] Failed to destroy network objects. in RoundManager.LoadNewLevel: 4 times, first seen in orbit at 12:02:51
+    Error from log source "BrutalCompanyMinus": Failed to destroy network objects.
+    Why: most likely BrutalCompanyMinus: first mod code in the stack when it was logged
+    Mods patching RoundManager.LoadNewLevel: BrutalCompanyMinus (prefix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      BrutalCompanyMinus.Log.LogError (captured)
+      BrutalCompanyMinus.Minus.MonoBehaviours.DDay.DestroyInstance (captured)
+      BrutalCompanyMinus.Minus.Events.Warzone.OnShipLeave (captured)
+      BrutalCompanyMinus.Minus.EventManager.ExecuteOnShipLeave (captured)
+      BrutalCompanyMinus.Minus.EventManager.ModifyLevel (captured)
+      RoundManager.DMD<RoundManager::LoadNewLevel> (captured)
+      StartOfRound+<OpenShipDoors>d__307.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+
+PLUGINS (24)
+  Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
+  BrutalCompanyMinus 0.13.22 (Drinkable.BrutalCompanyMinus) from DrinkableWater-Brutal_Company_Minus 0.13.22
+  Company R&D 0.5.5 (nine78.companyrnd) from 9_7_8-CompanyRnD 0.5.5
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Custom Emotes API 1.18.0 (com.weliveinasociety.CustomEmotesAPI) from Gemumoddo-LethalEmotesAPI 1.18.0
+  DinguPet 0.8.0 (com.tavin.dingupet) from SEXO67-DinguPet 0.8.0
+  Don't Blink 1.1.2 (Orion.DontBlink) from CptDristyler-DontBlinkV81 1.1.2
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  Lethal Hands 23.0.2 (SlapitNow.LethalHands) from SlapItNow-LethalHands 23.0.2
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH Diag 0.0.1 (local.mhdiag) from MHDiag
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.7 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  Pegasus in a Jar 0.1.3 (nine78.pegasusinajar) from 9_7_8-PegasusInAJar 0.1.3
+  QuickQuitToMenu 1.0.1 (Taffyko.LethalCompany.QuickQuitToMenu) from taffyko-QuickQuitToMenu 1.0.1
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  ReservedWalkieSlot 2.0.7 (FlipMods.ReservedWalkieSlot) from FlipMods-ReservedWalkieSlot 2.0.7
+  ReservedWeaponSlot 1.1.5 (FlipMods.ReservedWeaponSlot) from FlipMods-ReservedWeaponSlot 1.1.5
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2
+  ToggleMute 1.3.1 (quackandcheese.togglemute) from quackandcheese-ToggleMute 1.3.1

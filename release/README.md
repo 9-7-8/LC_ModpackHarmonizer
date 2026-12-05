@@ -87,6 +87,12 @@ this does the same.
 - **Bought Life Insurance and still paid the full fine?** With CustomDeathPenalty loaded first, Life Insurance did nothing. Now
   CustomDeathPenalty's fine counts until you buy Life Insurance, and then Life Insurance always cuts it, whichever way saves you more.
 
+**Keybinds** (every mod's keys)
+- **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND
+  blinked. Now a clashing key moves to a free key your left hand can reach, as close to S as possible (C, 3, 4, 5, ...).
+- The game's keys and the core mods' keys never move: the flashlight stays on **F**, the walkie on X, hotbar swap on Left Alt.
+  Keys you set yourself are never touched. The `harmonize` terminal page lists what moved.
+
 **Small v81 fixes** (MemeSoundboard, MirrorDecor, Tokucade Scrap, CreepyBrackens, FasterItemDropship, RouteRandomRedexed)
 - No more terminal error with MemeSoundboard and DawnLib, and no more "Releasing render texture" error with MirrorDecor.
 - **Golden Cheese not showing up on your scanner?** Tokucade Scrap's cheese can be scanned now, with its value, like the rest.
