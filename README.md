@@ -194,8 +194,9 @@ there's no hold then.
 **What this part does** (on the host; settings in **Outside spawn hold - General**: `Enabled` (on), `Hold until hour`
 (default 11), `Also hold` and `Never hold` (comma-separated monster names that override the list below; these three count at once)).
 **Only outside monsters are held:** ones the game or their mod marks as outside or daytime monsters (`isOutsideEnemy`,
-`isDaytimeEnemy`), or that any moon lists among its outside or daytime spawns. Inside monsters (Coil-head, Nutcracker, Hygrodere ...)
-are never touched, wherever a mod puts them:
+`isDaytimeEnemy`), or that can spawn from some moon's outside or daytime list (in it with a weight above 0: moons' lists also hold
+monsters at weight 0, such as SCP-4666 in every outside list). Inside monsters (Coil-head, Nutcracker, Hygrodere, the Observer ...)
+are never touched, wherever a mod puts them. The log line for a held monster says why it counted as an outside one:
 - **Vanilla's hourly outside spawning**, which every content mod feeds (DawnLib, LethalLib, LethalLevelLoader moons): before the hour,
   a prefix on `RoundManager.SpawnRandomOutsideEnemy` sets `spawningDisabled` on the dangerous monsters in the moon's outside list (the
   way the game itself skips a monster), and a finalizer sets it back. The game then picks among the rest, or spawns nothing.
@@ -325,13 +326,23 @@ Assembly-CSharp for references that don't resolve):
   classes one by one with nothing to catch that, so everything after it was never patched: the Baboon hawk patch and the one that makes
   its NetworkHandler. Then its `PlayerControllerB.Update` postfix threw every frame (49,943 times in 15 minutes) and its
   `DropAllHeldItems` prefix threw inside `KillPlayer`, so a death never finished. The transpiler's list gets a `Ldc_I4_1` before that
-  call (v81's default `true`). Every DramaMask transpiler was then run offline on v81's code, and its result checked for a balanced stack.
+  call (v81's default `true`).
+- DramaMask's "stop out of bounds" transpilers (on nine player loops: EnemyAI's `CheckLineOfSightForPlayer`,
+  `CheckLineOfSightForClosestPlayer`, `GetAllPlayersInLineOfSight`, `GetClosestPlayer`, `TargetClosestPlayer`, and the Bunker Spider,
+  Old Bird, Ghost Girl and Butler) each give `ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` a hard-coded "load the loop
+  counter" instruction. v81 renumbered those methods' locals: in `CheckLineOfSightForPlayer` local 1 is now a `Vector3`, in
+  `CheckLineOfSightForClosestPlayer` local 4 a `bool`, so the patched methods are invalid and Mono throws `InvalidProgramException`
+  while DramaMask patches (found in Unity's Player.log on the 2026-12-05 rerun, after the Clay Surgeon fix). Same result as above:
+  its patching stops, no NetworkHandler. When DramaMask loads, a prefix on `AddOobCheckToLoopPredicate` (from the preloader) swaps
+  that instruction for the one the loop's own condition loads (the nearest labelled instruction before the loop's `blt`).
+Every DramaMask transpiler was then run offline on v81's code, with and without these fixes: each result checked for a balanced stack,
+and every local the transpilers load checked for the right type (without the loop fix, the two above fail; with it, none).
 A mod version that needs none of these loads as it is. What it did is in the log and the `harmonize` menu.
 
 | Mod | Version | Changes | How it was checked |
 |---|---|---|---|
 | [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | 3 × `PlayerIsTargetable`, 2 × `HasLineOfSightToPosition` | Rewritten copy rescanned: no unresolved game reference; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
-| [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | `DunGen.CoroutineHelper`, the `ActivateItemRpc` patch, the host skip, the Clay Surgeon transpiler's call, its NetworkHandler's RPC list | Rewritten copy rescanned and decompiled, its transpilers run offline on v81's code; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
+| [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | `DunGen.CoroutineHelper`, the `ActivateItemRpc` patch, the host skip, the Clay Surgeon transpiler's call, its loop checks' counters, its NetworkHandler's RPC list | Rewritten copy rescanned and decompiled, its transpilers run offline on v81's code; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the 2026-12-05 rerun ([log](test-logs/2026-12-05-MHSmall-rerun)) confirmed the Clay Surgeon and RPC fixes load, and found the loop counters (fixed the same day, checked offline, not run again yet) |
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | 6 × `PlayerIsTargetable`, 6 × `TargetClosestPlayer`, 8 × `HasLineOfSightToPosition`, the duck's RPC list | Rewritten copy rescanned and decompiled; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 <!-- /part: callfix -->
 
@@ -1234,6 +1245,7 @@ mod's own Harmony name.
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
 | `LethalCasino.Patches.MenuManagerPatch.StartPatch`, `LethalCasino.Custom.Roulette.PlaceBetClientRpc` (Lethal Casino) | Prefix (replaces it), Transpiler | Lethal Casino | v81's `DisplayMenuNotification`; our bet list without `loadingDarkenScreen` |
+| `DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` (Stealthy Masks) | Prefix (from the preloader, when DramaMask loads) | v81 call fixer | Its loop check loads v81's loop counter |
 | `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll` or `AnomalousDucks.dll` from the plugins folder loads the fixed copy instead |
 | Our own patch methods | Finalizer | Firing, Tweaks | The safety guard: logs an error in our patch and lets the game carry on |
 
