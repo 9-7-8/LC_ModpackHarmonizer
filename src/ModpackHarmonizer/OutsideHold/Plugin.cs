@@ -25,12 +25,13 @@ namespace ModpackHarmonizer.OutsideHold
         internal static void Start(ConfigFile config)
         {
             Enabled = config.Bind(Section("General"), "Enabled", true,
-                "Every dangerous monster, from any mod, waits outside until the hour below, as vanilla's own outside monsters (Forest Keepers, Eyeless Dogs, Old Birds) do. "
+                "Every dangerous outside monster, from any mod, waits until the hour below, as vanilla's own outside monsters (Forest Keepers, Eyeless Dogs, Old Birds) do. "
+                + "Only outside monsters count (the game or the moons list them as outside or daytime spawns); inside monsters are never touched. In an eclipse vanilla brings them from the start, so there's no hold then. "
                 + "\"Dangerous\" = it actively goes after players AND can hurt them directly; passive and daytime creatures (Manticoils, bees, Tulip Snakes) aren't held. "
                 + "A dangerous monster a mod tries to put outside earlier is kept out (vanilla's outside spawning skips it; any other way, it's removed the moment it appears). "
                 + "Monsters a player summons or turns into next to themselves (a die roll, a mask) aren't held. Only the host's setting counts. Off: monsters spawn outside as their mods make them.");
             Until = config.Bind(Section("General"), "Hold until hour", Danger.VanillaHour,
-                new ConfigDescription($"The in-game hour (24-hour clock; the day starts at 6) before which dangerous monsters can't arrive outside. {Danger.VanillaHour} is the earliest hour vanilla's own outside monsters can spawn on the vanilla moons. Changes count at once.",
+                new ConfigDescription($"The in-game hour (24-hour clock; the day starts at 6) before which dangerous monsters can't arrive outside. {Danger.VanillaHour} is the earliest hour vanilla's own outside spawning can bring a monster on any vanilla moon (Artifice; most moons later). Changes count at once.",
                     new AcceptableValueRange<int>(6, 23)));
             AlsoHold = config.Bind(Section("General"), "Also hold", "",
                 "Monster names (as in the log or the bestiary, comma-separated) to treat as dangerous even though this mod doesn't. Changes count at once.");
