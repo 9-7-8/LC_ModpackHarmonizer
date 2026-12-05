@@ -70,6 +70,6 @@ namespace ModpackHarmonizer.ModFixes
         }
 
         /// <summary>All of them, in the order they show in the menu.</summary>
-        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666() };
+        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666(), new CasinoRoulette() };
     }
 }
