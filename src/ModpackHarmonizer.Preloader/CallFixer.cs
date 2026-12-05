@@ -1,0 +1,283 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security.Cryptography;
+using BepInEx;
+using BepInEx.Logging;
+using HarmonyLib;
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+namespace ModpackHarmonizer.Preloader
+{
+    /// <summary>The v81 call fixer (added 2026-12-04 night; her answer to the broken-mods plan's Q1: "In Modpack Harmonizer"). Some older
+    /// mods call game methods whose parameters v81 changed: C# fills in optional parameters when a mod is compiled, so an old DLL asks
+    /// for the old signature, which no longer exists, and the game can't run that code (Harmony can't patch it either: it would have to
+    /// copy the broken call). The only fix is to change the call in the DLL before it loads. When BepInEx loads one of the mods listed in
+    /// <see cref="Targets"/>, this loads a fixed copy from BepInEx/cache instead (made once, rebuilt when the mod, this fixer or the game
+    /// changes); the mod's own folder is never written to. Made from our tested VoodooEnemy v81 Patch loader (LC_ModForks).
+    /// Each fix swaps a call for the v81 method with the same effect (the new optional parameters get their defaults), or points a
+    /// moved type at its new assembly, or retargets a Harmony patch at a renamed method. Nothing else in the mod changes.</summary>
+    public static class CallFixer
+    {
+        /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
+        public const string Section = "v81 call fixer - General", Key = "Enabled";
+        internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
+        const string FixerVersion = "1";
+
+        /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
+        public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["ScarySpringMan.dll"] = "Scary Coil Head",
+            ["DramaMask.dll"] = "Stealthy Masks (DramaMask)",
+            ["AnomalousDucks.dll"] = "Anomalous Ducks",
+        };
+
+        /// <summary>What happened, per mod (read by the plugin's part for the log and the terminal menu).</summary>
+        public static readonly Dictionary<string, string> Results = new Dictionary<string, string>();
+        /// <summary>Null when it ran; why it didn't otherwise.</summary>
+        public static string Off;
+
+        static readonly Dictionary<string, (string Original, string Load)> paths = new Dictionary<string, (string, string)>(StringComparer.OrdinalIgnoreCase);
+        [ThreadStatic] static bool busy;
+        static string CacheDir => Path.Combine(Paths.CachePath, "ModpackHarmonizer-v81CallFixer");
+
+        internal static void Prepare()
+        {
+            if (!Settings.On(Section, Key)) { Off = "OFF in the settings (v81 call fixer - General / Enabled), so those mods load as they are."; Log.LogInfo("v81 call fixer: off in the settings"); return; }
+            var harmony = new Harmony("nine78.modpackharmonizer.callfixer");
+            harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFile), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
+            harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFrom), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
+            AppDomain.CurrentDomain.AssemblyLoad += (s, e) => { if (e.LoadedAssembly.GetName().Name == "FixPluginTypesSerialization") PointFixPluginTypesSerialization(); };
+            foreach (var target in Targets)
+            {
+                string original = null;
+                try
+                {
+                    original = Directory.GetFiles(Paths.PluginPath, target.Key, SearchOption.AllDirectories)
+                        .FirstOrDefault(p => !p.StartsWith(Paths.CachePath, StringComparison.OrdinalIgnoreCase));
+                    if (original == null) continue;   // not installed: nothing to do, nothing to say
+                    busy = true;
+                    try { paths[target.Key] = (original, PatchedCopy(target.Key, target.Value, original)); } finally { busy = false; }
+                }
+                catch (Exception e)
+                {
+                    Results[target.Value] = "couldn't be fixed (see the log), so it loads as it is";
+                    Log.LogError($"Couldn't fix {target.Value} for v81; it loads as it is: {e}");
+                }
+            }
+            PointFixPluginTypesSerialization();
+        }
+
+        /// <summary>BepInEx calls this after all patchers: the last chance to fix FixPluginTypesSerialization's list.</summary>
+        internal static void Finish() => PointFixPluginTypesSerialization();
+
+        // prefix for Assembly.LoadFile(string) and Assembly.LoadFrom(string)
+        static void Redirect(ref string __0)
+        {
+            if (busy || string.IsNullOrEmpty(__0)) return;
+            try
+            {
+                if (!paths.TryGetValue(Path.GetFileName(__0), out var p) || __0.StartsWith(CacheDir, StringComparison.OrdinalIgnoreCase)) return;
+                if (string.Equals(Path.GetFullPath(__0), Path.GetFullPath(p.Original), StringComparison.OrdinalIgnoreCase)) __0 = p.Load;
+            }
+            catch (Exception e) { Log.LogError("Couldn't point a mod at its v81-fixed copy; it loads as it is: " + e); }
+        }
+
+        /// <summary>FixPluginTypesSerialization hands Unity a list of plugin DLL paths, and Unity loads those itself. If the list still has
+        /// the original while BepInEx loads the fixed copy, the game ends up with two copies of the mod, so the entry is swapped.</summary>
+        static void PointFixPluginTypesSerialization()
+        {
+            var fpts = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "FixPluginTypesSerialization");
+            var field = fpts?.GetType("FixPluginTypesSerialization.FixPluginTypesSerializationPatcher")
+                ?.GetField("PluginPaths", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static);
+            if (!(field?.GetValue(null) is List<string> list)) return;
+            foreach (var p in paths.Values)
+            {
+                if (string.Equals(p.Original, p.Load, StringComparison.OrdinalIgnoreCase)) continue;
+                string original = Path.GetFullPath(p.Original);
+                for (int i = 0; i < list.Count; i++)
+                    if (string.Equals(Path.GetFullPath(list[i]), original, StringComparison.OrdinalIgnoreCase)) list[i] = p.Load;
+            }
+        }
+
+        static string PatchedCopy(string file, string name, string original)
+        {
+            byte[] bytes = File.ReadAllBytes(original);
+            string folder = Path.GetDirectoryName(Path.GetFullPath(original));
+            var game = new FileInfo(Path.Combine(Paths.ManagedPath, "Assembly-CSharp.dll"));
+            string key;
+            using (var sha = SHA256.Create())
+            {
+                byte[] extra = System.Text.Encoding.UTF8.GetBytes($"|{FixerVersion}|{game.Length}|{game.LastWriteTimeUtc.Ticks}|{folder.ToLowerInvariant()}");
+                sha.TransformBlock(bytes, 0, bytes.Length, null, 0);
+                sha.TransformFinalBlock(extra, 0, extra.Length);
+                key = BitConverter.ToString(sha.Hash).Replace("-", "").Substring(0, 16);
+            }
+            string dir = Path.Combine(CacheDir, Path.GetFileNameWithoutExtension(file), key);
+            string outPath = Path.Combine(dir, file), marker = Path.Combine(dir, "complete");
+            if (File.Exists(outPath) && File.Exists(marker))
+            {
+                string was = File.ReadAllText(marker).Trim();
+                if (was == "original") { Results[name] = "needs no v81 fix (this version is fine)"; return original; }
+                Results[name] = $"loads its v81-fixed copy ({was})";
+                Log.LogInfo($"{name}: loading its v81-fixed copy from cache ({was}).");
+                return outPath;
+            }
+            Directory.CreateDirectory(dir);
+            using (var resolver = new DefaultAssemblyResolver())
+            {
+                foreach (var d in new[] { Paths.ManagedPath, Paths.BepInExAssemblyDirectory, folder }
+                             .Concat(Directory.GetDirectories(Paths.PluginPath, "*", SearchOption.AllDirectories)).Distinct(StringComparer.OrdinalIgnoreCase))
+                    resolver.AddSearchDirectory(d);
+                using (var ms = new MemoryStream(bytes))
+                using (var asm = AssemblyDefinition.ReadAssembly(ms, new ReaderParameters { AssemblyResolver = resolver }))
+                {
+                    var done = CallFixes.Apply(asm.MainModule, resolver, original);
+                    if (done.Count == 0)
+                    {
+                        File.WriteAllText(marker, "original");
+                        Results[name] = "needs no v81 fix (this version is fine)";
+                        Log.LogInfo($"{name} {asm.Name.Version} needs none of the v81 call fixes; it loads as it is.");
+                        return original;
+                    }
+                    string summary = string.Join(", ", done.GroupBy(x => x).Select(g => g.Count() + " × " + g.Key));
+                    string tmp = outPath + ".tmp";
+                    asm.Write(tmp);
+                    if (File.Exists(outPath)) File.Delete(outPath);
+                    File.Move(tmp, outPath);
+                    File.WriteAllText(marker, summary);
+                    Results[name] = $"loads its v81-fixed copy ({summary})";
+                    Log.LogInfo($"{name} {asm.Name.Version}: fixed for v81 ({summary}); cached as {key}.");
+                }
+            }
+            foreach (var old in Directory.GetDirectories(Path.GetDirectoryName(dir)))
+                if (!string.Equals(Path.GetFileName(old), key, StringComparison.OrdinalIgnoreCase))
+                    try { Directory.Delete(old, true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            return outPath;
+        }
+    }
+
+    /// <summary>The changes themselves. Each is a v81 change found by scanning the three mods' DLLs against v81's Assembly-CSharp
+    /// (every reference into the game that no longer resolves) and their Harmony patch targets.</summary>
+    public static class CallFixes
+    {
+        /// <summary>Returns one entry per change made (its kind), empty if the mod needs none.</summary>
+        public static List<string> Apply(ModuleDefinition mod, IAssemblyResolver resolver, string originalPath)
+        {
+            var made = new List<string>();
+            var gameRef = mod.AssemblyReferences.FirstOrDefault(a => a.Name == "Assembly-CSharp");
+            if (gameRef == null) return made;
+            var game = resolver.Resolve(gameRef).MainModule;
+            var enemyAI = game.GetType("EnemyAI");
+            var pcb = game.GetType("GameNetcodeStuff.PlayerControllerB");
+            var rm = game.GetType("RoundManager");
+            MethodReference Import(TypeDefinition t, string n, int count) => mod.ImportReference(t.Methods.First(m => m.Name == n && m.Parameters.Count == count));
+            // PlayerIsTargetable(playerScript, cannotBeInShip, overrideInsideFactoryCheck, checkForMineshaftStartTile = true)
+            var targetable4 = Import(enemyAI, "PlayerIsTargetable", 4);
+            // TargetClosestPlayer(bufferDistance, requireLineOfSight, viewWidth, doGroundCast = false, requirePath = false, checkForMineshaftStartTile = true)
+            var target6 = Import(enemyAI, "TargetClosestPlayer", 6);
+            // HasLineOfSightToPosition(pos, width, range, proximityAwareness, layerMask = -1)
+            var los5 = Import(pcb, "HasLineOfSightToPosition", 5);
+            // PlayRandomClip(audioSource, clipsArray, randomize, oneShotVolume, audibleNoiseID, maxIndex = 1000)
+            var clip6 = Import(rm, "PlayRandomClip", 6);
+            // DropAllHeldItemsAndSync() is gone; DropAllHeldItemsAndSyncNonexact() does what it did
+            var drop = Import(pcb, "DropAllHeldItemsAndSyncNonexact", 0);
+            AssemblyNameReference dunGen = null;
+
+            foreach (var t in mod.GetTypes())
+            {
+                // Harmony patches on game methods v81 renamed (the patch method's parameters still fit)
+                foreach (var ca in t.CustomAttributes.Where(a => a.AttributeType.Name == "HarmonyPatch"))
+                    for (int i = 0; i < ca.ConstructorArguments.Count; i++)
+                        if (ca.ConstructorArguments[i].Value is string s && s == "ActivateItemServerRpc"
+                            && ca.ConstructorArguments.Any(a => a.Value is TypeReference tr && tr.FullName == "GrabbableObject"))
+                        {
+                            ca.ConstructorArguments[i] = new CustomAttributeArgument(ca.ConstructorArguments[i].Type, "ActivateItemRpc");
+                            made.Add("patch retargeted to GrabbableObject.ActivateItemRpc");
+                        }
+
+                foreach (var m in t.Methods.Where(x => x.HasBody))
+                {
+                    var il = m.Body.GetILProcessor();
+                    foreach (var ins in m.Body.Instructions.ToList())
+                    {
+                        if (ins.Operand is MethodReference r && (ins.OpCode == OpCodes.Call || ins.OpCode == OpCodes.Callvirt || ins.OpCode == OpCodes.Newobj))
+                        {
+                            string owner = r.DeclaringType.FullName;
+                            if (owner == "EnemyAI" && r.Name == "PlayerIsTargetable" && r.Parameters.Count == 3)
+                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = targetable4; made.Add("EnemyAI.PlayerIsTargetable"); }
+                            else if (owner == "EnemyAI" && r.Name == "TargetClosestPlayer" && r.Parameters.Count == 3)
+                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = target6; made.Add("EnemyAI.TargetClosestPlayer"); }
+                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "HasLineOfSightToPosition" && r.Parameters.Count == 4)
+                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_M1)); ins.Operand = los5; made.Add("PlayerControllerB.HasLineOfSightToPosition"); }
+                            else if (owner == "RoundManager" && r.Name == "PlayRandomClip" && r.Parameters.Count == 5)
+                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4, 1000)); ins.Operand = clip6; made.Add("RoundManager.PlayRandomClip"); }
+                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsAndSync" && r.Parameters.Count == 0)
+                            { ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsAndSync"); }
+                            else if (r.DeclaringType.Namespace == "DunGen" && r.DeclaringType.Scope is AssemblyNameReference sc && sc.Name == "Assembly-CSharp" && enemyAI.Module.GetType(r.DeclaringType.FullName) == null)
+                            {
+                                // DunGen's types moved from Assembly-CSharp to DunGen.dll in v81 (DunGen.CoroutineHelper)
+                                dunGen ??= mod.AssemblyReferences.FirstOrDefault(a => a.Name == "DunGen") ?? AddRef(mod, resolver, "DunGen");
+                                r.DeclaringType.Scope = dunGen;
+                                made.Add(r.DeclaringType.FullName + " moved to DunGen.dll");
+                            }
+                            else if (owner == "System.Reflection.Assembly" && r.Name == "get_Location")
+                            {
+                                // the copy runs from BepInEx/cache, but the mod's files are next to the original DLL
+                                il.InsertBefore(ins, il.Create(OpCodes.Pop));
+                                ins.OpCode = OpCodes.Ldstr; ins.Operand = originalPath;
+                            }
+                        }
+                    }
+                }
+            }
+            // DramaMask's ItemActivatePatch.Postfix skipped every other use on the host: the old ActivateItemServerRpc ran twice there
+            // (sending, then receiving); v81's ActivateItemRpc (SendTo.NotMe) runs once, so that skip now drops half the uses.
+            if (made.Contains("patch retargeted to GrabbableObject.ActivateItemRpc"))
+            {
+                var patch = mod.GetTypes().FirstOrDefault(x => x.Name == "ItemActivatePatch");
+                var flip = patch?.Fields.FirstOrDefault(f => f.Name == "_useInputFlipFlop");
+                var post = patch?.Methods.FirstOrDefault(x => x.Name == "Postfix" && x.HasBody);
+                if (flip != null && post != null)
+                {
+                    var ins = post.Body.Instructions;
+                    for (int i = 1; i < ins.Count; i++)
+                        if (ins[i].OpCode == OpCodes.Ldsfld && ins[i].Operand == flip && ins[i - 1].OpCode == OpCodes.Stsfld && ins[i - 1].Operand == flip)
+                        { ins[i].OpCode = OpCodes.Ldc_I4_0; ins[i].Operand = null; made.Add("host use no longer skipped every other time"); }
+                }
+            }
+            return made;
+        }
+
+        static AssemblyNameReference AddRef(ModuleDefinition mod, IAssemblyResolver resolver, string name)
+        {
+            var def = resolver.Resolve(new AssemblyNameReference(name, new Version(0, 0, 0, 0)));
+            var reference = new AssemblyNameReference(def.Name.Name, def.Name.Version) { PublicKeyToken = def.Name.PublicKeyToken };
+            mod.AssemblyReferences.Add(reference);
+            return reference;
+        }
+    }
+
+    /// <summary>Reads one of the harmonizer's own settings straight from its file (the plugin that binds them hasn't loaded yet). On by default.</summary>
+    internal static class Settings
+    {
+        internal static bool On(string section, string key)
+        {
+            var path = Path.Combine(Paths.ConfigPath, StartupFix.ConfigFileName);
+            if (!File.Exists(path)) return true;
+            bool inSection = false;
+            foreach (var raw in File.ReadAllLines(path))
+            {
+                var line = raw.Trim();
+                if (line.StartsWith("[")) { inSection = line == "[" + section + "]"; continue; }
+                if (!inSection || line.StartsWith("#")) continue;
+                int eq = line.IndexOf('=');
+                if (eq > 0 && line.Substring(0, eq).Trim() == key) return !string.Equals(line.Substring(eq + 1).Trim(), "false", StringComparison.OrdinalIgnoreCase);
+            }
+            return true;
+        }
+    }
+}
