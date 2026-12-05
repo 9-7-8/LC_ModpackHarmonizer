@@ -865,7 +865,7 @@ hooks the terminal's word parsing, so it doesn't meet this. Files: `src/ModpackH
 
 | Mod | Version | How it was checked |
 |---|---|---|
-| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | Its code (and LethalLevelLoader's, TerminalConflictFix's). The 2026-12-05 game run ([log](test-logs/2026-12-05-MB-MHMid)) found the part turned itself off: Brutal Company Minus binds its two settings after its Awake, so they were still null at our start-up; now read when the page is drawn. Not run in the game again yet |
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | Its code (and LethalLevelLoader's, TerminalConflictFix's). The 2026-12-05 game run ([log](test-logs/2026-12-05-MB-MHMid)) found the part turned itself off: Brutal Company Minus binds its two settings after its Awake, so they were still null at our start-up; now read when the page is drawn. Rerun 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)): the line is on the moons page |
 <!-- /part: moonpage -->
 
 ## Enemies off the navmesh
@@ -982,12 +982,13 @@ own sync). If ours goes wrong, CustomDeathPenalty's fine is used as it is. With 
 
 | Mod | Version | How it was checked |
 |---|---|---|
-| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code; the simulation below. Not in game |
-| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation below. Not in game |
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code; the simulation below; one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) with CustomDeathPenalty at a 10% fine: on 1000 credits with 2 dead (1 recovered), 860 left without Life Insurance, 930 at a 25% cut, 1000 at 50% and 100% (Life Insurance's level faked by a test plugin; buying it wasn't played); no Lategame Upgrades error |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation below; one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) with CustomDeathPenalty at a 10% fine: on 1000 credits with 2 dead (1 recovered), 860 left without Life Insurance, 930 at a 25% cut, 1000 at 50% and 100% (Life Insurance's level faked by a test plugin; buying it wasn't played); no Lategame Upgrades error |
 
 Simulation: `dotnet run -c Release --project tools/insurance/sim` compiles the part's real `Safety.cs` and `Rule.cs` with HarmonyX,
 v81's `ApplyPenalty` body and both mods' transpiler logic, and checks the credits left in both load orders (18 cases, 2026-12-05:
-all pass; without the part it reproduces Life Insurance doing nothing when CustomDeathPenalty goes first).
+all pass; without the part it reproduces Life Insurance doing nothing when CustomDeathPenalty goes first). In the game run the
+mods loaded Lategame Upgrades first, so its call was there and was replaced.
 <!-- /part: insurance -->
 
 ## SCP-3199

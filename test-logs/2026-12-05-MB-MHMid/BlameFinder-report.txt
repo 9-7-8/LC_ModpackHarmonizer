@@ -1,13 +1,12 @@
 Blame Finder 0.1.1 report
-Written 2026-12-05 09:14:47, 2 min 31 s after the game started. Now: quitting.
+Written 2026-12-05 09:41:26, 2 min 30 s after the game started. Now: quitting.
 Game version: v81. BepInEx plugins loaded: 28.
 Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
 best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
 
 SUMMARY
-  BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
-  Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.4): 1 distinct error, 1 time
-  In total: 5 errors (2 distinct).
+  BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 3 times
+  In total: 3 errors (1 distinct).
 
 MISSING METHODS, FIELDS AND TYPES (startup scan)
   Checked 29 DLLs in 0.4 s.
@@ -18,8 +17,8 @@ BAD DATA (left by one mod, often tripped over by another)
 
 ERRORS BY MOD
 
-=== BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 4 times
-[1] Failed to destroy network objects. in RoundManager.LoadNewLevel: 4 times, first seen in orbit at 09:13:04
+=== BrutalCompanyMinus (DrinkableWater-Brutal_Company_Minus 0.13.22): 1 distinct error, 3 times
+[1] Failed to destroy network objects. in RoundManager.LoadNewLevel: 3 times, first seen in orbit at 09:39:44
     Error from log source "BrutalCompanyMinus": Failed to destroy network objects.
     Why: most likely BrutalCompanyMinus: first mod code in the stack when it was logged
     Mods patching RoundManager.LoadNewLevel: BrutalCompanyMinus (prefix), Scopophobia (postfix)
@@ -32,13 +31,6 @@ ERRORS BY MOD
       RoundManager.DMD<RoundManager::LoadNewLevel> (captured)
       StartOfRound+<OpenShipDoors>d__307.MoveNext (captured)
       UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
-
-=== Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.4): 1 distinct error, 1 time
-[2] MissingFieldException: 1 time, first seen starting up at 09:12:05
-    Error from log source "Modpack Harmonizer/MoonPage": The moon page part couldn't be set up, so it's off. The moons page is as before: System.MissingFieldException: BrutalCompanyMinus.Configuration.useWeatherMultipliers / enableTerminalText (a Brutal Company Minus version this part doesn't know)
-    Why: most likely Modpack Harmonizer: first mod code in the stack
-    Stack:
-      at ModpackHarmonizer.MoonPage.Safety.Setup (HarmonyLib.Harmony harmony) [0x00076] in <61955695ba0f4141b2d942b417d29e12>:IL_0076
 
 PLUGINS (28)
   Blame Finder 0.1.1 (nine78.blamefinder) from BlameFinderTest
