@@ -50,7 +50,12 @@ namespace ModpackHarmonizer.Preloader
             var harmony = new Harmony("nine78.modpackharmonizer.callfixer");
             harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFile), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
             harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFrom), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
-            AppDomain.CurrentDomain.AssemblyLoad += (s, e) => { if (e.LoadedAssembly.GetName().Name == "FixPluginTypesSerialization") PointFixPluginTypesSerialization(); };
+            AppDomain.CurrentDomain.AssemblyLoad += (s, e) =>
+            {
+                string n = e.LoadedAssembly.GetName().Name;
+                if (n == "FixPluginTypesSerialization") PointFixPluginTypesSerialization();
+                else if (n == "DramaMask") DramaMaskLoops.Patch(e.LoadedAssembly, harmony);
+            };
             foreach (var target in Targets)
             {
                 string original = null;
@@ -381,6 +386,66 @@ namespace ModpackHarmonizer.Preloader
             var reference = new AssemblyNameReference(def.Name.Name, def.Name.Version) { PublicKeyToken = def.Name.PublicKeyToken };
             mod.AssemblyReferences.Add(reference);
             return reference;
+        }
+    }
+
+    /// <summary>DramaMask's "stop out of bounds" transpilers (on EnemyAI.CheckLineOfSightForPlayer, CheckLineOfSightForClosestPlayer,
+    /// GetAllPlayersInLineOfSight, GetClosestPlayer, TargetClosestPlayer, SandSpiderAI.DoAIInterval, RadMechAI.LookForPlayersInFlight,
+    /// DressGirlAI.ChoosePlayerToHaunt, ButlerEnemyAI.CheckLOS) each hand <c>ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate</c> a
+    /// hard-coded "load the loop counter" instruction (ldloc.1, ldloc.s 4 ...). v81 renumbered those methods' locals, so some now load
+    /// the wrong variable: in CheckLineOfSightForPlayer ldloc.1 is a Vector3, the patched method is invalid IL, and Mono throws
+    /// InvalidProgramException while DramaMask patches. Nothing catches it, so DramaMask's patching stops there (Player.log,
+    /// 2026-12-05 run) and its NetworkHandler is never made: the Update NullReferenceException every frame and the death that never ends.
+    /// The fix, when DramaMask loads: a prefix on AddOobCheckToLoopPredicate swaps that instruction for the one the loop's own condition
+    /// loads. The transpiler calls it right after finding the loop's <c>blt</c>; the condition starts at the nearest labelled instruction
+    /// before it (the loop's first jump lands there), which in each of these methods is the loop counter's ldloc (checked offline on
+    /// v81's code). If that isn't a local load, the mod's own instruction is kept.</summary>
+    public static class DramaMaskLoops
+    {
+        static readonly HashSet<string> told = new HashSet<string>();
+
+        public static void Patch(Assembly dramaMask, Harmony harmony)
+        {
+            try
+            {
+                var target = dramaMask.GetType("DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase")
+                    ?.GetMethod("AddOobCheckToLoopPredicate", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public);
+                if (target == null || target.GetParameters().Length != 3 || target.GetParameters()[2].ParameterType != typeof(CodeInstruction)) return;
+                harmony.Patch(target, prefix: new HarmonyMethod(typeof(DramaMaskLoops), nameof(Prefix)));
+                CallFixer.Log.LogInfo("Stealthy Masks (DramaMask): its loop checks use v81's loop counters.");
+            }
+            catch (Exception e) { CallFixer.Log.LogError("Couldn't fix DramaMask's loop checks for v81: " + e); }
+        }
+
+        /// <summary>The loop counter load for the loop whose <c>blt</c> the matcher is on, or null.</summary>
+        public static CodeInstruction LoopCounter(CodeMatcher matcher)
+        {
+            var at = matcher.Instruction;
+            if (at == null || (at.opcode != System.Reflection.Emit.OpCodes.Blt && at.opcode != System.Reflection.Emit.OpCodes.Blt_S)) return null;
+            for (int k = -1; matcher.Pos + k >= 0; k--)
+            {
+                var ci = matcher.InstructionAt(k);
+                // (labels through ICollection: netstandard can't name the game's System.Reflection.Emit.Label)
+                if (!(AccessTools.Field(typeof(CodeInstruction), "labels").GetValue(ci) is System.Collections.ICollection labels) || labels.Count == 0) continue;
+                var op = ci.opcode;
+                bool ldloc = op == System.Reflection.Emit.OpCodes.Ldloc_0 || op == System.Reflection.Emit.OpCodes.Ldloc_1 || op == System.Reflection.Emit.OpCodes.Ldloc_2
+                    || op == System.Reflection.Emit.OpCodes.Ldloc_3 || op == System.Reflection.Emit.OpCodes.Ldloc_S || op == System.Reflection.Emit.OpCodes.Ldloc;
+                return ldloc ? new CodeInstruction(ci.opcode, ci.operand) : null;
+            }
+            return null;
+        }
+
+        static void Prefix(CodeMatcher __0, ref CodeInstruction __2)
+        {
+            try
+            {
+                var counter = LoopCounter(__0);
+                if (counter == null || __2 == null || (counter.opcode == __2.opcode && Equals(counter.operand, __2.operand))) return;
+                string what = $"{__2.opcode} {__2.operand} -> {counter.opcode} {counter.operand}";
+                if (told.Add(what)) CallFixer.Log.LogInfo($"Stealthy Masks (DramaMask): a loop check's counter for v81: {what}");
+                __2 = counter;
+            }
+            catch (Exception e) { CallFixer.Log.LogError("DramaMask loop check fix went wrong; its own instruction is kept: " + e); }
         }
     }
 
