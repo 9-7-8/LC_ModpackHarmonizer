@@ -14,13 +14,22 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 
 | Mod | What was broken | What it does now | Checked |
 |---|---|---|---|
+| [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) 1.1.5 | Its gnomes and ducks couldn't run their AI (old game calls), and the duck's network messages threw errors | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) 1.0.0 | Its creepy Bracken sound never played ("404 Not Found": it looked in an old folder name) | Plays it from the folder it's installed in | Automated |
-| [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) 1.3.1 | In some big packs, an error every frame on a moon and no faster dropship | Gives it the ship's terminal when it has lost it | Code only |
+| [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
+| [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 | An error at the main menu, and betting at the roulette threw an error | Both work; **no Casino v81 Patch needed** (fine to keep it too) | Main menu checked in one game run |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Empty terminal page; with DawnLib, an error every time the terminal starts | Gives the soundboard its info page | Automated |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) 1.3.3 | "Releasing render texture" error, e.g. with MoreCompany cosmetics | Fixed | Automated |
+| [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) 2.1.0 | The atmosphere sound threw an error and was lost when another chaser played it | Every chaser plays it | Loads in one game run |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) 2.0.55 | Error when you quit from a lobby (reported to its author) | Fixed | Automated |
 | [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) 1.7.0 | Its `route random` pages have no text, which mods that read every terminal page can crash on | Gives them an empty text; you see no change, and it steps aside once the mod fixes it | Automated |
+| [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) 1.0.1 | Its coil head couldn't run its "moves while watched" code | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
+| [SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) 1.0.3 | Its monster never started (an undefined tag) | It starts | Loads in one game run |
+| [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 | **Every player death threw an error** (with SnowyLib 1.28.0) | Fixed | Loads in one game run |
+| [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
+| [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | Not run in the game yet |
 | [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) 1.7.0 | **Golden Cheese can't be scanned**, and an error each time one spawns | It gets a scan node like the other Tokucade toys: name and value | Automated |
 
 Not tested by hand or with two players yet. If you used our MemeSoundboard v81 Patch or MirrorDecor v81 Patch, **remove them**:
