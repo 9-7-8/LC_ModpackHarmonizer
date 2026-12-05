@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.10
+
+- **Keybinds:** Sell Bodies' keys are left alone (its GameBoy's Load Cartridge stays on E: it only acts while the GameBoy is held, like a
+  held item's own E). Before, the part moved it off E, since E is the game's interact key (found in the friends-pack test, 2026-12-05)
+
 ## 0.1.9
 
 - New **Deadline** part, for deadline mods together (her answers): ExtraDaysToDeadline steps aside when Configurable Quota or

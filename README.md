@@ -1233,7 +1233,8 @@ distance from S. With the game's and core keys taken that's C, 3, 4, 5, `, then 
   Config keys are set in the mod's config, so they stay.
 - **Mods left alone** (setting): mods whose keys only act in their own screen or with other keys held: Interactive Terminal API
   (cursor keys in its terminal screens), SpectateEnemies (while spectating), Emergency Dice (fly keys meant to be Space/Ctrl),
-  QuickQuitToMenu (Ctrl+Shift+Alt+Q).
+  Sell Bodies (its GameBoy's keys only act while it's held: Load Cartridge stays on E like a held item's own E; her answer "Keep E",
+  0.1.10, after the friends-pack test moved it to 8), QuickQuitToMenu (Ctrl+Shift+Alt+Q).
 - The terminal page (`harmonize`, Keybinds) lists what moved and what was left, and why. The log says the same.
 
 | Mod | Version | Plugin | Checked |
