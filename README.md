@@ -114,284 +114,6 @@ It has twenty-five parts. The first three are older harmonizers of ours, with th
 <!-- part: firing -->
 Was [Firing & Team Wipe Patcher](https://github.com/9-7-8/LC_FiringAndTeamWipePatcher) 0.1.2. Lethal Company has lots of mods that change what's kept or lost when **your whole team dies** or **you're fired**. With several installed, they often conflict. This part gets them working together, and lets you choose what happens at the ship's terminal.
 
-### Surfaced clownfish
-<!-- part: clownfish -->
-**The problem.** [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1's clownfish (`NemoAI`) gives a
-player effects with coroutines (`DoIncreaseMovementSpeed`, `DoIncreaseJumpHeight`, `DoIncreaseReach`, `DoMassiveSpeedIncrease`,
-`DoDecreaseJumpHeight`, `DoSensitivityDecrease`, `DoStopMoving`, and `DoFishDeathBoost` when it dies): each adds to the player's
-`movementSpeed`, `jumpForce` or `grabDistance` (or locks look/move input), waits, then takes it back. If the fish is destroyed while
-one runs (EverythingCanDieAlternative despawns a dead Nemo; the round ending), the coroutine never finishes. Its `NemoAI.OnDisable`
-is meant to undo them, but it changes its own lists inside a `foreach`, so it throws `InvalidOperationException` after the first
-undo and the rest stay; and the death boost (+10 speed, +8 jump for 30 s) isn't in those lists at all. In a friends session a
-player kept the speed for the rest of the night.
-
-**What this part does** (only with Surfaced, plugin `Surfaced`; setting **Surfaced clownfish - General / Enabled**, on by default):
-- On each of those coroutines' `MoveNext`, a prefix (first step) notes the player's values and a postfix records exactly what the
-  effect changed, until the coroutine ends.
-- A prefix replaces `NemoAI.OnDisable`: for each effect of that fish still running it stops the coroutine and takes back exactly
-  what it added (and unlocks input), then clears the fish's own lists as its `OnDisable` meant to. If that goes wrong, the original runs.
-- A postfix on `StartOfRound.ReviveDeadPlayers` (ship leaving or in orbit) takes back anything still recorded.
-Files: `src/ModpackHarmonizer/Clownfish/`.
-
-| Mod | Version | How it was checked |
-|---|---|---|
-| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | Its code; not run in the game yet |
-<!-- /part: clownfish -->
-
-## Moon page
-<!-- part: moonpage -->
-**The problem.** [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22
-prints its weather multipliers next to each moon on the terminal's `moons` page as `(x1.20, x0.90)`, explained only by
-`Format: (xScrapValue, xScrapAmount)`. Her ask: "Keep them, but use our modpack harmonizer to add a single line to the top of the moon page explaining them".
-
-**What this part does** (only with Brutal Company Minus, plugin `Drinkable.BrutalCompanyMinus`, and its "Enable terminal text?" and
-weather multipliers on; setting **Moon page - General / Enabled**): a postfix (`Priority.Last`) on `Terminal.TextPostProcess` puts
-one line above the moons page's header and takes out Brutal Company Minus' `Format:` line:
-`(xA, xB) by a moon: its weather today makes scrap worth A times as much, and B times as many pieces.`
-It works with LethalLevelLoader's moons page (Brutal Company Minus then uses its `ModifyTextNonVanilla`); TerminalConflictFix only
-hooks the terminal's word parsing, so it doesn't meet this. Files: `src/ModpackHarmonizer/MoonPage/`.
-
-| Mod | Version | How it was checked |
-|---|---|---|
-| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | Its code (and LethalLevelLoader's, TerminalConflictFix's); not run in the game yet |
-<!-- /part: moonpage -->
-
-## Enemies off the navmesh
-<!-- part: offmesh -->
-**The problem.** v81's `EnemyAI.DoAIInterval` logs `Agent '…' #…: Agent not on nav mesh when trying to set destination` when an
-enemy tries to walk while its `NavMeshAgent` isn't on the navmesh, and the enemy stands still. In a friends session one Surfaced
-Horse on 1983 Pizzeria logged it 2,280 times. A modded moon whose navmesh doesn't reach where enemies are placed, a push, or a mod
-that spawns an enemy at a player's feet can all cause it. Her choice: "All enemies, all moons".
-
-**What this part does** (setting **Enemies off the navmesh - General / Enabled**): a prefix on `EnemyAI.DoAIInterval` (on the game
-that controls the enemy) checks exactly the condition the game logs: walking towards a destination, agent enabled, not on the
-navmesh. For an enemy that's fine that's two flags and one property per AI tick. On the second tick in a row, it looks for the
-nearest navmesh within 10 m (`NavMesh.SamplePosition`, the agent's own area mask) and puts the agent there (`NavMeshAgent.Warp`),
-logging one warning per enemy. If there's none, it logs that once and leaves the enemy. Enemies whose agent is off (flying,
-burrowing, carried) or that aren't walking anywhere are never touched. Files: `src/ModpackHarmonizer/OffMesh/`.
-
-Checked: loads and patches in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); not yet seen putting an enemy back
-<!-- /part: offmesh -->
-
-## Outside spawn hold
-<!-- part: outsidehold -->
-**The problem.** In vanilla, dangerous monsters don't arrive outside in the morning: the game's hourly outside spawning
-(`RoundManager.SpawnEnemiesOutside` → `SpawnRandomOutsideEnemy`) weighs each outside monster by its `probabilityCurve` and the moon's
-`outsideEnemySpawnChanceThroughDay`, both low early in the day. Modded monsters and modded spawners don't always follow that: on
-2026-12-04 ProjectSCP's Wendigo (SCP-323-1) and Flesh Beast (SCP-427-1) from HeavyItemSCPs 2.0.0 appeared outside in the morning.
-Her words: "this is us restoring vanilla behavior: dangerous mobs don't spawn outside before a certain hour"; "it should apply
-univerally ... by default they don't / cant't spawn in until the vanilla time"; and "dangerous" means "it actively pursues the
-player in some way AND can deal direct damage to the player".
-
-**Which hour.** v81's `RoundManager.Update` runs a spawn batch when `TimeOfDay.hour` passes `currentHour`, which then goes up by
-`hourTimeBetweenEnemySpawnBatches` (2): batches at 7:00, 9:00, 11:00 and so on (18 in-game hours of 60 s from 6:00).
-`SpawnEnemiesOutside` spawns `Clamp(Random((int)(c + d - 3), (int)(c + 3)), minOutsideEnemiesToSpawn, 20)` monsters, where `c` is the
-moon's `outsideEnemySpawnChanceThroughDay` at `currentHour / 18`, so a monster can come only once `c` is at least -1. On the vanilla
-moons' curves (read in the game on 2026-12-04) that's first at 11:00 on Artifice; 13:00 on Assurance, Rend, Offense, Titan, Liquidation
-and Embrion; 15:00 on Vow, March, Adamance and Dine; 19:00 on Experimentation. So the default is **11:00**, the earliest any vanilla moon
-allows. In an **eclipse** (`EclipseWeather` sets `minOutsideEnemiesToSpawn`) vanilla brings outside monsters from the 7:00 batch, so
-there's no hold then.
-
-**What this part does** (on the host; settings in **Outside spawn hold - General**: `Enabled` (on), `Hold until hour`
-(default 11), `Also hold` and `Never hold` (comma-separated monster names that override the list below; these three count at once)).
-**Only outside monsters are held:** ones the game or their mod marks as outside or daytime monsters (`isOutsideEnemy`,
-`isDaytimeEnemy`), or that can spawn from some moon's outside or daytime list (in it with a weight above 0: moons' lists also hold
-monsters at weight 0, such as SCP-4666 in every outside list). Inside monsters (Coil-head, Nutcracker, Hygrodere, the Observer ...)
-are never touched, wherever a mod puts them. The log line for a held monster says why it counted as an outside one:
-- **Vanilla's hourly outside spawning**, which every content mod feeds (DawnLib, LethalLib, LethalLevelLoader moons): before the hour,
-  a prefix on `RoundManager.SpawnRandomOutsideEnemy` sets `spawningDisabled` on the dangerous monsters in the moon's outside list (the
-  way the game itself skips a monster), and a finalizer sets it back. The game then picks among the rest, or spawns nothing.
-- **Any other way a mod brings a monster in:** a postfix on `EnemyAI.Start`. Before the hour, a dangerous monster that appears
-  outside (above y = -80, the game's own outside test) is despawned on the next frame (the game's own `OnDestroy` then takes it off
-  the enemy list and gives its spawn power back). Whether it's an outside, dangerous monster is decided on that next frame, not in the
-  postfix: DawnLib's own hook on `EnemyAI.Start` (`EnsureCorrectEnemyVariables`) marks the monster's type as an outside one for as long
-  as `Start` runs whenever it stands nearer an outside AI node, and sets the mark back afterwards; read during `Start`, that borrowed
-  mark held the Observer (an inside monster a test plugin had spawned outside) in the 2026-12-05 rerun. Not held: monsters placed in the moon's scene, monsters that appear within 10 m of a
-  player or a body (a die roll, a mask taking a body over: something a player set off), and anything on the Company moon or in orbit.
-
-**Which outside monsters count as dangerous** (Claude's reading of each one's code; an outside monster not listed is held unless the game marks it a daytime creature):
-
-| Monster (name in the game) | Held? | Why |
-|---|---|---|
-| ForestGiant | yes | Forest Keeper: chases players it sees, grabs and eats them |
-| MouthDog | yes | Eyeless Dog: hunts by sound, kills with a bite |
-| RadMech | yes | Old Bird: hunts players, shoots, grabs and burns them |
-| Earth Leviathan | yes | goes for the player it targets underground and kills them when it surfaces |
-| Bush Wolf | yes | Kidnapper Fox: stalks a player, drags them off and bites them |
-| Feiopar | yes | stalks players and attacks them |
-| Baboon hawk | yes | groups go after players and hit them |
-| Manticoil | no | passive bird, flies off |
-| Docile Locust Bees | no | harmless swarm, scatters |
-| Red Locust Bees | no | only defends its hive; chases only whoever takes it |
-| GiantKiwi | yes | Giant Sapsucker: charges players near its nest and pecks them |
-| Hoarding bug | yes | chases a player who takes its loot and bites them (held only where a moon lists it outside; decided 2026-12-05) |
-| Puffer | no | Spore Lizard: bites only when cornered, doesn't go after players |
-| Tulip Snake | no | carries players off; no direct damage (only a fall can hurt) |
-| Cadaver Growths | no | a plant: doesn't move after players |
-| SCP-323-1 | yes | ProjectSCP Wendigo: hunts players and attacks them |
-| SCP-427-1 | yes | ProjectSCP Flesh Beast: chases players and attacks them |
-| Nemo | no | Surfaced clownfish: gives effects, doesn't hurt |
-| Horse | no | Surfaced horse: wanders, a mount |
-| Duck | no | a companion |
-| VileVendingMachine | no | stands still |
-
-Files: `src/ModpackHarmonizer/OutsideHold/` (`Danger.cs` has the list). Checked: the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) held dangerous monsters as meant, but also inside monsters a test plugin put outside; fixed 2026-12-05 (only outside monsters, eclipse, the 11:00 hour), not run in the game again yet
-<!-- /part: outsidehold -->
-
-## Death fines
-<!-- part: insurance -->
-**The problem.** v81's `HUDManager.ApplyPenalty` starts with `float num = 0.2f` (the fine for each dead player, 20% of the credits;
-a recovered body pays `num / 2.5`). Two mods change that same `0.2f` with a transpiler:
-- [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) 1.9.5 (SillySquad, plugin `impulse.CustomDeathPenalty`): `ChangeFineAmount` replaces the `ldc.r4 0.2`
-  with a call to its `GetCurrentFineAmount` (and the `2.5` with `GetCurrentInsuranceReduction`).
-- [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) 3.14.3 (malco): `HudManagerPatcher.ApplyPenaltyTranspiler` looks for that `ldc.r4 0.2` and adds a call to
-  `LifeInsurance.ReduceCreditCostPercentage` after it (the Life Insurance upgrade).
-
-Which runs first depends on the load order. With CustomDeathPenalty first, Lategame Upgrades finds no `0.2` (it logs "Couldn't find
-the multiplier used to decrease the amount of Company Credits") and **Life Insurance does nothing**. The Tweaks part used to report
-this as a clash it couldn't fix.
-
-**What this part does** (only when both are installed; decided 2026-12-05): CustomDeathPenalty's fine counts until Life Insurance is
-bought; then Life Insurance is applied on top of it, in the most generous way. A transpiler on `HUDManager.ApplyPenalty` at
-`Priority.Last` (after both, in either order) takes out Lategame Upgrades' call if it's there and puts ours after CustomDeathPenalty's
-call (or after the game's `0.2` if CustomDeathPenalty's transpiler didn't find it). Ours reads Life Insurance's cut from Lategame
-Upgrades' own `LifeInsurance.CalculateDecreaseMultiplier` (0 until it's bought, or when it's off) and returns:
-- no Life Insurance: CustomDeathPenalty's fine, unchanged;
-- with it, the **lower** of the two ways it can stack (our reading of "most generous"): the fine cut by Life Insurance's percentage
-  (fine x (1 - cut), Lategame Upgrades' own rule), or the fine minus the saving Life Insurance gives in the vanilla game (fine - 20% x
-  cut). Never below 0.
-
-Recovered bodies still pay CustomDeathPenalty's share of that fine, and the end-of-day text shows the fine used, as before. Nothing
-is sent: `ApplyPenalty` runs on every player's game with the same synced settings (CSync) and upgrade level (Lategame Upgrades'
-own sync). If ours goes wrong, CustomDeathPenalty's fine is used as it is. With this part on, the Tweaks part no longer reports the
-`life-insurance` clash. Files: `src/ModpackHarmonizer/Insurance/` (`Rule.cs` has the rule).
-
-**Supported mods**
-
-| Mod | Version | How it was checked |
-|---|---|---|
-| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code; the simulation below. Not in game |
-| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation below. Not in game |
-
-Simulation: `dotnet run -c Release --project tools/insurance/sim` compiles the part's real `Safety.cs` and `Rule.cs` with HarmonyX,
-v81's `ApplyPenalty` body and both mods' transpiler logic, and checks the credits left in both load orders (18 cases, 2026-12-05:
-all pass; without the part it reproduces Life Insurance doing nothing when CustomDeathPenalty goes first).
-<!-- /part: insurance -->
-
-## SCP-3199
-<!-- part: scp3199 -->
-[SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) 1.0.3 (ProjectSCP, plugin `ProjectSCP.SCP3199`):
-`SCP3199AI.Start` sets `gameObject.tag = "treat"`, a tag the game doesn't define, so Unity throws before `base.Start()` and the AI
-never starts; the next line, `GameObject.FindGameObjectsWithTag("treat")`, throws the same way and its result isn't used. A
-transpiler on `SCP3199AI.Start` takes out both (the setter becomes two `pop`s, the search a `pop` and `null`); it turns itself off
-if it doesn't find exactly those two. SCP-682 still finds SCP-3199 through the mod's own list. Setting **SCP-3199 - General / Enabled**.
-Files: `src/ModpackHarmonizer/ModFixes/Scp3199.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
-<!-- /part: scp3199 -->
-
-## SCP-966
-<!-- part: scp966 -->
-[SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 (ProjectSCP, plugin `ProjectSCP.SCP966`):
-`Scp966.HitEnemy` always calls `SendIfTargetHasLowStamServerRpc`, which switches it to its attack state; hit by another monster it
-has no target player, and `DoAIInterval`'s states 1 and 2 read `Scp966TargetPlayer.isInsideFactory` (a `NullReferenceException`
-every AI tick); its death's `SetWeightPlayerClientRpc(Scp966TargetPlayer.playerClientId, 0f)` throws the same way. Three patches,
-only where the target is missing: a prefix on `DoAIInterval` (state 1 or 2 with no target: stop, search, back to state 0, as its own
-"lost the player" branch does), a prefix on `SendIfTargetHasLowStamServerRpc` (no target: skip), and a transpiler on `HitEnemy`
-(the death's weight reset is skipped with no target). Setting **SCP-966 - General / Enabled**.
-Files: `src/ModpackHarmonizer/ModFixes/Scp966.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
-<!-- /part: scp966 -->
-
-## Observer
-<!-- part: observer -->
-[Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) 2.1.0 (Reiko888, plugin `Reiko888.Observer`):
-`ObserversAI.PlayAtmosphereClientRpc` plays through `spectreVoice`, which only the chaser that spawned the shared Observer object
-sets; the others get `activeObserver` but not `spectreVoice`, so when one becomes master its atmosphere throws a
-`NullReferenceException` on every client and the sound is lost. A prefix fills `spectreVoice` the way the spawner does (the
-`AtmosphereAudioSourceIndex`-th `AudioSource` under `activeObserver`) when it's missing; with no Observer object at all, the
-received call is skipped. Setting **Observer - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Observer.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
-<!-- /part: observer -->
-
-## SCP-4666
-<!-- part: scp4666 -->
-[SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 (ProjectSCP, plugin `ProjectSCP.SCP4666`) with
-SnowyLib 1.28.0: `ChildSackBehavior.OnPlayerDeath` calls `SnowyLib.NetworkHandler.ChangePlayerSizeRpc(ulong, float)`, which
-SnowyLib changed to `(ulong, float, bool hideScavengerHelmet = false)`. The game can't compile `OnPlayerDeath`, so every death throws
-`MissingMethodException` from its `PlayerControllerB.KillPlayer` postfix (`ChildSackPatches.KillPlayerPostfix`). Harmony can't
-patch `OnPlayerDeath` (it would copy the broken call), so a prefix on its only caller, `KillPlayerPostfix`, does what it does with
-the 3-argument call (`false`, SnowyLib's default) and skips the original. With an older SnowyLib that still has the 2-argument
-method, it does nothing. Setting **SCP-4666 - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Scp4666.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
-<!-- /part: scp4666 -->
-
-## Lethal Casino
-<!-- part: casino -->
-[Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 (mrgrm7, plugin `mrgrm7.LethalCasino`,
-unmaintained). Her plan: "write our own harmonizer patch directly for lethal casino (but it should play nice with the lethal casino v81
-patch, that patch just shouldn't be required)". Scanning its DLL against v81 finds two references v81 no longer has (every other call
-and Harmony target resolves):
-- `MenuManagerPatch.CheckModConflicts` calls `MenuManager.DisplayMenuNotification(string, string)`; v81's has a third parameter
-  (`setSelected = true`), so its `MenuManager.Start` postfix `StartPatch` throws `MissingMethodException` at the main menu. A prefix
-  on `StartPatch` does what `CheckModConflicts` does (warns if LC_API is installed) with v81's call, and skips the original.
-- `Roulette.UpdateLocalPlayerBetHUD` sets `HUDManager.loadingDarkenScreen.enabled`; v81 removed that field, so placing a bet at the
-  roulette throws `MissingFieldException` in `PlaceBetClientRpc` and the bet list doesn't show. A transpiler on its only caller,
-  `PlaceBetClientRpc`, calls our copy instead: the same per-strategy totals on `HUDManager.loadingText`, without the removed line.
-
-**lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) 1.0.0 is optional.**
-It only skips `StartPatch` (and doesn't fix the roulette). With both installed, its prefix and ours both stop the original, and
-ours makes the check once; nothing is done twice. Setting **Lethal Casino - General / Enabled**.
-Files: `src/ModpackHarmonizer/ModFixes/Casino.cs`. Checked: one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; the roulette not played yet
-<!-- /part: casino -->
-
-## v81 call fixer
-<!-- part: callfix -->
-**The problem.** Some older mods call game methods whose parameters v81 changed. C# fills in optional parameters when a mod is
-compiled, so an old DLL asks for the old signature, which no longer exists: that code can't run (`MissingMethodException`), and
-Harmony can't patch it (it has to copy the broken call first; tried for Voodoo Enemy, 2026-12-04). Her answer: "In Modpack Harmonizer".
-
-**What it does** (setting **v81 call fixer - General / Enabled**; the fix is in `ModpackHarmonizer.Preloader.dll`, BepInEx/patchers,
-`CallFixer.cs`, made from our tested VoodooEnemy v81 Patch loader): before mods load, for each mod it knows (`ScarySpringMan.dll`,
-`DramaMask.dll`, `AnomalousDucks.dll`) it makes a fixed copy in `BepInEx/cache/ModpackHarmonizer-v81CallFixer/` (once; rebuilt when
-the mod, the fixer or the game changes) and points BepInEx's `Assembly.LoadFile`/`LoadFrom` and FixPluginTypesSerialization's list at
-it. The mod's own folder is never written to. The changes (Mono.Cecil, each one found by scanning those DLLs against v81's
-Assembly-CSharp for references that don't resolve):
-- `EnemyAI.PlayerIsTargetable(player, bool, bool)` → v81's 4-parameter version (`checkForMineshaftStartTile = true`)
-- `EnemyAI.TargetClosestPlayer(float, bool, float)` → v81's 6-parameter version (`false, false, true`)
-- `PlayerControllerB.HasLineOfSightToPosition(Vector3, float, int, float)` → v81's 5-parameter version (`layerMask = -1`)
-- `RoundManager.PlayRandomClip` (5 → 6 parameters) and `DropAllHeldItemsAndSync()` → `DropAllHeldItemsAndSyncNonexact()`, as in our
-  VoodooEnemy patch (none of the three uses them today)
-- DunGen types the mod expects in Assembly-CSharp (`DunGen.CoroutineHelper`) → DunGen.dll, where v81 moved them
-- DramaMask: its `[HarmonyPatch(typeof(GrabbableObject), "ActivateItemServerRpc")]` → `"ActivateItemRpc"` (v81's name, same
-  parameters), and its `ItemActivatePatch.Postfix` no longer skips every other use on the host (the old server RPC ran twice on the
-  host, v81's `SendTo.NotMe` RPC runs once there)
-- `Assembly.Location` in the mod → the original DLL's path, so it finds its own files next to it
-- RPCs from an old NetcodePatcher (`NetworkManager.__rpc_func_table.Add` in an `InitializeRPCS_X` method): v81's Netcode never reads
-  that table, it looks in the type's own list, filled by its `__initializeRpcs()` override, which these mods don't have; so every
-  RPC of theirs throws `KeyNotFoundException` where it arrives. The type gets that override (the same handlers through `__registerRpc`,
-  then the base class's `__initializeRpcs`, so the game's own EnemyAI RPCs still register). Anomalous Ducks' duck (6 RPCs) and
-  DramaMask's NetworkHandler (3).
-- DramaMask's Clay Surgeon transpiler (`ClaySurgeonAIPatch.DoAIIntervalPatch`) writes a call to `PlayerIsTargetable` found by name with
-  three arguments; on v81 that's the 4-parameter method, so the patched method is invalid and Harmony throws. DramaMask patches its
-  classes one by one with nothing to catch that, so everything after it was never patched: the Baboon hawk patch and the one that makes
-  its NetworkHandler. Then its `PlayerControllerB.Update` postfix threw every frame (49,943 times in 15 minutes) and its
-  `DropAllHeldItems` prefix threw inside `KillPlayer`, so a death never finished. The transpiler's list gets a `Ldc_I4_1` before that
-  call (v81's default `true`).
-- DramaMask's "stop out of bounds" transpilers (on nine player loops: EnemyAI's `CheckLineOfSightForPlayer`,
-  `CheckLineOfSightForClosestPlayer`, `GetAllPlayersInLineOfSight`, `GetClosestPlayer`, `TargetClosestPlayer`, and the Bunker Spider,
-  Old Bird, Ghost Girl and Butler) each give `ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` a hard-coded "load the loop
-  counter" instruction. v81 renumbered those methods' locals: in `CheckLineOfSightForPlayer` local 1 is now a `Vector3`, in
-  `CheckLineOfSightForClosestPlayer` local 4 a `bool`, so the patched methods are invalid and Mono throws `InvalidProgramException`
-  while DramaMask patches (found in Unity's Player.log on the 2026-12-05 rerun, after the Clay Surgeon fix). Same result as above:
-  its patching stops, no NetworkHandler. When DramaMask loads, a prefix on `AddOobCheckToLoopPredicate` (from the preloader) swaps
-  that instruction for the one the loop's own condition loads (the nearest labelled instruction before the loop's `blt`).
-Every DramaMask transpiler was then run offline on v81's code, with and without these fixes: each result checked for a balanced stack,
-and every local the transpilers load checked for the right type (without the loop fix, the two above fail; with it, none).
-A mod version that needs none of these loads as it is. What it did is in the log and the `harmonize` menu.
-
-| Mod | Version | Changes | How it was checked |
-|---|---|---|---|
-| [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | 3 × `PlayerIsTargetable`, 2 × `HasLineOfSightToPosition` | Rewritten copy rescanned: no unresolved game reference; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
-| [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | `DunGen.CoroutineHelper`, the `ActivateItemRpc` patch, the host skip, the Clay Surgeon transpiler's call, its loop checks' counters, its NetworkHandler's RPC list | Rewritten copy rescanned and decompiled, its transpilers run offline on v81's code; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the 2026-12-05 rerun ([log](test-logs/2026-12-05-MHSmall-rerun)) confirmed the Clay Surgeon and RPC fixes load, and found the loop counters (fixed the same day, checked offline, not run again yet) |
-| [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | 6 × `PlayerIsTargetable`, 6 × `TargetClosestPlayer`, 8 × `HasLineOfSightToPosition`, the duck's RPC list | Rewritten copy rescanned and decompiled; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
-<!-- /part: callfix -->
-
 ## How it works
 1. At the ship's terminal, type `harmonize` and pick **Firing and team wipes** (or type the old command, `firing`).
 2. Pick **What happens when you team wipe** or **What happens when you're fired**. There's a line for everything that your
@@ -1103,6 +825,284 @@ Files: `src/ModpackHarmonizer/KillMoney/`.
 |---|---|---|
 | [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) (`Jack.MoneyForKills`) | 1.4.4 | Its decompiled code (the DLL in the friends pack is the same file as Thunderstore's 1.4.4, SHA-256 checked); a player's log from the friends session; the simulation (see [Testing](#kill-money-2026-12-04-simulation-only-not-in-game)). Not in game |
 <!-- /part: killmoney -->
+
+## Surfaced clownfish
+<!-- part: clownfish -->
+**The problem.** [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1's clownfish (`NemoAI`) gives a
+player effects with coroutines (`DoIncreaseMovementSpeed`, `DoIncreaseJumpHeight`, `DoIncreaseReach`, `DoMassiveSpeedIncrease`,
+`DoDecreaseJumpHeight`, `DoSensitivityDecrease`, `DoStopMoving`, and `DoFishDeathBoost` when it dies): each adds to the player's
+`movementSpeed`, `jumpForce` or `grabDistance` (or locks look/move input), waits, then takes it back. If the fish is destroyed while
+one runs (EverythingCanDieAlternative despawns a dead Nemo; the round ending), the coroutine never finishes. Its `NemoAI.OnDisable`
+is meant to undo them, but it changes its own lists inside a `foreach`, so it throws `InvalidOperationException` after the first
+undo and the rest stay; and the death boost (+10 speed, +8 jump for 30 s) isn't in those lists at all. In a friends session a
+player kept the speed for the rest of the night.
+
+**What this part does** (only with Surfaced, plugin `Surfaced`; setting **Surfaced clownfish - General / Enabled**, on by default):
+- On each of those coroutines' `MoveNext`, a prefix (first step) notes the player's values and a postfix records exactly what the
+  effect changed, until the coroutine ends.
+- A prefix replaces `NemoAI.OnDisable`: for each effect of that fish still running it stops the coroutine and takes back exactly
+  what it added (and unlocks input), then clears the fish's own lists as its `OnDisable` meant to. If that goes wrong, the original runs.
+- A postfix on `StartOfRound.ReviveDeadPlayers` (ship leaving or in orbit) takes back anything still recorded.
+Files: `src/ModpackHarmonizer/Clownfish/`.
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | Its code; not run in the game yet |
+<!-- /part: clownfish -->
+
+## Moon page
+<!-- part: moonpage -->
+**The problem.** [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22
+prints its weather multipliers next to each moon on the terminal's `moons` page as `(x1.20, x0.90)`, explained only by
+`Format: (xScrapValue, xScrapAmount)`. Her ask: "Keep them, but use our modpack harmonizer to add a single line to the top of the moon page explaining them".
+
+**What this part does** (only with Brutal Company Minus, plugin `Drinkable.BrutalCompanyMinus`, and its "Enable terminal text?" and
+weather multipliers on; setting **Moon page - General / Enabled**): a postfix (`Priority.Last`) on `Terminal.TextPostProcess` puts
+one line above the moons page's header and takes out Brutal Company Minus' `Format:` line:
+`(xA, xB) by a moon: its weather today makes scrap worth A times as much, and B times as many pieces.`
+It works with LethalLevelLoader's moons page (Brutal Company Minus then uses its `ModifyTextNonVanilla`); TerminalConflictFix only
+hooks the terminal's word parsing, so it doesn't meet this. Files: `src/ModpackHarmonizer/MoonPage/`.
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | Its code (and LethalLevelLoader's, TerminalConflictFix's); not run in the game yet |
+<!-- /part: moonpage -->
+
+## Enemies off the navmesh
+<!-- part: offmesh -->
+**The problem.** v81's `EnemyAI.DoAIInterval` logs `Agent '…' #…: Agent not on nav mesh when trying to set destination` when an
+enemy tries to walk while its `NavMeshAgent` isn't on the navmesh, and the enemy stands still. In a friends session one Surfaced
+Horse on 1983 Pizzeria logged it 2,280 times. A modded moon whose navmesh doesn't reach where enemies are placed, a push, or a mod
+that spawns an enemy at a player's feet can all cause it. Her choice: "All enemies, all moons".
+
+**What this part does** (setting **Enemies off the navmesh - General / Enabled**): a prefix on `EnemyAI.DoAIInterval` (on the game
+that controls the enemy) checks exactly the condition the game logs: walking towards a destination, agent enabled, not on the
+navmesh. For an enemy that's fine that's two flags and one property per AI tick. On the second tick in a row, it looks for the
+nearest navmesh within 10 m (`NavMesh.SamplePosition`, the agent's own area mask) and puts the agent there (`NavMeshAgent.Warp`),
+logging one warning per enemy. If there's none, it logs that once and leaves the enemy. Enemies whose agent is off (flying,
+burrowing, carried) or that aren't walking anywhere are never touched. Files: `src/ModpackHarmonizer/OffMesh/`.
+
+Checked: loads and patches in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); not yet seen putting an enemy back
+<!-- /part: offmesh -->
+
+## Outside spawn hold
+<!-- part: outsidehold -->
+**The problem.** In vanilla, dangerous monsters don't arrive outside in the morning: the game's hourly outside spawning
+(`RoundManager.SpawnEnemiesOutside` → `SpawnRandomOutsideEnemy`) weighs each outside monster by its `probabilityCurve` and the moon's
+`outsideEnemySpawnChanceThroughDay`, both low early in the day. Modded monsters and modded spawners don't always follow that: on
+2026-12-04 ProjectSCP's Wendigo (SCP-323-1) and Flesh Beast (SCP-427-1) from HeavyItemSCPs 2.0.0 appeared outside in the morning.
+Her words: "this is us restoring vanilla behavior: dangerous mobs don't spawn outside before a certain hour"; "it should apply
+univerally ... by default they don't / cant't spawn in until the vanilla time"; and "dangerous" means "it actively pursues the
+player in some way AND can deal direct damage to the player".
+
+**Which hour.** v81's `RoundManager.Update` runs a spawn batch when `TimeOfDay.hour` passes `currentHour`, which then goes up by
+`hourTimeBetweenEnemySpawnBatches` (2): batches at 7:00, 9:00, 11:00 and so on (18 in-game hours of 60 s from 6:00).
+`SpawnEnemiesOutside` spawns `Clamp(Random((int)(c + d - 3), (int)(c + 3)), minOutsideEnemiesToSpawn, 20)` monsters, where `c` is the
+moon's `outsideEnemySpawnChanceThroughDay` at `currentHour / 18`, so a monster can come only once `c` is at least -1. On the vanilla
+moons' curves (read in the game on 2026-12-04) that's first at 11:00 on Artifice; 13:00 on Assurance, Rend, Offense, Titan, Liquidation
+and Embrion; 15:00 on Vow, March, Adamance and Dine; 19:00 on Experimentation. So the default is **11:00**, the earliest any vanilla moon
+allows. In an **eclipse** (`EclipseWeather` sets `minOutsideEnemiesToSpawn`) vanilla brings outside monsters from the 7:00 batch, so
+there's no hold then.
+
+**What this part does** (on the host; settings in **Outside spawn hold - General**: `Enabled` (on), `Hold until hour`
+(default 11), `Also hold` and `Never hold` (comma-separated monster names that override the list below; these three count at once)).
+**Only outside monsters are held:** ones the game or their mod marks as outside or daytime monsters (`isOutsideEnemy`,
+`isDaytimeEnemy`), or that can spawn from some moon's outside or daytime list (in it with a weight above 0: moons' lists also hold
+monsters at weight 0, such as SCP-4666 in every outside list). Inside monsters (Coil-head, Nutcracker, Hygrodere, the Observer ...)
+are never touched, wherever a mod puts them. The log line for a held monster says why it counted as an outside one:
+- **Vanilla's hourly outside spawning**, which every content mod feeds (DawnLib, LethalLib, LethalLevelLoader moons): before the hour,
+  a prefix on `RoundManager.SpawnRandomOutsideEnemy` sets `spawningDisabled` on the dangerous monsters in the moon's outside list (the
+  way the game itself skips a monster), and a finalizer sets it back. The game then picks among the rest, or spawns nothing.
+- **Any other way a mod brings a monster in:** a postfix on `EnemyAI.Start`. Before the hour, a dangerous monster that appears
+  outside (above y = -80, the game's own outside test) is despawned on the next frame (the game's own `OnDestroy` then takes it off
+  the enemy list and gives its spawn power back). Whether it's an outside, dangerous monster is decided on that next frame, not in the
+  postfix: DawnLib's own hook on `EnemyAI.Start` (`EnsureCorrectEnemyVariables`) marks the monster's type as an outside one for as long
+  as `Start` runs whenever it stands nearer an outside AI node, and sets the mark back afterwards; read during `Start`, that borrowed
+  mark held the Observer (an inside monster a test plugin had spawned outside) in the 2026-12-05 rerun. Not held: monsters placed in the moon's scene, monsters that appear within 10 m of a
+  player or a body (a die roll, a mask taking a body over: something a player set off), and anything on the Company moon or in orbit.
+
+**Which outside monsters count as dangerous** (Claude's reading of each one's code; an outside monster not listed is held unless the game marks it a daytime creature):
+
+| Monster (name in the game) | Held? | Why |
+|---|---|---|
+| ForestGiant | yes | Forest Keeper: chases players it sees, grabs and eats them |
+| MouthDog | yes | Eyeless Dog: hunts by sound, kills with a bite |
+| RadMech | yes | Old Bird: hunts players, shoots, grabs and burns them |
+| Earth Leviathan | yes | goes for the player it targets underground and kills them when it surfaces |
+| Bush Wolf | yes | Kidnapper Fox: stalks a player, drags them off and bites them |
+| Feiopar | yes | stalks players and attacks them |
+| Baboon hawk | yes | groups go after players and hit them |
+| Manticoil | no | passive bird, flies off |
+| Docile Locust Bees | no | harmless swarm, scatters |
+| Red Locust Bees | no | only defends its hive; chases only whoever takes it |
+| GiantKiwi | yes | Giant Sapsucker: charges players near its nest and pecks them |
+| Hoarding bug | yes | chases a player who takes its loot and bites them (held only where a moon lists it outside; decided 2026-12-05) |
+| Puffer | no | Spore Lizard: bites only when cornered, doesn't go after players |
+| Tulip Snake | no | carries players off; no direct damage (only a fall can hurt) |
+| Cadaver Growths | no | a plant: doesn't move after players |
+| SCP-323-1 | yes | ProjectSCP Wendigo: hunts players and attacks them |
+| SCP-427-1 | yes | ProjectSCP Flesh Beast: chases players and attacks them |
+| Nemo | no | Surfaced clownfish: gives effects, doesn't hurt |
+| Horse | no | Surfaced horse: wanders, a mount |
+| Duck | no | a companion |
+| VileVendingMachine | no | stands still |
+
+Files: `src/ModpackHarmonizer/OutsideHold/` (`Danger.cs` has the list). Checked: the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) held dangerous monsters as meant, but also inside monsters a test plugin put outside; fixed 2026-12-05 (only outside monsters, eclipse, the 11:00 hour), not run in the game again yet
+<!-- /part: outsidehold -->
+
+## Death fines
+<!-- part: insurance -->
+**The problem.** v81's `HUDManager.ApplyPenalty` starts with `float num = 0.2f` (the fine for each dead player, 20% of the credits;
+a recovered body pays `num / 2.5`). Two mods change that same `0.2f` with a transpiler:
+- [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) 1.9.5 (SillySquad, plugin `impulse.CustomDeathPenalty`): `ChangeFineAmount` replaces the `ldc.r4 0.2`
+  with a call to its `GetCurrentFineAmount` (and the `2.5` with `GetCurrentInsuranceReduction`).
+- [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) 3.14.3 (malco): `HudManagerPatcher.ApplyPenaltyTranspiler` looks for that `ldc.r4 0.2` and adds a call to
+  `LifeInsurance.ReduceCreditCostPercentage` after it (the Life Insurance upgrade).
+
+Which runs first depends on the load order. With CustomDeathPenalty first, Lategame Upgrades finds no `0.2` (it logs "Couldn't find
+the multiplier used to decrease the amount of Company Credits") and **Life Insurance does nothing**. The Tweaks part used to report
+this as a clash it couldn't fix.
+
+**What this part does** (only when both are installed; decided 2026-12-05): CustomDeathPenalty's fine counts until Life Insurance is
+bought; then Life Insurance is applied on top of it, in the most generous way. A transpiler on `HUDManager.ApplyPenalty` at
+`Priority.Last` (after both, in either order) takes out Lategame Upgrades' call if it's there and puts ours after CustomDeathPenalty's
+call (or after the game's `0.2` if CustomDeathPenalty's transpiler didn't find it). Ours reads Life Insurance's cut from Lategame
+Upgrades' own `LifeInsurance.CalculateDecreaseMultiplier` (0 until it's bought, or when it's off) and returns:
+- no Life Insurance: CustomDeathPenalty's fine, unchanged;
+- with it, the **lower** of the two ways it can stack (our reading of "most generous"): the fine cut by Life Insurance's percentage
+  (fine x (1 - cut), Lategame Upgrades' own rule), or the fine minus the saving Life Insurance gives in the vanilla game (fine - 20% x
+  cut). Never below 0.
+
+Recovered bodies still pay CustomDeathPenalty's share of that fine, and the end-of-day text shows the fine used, as before. Nothing
+is sent: `ApplyPenalty` runs on every player's game with the same synced settings (CSync) and upgrade level (Lategame Upgrades'
+own sync). If ours goes wrong, CustomDeathPenalty's fine is used as it is. With this part on, the Tweaks part no longer reports the
+`life-insurance` clash. Files: `src/ModpackHarmonizer/Insurance/` (`Rule.cs` has the rule).
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code; the simulation below. Not in game |
+| [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) (`com.malco.lethalcompany.moreshipupgrades`) | 3.14.3 | Its decompiled code; the simulation below. Not in game |
+
+Simulation: `dotnet run -c Release --project tools/insurance/sim` compiles the part's real `Safety.cs` and `Rule.cs` with HarmonyX,
+v81's `ApplyPenalty` body and both mods' transpiler logic, and checks the credits left in both load orders (18 cases, 2026-12-05:
+all pass; without the part it reproduces Life Insurance doing nothing when CustomDeathPenalty goes first).
+<!-- /part: insurance -->
+
+## SCP-3199
+<!-- part: scp3199 -->
+[SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) 1.0.3 (ProjectSCP, plugin `ProjectSCP.SCP3199`):
+`SCP3199AI.Start` sets `gameObject.tag = "treat"`, a tag the game doesn't define, so Unity throws before `base.Start()` and the AI
+never starts; the next line, `GameObject.FindGameObjectsWithTag("treat")`, throws the same way and its result isn't used. A
+transpiler on `SCP3199AI.Start` takes out both (the setter becomes two `pop`s, the search a `pop` and `null`); it turns itself off
+if it doesn't find exactly those two. SCP-682 still finds SCP-3199 through the mod's own list. Setting **SCP-3199 - General / Enabled**.
+Files: `src/ModpackHarmonizer/ModFixes/Scp3199.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
+<!-- /part: scp3199 -->
+
+## SCP-966
+<!-- part: scp966 -->
+[SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 (ProjectSCP, plugin `ProjectSCP.SCP966`):
+`Scp966.HitEnemy` always calls `SendIfTargetHasLowStamServerRpc`, which switches it to its attack state; hit by another monster it
+has no target player, and `DoAIInterval`'s states 1 and 2 read `Scp966TargetPlayer.isInsideFactory` (a `NullReferenceException`
+every AI tick); its death's `SetWeightPlayerClientRpc(Scp966TargetPlayer.playerClientId, 0f)` throws the same way. Three patches,
+only where the target is missing: a prefix on `DoAIInterval` (state 1 or 2 with no target: stop, search, back to state 0, as its own
+"lost the player" branch does), a prefix on `SendIfTargetHasLowStamServerRpc` (no target: skip), and a transpiler on `HitEnemy`
+(the death's weight reset is skipped with no target). Setting **SCP-966 - General / Enabled**.
+Files: `src/ModpackHarmonizer/ModFixes/Scp966.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
+<!-- /part: scp966 -->
+
+## Observer
+<!-- part: observer -->
+[Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) 2.1.0 (Reiko888, plugin `Reiko888.Observer`):
+`ObserversAI.PlayAtmosphereClientRpc` plays through `spectreVoice`, which only the chaser that spawned the shared Observer object
+sets; the others get `activeObserver` but not `spectreVoice`, so when one becomes master its atmosphere throws a
+`NullReferenceException` on every client and the sound is lost. A prefix fills `spectreVoice` the way the spawner does (the
+`AtmosphereAudioSourceIndex`-th `AudioSource` under `activeObserver`) when it's missing; with no Observer object at all, the
+received call is skipped. Setting **Observer - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Observer.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
+<!-- /part: observer -->
+
+## SCP-4666
+<!-- part: scp4666 -->
+[SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 (ProjectSCP, plugin `ProjectSCP.SCP4666`) with
+SnowyLib 1.28.0: `ChildSackBehavior.OnPlayerDeath` calls `SnowyLib.NetworkHandler.ChangePlayerSizeRpc(ulong, float)`, which
+SnowyLib changed to `(ulong, float, bool hideScavengerHelmet = false)`. The game can't compile `OnPlayerDeath`, so every death throws
+`MissingMethodException` from its `PlayerControllerB.KillPlayer` postfix (`ChildSackPatches.KillPlayerPostfix`). Harmony can't
+patch `OnPlayerDeath` (it would copy the broken call), so a prefix on its only caller, `KillPlayerPostfix`, does what it does with
+the 3-argument call (`false`, SnowyLib's default) and skips the original. With an older SnowyLib that still has the 2-argument
+method, it does nothing. Setting **SCP-4666 - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/Scp4666.cs`. Checked: loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet
+<!-- /part: scp4666 -->
+
+## Lethal Casino
+<!-- part: casino -->
+[Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 (mrgrm7, plugin `mrgrm7.LethalCasino`,
+unmaintained). Her plan: "write our own harmonizer patch directly for lethal casino (but it should play nice with the lethal casino v81
+patch, that patch just shouldn't be required)". Scanning its DLL against v81 finds two references v81 no longer has (every other call
+and Harmony target resolves):
+- `MenuManagerPatch.CheckModConflicts` calls `MenuManager.DisplayMenuNotification(string, string)`; v81's has a third parameter
+  (`setSelected = true`), so its `MenuManager.Start` postfix `StartPatch` throws `MissingMethodException` at the main menu. A prefix
+  on `StartPatch` does what `CheckModConflicts` does (warns if LC_API is installed) with v81's call, and skips the original.
+- `Roulette.UpdateLocalPlayerBetHUD` sets `HUDManager.loadingDarkenScreen.enabled`; v81 removed that field, so placing a bet at the
+  roulette throws `MissingFieldException` in `PlaceBetClientRpc` and the bet list doesn't show. A transpiler on its only caller,
+  `PlaceBetClientRpc`, calls our copy instead: the same per-strategy totals on `HUDManager.loadingText`, without the removed line.
+
+**lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) 1.0.0 is optional.**
+It only skips `StartPatch` (and doesn't fix the roulette). With both installed, its prefix and ours both stop the original, and
+ours makes the check once; nothing is done twice. Setting **Lethal Casino - General / Enabled**.
+Files: `src/ModpackHarmonizer/ModFixes/Casino.cs`. Checked: one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; the roulette not played yet
+<!-- /part: casino -->
+
+## v81 call fixer
+<!-- part: callfix -->
+**The problem.** Some older mods call game methods whose parameters v81 changed. C# fills in optional parameters when a mod is
+compiled, so an old DLL asks for the old signature, which no longer exists: that code can't run (`MissingMethodException`), and
+Harmony can't patch it (it has to copy the broken call first; tried for Voodoo Enemy, 2026-12-04). Her answer: "In Modpack Harmonizer".
+
+**What it does** (setting **v81 call fixer - General / Enabled**; the fix is in `ModpackHarmonizer.Preloader.dll`, BepInEx/patchers,
+`CallFixer.cs`, made from our tested VoodooEnemy v81 Patch loader): before mods load, for each mod it knows (`ScarySpringMan.dll`,
+`DramaMask.dll`, `AnomalousDucks.dll`) it makes a fixed copy in `BepInEx/cache/ModpackHarmonizer-v81CallFixer/` (once; rebuilt when
+the mod, the fixer or the game changes) and points BepInEx's `Assembly.LoadFile`/`LoadFrom` and FixPluginTypesSerialization's list at
+it. The mod's own folder is never written to. The changes (Mono.Cecil, each one found by scanning those DLLs against v81's
+Assembly-CSharp for references that don't resolve):
+- `EnemyAI.PlayerIsTargetable(player, bool, bool)` → v81's 4-parameter version (`checkForMineshaftStartTile = true`)
+- `EnemyAI.TargetClosestPlayer(float, bool, float)` → v81's 6-parameter version (`false, false, true`)
+- `PlayerControllerB.HasLineOfSightToPosition(Vector3, float, int, float)` → v81's 5-parameter version (`layerMask = -1`)
+- `RoundManager.PlayRandomClip` (5 → 6 parameters) and `DropAllHeldItemsAndSync()` → `DropAllHeldItemsAndSyncNonexact()`, as in our
+  VoodooEnemy patch (none of the three uses them today)
+- DunGen types the mod expects in Assembly-CSharp (`DunGen.CoroutineHelper`) → DunGen.dll, where v81 moved them
+- DramaMask: its `[HarmonyPatch(typeof(GrabbableObject), "ActivateItemServerRpc")]` → `"ActivateItemRpc"` (v81's name, same
+  parameters), and its `ItemActivatePatch.Postfix` no longer skips every other use on the host (the old server RPC ran twice on the
+  host, v81's `SendTo.NotMe` RPC runs once there)
+- `Assembly.Location` in the mod → the original DLL's path, so it finds its own files next to it
+- RPCs from an old NetcodePatcher (`NetworkManager.__rpc_func_table.Add` in an `InitializeRPCS_X` method): v81's Netcode never reads
+  that table, it looks in the type's own list, filled by its `__initializeRpcs()` override, which these mods don't have; so every
+  RPC of theirs throws `KeyNotFoundException` where it arrives. The type gets that override (the same handlers through `__registerRpc`,
+  then the base class's `__initializeRpcs`, so the game's own EnemyAI RPCs still register). Anomalous Ducks' duck (6 RPCs) and
+  DramaMask's NetworkHandler (3).
+- DramaMask's Clay Surgeon transpiler (`ClaySurgeonAIPatch.DoAIIntervalPatch`) writes a call to `PlayerIsTargetable` found by name with
+  three arguments; on v81 that's the 4-parameter method, so the patched method is invalid and Harmony throws. DramaMask patches its
+  classes one by one with nothing to catch that, so everything after it was never patched: the Baboon hawk patch and the one that makes
+  its NetworkHandler. Then its `PlayerControllerB.Update` postfix threw every frame (49,943 times in 15 minutes) and its
+  `DropAllHeldItems` prefix threw inside `KillPlayer`, so a death never finished. The transpiler's list gets a `Ldc_I4_1` before that
+  call (v81's default `true`).
+- DramaMask's "stop out of bounds" transpilers (on nine player loops: EnemyAI's `CheckLineOfSightForPlayer`,
+  `CheckLineOfSightForClosestPlayer`, `GetAllPlayersInLineOfSight`, `GetClosestPlayer`, `TargetClosestPlayer`, and the Bunker Spider,
+  Old Bird, Ghost Girl and Butler) each give `ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` a hard-coded "load the loop
+  counter" instruction. v81 renumbered those methods' locals: in `CheckLineOfSightForPlayer` local 1 is now a `Vector3`, in
+  `CheckLineOfSightForClosestPlayer` local 4 a `bool`, so the patched methods are invalid and Mono throws `InvalidProgramException`
+  while DramaMask patches (found in Unity's Player.log on the 2026-12-05 rerun, after the Clay Surgeon fix). Same result as above:
+  its patching stops, no NetworkHandler. When DramaMask loads, a prefix on `AddOobCheckToLoopPredicate` (from the preloader) swaps
+  that instruction for the one the loop's own condition loads (the nearest labelled instruction before the loop's `blt`).
+Every DramaMask transpiler was then run offline on v81's code, with and without these fixes: each result checked for a balanced stack,
+and every local the transpilers load checked for the right type (without the loop fix, the two above fail; with it, none).
+A mod version that needs none of these loads as it is. What it did is in the log and the `harmonize` menu.
+
+| Mod | Version | Changes | How it was checked |
+|---|---|---|---|
+| [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | 3 × `PlayerIsTargetable`, 2 × `HasLineOfSightToPosition` | Rewritten copy rescanned: no unresolved game reference; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
+| [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | `DunGen.CoroutineHelper`, the `ActivateItemRpc` patch, the host skip, the Clay Surgeon transpiler's call, its loop checks' counters, its NetworkHandler's RPC list | Rewritten copy rescanned and decompiled, its transpilers run offline on v81's code; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the 2026-12-05 rerun ([log](test-logs/2026-12-05-MHSmall-rerun)) confirmed the Clay Surgeon and RPC fixes load, and found the loop counters (fixed the same day, checked offline, not run again yet) |
+| [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | 6 × `PlayerIsTargetable`, 6 × `TargetClosestPlayer`, 8 × `HasLineOfSightToPosition`, the duck's RPC list | Rewritten copy rescanned and decompiled; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
+<!-- /part: callfix -->
 
 ## How it works
 ### One plugin (and one preloader), thirteen parts
