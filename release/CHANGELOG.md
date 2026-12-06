@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New small part **LethalHands tulip snakes** (on by default; LethalHands 23.0.2): a punch reaches less far and lower than a
+  shovel and stops at the first thing it hits, so it only reached a Tulip Snake (a tiny hitbox on the ground) right at your feet.
+  A punch that didn't hit one now also hits the nearest Tulip Snake a shovel swing would reach, with LethalHands' own punch.
+  Checked from the code only, not run in the game yet
 - New small part **Surfaced sea mines** (on by default; Surfaced 1.7.1 with HazardControl 1.0.1): HazardControl makes the game's
   landmines go off when a monster walks onto them, but Surfaced's sea mines have their own trigger code and only went off for
   players. A monster now sets a sea mine off the same way (host only, through the mine's own explosion call), whenever
