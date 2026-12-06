@@ -14,7 +14,7 @@ namespace ModpackHarmonizer.ModFixes
     {
         /// <summary>Shown in the menu and the start of its settings section.</summary>
         internal abstract string Title { get; }
-        /// <summary>The fixed mod's plugin GUID (its BepInPlugin).</summary>
+        /// <summary>The fixed mod's plugin GUID (its BepInPlugin), or null for a guard that protects against any mod (the game's own code never trips it).</summary>
         internal abstract string ModGuid { get; }
         /// <summary>The fixed mod's name, as players know it.</summary>
         internal abstract string ModName { get; }
@@ -43,7 +43,7 @@ namespace ModpackHarmonizer.ModFixes
         {
             Enabled = config.Bind(Part.SectionName(Title, "General"), "Enabled", true, Description + " Works from the next game start.");
             LethalConfigSupport.TryRegister(config, null, Log);
-            if (!Chainloader.PluginInfos.ContainsKey(ModGuid)) { Off = $"{ModName} isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: {ModName} isn't installed, nothing to do"); return; }
+            if (ModGuid != null && !Chainloader.PluginInfos.ContainsKey(ModGuid)) { Off = $"{ModName} isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: {ModName} isn't installed, nothing to do"); return; }
             var nothing = NothingToDo();
             if (nothing != null) { Off = nothing; Log.LogInfo($"{Name}: {nothing}"); return; }
             if (!Enabled.Value) { Off = $"It's OFF in the settings, so {ModName} works as before (from the next game start)."; Log.LogInfo($"{Name}: off in the settings"); return; }
@@ -76,6 +76,6 @@ namespace ModpackHarmonizer.ModFixes
         }
 
         /// <summary>All of them, in the order they show in the menu.</summary>
-        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666(), new CasinoRoulette(), new Radiation(), new Symbiosis(), new FireExits(), new BrutalWarzone(), new BrutalNames(), new RatsQuit(), new RollingGiantQuit(), new DiceQuit(), new HuntdownRewards(), new Scp4271(), new Seamines(), new TulipPunch() };
+        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666(), new CasinoRoulette(), new Radiation(), new Symbiosis(), new FireExits(), new BrutalWarzone(), new BrutalNames(), new RatsQuit(), new RollingGiantQuit(), new DiceQuit(), new HuntdownRewards(), new Scp4271(), new Seamines(), new TulipPunch(), new ChuteSlot(), new SlotGuard(), new BoomboxBelt() };
     }
 }

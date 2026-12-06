@@ -17,6 +17,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) 1.1.5 | Its gnomes and ducks couldn't run their AI (old game calls), and the duck's network messages threw errors | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22 | "Failed to destroy network objects" at every take-off without a Warzone (not a v81 break) | No error; Warzone works as before | Automated one-player run: 4 errors before, 0 after |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) 0.13.22 with Emergency Dice Updated and Moonswept | Its Bad Dice, Cleaners and Moving Turrets events (and No turrets) looked for those mods' dice and monsters by old names and got blanks (not a v81 break) | Finds them under their current names | Automated one-player run: all five names found, 0 errors |
+| [Boombox Controller](https://thunderstore.io/c/lethal-company/p/KoderTeh/Boombox_Controller/) 1.2.7 | An error every frame while you held the item on your v81 belt slot and looked at an item; its pick-up tip stopped updating | Its slot check knows the belt slot | Not run in a game by us yet (the user tests it live) |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) 1.0.0 | Its creepy Bracken sound never played ("404 Not Found": it looked in an old folder name) | Plays it from the folder it's installed in | Automated |
 | [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) 1.1.2 and [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) 2.0.0 (and any moon made before the Company Cruiser update) | An error every frame on the moon (lag; over 20,000 in one landing) and bought items never delivered there | No error, deliveries arrive (a hidden stand-in for the dropship ropes the moon doesn't have) | Automated one-player game runs on both moons, off and on (thousands of errors and no delivery off; none and delivered on) |
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) 1.14.2 | Leaving a game, its reset of dice effects failed half-way with an error (not a v81 break) | The reset runs fully | Automated one-player run: 1 error before, 0 after |
@@ -41,6 +42,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) 1.0.3 | Its monster never started (an undefined tag) | It starts | Loads in one game run |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 | **Every player death threw an error** (with SnowyLib 1.28.0) | Fixed | Loads in one game run |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
+| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | The chute removed the slot you had selected, not always the one the stored item was in (belt slot, extra slots); a friend's game crashed right after the host stored a belt item | The chute removes the slot the stored item is really in | Not run in a game by us yet (the user tests it live) |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | One-player automated game run (2026-12-05) |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 with [HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) | Monsters walked over sea mines, while HazardControl makes landmines go off for them (not a v81 break) | Monsters set sea mines off too, while HazardControl's setting is on | Automated one-player game runs, off and on (no blast off, blast on) |
@@ -116,6 +118,12 @@ this does the same.
   sea mines didn't. Now they do too, whenever HazardControl's setting for landmines is on.
 - **Can't punch a Tulip Snake?** LethalHands' punch reached it only right at your feet. Now a punch hits it wherever a shovel
   swing would, with LethalHands' own punch.
+
+**Ship chute and the belt slot** (ShipInventoryUpdated, Boombox Controller)
+- **Game crashed when someone used the ship chute?** The chute removed the slot you had selected, not always the slot the stored
+  item was in. Now it removes the right one, and a mod asking to remove an item from a slot that doesn't exist is skipped instead
+  of breaking every player's game.
+- **Errors while holding an item on your belt?** Boombox Controller's pick-up tip didn't know the v81 belt slot. Now it does.
 
 **Keybinds** (every mod's keys)
 - **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND

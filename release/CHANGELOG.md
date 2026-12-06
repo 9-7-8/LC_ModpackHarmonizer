@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.1.13
+
+2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.
+
+- New small part **ShipInventory chute** (on by default; ShipInventoryUpdated 2.0.10): the chute removed the slot you had
+  selected, trusting it held the stored item; with the v81 belt slot (slot 50) and mods that add or change slots, they can
+  differ. It now removes the slot the stored item is really in, and removes nothing (with a warning) if it's in none
+- New part **Item slot guard** (on by default): a mod asking the game to remove an item from a slot that doesn't exist
+  (`DestroyItemInSlot` / `DestroyItemInSlotAndSync`) is skipped with a warning naming the mod, instead of an error on every
+  player's game. The game's own code never asks for such a slot
+- New small part **Boombox Controller belt slot** (on by default; Boombox Controller 1.2.7): its pick-up tip used a pre-v81 slot
+  check that threw an error every frame while you held the item on your belt slot and looked at an item. Its check now knows the
+  belt slot
+
 ## 0.1.12
 
 2026-12-06, GitHub pre-release.
