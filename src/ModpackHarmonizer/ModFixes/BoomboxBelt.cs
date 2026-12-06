@@ -29,19 +29,23 @@ namespace ModpackHarmonizer.ModFixes
             Log.LogInfo("Patched Boombox Controller's VisionManager.FirstEmptyItemSlot: it knows the v81 belt slot.");
         }
 
-        static bool Prefix(PlayerControllerB __instance, ref int __result)
+        // FirstEmptyItemSlot is STATIC and its only parameter is named __instance. Harmony gives a prefix's __instance parameter the
+        // object the method runs on, which for a static method is null; 0.1.13 used that name, saw null, let the original run, and the
+        // error went on. The player is the first argument, so it's taken by position (__0).
+        static bool Prefix(PlayerControllerB __0, ref int __result)
         {
             try
             {
-                if (Fix.Off != null || __instance == null || __instance.ItemSlots == null) return true;
-                var slots = __instance.ItemSlots;
-                int current = __instance.currentItemSlot;
+                if (Fix == null || Fix.Off != null) return true;
                 __result = -1;
+                var slots = __0 != null ? __0.ItemSlots : null;
+                if (slots == null) return false;
+                int current = __0.currentItemSlot;
                 if (current >= 0 && current < slots.Length && slots[current] == null) __result = current;
                 else for (int i = 0; i < slots.Length; i++) if (slots[i] == null) { __result = i; break; }
                 return false;
             }
-            catch (Exception e) { Fix.Log.LogError($"Boombox Controller's slot check went wrong; its own runs: {e}"); return true; }
+            catch (Exception e) { Fix?.Log.LogError($"Boombox Controller's slot check went wrong; its own runs: {e}"); return true; }
         }
 
         static BoomboxBelt Fix => (BoomboxBelt)Array.Find(All, f => f is BoomboxBelt);

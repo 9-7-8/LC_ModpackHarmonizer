@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.14
+
+2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.
+
+- **Boombox Controller belt slot** part: in 0.1.13 it said it was patched but did nothing, so the error went on every frame.
+  Boombox Controller's `FirstEmptyItemSlot` is a static method whose player parameter is named `__instance`; a Harmony prefix
+  parameter with that name gets the object the method runs on, which for a static method is null, so the part saw no player
+  and let the old check run. It now takes the player by position and always gives the answer itself, never reading past the
+  end of the slots (any number of slots, any selected slot, the belt slot 50 included)
+
 ## 0.1.13
 
 2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.

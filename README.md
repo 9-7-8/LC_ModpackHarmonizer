@@ -119,7 +119,7 @@ It has forty-four parts. The first three are older harmonizers of ours, with the
 | [LethalHands tulip snakes](#lethalhands-tulip-snakes) | (new, 0.1.12) | Small fix for one mod: LethalHands' punches reach a Tulip Snake where a shovel would |
 | [ShipInventory chute](#shipinventory-chute) | (new, 0.1.13) | Small fix for one mod: ShipInventoryUpdated's chute removes the slot the stored item is really in (the v81 belt slot included) |
 | [Item slot guard](#item-slot-guard) | (new, 0.1.13) | A mod asking to remove an item from a slot that doesn't exist is skipped, instead of an error on every player's game |
-| [Boombox Controller belt slot](#boombox-controller-belt-slot) | (new, 0.1.13) | Small v81 fix for one mod: Boombox Controller's pick-up tip knows the belt slot (no error every frame) |
+| [Boombox Controller belt slot](#boombox-controller-belt-slot) | (new, 0.1.13; fixed 0.1.14) | Small v81 fix for one mod: Boombox Controller's pick-up tip knows the belt slot (no error every frame) |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the forty-seven parts, and each part's own menu opens under it. The old
@@ -1692,7 +1692,9 @@ game's pick-up tip, and to show "Inventory full!" it calls its own copy of the g
 **What this part does** (setting **Boombox Controller belt slot - General / Enabled**, on by default; nothing without Boombox
 Controller). A prefix on `VisionManager.FirstEmptyItemSlot(PlayerControllerB)` gives the same answer without reading past the end:
 the selected slot if it's a normal slot and empty, else the first empty slot, else -1 (Boombox Controller then shows "Inventory
-full!" as before).
+full!" as before). Every index is bounds-checked, so any number of slots (ReservedItemSlotCore's extra ones too) and any selected
+slot are safe. The method is static and its parameter is named `__instance`, so the prefix takes the player by position (`__0`):
+a Harmony parameter named `__instance` gets null on a static method, which is why 0.1.13 logged "Patched" yet the error went on.
 Files: `src/ModpackHarmonizer/ModFixes/BoomboxBelt.cs`.
 
 | Mod | Version | Plugin | Checked |
