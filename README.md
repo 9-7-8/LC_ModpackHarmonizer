@@ -37,6 +37,7 @@ checked any of these by hand or with two players yet.**
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: at every take-off it despawns its Warzone object even when there was no Warzone, and logs `Failed to destroy network objects.` (4 times per landing in the friends pack) | Only despawns a spawned Warzone object, on the server; otherwise just ends Warzone as the original does first | [Brutal Company Minus](#brutal-company-minus) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 4 errors before, 0 with the part |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0, its Bad Dice, Cleaners, Moving Turrets and No turrets events look for those mods' assets by old names (`GetItem(MysteryDiceItem) failed` and four more) and get blank items and enemies | Swaps each old name for the current one when only the current one is loaded ([details](#brutal-company-minus-names)) | Brutal Company Minus names - General / Enabled | Automated one-player run 2026-12-05: all five names found, the events' items and enemies have prefabs, 0 errors |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
+| [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Guodan | Its moon's item dropship was made before the Company Cruiser update and has no ropes, which v81's `ItemDropship.Update` reads every frame: a `NullReferenceException` every frame on the moon (10,233 in one landing, lag), and bought items never arrive there | Gives that dropship a hidden stand-in rope (any moon with this problem, not only these two) | [Older moons' dropship](#older-moons-dropship) - General / Enabled | Code and moon files only, **not run in the game yet**: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the error counts are from a friends session (2026-12-05) |
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) | 1.14.2 | slayer6409 | Not a v81 break: leaving a game, `Networker.OnNetworkDespawn` clears its `Instance` before its reset uses it: a `NullReferenceException`, and the rest of the reset (flying, meteors, lever shake, ...) never runs | Runs the reset first, then clears `Instance` | [Emergency Dice](#emergency-dice) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
 | [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
@@ -47,6 +48,7 @@ checked any of these by hand or with two players yet.**
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
+| [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) | 2.0.0 | LethalMatt | The same as Crest: its dropship has no ropes, so a `NullReferenceException` every frame on the moon (22,007 and 18,713 in two landings, lag), and bought items never arrive there | The same: a hidden stand-in rope | [Older moons' dropship](#older-moons-dropship) - General / Enabled | Code and moon files only, **not run in the game yet**: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the error counts are from a friends session (2026-12-05) |
 | [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: closing the game, each item destroyed after the network is gone throws `NullReferenceException` in its `GrabbableObject.OnDestroy` postfix (`Plugin.IsServerOrHost` has no null check) | No network = not the host, so those items are skipped | [Rats](#rats) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
 | [Rolling Giant](https://thunderstore.io/c/lethal-company/p/SoftDiamond/RollingGiant/) | 2.6.3 | SoftDiamond | Not a v81 break: closing the game logs "Error while disconnecting" (`NullReferenceException` in `CustomConfig.SetCurrentAi`, no null check on `NetworkManager.Singleton`) | No network = not the host (no giants to reset); its settings are restored as before | [Rolling Giant](#rolling-giant) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
@@ -70,7 +72,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has thirty parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has thirty-seven parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -91,6 +93,7 @@ It has thirty parts. The first three are older harmonizers of ours, with their c
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
+| [Older moons' dropship](#older-moons-dropship) | (new, unreleased) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
@@ -101,7 +104,7 @@ It has thirty parts. The first three are older harmonizers of ours, with their c
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the thirty parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the thirty-seven parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -950,6 +953,39 @@ burrowing, carried) or that aren't walking anywhere are never touched. Files: `s
 Checked: loads and patches in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); not yet seen putting an enemy back
 <!-- /part: offmesh -->
 
+## Older moons' dropship
+<!-- part: moondropship -->
+**The problem.** Every moon scene has its own copy of the item dropship (`ItemDropship`). The Company Cruiser update (v55) gave
+the dropship two new fields, `ropes` (`LineRenderer[]`) and `ropeDestinations` (`Transform[]`), for the cables that hold the
+Cruiser. Moons saved before that update have neither, so on v81 both are null. v81's `ItemDropship.Update` starts with
+`if (ropes[0].gameObject.activeInHierarchy)` on **every** game, before its host check, so it throws a `NullReferenceException`
+every frame for the whole time you're on the moon. Logging an exception with its stack every frame is the lag. And because it
+throws first, the rest of `Update` (the host's delivery timer) never runs: items bought there never arrive (read from the code). In a friends session
+(2026-12-05) that was 22,007 and 18,713 errors on [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/)
+(two landings) and 10,233 on [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/); none on vanilla moons or on newer
+modded ones. No mod is in the stack: the game's own code reads the moon's incomplete dropship. Reading both moons' scene files
+(UnityPy) shows their `ItemDropship` has `shipAnimator`, `itemSpawnPositions` and `triggerScript`, and no `ropes`,
+`ropeDestinations` or `deliverVehiclePoint`.
+
+**What this part does** (setting **Older moons' dropship - General / Enabled**, on by default; any moon): a postfix on
+`ItemDropship.Start` (every game, once per landing). If the dropship's `ropes` is null or empty, or has a missing entry, it gets
+one stand-in: a `LineRenderer` on a new child object that is inactive. The game's rope code then sees
+`ropes[0].gameObject.activeInHierarchy == false` and skips it, as it does on a vanilla moon whose ropes are hidden, and the rest of
+`Update` runs again. A missing rope destination gets the dropship's own transform (only read for an active rope). A dropship whose
+ropes are there is never touched. Nothing is shown and nothing new is added: the stand-in is never active. It logs one line per
+fixed dropship. Files: `src/ModpackHarmonizer/MoonDropship/`.
+
+**Not fixed:** the Company Cruiser on such a moon. These dropships also have no `deliverVehiclePoint` and no Cruiser animation,
+so a Cruiser ordered there would still go wrong; that would need the moon itself updated.
+
+**Supported mods** (any moon with the problem; these are the two seen)
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) | 2.0.0 | Its scene file read (`outpost31_scene.lethalbundle`); the friends session's log (no mod in the stack); the game's decompiled `ItemDropship`. Not run in the game yet |
+| [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Its scene file read (`crestscene.lethalbundle`); the same log and code. Not run in the game yet |
+<!-- /part: moondropship -->
+
 ## Outside spawn hold
 <!-- part: outsidehold -->
 **The problem.** In vanilla, dangerous monsters don't arrive outside in the morning: the game's hourly outside spawning
@@ -1561,7 +1597,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1638,6 +1674,7 @@ mod's own Harmony name.
 | `Surfaced.NemoAI` coroutines `DoIncreaseMovementSpeed`, `DoIncreaseJumpHeight`, `DoIncreaseReach`, `DoMassiveSpeedIncrease`, `DoDecreaseJumpHeight`, `DoSensitivityDecrease`, `DoStopMoving`, `DoFishDeathBoost` (their state machines' `MoveNext`); `NemoAI.OnDisable` | Prefix + Postfix; Prefix (replaces it) | Surfaced clownfish | Records what each effect changed; takes it back when the fish goes |
 | `StartOfRound.ReviveDeadPlayers` | Postfix | Surfaced clownfish | Ship leaving or in orbit: takes back any clownfish effect still recorded |
 | `Terminal.TextPostProcess` | Postfix (last) | Moon page | On the moons page with Brutal Company Minus' numbers: one explaining line at the top, its `Format:` line out |
+| `ItemDropship.Start` | Postfix | Older moons' dropship | A dropship with no ropes (a moon made before v55) gets a hidden stand-in rope |
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
 | `RoundManager.SpawnRandomOutsideEnemy` | Prefix (last), Finalizer | Outside spawn hold | Before the hour, dangerous outside monsters are `spawningDisabled` for that call only |
@@ -1673,7 +1710,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

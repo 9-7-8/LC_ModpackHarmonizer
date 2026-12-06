@@ -87,6 +87,9 @@ namespace ModpackHarmonizer
             // added 2026-12-05 (unreleased, queue 5cc + 5cf): clashing keys move to a free key near S; the game's and core mods' keys stay
             new Part { Title = Keybinds.Plugin.Title, Guid = Keybinds.Plugin.Guid,
                 Begin = Keybinds.Plugin.Start, TurnOff = Keybinds.Plugin.TurnOff, Off = () => Keybinds.Safety.Off, Menu = () => new Keybinds.Menu() },
+            // added 2026-12-05 (unreleased, queue 5dc): moons made before v55 (Outpost 31, Crest) have a dropship with no ropes; it gets a hidden stand-in
+            new Part { Title = MoonDropship.Plugin.Title, Guid = MoonDropship.Plugin.Guid,
+                Begin = MoonDropship.Plugin.Start, TurnOff = MoonDropship.Plugin.TurnOff, Off = () => MoonDropship.Safety.Off, Menu = () => new MoonDropship.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
