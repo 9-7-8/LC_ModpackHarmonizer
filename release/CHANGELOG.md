@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- New part **Join and leave handlers** (on by default, any mod): Netcode calls every mod's join (and leave) handler as one chain,
+  so the first that throws skips the rest, the game's own included. With Mystery Button 1.2.2, a button gone before anyone joined kept a
+  dead join handler; after the host re-hosted, joiners got a black screen and no body. Each handler now runs on its own, the game's
+  first; a handler whose object was destroyed is taken off (one error line naming its mod), other errors are still logged with the
+  mod's name. Checked from the code and the session's logs only, not run in the game yet
 - New part **Older moons' dropship** (on by default, any moon): moons made before the Company Cruiser update (Outpost 31, Crest)
   have an item dropship without the ropes v81's dropship code reads every frame, so they threw a `NullReferenceException` every
   frame (lag; over 20,000 in one landing) and items bought there were never delivered. Their dropship gets a hidden stand-in rope.
