@@ -42,6 +42,7 @@ checked any of these by hand or with two players yet.**
 | [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
+| [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | ProjectSCP | Not a v81 break: when SCP-427-1 throws a player it freezes them for 2 seconds with a coroutine (`SCP4271AI.FreezePlayer`), and its `KillEnemy` calls `StopAllCoroutines`. Killed inside those 2 seconds, the unfreeze never runs: the player can't move, look or interact until revived at the end of the day (live play, 2026-12-05: a shovel kill; even the spectator camera stayed stuck) | When SCP-427-1 is killed or removed, the player it was still holding still is unfrozen (only if the flags are still set) | [SCP-427-1](#scp-427-1) - General / Enabled | Code only, **not run in the game yet**: the session's log and HeavyItemSCPs' decompiled `SCP4271AI` |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Code only, **not run in the game yet**: the game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
@@ -74,7 +75,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has thirty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has forty parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -106,9 +107,10 @@ It has thirty-nine parts. The first three are older harmonizers of ours, with th
 | [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
 | [Brutal Company Minus](#brutal-company-minus), [Rats](#rats), [Rolling Giant](#rolling-giant), [Emergency Dice](#emergency-dice), [Huntdown](#huntdown) | (new, 0.1.11) | Small fixes for one mod each: errors at take-off (Brutal Company Minus) and when closing the game (Rats, Rolling Giant, Emergency Dice, whose dice effects now reset fully), and Huntdown rewards that went missing with Emergency Dice |
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
+| [SCP-427-1](#scp-427-1) | (new, unreleased) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the thirty-nine parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the forty parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1455,6 +1457,33 @@ If nothing is left, the reward is skipped with a warning and the mission still e
 Setting **Huntdown - General / Enabled**. Files: `src/ModpackHarmonizer/ModFixes/HuntdownRewards.cs`.
 <!-- /part: huntdownrewards -->
 
+## SCP-427-1
+<!-- part: scp4271 -->
+[HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) 2.0.0 (ProjectSCP, plugin `ProjectSCP.HeavyItemSCPs`), its monster SCP-427-1 (`HeavyItemSCPs.SCP.SCP427.SCP4271AI`).
+
+**The problem.** When SCP-427-1 runs into the local player fast enough to throw them, `OnCollideWithPlayer` calls
+`FreezePlayer(player, 2f)`. That starts a coroutine which sets the player's `disableInteract`, `disableLookInput` and
+`disableMoveInput`, waits 2 seconds, then clears them. `SCP4271AI.KillEnemy` calls `StopAllCoroutines()`, so if it's killed inside
+those 2 seconds the coroutine stops before the clearing step: the player can't move, look around or use anything until the game
+revives them at the end of the day (`StartOfRound`'s revive resets those flags). In live play (2026-12-05) a player shovel-killed it
+right after being thrown and stayed frozen, then could not move the spectator camera either; "Respawning fixed it".
+
+**What this part does** (setting **SCP-427-1 - General / Enabled**, on by default; nothing without HeavyItemSCPs, found by its plugin
+GUID). A postfix on `SCP4271AI.FreezePlayer` notes the player and when their freeze ends. Postfixes on `SCP4271AI.KillEnemy` and
+`SCP4271AI.OnDestroy` (destroying also stops the coroutine) clear the three flags for each player whose freeze from that SCP-427-1 was
+still running, only if one of them is still set, and only if no other SCP-427-1's freeze on that player is still running (that one
+clears them itself). A freeze that already ended is never touched, so other code that sets those flags isn't undone. It runs where the
+freeze ran: the thrown player's own game. Only `SCP4271AI`'s own methods are patched (never `EnemyAI`'s); if any is missing (another
+HeavyItemSCPs version), the part turns itself off with one error line and patches nothing. Files: `src/ModpackHarmonizer/ModFixes/Scp4271.cs`.
+
+**Not fixed:** its grab's failsafe (`Grab`'s 5-second `FailsafeCoroutine`, which calls SnowyLib's `FreezePlayer(player, false)`) is
+stopped the same way, but nothing in `SCP4271AI` freezes a player for it to undo, so it was left alone.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | `ProjectSCP.HeavyItemSCPs` | Code only, **not run in the game yet**: its decompiled `SCP4271AI`; the session's log (frozen after the kill) |
+<!-- /part: scp4271 -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -1677,7 +1706,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -1764,6 +1793,7 @@ mod's own Harmony name.
 | `ExtensionLadderItem.ItemActivate` | Transpiler | Symbiosis (only with Symbiosis installed) | `playerHeldBy.DiscardHeldObject()` skipped when no player holds the ladder (a hoarding bug used it) |
 | `EnemyAI.Start` | Postfix | Outside spawn hold | Host, before the hour: a dangerous monster that appears outside (not near a player, not from the scene) is despawned the next frame (decided then, after DawnLib's `Start` hook has set the type's outside mark back) |
 | `SCP3199.SCP3199.SCP3199AI.Start` (SCP-3199) | Transpiler | SCP-3199 | Takes out the undefined `"treat"` tag's two lines |
+| `HeavyItemSCPs.SCP.SCP427.SCP4271AI.FreezePlayer`, `.KillEnemy`, `.OnDestroy` (HeavyItemSCPs) | Postfix, Postfix, Postfix | SCP-427-1 | Notes who it froze; when it's killed or removed, unfreezes a player whose freeze it cut short |
 | `SCP966.Ai.Scp966.DoAIInterval`, `.SendIfTargetHasLowStamServerRpc`, `.HitEnemy` (SCP-966) | Prefix, Prefix, Transpiler | SCP-966 | No attack without a target |
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
@@ -1791,7 +1821,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
