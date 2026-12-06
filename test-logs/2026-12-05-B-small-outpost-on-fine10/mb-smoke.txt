@@ -1,0 +1,13 @@
+DONE
+0 exceptions, 0 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   16.2 s  OK   reached the main menu
+   41.1 s  OK   new save, in the ship
+   56.1 s  OK   found moon scene Outpost
+   97.8 s  OK   landed on Outpost 31 (interior built: True)
+  175.8 s  OK   died
+  207.4 s  OK   ship took off, back in orbit
+  227.4 s  OK   alive again in orbit
+
+--- errors and exceptions ---

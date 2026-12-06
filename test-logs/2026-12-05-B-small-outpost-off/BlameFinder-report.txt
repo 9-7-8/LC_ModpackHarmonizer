@@ -1,0 +1,143 @@
+Blame Finder 0.2.0 report
+Written 2026-12-05 22:17:08, 3 min 38 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 32.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  MH Diag B (MHDiagB): 1 distinct error, 1 time
+  No mod named: 1 distinct error, 10,830 times
+  In total: 10,831 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 34 DLLs in 0.4 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        5.6 s  Blame Finder's preloader started     421 MB
+        7.0 s  preloader done                       425 MB
+        9.8 s  chainloader ready                    1,140 MB
+       34.7 s  plugins loaded                       2,456 MB
+       53.1 s  main menu                            4,950 MB
+       78.0 s  in the ship (first time)             5,701 MB
+  Highest commit up to the main menu: 4,992 MB.
+  Highest commit so far: 5,965 MB; now 5,923 MB.
+
+  Slowest plugins to load (32 plugins took 24.5 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+     11.83 s  More Ship Upgrades 3.14.3  (malco-Lategame_Upgrades)
+      3.08 s  Surfaced 1.7.1  (SurfacedTeam-Surfaced)
+      2.15 s  Custom Emotes API 1.18.0  (Gemumoddo-LethalEmotesAPI)
+      1.87 s  HeavyItemSCPs 2.0.0  (ProjectSCP-HeavyItemSCPs)
+      1.08 s  DawnLib 0.9.27  (TeamXiaolan-DawnLib)
+      0.87 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.48 s  Modpack Harmonizer 0.1.11  (9_7_8-Modpack_Harmonizer)
+      0.46 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.37 s  DawnLib.DuskMod 0.9.27  (TeamXiaolan-DawnLib)
+      0.33 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.33 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.30 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.27 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.16 s  PathfindingLib 2.4.2  (Zaggy1024-PathfindingLib)
+      0.14 s  LCMaxSoundsFix 1.2.0  (Hardy-LCMaxSoundsFix)
+
+  Asset bundles by mod, most memory first (14 mods; 34 bundles loaded at once, 5 in the background, 415 asset loads):
+     memory    time  bundles  assets  mod
+       323 MB   0.75 s      0       4  Guodan-Crest  + 2 in the background (106 MB of files, done by 39.3 s)
+       251 MB   2.74 s     11      21  SurfacedTeam-Surfaced
+       179 MB   2.02 s      1     188  malco-Lategame_Upgrades
+       175 MB   1.71 s      5      12  ProjectSCP-HeavyItemSCPs
+       146 MB   0.54 s      0       4  LethalMatt-Outpost_31  + 3 in the background (87 MB of files, done by 94.3 s)
+       123 MB   0.47 s      2      27  notnotnotswipez-MoreCompany
+        78 MB   1.63 s      6     106  Gemumoddo-LethalEmotesAPI
+         9 MB   0.06 s      3      10  TeamXiaolan-DawnLib
+         6 MB   0.03 s      1       1  Evaisa-LethalLib
+         3 MB   0.05 s      1      19  AinaVT-LethalConfig
+         1 MB   0.02 s      1       6  Rune580-LethalCompany_InputUtils
+         0 MB   0.02 s      1       2  Snowlance-SnowyLib
+         0 MB   0.01 s      1      14  SlapItNow-LethalHands
+         0 MB   0.00 s      1       1  SolidStone-SolidLib
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      9.08 s at 13.6 s, after: [BepInEx] Loading [More Ship Upgrades 3.14.3]
+              next line: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+      4.84 s at 39.3 s, after: [LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      3.20 s at 34.7 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+      3.13 s at 50.0 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [MoreCompany] LANMenu startLAN Patched
+      2.73 s at 7.1 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      2.15 s at 26.3 s, after: [BepInEx] Loading [Custom Emotes API 1.18.0]
+              next line: [Custom Emotes API] display name wasn't set, using
+      1.74 s at 46.2 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [Unity Log] Saving changed settings
+      1.56 s at 48.2 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent PumaEnemy's area mask from 0x00002FFF to 0x02002FFF to all…
+      1.15 s at 22.7 s, after: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+              next line: [More Ship Upgrades] Registed sample for the enemy "centipede"...
+      1.09 s at 33.0 s, after: [PathfindingLib] Changed prefabbed NavMeshAgent SCP427_1's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allo…
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent SCP513_1's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allo…
+  Blame Finder's own measuring took 9 ms.
+
+ERRORS BY MOD
+
+=== MH Diag B (MHDiagB): 1 distinct error, 1 time
+[1] ArgumentException: 1 time, first seen on the moon (Outpost 31) at 22:15:11
+    Error from log source "MH Diag B": DIAGB MINE spawn: System.ArgumentException: The Object you want to instantiate is null.
+    Why: most likely MH Diag B: first mod code in the stack
+    Stack:
+      at UnityEngine.Object.Instantiate (UnityEngine.Object original, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation) [0x00049] in <c39a522eee05469b8171a6cfeb646c59>:IL_0049
+      at UnityEngine.Object.Instantiate[T] (T original, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation) [0x00001] in <c39a522eee05469b8171a6cfeb646c59>:IL_0001
+      at MHDiagB.Diag+Runner+<Seamine>d__8.MoveNext () [0x000f3] in <1433caa11dc3434ea82547e39825fa8f>:IL_00F3
+
+=== No mod named: 1 distinct error, 10,830 times
+[2] NullReferenceException in ItemDropship.Update: 10,830 times, first seen in orbit at 22:14:26
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Mods patching ItemDropship.Update: More Ship Upgrades (transpiler)
+    Stack:
+      (wrapper dynamic-method) ItemDropship.DMD<ItemDropship::Update>(ItemDropship)
+
+PLUGINS (32)
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Custom Emotes API 1.18.0 (com.weliveinasociety.CustomEmotesAPI) from Gemumoddo-LethalEmotesAPI 1.18.0
+  CustomDeathPenalty 1.9.5 (impulse.CustomDeathPenalty) from SillySquad-CustomDeathPenalty 1.9.5
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  HazardControl 1.0.1 (HazardControl) from Sehelitar-HazardControl 1.0.1
+  HeavyItemSCPs 2.0.0 (ProjectSCP.HeavyItemSCPs) from ProjectSCP-HeavyItemSCPs 2.0.0
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  LCMaxSoundsFix 1.2.0 (.LCMaxSoundsFix) from Hardy-LCMaxSoundsFix 1.2.0
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  Lethal Hands 23.0.2 (SlapitNow.LethalHands) from SlapItNow-LethalHands 23.0.2
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH Diag B 0.0.1 (local.mhdiagb) from MHDiagB
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.11 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.11
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  PSCPLibrary 0.1.1 (ProjectSCP.PSCPLibrary) from ProjectSCP-PSCPLibrary 0.1.1
+  PSCPLibrary.IT 1.0.0 (ProjectSCP.PSCPLibrary.IT) from ProjectSCP-PSCPLibrary 0.1.1
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  SnowyLib 1.29.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.29.0
+  Solid's Library 1.2.1 (solidlib) from SolidStone-SolidLib 1.3.1
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  Surfaced 1.7.1 (Surfaced) from SurfacedTeam-Surfaced 1.7.1

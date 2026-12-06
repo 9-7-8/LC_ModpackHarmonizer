@@ -26,8 +26,10 @@ namespace ModpackHarmonizer
 
         internal string Section(string section) => SectionName(Title, section);
 
-        /// <summary>Settings sections are the old ones with the part's title in front, so two parts never share a section.</summary>
-        internal static string SectionName(string title, string section) => title + " - " + section;
+        /// <summary>Settings sections are the old ones with the part's title in front, so two parts never share a section.
+        /// BepInEx refuses = \n \t \ " ' [ ] in section names (Bind throws, and a settings file holding one can't be read at all),
+        /// so they're left out: the part "Older moons' dropship" has the section "Older moons dropship - General".</summary>
+        internal static string SectionName(string title, string section) => new string((title + " - " + section).Where(c => "=\n\t\\\"'[]".IndexOf(c) < 0).ToArray());
 
         internal static readonly List<Part> All = new List<Part>
         {
