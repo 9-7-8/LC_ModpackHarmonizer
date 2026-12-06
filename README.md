@@ -1549,7 +1549,7 @@ revives them at the end of the day (`StartOfRound`'s revive resets those flags).
 right after being thrown and stayed frozen, then could not move the spectator camera either; "Respawning fixed it".
 
 **What this part does** (setting **SCP-427-1 - General / Enabled**, on by default; nothing without HeavyItemSCPs, found by its plugin
-GUID). A postfix on `SCP4271AI.FreezePlayer` notes the player and when their freeze ends. Postfixes on `SCP4271AI.KillEnemy` and
+GUID; HeavyItemSCPs is a soft dependency, so it always loads first). A postfix on `SCP4271AI.FreezePlayer` notes the player and when their freeze ends. Postfixes on `SCP4271AI.KillEnemy` and
 `SCP4271AI.OnDestroy` (destroying also stops the coroutine) clear the three flags for each player whose freeze from that SCP-427-1 was
 still running, only if one of them is still set, and only if no other SCP-427-1's freeze on that player is still running (that one
 clears them itself). A freeze that already ended is never touched, so other code that sets those flags isn't undone. It runs where the
