@@ -62,6 +62,7 @@ checked any of these by hand or with two players yet.**
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) | 1.1.7 | ProjectSCP | Hit by another monster (EverythingCanDieAlternative), it attacks with no target: a `NullReferenceException` every AI tick, and it stands still; again when it dies | Goes back to roaming, as when it loses a player | [SCP-966](#scp-966) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | necrowing | "Undefined target method" for its mask-use patch (`GrabbableObject.ActivateItemServerRpc` is `ActivateItemRpc` in v81) and a `TypeLoadException` for `DunGen.CoroutineHelper` (moved to DunGen.dll) in `HUDManager.Start`, so the stealth meter breaks; and its Clay Surgeon patch is invalid on v81, which stops the rest of its patching: a `NullReferenceException` every frame and **deaths that never finish** | The [v81 call fixer](#v81-call-fixer) loads a fixed copy: the patch aimed at `ActivateItemRpc`, the type pointed at DunGen.dll, its "every other use on the host" skip taken out (v81's call runs once there, not twice), the Clay Surgeon patch's call given v81's 4th argument, its RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | A clownfish's effects (speed, jump, reach) stayed **for good** when the fish was destroyed while they ran (its `OnDisable` undo throws after the first effect, and the death boost was never undone) | Takes back exactly what each effect added, when the fish goes or the round ends | [Surfaced clownfish](#surfaced-clownfish) - General / Enabled | one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) |
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | Not a v81 break: with [HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) 1.0.1 (its `EnemiesTriggerMines`, on by default) the game's landmines go off when a monster walks onto them, but Surfaced's sea mine has its own copy of the landmine's trigger code (players, bodies and held items only), so HazardControl never reaches it: monsters walked over sea mines (live play, 2026-12-05) | A monster sets off a sea mine the way HazardControl's landmines go off, while HazardControl's setting is on | [Surfaced sea mines](#surfaced-sea-mines) - General / Enabled | Code only, **not run in the game yet**: the decompiled `Seamine`, HazardControl's `LandminePatch` and the game's `Landmine`; the sea mine prefab |
 | [Symbiosis](https://thunderstore.io/c/lethal-company/p/NiceHairs/Symbiosis/) | 1.0.8 | NiceHairs | Two of its calls go to `HoarderBugAI` methods v81 made private (`DropItemAndCallDropRPC`, `DropItem`): `MethodAccessException` whenever a hoarding bug dies holding an item (its "Item Death Drop", on by default), which also stops the rest of the bug's `KillEnemy`, so the dead bug keeps the item where nobody can take it; and when a bug uses an extension ladder | Sends both calls through a helper that calls the same game method, so Symbiosis works as written | [Symbiosis](#symbiosis) - General / Enabled | one-player game run with FairAI 2026-12-05 ([before](test-logs/2026-12-05-MB-MHSymb-nofix): a landmine killed a bug carrying a spray can, `MethodAccessException`, the can stayed on the dead bug; [ladder error found](test-logs/2026-12-05-MB-MHSymb-fix1); [with the part](test-logs/2026-12-05-MB-MHSymb)): a bug killed holding a spray can dropped it, a bug used an extension ladder (dropped and set up, no error), FairAI's turret killed a bug holding a can and the can dropped; Symbiosis' item use ran; 0 errors |
 | [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) | 1.7.0 | Caigan | Its Golden Cheese has no scan node: `Scan node is missing for item!: goldencheese(Clone)` when one spawns, and it can't be scanned | Gives each spawned Tokucade item that has no scan node one like its siblings' (their range and layer; its own name, its value, scrap type) | [Tokucade Scrap](#tokucade-scrap) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3; the spawned cheese has a scan node like the Bnuuy Plush's. Scanning it by hand not tried |
 
@@ -75,7 +76,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has forty-two parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has forty-three parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -110,9 +111,10 @@ It has forty-two parts. The first three are older harmonizers of ours, with thei
 | [Brutal Company Minus](#brutal-company-minus), [Rats](#rats), [Rolling Giant](#rolling-giant), [Emergency Dice](#emergency-dice), [Huntdown](#huntdown) | (new, 0.1.11) | Small fixes for one mod each: errors at take-off (Brutal Company Minus) and when closing the game (Rats, Rolling Giant, Emergency Dice, whose dice effects now reset fully), and Huntdown rewards that went missing with Emergency Dice |
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
 | [SCP-427-1](#scp-427-1) | (new, unreleased) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
+| [Surfaced sea mines](#surfaced-sea-mines) | (new, unreleased) | Surfaced's sea mines with HazardControl: monsters set them off, like HazardControl's landmines |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the forty-two parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the forty-three parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1560,6 +1562,38 @@ stopped the same way, but nothing in `SCP4271AI` freezes a player for it to undo
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | `ProjectSCP.HeavyItemSCPs` | Code only, **not run in the game yet**: its decompiled `SCP4271AI`; the session's log (frozen after the kill) |
 <!-- /part: scp4271 -->
 
+## Surfaced sea mines
+<!-- part: seamines -->
+[Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 (SurfacedTeam, plugin `Surfaced`), its Old Seamine (`Seamine`, global namespace), with
+[HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) 1.0.1 (Sehelitar, plugin `HazardControl`). Queue 5dm, her words: "sea mines from that
+mod should explode when monsters hit it".
+
+**The problem.** The game's own landmine (`Landmine.OnTriggerEnter` / `OnTriggerExit`, v81) only reacts to the local player, a dead
+body or an item someone holds; monsters walk over it. HazardControl's setting `General / EnemiesTriggerMines` (on by default) adds
+postfixes on both: on the host, a collider on layer 19 (Enemies) that isn't a player, item or body presses the mine
+(`PressMineServerRpc`) and sets it off when it steps off (`TriggerMineOnLocalClientByExiting`). Surfaced's sea mine is a separate
+class with its own copy of the landmine's `OnTriggerEnter` (it goes off on entering, not on leaving), so HazardControl's patches
+never reach it: in the same pack landmines blew up under monsters and sea mines didn't. Its prefab is set up like the landmine
+(layer 21 MapHazards, a kinematic Rigidbody and a trigger sphere), so monsters' colliders do reach its trigger; it just ignores them.
+Without HazardControl, landmines ignore monsters too, and there's nothing to line up.
+
+**What this part does** (setting **Surfaced sea mines - General / Enabled**, on by default; nothing unless Surfaced and HazardControl
+are both installed). A postfix on `Seamine.OnTriggerEnter` does for the sea mine what HazardControl does for landmines, reading
+HazardControl's own `EnemiesTriggerMines` entry each time (its config sync writes the host's value there): on the host only, a
+collider on layer 19 that isn't tagged `Player`, `PhysicsProp` or `PlayerRagdoll*`, and isn't a dead monster's, calls the mine's own
+`TriggerMineOnLocalClientByExiting` when it hasn't gone off yet and is active. That is the same call a player stepping on it makes: it
+plays the trigger sound, marks it exploded and sends `ExplodeMineServerRpc`, whose ClientRpc sets it off on every game (blast,
+damage, the 0.5 s delay and removal unchanged). If another mod's prefix kept the original from running (Biodiversity's Aloe carrying
+a player, with its `LandminesBlowUpAloe` off), the postfix does nothing either. Found by name from Surfaced's own assembly; if a
+member is missing (another Surfaced version), the part turns itself off with one error line and patches nothing.
+Files: `src/ModpackHarmonizer/ModFixes/Seamines.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | `Surfaced` | Code only, **not run in the game yet**: its decompiled `Seamine`; the sea mine prefab in its `seamineassets` bundle (layer 21, kinematic Rigidbody, trigger sphere) |
+| [HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) | 1.0.1 | `HazardControl` | Its decompiled `LandminePatch` and settings |
+<!-- /part: seamines -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -1782,7 +1816,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -1874,6 +1908,7 @@ mod's own Harmony name.
 | `EnemyAI.Start` | Postfix | Outside spawn hold | Host, before the hour: a dangerous monster that appears outside (not near a player, not from the scene) is despawned the next frame (decided then, after DawnLib's `Start` hook has set the type's outside mark back) |
 | `SCP3199.SCP3199.SCP3199AI.Start` (SCP-3199) | Transpiler | SCP-3199 | Takes out the undefined `"treat"` tag's two lines |
 | `HeavyItemSCPs.SCP.SCP427.SCP4271AI.FreezePlayer`, `.KillEnemy`, `.OnDestroy` (HeavyItemSCPs) | Postfix, Postfix, Postfix | SCP-427-1 | Notes who it froze; when it's killed or removed, unfreezes a player whose freeze it cut short |
+| `Seamine.OnTriggerEnter` (Surfaced) | Postfix | Surfaced sea mines | Host, with HazardControl's `EnemiesTriggerMines` on: a monster's collider (layer 19) calls the mine's own `TriggerMineOnLocalClientByExiting` |
 | `SCP966.Ai.Scp966.DoAIInterval`, `.SendIfTargetHasLowStamServerRpc`, `.HitEnemy` (SCP-966) | Prefix, Prefix, Transpiler | SCP-966 | No attack without a target |
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
@@ -1901,7 +1936,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

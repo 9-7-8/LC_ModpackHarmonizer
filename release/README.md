@@ -42,6 +42,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | One-player automated game run (2026-12-05) |
+| [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 with [HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) | Monsters walked over sea mines, while HazardControl makes landmines go off for them (not a v81 break) | Monsters set sea mines off too, while HazardControl's setting is on | Code only, not run in the game yet |
 | [Symbiosis](https://thunderstore.io/c/lethal-company/p/NiceHairs/Symbiosis/) 1.0.8 | A hoarding bug that died holding an item kept it (nobody could take it), with an error each time; FairAI's turrets and mines make that common. Bugs using an extension ladder threw an error too | Dead bugs drop what they carried; ladders work as Symbiosis means | Automated one-player run with FairAI: drops, ladder and a turret kill, 0 errors |
 | [Tokucade Scrap](https://thunderstore.io/c/lethal-company/p/Caigan/Tokucade_Scrap/) 1.7.0 | **Golden Cheese can't be scanned**, and an error each time one spawns | It gets a scan node like the other Tokucade toys: name and value | Automated |
 
@@ -108,6 +109,10 @@ this does the same.
 - **`filter weather` not working?** DawnLib's own `filter` command took the word and looked for a tag called weather. Now
   `filter weather` lists only the moons with no weather, and `filter price` only the moons you can afford, as LethalLevelLoader meant;
   `filter none` shows them all again.
+
+**Monsters and traps** (Surfaced with HazardControl)
+- **Monsters strolling over sea mines?** With HazardControl, landmines go off when a monster walks onto them, but Surfaced's
+  sea mines didn't. Now they do too, whenever HazardControl's setting for landmines is on.
 
 **Keybinds** (every mod's keys)
 - **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND
