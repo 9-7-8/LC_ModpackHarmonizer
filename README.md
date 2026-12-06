@@ -44,6 +44,7 @@ checked any of these by hand or with two players yet.**
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
+| Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Code only, **not run in the game yet**: the game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
@@ -73,7 +74,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has thirty-eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has thirty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -95,6 +96,7 @@ It has thirty-eight parts. The first three are older harmonizers of ours, with t
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
 | [Join and leave handlers](#join-and-leave-handlers) | (new, unreleased) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
+| [Terminal after a leaver](#terminal-after-a-leaver) | (new, unreleased) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
 | [Older moons' dropship](#older-moons-dropship) | (new, unreleased) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
@@ -106,7 +108,7 @@ It has thirty-eight parts. The first three are older harmonizers of ours, with t
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the thirty-eight parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the thirty-nine parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1025,6 +1027,44 @@ mod's broken handler has been seen there.
 | [Mystery Button](https://thunderstore.io/c/lethal-company/p/Tubbbe/Mystery_Button/) | 1.2.2 | Its decompiled `MysteryButtonAI`; the host's and the joiner's logs from the 2026-12-05 session; Netcode's decompiled `NetworkConnectionManager` (IL of both methods). Not run in the game yet |
 <!-- /part: joinhandlers -->
 
+## Terminal after a leaver
+<!-- part: leaver -->
+**The problem** (a v81 game bug; no mod needed). The terminal is an `InteractTrigger` with `stopAnimationManually` set. When a player
+starts using it (`InteractTrigger.specialInteractAnimation`), their game sends `UpdateUsedByPlayerServerRpc`, and on every game
+`UpdateUsedByPlayerClientRpc` sets the trigger's `isPlayingSpecialAnimation = true` and that player's `currentTriggerInAnimationWith`
+to the trigger. While `isPlayingSpecialAnimation` is true, `InteractTrigger.Interact` refuses everyone. Only the user's own game frees
+it: `StopSpecialAnimation` sends `StopUsingServerRpc`, and `StopUsingClientRpc` clears it on the other games. The terminal also turns
+its `placeableObject.inUse` and `terminalLight` on through `Terminal.SetTerminalInUseClientRpc`. When that player leaves, or their game
+freezes and drops out, nothing is sent: `StartOfRound.OnPlayerDC` (which runs on every game for a leaver) drops their items and
+moves their body away, but never touches the trigger. So the terminal stays busy for everyone until the lobby is hosted again. In
+live play (2026-12-05) a friend froze and dropped out at the terminal, and nobody could type at it afterwards.
+
+**What this part does** (setting **Terminal after a leaver - General / Enabled**, on by default): a prefix and postfix on
+`StartOfRound.OnPlayerDC`, on every game. The prefix checks the same things as `OnPlayerDC`'s early returns (the player is still in
+`ClientPlayerList`, it isn't this game's own player leaving, no shutdown), so it only acts when the game really handles a leaver. The
+postfix takes the leaver's `currentTriggerInAnimationWith` (or the terminal's trigger, if its `lockedPlayer` is the leaver) and does
+what the game's `StopUsingClientRpc` does for a player who steps off: `inVehicleAnimation` off, `lockedPlayer` and
+`playerScriptInSpecialAnimation` cleared when they are the leaver, then the game's own `SetInteractTriggerNotInAnimation(leaver)`
+(`isPlayingSpecialAnimation` off, `currentTriggerInAnimationWith` cleared). If it was the terminal and this game's player isn't using it,
+`Terminal.SetTerminalNoLongerInUse()` turns `placeableObject.inUse` and the terminal light off. A trigger held by someone else is
+never touched. It logs one line per freed trigger. Files: `src/ModpackHarmonizer/Leaver/`.
+
+**Other triggers a leaver can hold** (checked in the v81 code, 2026-12-05):
+- **Any other `stopAnimationManually` trigger** (Cruiser seats and the like) is freed the same way, since the fix follows the leaver's
+  `currentTriggerInAnimationWith`. Triggers without `stopAnimationManually` free themselves on other games after their animation time
+  (`isSpecialAnimationPlayingTimer`), so they never stay stuck.
+- **Ladders** are not shared: `ladderClimbAnimation` and `usingLadder` only run on the climber's own game and send nothing, so a leaver
+  can't lock a ladder for anyone else.
+- **Ship lever** (`StartMatchLever`): its trigger is a hold interaction, with no per-player lock to clear. If it ever holds a leaver in a
+  special animation, the fix above covers it.
+- **Not fixed: the Cruiser's own seat state.** `VehicleController` keeps `currentDriver` / `currentPassenger` (and turns
+  `passengerSeatTrigger.interactable` off on other games) until the player gets out; a leaver never does. That is the Cruiser's own
+  code, not the trigger, so a seat a leaver sat in may still look taken. Not seen in play yet.
+
+**Supported:** the game itself (v81). Checked: the game's decompiled `InteractTrigger`, `Terminal`, `StartOfRound` and
+`VehicleController`. Not run in the game yet (a two-player test: one player at the terminal, close their game, the other uses it).
+<!-- /part: leaver -->
+
 ## Outside spawn hold
 <!-- part: outsidehold -->
 **The problem.** In vanilla, dangerous monsters don't arrive outside in the morning: the game's hourly outside spawning
@@ -1636,7 +1676,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1714,6 +1754,7 @@ mod's own Harmony name.
 | `StartOfRound.ReviveDeadPlayers` | Postfix | Surfaced clownfish | Ship leaving or in orbit: takes back any clownfish effect still recorded |
 | `Terminal.TextPostProcess` | Postfix (last) | Moon page | On the moons page with Brutal Company Minus' numbers: one explaining line at the top, its `Format:` line out |
 | `Unity.Netcode.NetworkConnectionManager.InvokeOnClientConnectedCallback`, `InvokeOnClientDisconnectCallback` (Netcode) | Transpiler | Join and leave handlers | The one `OnClientConnectedCallback` / `OnClientDisconnectCallback` invoke becomes a call that runs each handler on its own, the game's first |
+| `StartOfRound.OnPlayerDC` | Prefix + Postfix | Terminal after a leaver | A leaving player's terminal (or other trigger) is freed on every game, as when they step off it; the terminal's light and "in use" go off |
 | `ItemDropship.Start` | Postfix | Older moons' dropship | A dropship with no ropes (a moon made before v55) gets a hidden stand-in rope |
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
@@ -1750,7 +1791,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

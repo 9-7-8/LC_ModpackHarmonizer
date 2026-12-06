@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New part **Terminal after a leaver** (on by default; a v81 game bug, no mod needed): a player who left (or whose game froze and
+  dropped out) while at the terminal kept it busy for everyone until the lobby was hosted again, because the game never frees a
+  leaver's terminal. Every game now frees it (and its light) when that player leaves, as when someone steps off it; the same for any
+  other seat or trigger the leaver was locked into. Checked from the game's code only, not run in the game yet
 - New part **Join and leave handlers** (on by default, any mod): Netcode calls every mod's join (and leave) handler as one chain,
   so the first that throws skips the rest, the game's own included. With Mystery Button 1.2.2, a button gone before anyone joined kept a
   dead join handler; after the host re-hosted, joiners got a black screen and no body. Each handler now runs on its own, the game's
