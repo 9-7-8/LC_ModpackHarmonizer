@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New part **Fines window** (on by default; with CustomDeathPenalty): with its fines (and quota raise) set to 0, the game still
+  showed the end-of-day penalty window after every death, saying "DUE: $0". It's skipped now when the day's penalty took nothing
+  (no credits, no quota raise); whenever anything is taken it shows as before. Credits and quota are worked out exactly as before.
+  Checked from the code only, not run in the game yet
 - New small part **SCP-427-1** (on by default; HeavyItemSCPs 2.0.0): when SCP-427-1 throws a player it freezes them for 2 seconds,
   and killing it inside those 2 seconds cancelled the unfreeze, so the player couldn't move, look or use anything until revived.
   Killing or removing it now unfreezes that player (only a freeze it cut short). Checked from the code only, not run in the game yet

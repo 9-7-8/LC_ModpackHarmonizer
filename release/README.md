@@ -101,6 +101,8 @@ this does the same.
 **Death fines** (CustomDeathPenalty with Lategame Upgrades)
 - **Bought Life Insurance and still paid the full fine?** With CustomDeathPenalty loaded first, Life Insurance did nothing. Now
   CustomDeathPenalty's fine counts until you buy Life Insurance, and then Life Insurance always cuts it, whichever way saves you more.
+- **Turned CustomDeathPenalty's fines off and still get a "DUE: $0" window after every death?** It's skipped now when nothing is
+  taken (no credits, no quota raise). Whenever anything is taken, it shows as before.
 
 **Keybinds** (every mod's keys)
 - **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND

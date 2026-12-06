@@ -75,7 +75,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has forty parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has forty-one parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -101,6 +101,7 @@ It has forty parts. The first three are older harmonizers of ours, with their co
 | [Older moons' dropship](#older-moons-dropship) | (new, unreleased) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
+| [Fines window](#fines-window) | (new, unreleased) | CustomDeathPenalty's fines (and Life Insurance) with the game's end-of-day penalty window: no "DUE: $0" window when nothing is taken |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
 | [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
 | [Deadline](#deadline) | (new, 0.1.9) | Deadline mods with each other: ExtraDaysToDeadline steps aside, Configurable Quota and ProgressiveDeadline's longer deadline wins, one buy-days command |
@@ -110,7 +111,7 @@ It has forty parts. The first three are older harmonizers of ours, with their co
 | [SCP-427-1](#scp-427-1) | (new, unreleased) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the forty parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the forty-one parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1173,6 +1174,40 @@ all pass; without the part it reproduces Life Insurance doing nothing when Custo
 mods loaded Lategame Upgrades first, so its call was there and was replaced.
 <!-- /part: insurance -->
 
+## Fines window
+<!-- part: fineswindow -->
+**The problem** (queue 5eh, her ask 2026-12-05: "if we have turned off fines for not recovering dead bodies / for dying, can you just
+hide that window entirely?"). In v81, `StartOfRound.EndOfGame` (on every game) does, when anyone died and it isn't a challenge file:
+`endgameStatsAnimator.SetTrigger("displayPenalty")`, then `HUDManager.ApplyPenalty(playersDead, bodiesInsured)`, then waits 4 seconds.
+The trigger brings up the penalty window; `ApplyPenalty` takes the fine from the terminal's `groupCredits` and writes the window's
+"casualties" and "DUE: $..." text. [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/)
+1.9.5 can set its fines to 0 (transpiler on `ApplyPenalty`) and its quota raise for bodies left behind to 0 (`StartOfRound.ShipHasLeft`
+postfix), but the window still came up after every death, saying "DUE: $0".
+
+**What this part does** (setting **Fines window - General / Enabled**, on by default; only with CustomDeathPenalty installed): a
+prefix on `StartOfRound.ShipHasLeft` (first, before CustomDeathPenalty's quota raise) notes the quota; a prefix on
+`HUDManager.ApplyPenalty` (first) notes the credits, and a postfix (last, after CustomDeathPenalty's and the [Death fines](#death-fines)
+part's changes) compares. If **no credits were taken and the quota is what it was when the ship left**, it calls
+`endgameStatsAnimator.ResetTrigger("displayPenalty")`. The trigger was set in the same coroutine step, before the Animator could use
+it, so the window never comes up: the same as the game's own path for a day with no deaths. Whenever any credits are taken or the
+quota goes up, the window shows as before, with CustomDeathPenalty's quota line. The fine and the quota are worked out exactly as
+before (nothing in `ApplyPenalty` or CustomDeathPenalty changes), and the 4-second wait stays, so every game keeps the same timing.
+Nothing is sent: `ApplyPenalty` and `ShipHasLeft` run on every game (the host and each guest), and each game only decides whether to
+show its own window. If `ApplyPenalty` throws, the postfix doesn't run and the window shows. Files: `src/ModpackHarmonizer/FinesWindow/`.
+
+**Which zero fines it hides** (Claude's reading of her ask, by: claude, reviewed: no): the check is on what was actually taken, so the
+window is also skipped when Life Insurance covers the whole fine, when CustomDeathPenalty's Gordion fine (0 by default) applies, or
+when the crew's credits are too low for the game to take anything (it never takes them below $60). **Without CustomDeathPenalty the part
+does nothing:** in the vanilla game a death always costs 20% (8% for a recovered body), so the window only says "DUE: $0" when the
+crew has almost no credits, and that is the game's own window, left alone.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [CustomDeathPenalty](https://thunderstore.io/c/lethal-company/p/SillySquad/CustomDeathPenalty/) (`impulse.CustomDeathPenalty`) | 1.9.5 | Its decompiled code and v81's decompiled `StartOfRound.EndOfGame`, `ShipHasLeft` and `HUDManager.ApplyPenalty`. Not run in the game yet (a run with its fines and quota raise at 0: die, the window should not come up; then a 10% fine: it should) |
+<!-- /part: fineswindow -->
+
 ## SCP-3199
 <!-- part: scp3199 -->
 [SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) 1.0.3 (ProjectSCP, plugin `ProjectSCP.SCP3199`):
@@ -1705,7 +1740,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1743,6 +1778,8 @@ patch only when the mods named in that row are installed and the part needs it. 
 | `TimeOfDay::SetNewProfitQuota` | Prefix (first), Postfix (first), Postfix (last), Finalizer | Deadline | Configurable Quota + ProgressiveDeadline | Notes the quota count and Configurable Quota's deadline; keeps the longer deadline, sets the days counter, syncs |
 | `StartOfRound::SetTimeAndPlanetToSavedSettings` | Postfix (last) | Deadline | Configurable Quota + ProgressiveDeadline | Start of a run: the longer starting deadline |
 | `HUDManager::ApplyPenalty` | Transpiler (last) | Death fines | CustomDeathPenalty + Lategame Upgrades | The fine for each dead player: CustomDeathPenalty's, then Life Insurance on top (the lower of its two ways); Lategame Upgrades' own call there is taken out |
+| `HUDManager::ApplyPenalty` | Prefix (first), Postfix (last) | Fines window | with CustomDeathPenalty | Notes the credits; afterwards, if no credits were taken and the quota didn't go up, resets the `displayPenalty` trigger so the window doesn't come up. The fine isn't changed |
+| `StartOfRound::ShipHasLeft` | Prefix (first) | Fines window | with CustomDeathPenalty | Notes the quota before CustomDeathPenalty can raise it. Changes nothing |
 
 ### The supported mods' patches it switches
 It doesn't patch these game methods itself: it takes the deciders' own patches out, puts them back, or changes their order, with each
@@ -1821,7 +1858,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
