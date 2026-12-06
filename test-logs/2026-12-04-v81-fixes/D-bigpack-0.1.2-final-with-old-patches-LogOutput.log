@@ -3647,7 +3647,7 @@ LethalLevelLoader Loaded The Following ExtendedDungeonFlows:
 [Info   :ReservedItemSlotCore-2.0.55] Initializing ReservedPlayerData for player: Player (31)
 [Info   : Unity Log] Taking control of player Player and enabling camera!
 [Info   : Unity Log] Switch camera to 'MainCamera'
-[Info   : Unity Log] Starting voice tracking for player: Zmaj
+[Info   : Unity Log] Starting voice tracking for player: Player
 [Info   :MoreCompany] Server received 8 cosmetics from 0 | Request All: True
 [Info   :MoreCompany] Sending 8 cosmetics to the server | Request All: True
 [Info   :ReservedItemSlotCore-2.0.55] Unlocking reserved item slot: flashlight
@@ -4137,7 +4137,7 @@ Found Fire Escape GlobalProp: (ID: 1231), Modifying Spawn rate Count From (1,1) 
 [Info   : Unity Log] A player died. player object: Player
 [Info   : Unity Log] Switch camera to 'SpectateCamera'
 [Info   : Unity Log] Override drop items : False; overridedontspawnbody: False
-[Info   : Unity Log] DropAllHeldItems called on player 'Zmaj'; itemsFall: True; disconnecting: False; ItemSlots length: 6; isHoldingObject: False
+[Info   : Unity Log] DropAllHeldItems called on player 'Player'; itemsFall: True; disconnecting: False; ItemSlots length: 6; isHoldingObject: False
 [Info   : Unity Log] DropAllHeldItems; player pos: (3.87, 0.29, -14.23)
 [Info   : Unity Log] Item slot #0 null?: True
 [Info   : Unity Log] Item slot #1 null?: True
