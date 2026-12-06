@@ -15,18 +15,18 @@
 - New small part **Surfaced sea mines** (on by default; Surfaced 1.7.1 with HazardControl 1.0.1): HazardControl makes the game's
   landmines go off when a monster walks onto them, but Surfaced's sea mines have their own trigger code and only went off for
   players. A monster now sets a sea mine off the same way (host only, through the mine's own explosion call), whenever
-  HazardControl's `EnemiesTriggerMines` is on. Checked from the code only, not run in the game yet
+  HazardControl's `EnemiesTriggerMines` is on. Checked in automated one-player game runs (off and on)
 - New part **Moon filter** (on by default; LethalLevelLoader with DawnLib): DawnLib's `filter` command (moons by tag) took the
   word from LethalLevelLoader, so `filter weather` looked for a tag called weather. DawnLib's filter now also takes `weather` (only
   moons with no weather) and `price` (only moons you can afford) with LethalLevelLoader's rules, on DawnLib's moons page;
-  `filter none` / `filter reset` clears them. Checked from the code only, not run in the game yet
+  `filter none` / `filter reset` clears them. Checked in automated one-player game runs (off and on)
 - New part **Fines window** (on by default; with CustomDeathPenalty): with its fines (and quota raise) set to 0, the game still
   showed the end-of-day penalty window after every death, saying "DUE: $0". It's skipped now when the day's penalty took nothing
   (no credits, no quota raise); whenever anything is taken it shows as before. Credits and quota are worked out exactly as before.
-  Checked from the code only, not run in the game yet
+  Checked in automated one-player game runs (fines 0 and 10%, off and on)
 - New small part **SCP-427-1** (on by default; HeavyItemSCPs 2.0.0): when SCP-427-1 throws a player it freezes them for 2 seconds,
   and killing it inside those 2 seconds cancelled the unfreeze, so the player couldn't move, look or use anything until revived.
-  Killing or removing it now unfreezes that player (only a freeze it cut short). Checked from the code only, not run in the game yet
+  Killing or removing it now unfreezes that player (only a freeze it cut short). Checked in automated one-player game runs (off and on)
 - New part **Terminal after a leaver** (on by default; a v81 game bug, no mod needed): a player who left (or whose game froze and
   dropped out) while at the terminal kept it busy for everyone until the lobby was hosted again, because the game never frees a
   leaver's terminal. Every game now frees it (and its light) when that player leaves, as when someone steps off it; the same for any
@@ -39,7 +39,7 @@
 - New part **Older moons' dropship** (on by default, any moon): moons made before the Company Cruiser update (Outpost 31, Crest)
   have an item dropship without the ropes v81's dropship code reads every frame, so they threw a `NullReferenceException` every
   frame (lag; over 20,000 in one landing) and items bought there were never delivered. Their dropship gets a hidden stand-in rope.
-  Checked from the code and both moons' files only, not run in the game yet
+  Checked in automated one-player game runs on Outpost 31 and Crest (off and on)
 
 ## 0.1.11
 
