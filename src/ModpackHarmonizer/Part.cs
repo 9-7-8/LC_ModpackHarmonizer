@@ -93,6 +93,9 @@ namespace ModpackHarmonizer
             // added 2026-12-05 (unreleased, queue 5dh + 5dj): one mod's broken join/leave handler can't stop the others (the game's own gives a joiner their body)
             new Part { Title = JoinHandlers.Plugin.Title, Guid = JoinHandlers.Plugin.Guid,
                 Begin = JoinHandlers.Plugin.Start, TurnOff = JoinHandlers.Plugin.TurnOff, Off = () => JoinHandlers.Safety.Off, Menu = () => new JoinHandlers.Menu() },
+            // added 2026-12-05 (unreleased, queue 5df): a player who leaves while at the terminal no longer keeps it busy for everyone (a v81 game bug)
+            new Part { Title = Leaver.Plugin.Title, Guid = Leaver.Plugin.Guid,
+                Begin = Leaver.Plugin.Start, TurnOff = Leaver.Plugin.TurnOff, Off = () => Leaver.Safety.Off, Menu = () => new Leaver.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)
 
         internal bool Replaced => OldGuid != null && Chainloader.PluginInfos.ContainsKey(OldGuid);
