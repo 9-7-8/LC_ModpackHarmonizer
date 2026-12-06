@@ -1676,7 +1676,8 @@ every other game (`DestroyItemInSlotServerRpc`, then `DestroyItemInSlotClientRpc
 `DestroyItemInSlotAndSync` (so no message is sent) and `DestroyItemInSlot` skip the call when the slot doesn't exist, with a warning
 naming the mod that called it (from the call stack; "unknown" for a message from another player). For such a slot the game's method
 throws on its first line, before it changes anything, so skipping it changes nothing else. Every other call, an empty slot included,
-runs as before. Files: `src/ModpackHarmonizer/ModFixes/SlotGuard.cs`. Checked: Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB`.
+runs as before.
+Files: `src/ModpackHarmonizer/ModFixes/SlotGuard.cs`. Checked: Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB`.
 <!-- /part: slotguard -->
 
 ## Boombox Controller belt slot
@@ -1691,7 +1692,8 @@ game's pick-up tip, and to show "Inventory full!" it calls its own copy of the g
 **What this part does** (setting **Boombox Controller belt slot - General / Enabled**, on by default; nothing without Boombox
 Controller). A prefix on `VisionManager.FirstEmptyItemSlot(PlayerControllerB)` gives the same answer without reading past the end:
 the selected slot if it's a normal slot and empty, else the first empty slot, else -1 (Boombox Controller then shows "Inventory
-full!" as before). Files: `src/ModpackHarmonizer/ModFixes/BoomboxBelt.cs`.
+full!" as before).
+Files: `src/ModpackHarmonizer/ModFixes/BoomboxBelt.cs`.
 
 | Mod | Version | Plugin | Checked |
 |---|---|---|---|
