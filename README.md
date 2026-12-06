@@ -75,7 +75,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has forty-one parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has forty-two parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -95,6 +95,7 @@ It has forty-one parts. The first three are older harmonizers of ours, with thei
 | [Kill money](#kill-money) | (new, 0.1.5; deprecated 2026-12-05) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
+| [Moon filter](#moon-filter) | (new, unreleased) | LethalLevelLoader's `filter weather` and `filter price` with DawnLib's `filter` command and moons page |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
 | [Join and leave handlers](#join-and-leave-handlers) | (new, unreleased) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
 | [Terminal after a leaver](#terminal-after-a-leaver) | (new, unreleased) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
@@ -111,7 +112,7 @@ It has forty-one parts. The first three are older harmonizers of ours, with thei
 | [SCP-427-1](#scp-427-1) | (new, unreleased) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the forty-one parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the forty-two parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -943,6 +944,46 @@ hooks the terminal's word parsing, so it doesn't meet this. Files: `src/ModpackH
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | Its code (and LethalLevelLoader's, TerminalConflictFix's). The 2026-12-05 game run ([log](test-logs/2026-12-05-MB-MHMid)) found the part turned itself off: Brutal Company Minus binds its two settings after its Awake, so they were still null at our start-up; now read when the page is drawn. Rerun 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)): the line is on the moons page |
 <!-- /part: moonpage -->
 
+## Moon filter
+<!-- part: moonfilter -->
+**The problem** (queue 5eb, her words 2026-12-05: "we need a way to list all the moons with no weather on the terminal", then
+"filter weather does not appear to work"). [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/)
+1.7.13 adds the terminal verb `filter` with `weather` (only moons with no weather), `price` (only moons the crew can afford), `none`
+and its content tags (`TerminalManager.CreateMoonsFilterTerminalAssets`); the choice goes into `Settings.levelPreviewFilterType`, and
+`FilterMoonsCataloguePage` hides moons whose `currentWeather` isn't `None`, or whose `RouteNode.itemCost` is more than
+`Terminal.groupCredits`. [DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/) 0.9.27 registers its own `filter`
+command (`DawnCommands.CreateFilterCommand`, keyword `filter`, handler `DawnCommands.FilterCommand(string)`): it filters the moons
+list by content tag (adding a `TagFilterStep` to `MoonRegistrationHandler.MoonGroupAlgorithm.FilterSteps` for every tag starting with
+the word), and `filter none` / `filter reset` clear it. DawnLib's keyword wins (the log says "DawnTryResolveKeyword has only one
+matching keyword [filter]"), so `filter weather` looked for a tag called weather and answered "Please enter a valid tag". DawnLib also
+draws the moons page itself (its `DynamicMoonCatalogue` hook on `Terminal.TextPostProcess`, from `MainGroupAlgorithm.Group`), so
+LethalLevelLoader's filter couldn't show there even if its word got through.
+
+**What this part does** (setting **Moon filter - General / Enabled**, on by default; only when both are installed). Everything is found
+by name; neither mod is referenced.
+- A prefix on DawnLib's `DawnCommands.FilterCommand` takes `weather` and `price` (the whole word, any case) and answers "Filtering
+  for moons with no weather" / "Filtering for moons you can afford"; every other word goes to DawnLib as before.
+- A transpiler on `MainGroupAlgorithm.Group` puts one call at its start that drops, from DawnLib's own moon list
+  (`MoonRegistrationHandler.MoonGroupAlgorithm` only), the moons LethalLevelLoader's rule would hide: weather not `None`, or
+  `RouteNode.itemCost` above the crew's credits. So the moons page shows the filtered list.
+- LethalLevelLoader's own `Settings.levelPreviewFilterType` is set too (the last one chosen; `None` on reset), so its page filters the
+  same way when it is the one drawn (DawnLib's Vanilla Compatibility setting on). If that setting isn't found, only DawnLib's page is
+  filtered (logged).
+- A postfix clears both on `filter none` / `filter reset`, and adds the two words to DawnLib's "Please enter a valid tag" answer.
+
+Like DawnLib's tag filters, `weather` and `price` add up (both = no weather and affordable) until `filter none`. They are read when the
+page is drawn, so the list follows the day's weather and the credits. Each player's terminal has its own filter (as in both mods);
+nothing is sent. Not changed: with LethalConstellations installed, it draws the moons page itself, and neither filter shows there.
+No new filter: both words are LethalLevelLoader's own, with its rules. Files: `src/ModpackHarmonizer/MoonFilter/`.
+
+**Supported mods**
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/) (`com.github.teamxiaolan.dawnlib`) | 0.9.27 | Its decompiled `DawnCommands`, `MainGroupAlgorithm`, `MoonRegistrationHandler`, `DawnMoonInfo`. Not run in the game yet |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) (`imabatby.lethallevelloader`) | 1.7.13 | Its decompiled `TerminalManager` (filter words and rules) and `Settings`. Not run in the game yet (`filter weather`, then `moons`: only moons with no weather; `filter none`: all again) |
+<!-- /part: moonfilter -->
+
 ## Enemies off the navmesh
 <!-- part: offmesh -->
 **The problem.** v81's `EnemyAI.DoAIInterval` logs `Agent '…' #…: Agent not on nav mesh when trying to set destination` when an
@@ -1740,7 +1781,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1797,6 +1838,8 @@ mod's own Harmony name.
 ### Other mods' methods
 | Method | Kind | Part | Why |
 |---|---|---|---|
+| DawnLib's `Dawn.DawnCommands:FilterCommand` | Prefix + Postfix | Moon filter | `filter weather` / `filter price` are LethalLevelLoader's filters (no weather; affordable); `none`/`reset` clears them; the "valid tag" answer names them |
+| DawnLib's `Dawn.MainGroupAlgorithm:Group` | Transpiler | Moon filter | DawnLib's own moon list (the moons page) without the moons LethalLevelLoader's weather/price filter hides |
 | PersistentPurchasesRewritten's patch that saves owned furniture (on `playersFiredGameOver`) | Postfix | Firing | Furniture never moved stays where the game puts it (1.0.0 only) |
 | LethalWashing's prefix on `NetworkObject::Despawn` | Postfix | Firing | While Save Our Loot decides a team wipe, it only protects scrap, not gear (1.4.1 only) |
 | `SellBodies.Patches.KillEnemyServerRpcPatcher:SpawnScrapBody` | Postfix | Kills | Notes when SellBodies' body is due, so removers wait |
@@ -1858,7 +1901,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

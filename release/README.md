@@ -104,6 +104,11 @@ this does the same.
 - **Turned CustomDeathPenalty's fines off and still get a "DUE: $0" window after every death?** It's skipped now when nothing is
   taken (no credits, no quota raise). Whenever anything is taken, it shows as before.
 
+**Moon filter** (LethalLevelLoader with DawnLib)
+- **`filter weather` not working?** DawnLib's own `filter` command took the word and looked for a tag called weather. Now
+  `filter weather` lists only the moons with no weather, and `filter price` only the moons you can afford, as LethalLevelLoader meant;
+  `filter none` shows them all again.
+
 **Keybinds** (every mod's keys)
 - **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND
   blinked. Now a clashing key moves to a free key your left hand can reach, as close to S as possible (C, 3, 4, 5, ...).
