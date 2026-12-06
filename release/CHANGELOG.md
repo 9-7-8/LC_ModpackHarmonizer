@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **SCP-427-1** part: HeavyItemSCPs is now a soft dependency, so it always loads before the Harmonizer and the part
+  always finds it (before, in some load orders the part could start before HeavyItemSCPs and stay off). No change otherwise
 - New small part **LethalHands tulip snakes** (on by default; LethalHands 23.0.2): a punch reaches less far and lower than a
   shovel and stops at the first thing it hits, so it only reached a Tulip Snake (a tiny hitbox on the ground) right at your feet.
   A punch that didn't hit one now also hits the nearest Tulip Snake a shovel swing would reach, with LethalHands' own punch.

@@ -77,6 +77,7 @@ namespace ModpackHarmonizer
     [BepInDependency("ProjectSCP.SCP966", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("Reiko888.Observer", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ProjectSCP.SCP4666", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("ProjectSCP.HeavyItemSCPs", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("mrgrm7.LethalCasino", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("com.jori.lethalcasinov81patch", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("LethalRadiation", BepInDependency.DependencyFlags.SoftDependency)]
