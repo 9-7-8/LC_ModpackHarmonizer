@@ -86,8 +86,8 @@ It has thirty parts. The first three are older harmonizers of ours, with their c
 | [CreepyBrackens](#creepybrackens) | (new, 0.1.3) | CreepyBrackens' sound with the folder mod managers install it in |
 | [FasterItemDropship](#fasteritemdropship) | (new, 0.1.3) | FasterItemDropship with the ship's terminal |
 | [RouteRandomRedexed](#routerandomredexed) | (new, 0.1.3) | RouteRandomRedexed's route random pages with mods that read every terminal page |
-| [Quota](#quota) | (new, 0.1.4) | MoneyForKills keeping the quota until the deadline, with ProgressiveDeadline, Lategame Upgrades and Emergency Dice |
-| [Kill money](#kill-money) | (new, 0.1.5) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
+| [Quota](#quota) | (new, 0.1.4; deprecated 2026-12-05) | MoneyForKills keeping the quota until the deadline, with ProgressiveDeadline, Lategame Upgrades and Emergency Dice |
+| [Kill money](#kill-money) | (new, 0.1.5; deprecated 2026-12-05) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
@@ -744,6 +744,8 @@ Files: `src/ModpackHarmonizer/RouteRandom/`.
 
 ## Quota
 <!-- part: quota -->
+> **Deprecated (2026-12-05).** MoneyForKills support is no longer updated. The part stays as it is and still loads, but known MoneyForKills problems won't be fixed here: its quota hold only runs on the host, so guests' "quota so far" drops the carried-over surplus, and with AutoFlyToCompany the deadline can loop at the Company. If you use MoneyForKills, turn its quota features off or leave the mod out.
+
 **The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection) has a prefix on `TimeOfDay.SetNewProfitQuota`, `MoneyPatch.ResetQuota`, that returns
 false (skips the game's method) while `timeUntilDeadline > 0`. That's on purpose: it keeps the quota until the deadline, instead of
 the game's early new quota (on v81, `StartOfRound.EndOfGame` calls `SetNewProfitQuota` at the end of every day on which
@@ -835,6 +837,8 @@ Setting **Deadline - General / Enabled**. Files: `src/ModpackHarmonizer/Deadline
 
 ## Kill money
 <!-- part: killmoney -->
+> **Deprecated (2026-12-05).** MoneyForKills support is no longer updated. The part stays as it is and still loads, but known MoneyForKills problems won't be fixed here: its quota hold only runs on the host, so guests' "quota so far" drops the carried-over surplus, and with AutoFlyToCompany the deadline can loop at the Company. If you use MoneyForKills, turn its quota features off or leave the mod out.
+
 **The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection, plugin `Jack.MoneyForKills`) pays its bounty in a postfix on
 `EnemyAI.KillEnemy`, `MoneyPatch.KillEnemyPatch`, with no check at all. So it pays for **every** call of `KillEnemy`, not only deaths:
 
