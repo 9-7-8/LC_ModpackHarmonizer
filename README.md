@@ -16,8 +16,9 @@ in the release zip).
 > **This hasn't been tested with more than one player.** Only automated two-copy runs on one PC, and nobody has played it by
 > hand, alone or together. It's the code of three older harmonizers put together, plus a new
 > suits part (see [Testing](#testing)). Each older harmonizer was checked on its own, as far as its own README said. Modpack
-> Harmonizer itself has only been started in two automated two-copy LAN runs (2026-12-03), which checked the suits part; the
-> other three parts started without errors there, but what they do wasn't checked. Expect problems, and please report them.
+> Harmonizer itself has only been started in automated two-copy LAN runs: two on 2026-12-03, which checked the suits part (the
+> other three parts started without errors there, but what they do wasn't checked), and four on 2026-12-06, which checked the
+> Join and leave handlers, Terminal after a leaver and LethalHands tulip snakes parts. Expect problems, and please report them.
 >
 > - **Back up your saves before you use it,** especially in multiplayer. They're in
 >   `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company`.
@@ -97,23 +98,23 @@ It has forty-four parts. The first three are older harmonizers of ours, with the
 | [Kill money](#kill-money) | (new, 0.1.5; deprecated 2026-12-05) | MoneyForKills' bounties with the game's despawns: it pays only for real deaths, once per enemy |
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
-| [Moon filter](#moon-filter) | (new, unreleased) | LethalLevelLoader's `filter weather` and `filter price` with DawnLib's `filter` command and moons page |
+| [Moon filter](#moon-filter) | (new, 0.1.12) | LethalLevelLoader's `filter weather` and `filter price` with DawnLib's `filter` command and moons page |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
-| [Join and leave handlers](#join-and-leave-handlers) | (new, unreleased) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
-| [Terminal after a leaver](#terminal-after-a-leaver) | (new, unreleased) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
-| [Older moons' dropship](#older-moons-dropship) | (new, unreleased) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
+| [Join and leave handlers](#join-and-leave-handlers) | (new, 0.1.12) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
+| [Terminal after a leaver](#terminal-after-a-leaver) | (new, 0.1.12) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
+| [Older moons' dropship](#older-moons-dropship) | (new, 0.1.12) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
-| [Fines window](#fines-window) | (new, unreleased) | CustomDeathPenalty's fines (and Life Insurance) with the game's end-of-day penalty window: no "DUE: $0" window when nothing is taken |
+| [Fines window](#fines-window) | (new, 0.1.12) | CustomDeathPenalty's fines (and Life Insurance) with the game's end-of-day penalty window: no "DUE: $0" window when nothing is taken |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
 | [Symbiosis](#symbiosis), [Lethal Radiation](#lethal-radiation), [Fairer Fire Exits](#fairer-fire-exits) | (new, 0.1.7) | Small fixes for one mod each: Symbiosis on v81 (common with FairAI), Lethal Radiation's entrance text and apparatus value (with Facility Meltdown: the higher value wins), Fairer Fire Exits' error when the game is closed while hosting |
 | [Deadline](#deadline) | (new, 0.1.9) | Deadline mods with each other: ExtraDaysToDeadline steps aside, Configurable Quota and ProgressiveDeadline's longer deadline wins, one buy-days command |
 | [Keybinds](#keybinds) | (new, 0.1.8) | Every mod's keys with the game's and the core mods': a clashing key moves to a free key near S, left hand first; the flashlight stays on F |
 | [Brutal Company Minus](#brutal-company-minus), [Rats](#rats), [Rolling Giant](#rolling-giant), [Emergency Dice](#emergency-dice), [Huntdown](#huntdown) | (new, 0.1.11) | Small fixes for one mod each: errors at take-off (Brutal Company Minus) and when closing the game (Rats, Rolling Giant, Emergency Dice, whose dice effects now reset fully), and Huntdown rewards that went missing with Emergency Dice |
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
-| [SCP-427-1](#scp-427-1) | (new, unreleased) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
-| [Surfaced sea mines](#surfaced-sea-mines) | (new, unreleased) | Surfaced's sea mines with HazardControl: monsters set them off, like HazardControl's landmines |
-| [LethalHands tulip snakes](#lethalhands-tulip-snakes) | (new, unreleased) | Small fix for one mod: LethalHands' punches reach a Tulip Snake where a shovel would |
+| [SCP-427-1](#scp-427-1) | (new, 0.1.12) | Small fix for one mod: HeavyItemSCPs' SCP-427-1 killed right after it threw a player left them frozen |
+| [Surfaced sea mines](#surfaced-sea-mines) | (new, 0.1.12) | Surfaced's sea mines with HazardControl: monsters set them off, like HazardControl's landmines |
+| [LethalHands tulip snakes](#lethalhands-tulip-snakes) | (new, 0.1.12) | Small fix for one mod: LethalHands' punches reach a Tulip Snake where a shovel would |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the forty-four parts, and each part's own menu opens under it. The old

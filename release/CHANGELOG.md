@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.12
+
+2026-12-06, GitHub pre-release.
 
 - **Older moons' dropship** part: its settings section had an apostrophe, which BepInEx refuses, so the part could never
   start. Section names now leave such characters out: the setting is **Older moons dropship - General / Enabled**. Solo game

@@ -140,7 +140,8 @@ Needs [Interactive Terminal API](https://thunderstore.io/c/lethal-company/p/Whit
 **The full list of supported mods, exact versions, and how each was checked** is on [GitHub](https://github.com/9-7-8/LC_ModpackHarmonizer).
 
 ## Testing
-**This hasn't been tested with more than one player** (only our automated two-copy runs on one PC, which checked the suits part). It's the code of
+**This hasn't been tested with more than one player** (only our automated two-copy runs on one PC, which checked the suits part and, in 0.1.12, the join and leave, terminal and
+Tulip Snake fixes). It's the code of
 our three older harmonizers put together, plus the new suits part and the small fixes above (each checked in our automated one-player runs). Two of them passed our own automated single-player game checks; the tweaks part was only
 checked against the mods' code. Back up your saves, make sure everyone has the same mods, and please
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
