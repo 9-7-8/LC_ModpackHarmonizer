@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- New part **Older moons' dropship** (on by default, any moon): moons made before the Company Cruiser update (Outpost 31, Crest)
+  have an item dropship without the ropes v81's dropship code reads every frame, so they threw a `NullReferenceException` every
+  frame (lag; over 20,000 in one landing) and items bought there were never delivered. Their dropship gets a hidden stand-in rope.
+  Checked from the code and both moons' files only, not run in the game yet
+
 ## 0.1.11
 
 - New small parts, one per mod, each on by default (found in the friends-pack test, 2026-12-05; none is a v81 break):
