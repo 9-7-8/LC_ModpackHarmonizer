@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New part **Moon filter** (on by default; LethalLevelLoader with DawnLib): DawnLib's `filter` command (moons by tag) took the
+  word from LethalLevelLoader, so `filter weather` looked for a tag called weather. DawnLib's filter now also takes `weather` (only
+  moons with no weather) and `price` (only moons you can afford) with LethalLevelLoader's rules, on DawnLib's moons page;
+  `filter none` / `filter reset` clears them. Checked from the code only, not run in the game yet
 - New part **Fines window** (on by default; with CustomDeathPenalty): with its fines (and quota raise) set to 0, the game still
   showed the end-of-day penalty window after every death, saying "DUE: $0". It's skipped now when the day's penalty took nothing
   (no credits, no quota raise); whenever anything is taken it shows as before. Credits and quota are worked out exactly as before.

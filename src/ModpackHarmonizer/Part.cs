@@ -87,6 +87,9 @@ namespace ModpackHarmonizer
             // added 2026-12-05 (unreleased, queue 5eh): CustomDeathPenalty's fines off = no "DUE: $0" penalty window (her ask)
             new Part { Title = FinesWindow.Plugin.Title, Guid = FinesWindow.Plugin.Guid,
                 Begin = FinesWindow.Plugin.Start, TurnOff = FinesWindow.Plugin.TurnOff, Off = () => FinesWindow.Safety.Off, Menu = () => new FinesWindow.Menu() },
+            // added 2026-12-05 (unreleased, queue 5eb): LethalLevelLoader's "filter weather" / "filter price" through DawnLib's filter command (her ask)
+            new Part { Title = MoonFilter.Plugin.Title, Guid = MoonFilter.Plugin.Guid,
+                Begin = MoonFilter.Plugin.Start, TurnOff = MoonFilter.Plugin.TurnOff, Off = () => MoonFilter.Safety.Off, Menu = () => new MoonFilter.Menu() },
             // added 2026-12-05 (unreleased, queue 5cc + 5cf): clashing keys move to a free key near S; the game's and core mods' keys stay
             new Part { Title = Keybinds.Plugin.Title, Guid = Keybinds.Plugin.Guid,
                 Begin = Keybinds.Plugin.Start, TurnOff = Keybinds.Plugin.TurnOff, Off = () => Keybinds.Safety.Off, Menu = () => new Keybinds.Menu() },
