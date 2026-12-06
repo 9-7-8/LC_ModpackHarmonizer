@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New small part **SCP-427-1** (on by default; HeavyItemSCPs 2.0.0): when SCP-427-1 throws a player it freezes them for 2 seconds,
+  and killing it inside those 2 seconds cancelled the unfreeze, so the player couldn't move, look or use anything until revived.
+  Killing or removing it now unfreezes that player (only a freeze it cut short). Checked from the code only, not run in the game yet
 - New part **Terminal after a leaver** (on by default; a v81 game bug, no mod needed): a player who left (or whose game froze and
   dropped out) while at the terminal kept it busy for everyone until the lobby was hosted again, because the game never frees a
   leaver's terminal. Every game now frees it (and its light) when that player leaves, as when someone steps off it; the same for any
