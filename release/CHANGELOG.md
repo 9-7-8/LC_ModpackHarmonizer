@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New small part **Surfaced sea mines** (on by default; Surfaced 1.7.1 with HazardControl 1.0.1): HazardControl makes the game's
+  landmines go off when a monster walks onto them, but Surfaced's sea mines have their own trigger code and only went off for
+  players. A monster now sets a sea mine off the same way (host only, through the mine's own explosion call), whenever
+  HazardControl's `EnemiesTriggerMines` is on. Checked from the code only, not run in the game yet
 - New part **Moon filter** (on by default; LethalLevelLoader with DawnLib): DawnLib's `filter` command (moons by tag) took the
   word from LethalLevelLoader, so `filter weather` looked for a tag called weather. DawnLib's filter now also takes `weather` (only
   moons with no weather) and `price` (only moons you can afford) with LethalLevelLoader's rules, on DawnLib's moons page;
