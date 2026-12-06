@@ -47,6 +47,7 @@ checked any of these by hand or with two players yet.**
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
 | [MirrorDecor](https://thunderstore.io/c/lethal-company/p/quackandcheese/MirrorDecor/) | 1.3.3 | quackandcheese | `Releasing render texture that is set as Camera.targetTexture!` (with MoreCompany cosmetics, and when its resolution slider is built) | Only a live mirror holds the render texture; resizing takes it off the camera first | [MirrorDecor](#mirrordecor) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). Buying and placing a mirror not tried |
+| [Mystery Button](https://thunderstore.io/c/lethal-company/p/Tubbbe/Mystery_Button/) | 1.2.2 | Tubbbe | Not a v81 break: on the host, each button subscribes to Netcode's `OnClientConnectedCallback` and only unsubscribes when the first player joins, never on despawn. A button gone before anyone joined leaves a dead handler that throws `NullReferenceException` on every later join, and Netcode then skips every join handler after it. After the host quit to menu and re-hosted, the game's own (which gives the joiner their body) was one of those: the joiner got a black screen and couldn't move (live play, 2026-12-05) | Calls each join and leave handler on its own, the game's first; a handler whose object was destroyed is taken off the event (any mod) | [Join and leave handlers](#join-and-leave-handlers) - General / Enabled | Code only, **not run in the game yet**: the host's and the joiner's logs from that session, Mystery Button's and Netcode's decompiled code |
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) | 2.0.0 | LethalMatt | The same as Crest: its dropship has no ropes, so a `NullReferenceException` every frame on the moon (22,007 and 18,713 in two landings, lag), and bought items never arrive there | The same: a hidden stand-in rope | [Older moons' dropship](#older-moons-dropship) - General / Enabled | Code and moon files only, **not run in the game yet**: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the error counts are from a friends session (2026-12-05) |
 | [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: closing the game, each item destroyed after the network is gone throws `NullReferenceException` in its `GrabbableObject.OnDestroy` postfix (`Plugin.IsServerOrHost` has no null check) | No network = not the host, so those items are skipped | [Rats](#rats) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
@@ -72,7 +73,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has thirty-seven parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has thirty-eight parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -93,6 +94,7 @@ It has thirty-seven parts. The first three are older harmonizers of ours, with t
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
+| [Join and leave handlers](#join-and-leave-handlers) | (new, unreleased) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
 | [Older moons' dropship](#older-moons-dropship) | (new, unreleased) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
 | [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
@@ -104,7 +106,7 @@ It has thirty-seven parts. The first three are older harmonizers of ours, with t
 | [Brutal Company Minus names](#brutal-company-minus-names) | (new, 0.1.11) | Brutal Company Minus' events with Emergency Dice Updated's dice and Moonswept's Cleaning Drone and Moving Turret, under their current names |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the thirty-seven parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the thirty-eight parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -986,6 +988,43 @@ so a Cruiser ordered there would still go wrong; that would need the moon itself
 | [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Its scene file read (`crestscene.lethalbundle`); the same log and code. Not run in the game yet |
 <!-- /part: moondropship -->
 
+## Join and leave handlers
+<!-- part: joinhandlers -->
+**The problem.** Mods (and the game) learn that a player joined or left by subscribing to Netcode's
+`NetworkManager.OnClientConnectedCallback` and `OnClientDisconnectCallback`. v81's Netcode raises each one in
+`NetworkConnectionManager.InvokeOnClientConnectedCallback` / `InvokeOnClientDisconnectCallback` as one multicast delegate inside one
+`try`/`catch`: the first handler that throws is logged, and **every handler after it is skipped**. One of those handlers is the
+game's own, `GameNetworkManager.Singleton_OnClientConnectedCallback` (it calls `StartOfRound.OnClientConnect`, which gives the joining
+player their body). In live play (2026-12-05), [Mystery Button](https://thunderstore.io/c/lethal-company/p/Tubbbe/Mystery_Button/)
+1.2.2's `MysteryButtonAI` subscribed on the host in `OnNetworkSpawn` and only unsubscribed in its first-join code, never in
+`OnNetworkDespawn`. A button gone before anyone joined left a dead handler that threw a `NullReferenceException`
+(`InitNetworkVariables`) on every later join. Netcode's manager outlives quit-to-menu, so after the host quit and hosted again, the
+game re-subscribed its own handler **after** the dead one: the joiner got a black screen with the HUD, could talk, couldn't move
+(the host's log had no `Client connected callback in gamenetworkmanager` for clients 2 and 3). Any mod with the same mistake does the same.
+
+**What this part does** (setting **Join and leave handlers - General / Enabled**, on by default; any mod): a transpiler on those two
+Netcode methods swaps the one `Invoke` call for a call that runs each handler on its own, in its own `try`/`catch`:
+- the game's handlers first (Assembly-CSharp, Assembly-CSharp-firstpass and Netcode itself), then every other handler in the order
+  it subscribed. That's the order of a fresh host, where the game subscribes as it starts hosting, before any mod's object spawns;
+- a handler whose object is a destroyed Unity object is taken off the event and not called, with one error line naming its type,
+  method and DLL (and an `at` line, so Blame Finder blames that mod);
+- any other handler that throws is logged as an error with its type, DLL and the full exception, and the next handler still runs.
+
+The rest of both methods (Netcode's `OnConnectionEvent`) is unchanged. Nothing changes while no handler throws, apart from the game's
+handlers going first. Nothing is hidden: every failing handler is still in the log. Files: `src/ModpackHarmonizer/JoinHandlers/`.
+
+**Not fixed:** the mod's own bug (Mystery Button never unsubscribing on despawn; this part only takes the dead handler off).
+Other Netcode events raised the same way (`OnConnectionEvent`, `OnTransportFailure`, `OnServerStarted`,
+`OnClientStarted`, `OnServerStopped`, `OnClientStopped`) are left as they are: the game doesn't subscribe to any of them, and no
+mod's broken handler has been seen there.
+
+**Supported mods** (any mod; this is the one seen)
+
+| Mod | Version | How it was checked |
+|---|---|---|
+| [Mystery Button](https://thunderstore.io/c/lethal-company/p/Tubbbe/Mystery_Button/) | 1.2.2 | Its decompiled `MysteryButtonAI`; the host's and the joiner's logs from the 2026-12-05 session; Netcode's decompiled `NetworkConnectionManager` (IL of both methods). Not run in the game yet |
+<!-- /part: joinhandlers -->
+
 ## Outside spawn hold
 <!-- part: outsidehold -->
 **The problem.** In vanilla, dangerous monsters don't arrive outside in the morning: the game's hourly outside spawning
@@ -1597,7 +1636,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Firing/` | `GamePatches.cs` (its patches on the game), `Deciders.cs`, `PatchOrder.cs`, `Planner.cs`, `Options.cs` (the menu's lines and changes), `OtherMods.cs` (finding other mods' settings) and `OtherMods.Changing.cs` (backing up and changing them), `GuestSettings.cs`, `Connections.cs`, `Splitting.cs`, `Support.cs` (HUD messages and warnings); `SelfTest/` is the game test, Debug builds only |
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
-| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
+| `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
 | `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
@@ -1674,6 +1713,7 @@ mod's own Harmony name.
 | `Surfaced.NemoAI` coroutines `DoIncreaseMovementSpeed`, `DoIncreaseJumpHeight`, `DoIncreaseReach`, `DoMassiveSpeedIncrease`, `DoDecreaseJumpHeight`, `DoSensitivityDecrease`, `DoStopMoving`, `DoFishDeathBoost` (their state machines' `MoveNext`); `NemoAI.OnDisable` | Prefix + Postfix; Prefix (replaces it) | Surfaced clownfish | Records what each effect changed; takes it back when the fish goes |
 | `StartOfRound.ReviveDeadPlayers` | Postfix | Surfaced clownfish | Ship leaving or in orbit: takes back any clownfish effect still recorded |
 | `Terminal.TextPostProcess` | Postfix (last) | Moon page | On the moons page with Brutal Company Minus' numbers: one explaining line at the top, its `Format:` line out |
+| `Unity.Netcode.NetworkConnectionManager.InvokeOnClientConnectedCallback`, `InvokeOnClientDisconnectCallback` (Netcode) | Transpiler | Join and leave handlers | The one `OnClientConnectedCallback` / `OnClientDisconnectCallback` invoke becomes a call that runs each handler on its own, the game's first |
 | `ItemDropship.Start` | Postfix | Older moons' dropship | A dropship with no ropes (a moon made before v55) gets a hidden stand-in rope |
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
@@ -1710,7 +1750,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons' dropship - General**, **Join and leave handlers - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
