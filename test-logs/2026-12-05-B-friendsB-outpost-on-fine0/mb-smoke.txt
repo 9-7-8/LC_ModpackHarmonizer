@@ -1,0 +1,22 @@
+DONE
+1 exceptions, 2 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   18.3 s  OK   reached the main menu
+   76.6 s  OK   new save, in the ship
+   91.6 s  OK   found moon scene Outpost
+  130.1 s  OK   landed on Outpost 31 (interior built: True)
+  208.1 s  OK   died
+  240.5 s  OK   ship took off, back in orbit
+  260.5 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[landing] Error from Emergency Dice Updated: Something went wrong in the generation of the fire exits! (ignorable if EntranceTeleportOptimisation is installed)
+    
+[landing] Error from Emergency Dice Updated: Something went wrong in the generation of the fire exits! (ignorable if EntranceTeleportOptimisation is installed)
+    
+[on the moon] Exception: SpawnStateException: Object is not spawned
+    Unity.Netcode.NetworkSpawnManager.DespawnObject (Unity.Netcode.NetworkObject networkObject, System.Boolean destroyObject) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+    Unity.Netcode.NetworkObject.Despawn (System.Boolean destroy) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+    SnowyLib.Utils+<<DespawnNetworkObjectWhenSpawned>g__despawnNetworkObjectWhenSpawned|115_0>d.MoveNext () (at ./Utilities/Utils.cs:841)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)

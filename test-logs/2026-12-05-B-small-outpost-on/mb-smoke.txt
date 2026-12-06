@@ -1,0 +1,29 @@
+DONE
+0 exceptions, 2 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   16.0 s  OK   reached the main menu
+   40.9 s  OK   new save, in the ship
+   55.9 s  OK   found moon scene Outpost
+   94.8 s  OK   landed on Outpost 31 (interior built: True)
+  172.8 s  OK   died
+  204.5 s  OK   ship took off, back in orbit
+  224.5 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[on the moon] Error from MH Diag B: DIAGB 427 freeze: System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---> System.NullReferenceException
+  at (wrapper managed-to-native) UnityEngine.MonoBehaviour.IsObjectMonoBehaviour(UnityEngine.Object)
+  at UnityEngine.MonoBehaviour.StartCoroutine (System.Collections.IEnumerator routine) [0x00014] in <c39a522eee05469b8171a6cfeb646c59>:IL_0014 
+  at (wrapper dynamic-method) HeavyItemSCPs.SCP.SCP427.SCP4271AI.DMD<HeavyItemSCPs.SCP.SCP427.SCP4271AI::FreezePlayer>(HeavyItemSCPs.SCP.SCP427.SCP4271AI,GameNetcodeStuff.PlayerControllerB,single)
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <1071a2cb0cb3433aae80a793c277a048>:IL_006A 
+   --- End of inner exception stack trace ---
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x00083] in <1071a2cb0cb3433aae80a793c277a048>:IL_0083 
+  at System.Reflection.MethodBase.Invoke (System.Object obj, System.Object[] parameters) [0x00000] in <1071a2cb0cb3433aae80a793c277a048>:IL_0000 
+  at MHDiagB.Diag+Runner+<Scp4271>d__7.MoveNext () [0x0018d] in <03b57f5f3afa4441abdcb4c41395d3e6>:IL_018D 
+    
+[on the moon] Error from MH Diag B: DIAGB MINE spawn: System.ArgumentException: The Object you want to instantiate is null.
+  at UnityEngine.Object.Instantiate (UnityEngine.Object original, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation) [0x00049] in <c39a522eee05469b8171a6cfeb646c59>:IL_0049 
+  at UnityEngine.Object.Instantiate[T] (T original, UnityEngine.Vector3 position, UnityEngine.Quaternion rotation) [0x00001] in <c39a522eee05469b8171a6cfeb646c59>:IL_0001 
+  at MHDiagB.Diag+Runner+<Seamine>d__8.MoveNext () [0x00176] in <03b57f5f3afa4441abdcb4c41395d3e6>:IL_0176 
+    

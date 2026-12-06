@@ -1,0 +1,343 @@
+Blame Finder 0.2.0 report
+Written 2026-12-05 22:45:47, 4 min 16 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 203.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Emergency Dice Updated (slayer6409-Emergency_Dice_Updated 1.14.2): 1 distinct error, 2 times
+  SnowyLib (Snowlance-SnowyLib 1.29.0): 1 distinct error, 1 time
+  In total: 3 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 226 DLLs in 3.5 s (4 skipped: not .NET or unreadable).
+  Checked as loaded, not as on disk (a preloader loads another copy): CustomSounds.dll (loaded from BepInEx/plugins/9_7_8-CustomSounds_v81_Fork/CustomSounds_v81_Fork/CustomSounds.dll), HoarderBugUseItems.dll (loaded from BepInEx/cache/HoarderBugUseItemsV81Patch/309EF1E0091C84D1/HoarderBugUseItems.dll), VoodooEnemy.dll (loaded from BepInEx/cache/VoodooEnemyV81Patch/5143A9192659744C/VoodooEnemy.dll).
+  Mirage.Compatibility.dll (qwbarch-Mirage 1.29.1):
+    uses type LowPlusPriority, which the installed FSharp.Core.dll (qwbarch-MirageCore 1.0.4) doesn't have
+  Mirage.Core.dll (qwbarch-Mirage 1.29.1):
+    uses type LowPlusPriority, which the installed FSharp.Core.dll (qwbarch-MirageCore 1.0.4) doesn't have
+  Mirage.dll (qwbarch-Mirage 1.29.1):
+    uses type LowPlusPriority, which the installed FSharp.Core.dll (qwbarch-MirageCore 1.0.4) doesn't have
+  LethalCompanyHarpGhost (Bob123-Haunted_Harpist 1.3.24):
+    calls EnemyAI.EnableEnemyMesh(bool, bool), which this game version doesn't have (used in <ExitTheGameThroughOutsideNode>d__45.MoveNext)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  Bad data (terminal): 'shy guy' has a noun entry with no noun (result ''); added by LethalLib (Evaisa-LethalLib 1.2.0) (through LethalLib). Mods that read every terminal keyword can throw a NullReferenceException on it. (found in orbit)
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        5.1 s  Blame Finder's preloader started     175 MB
+        7.9 s  preloader done                       202 MB
+       11.0 s  chainloader ready                    1,035 MB
+      151.9 s  plugins loaded                       5,791 MB
+      171.7 s  main menu                            10,075 MB
+      199.3 s  in the ship (first time)             10,742 MB
+  Highest commit up to the main menu: 10,075 MB.
+  Highest commit so far: 14,463 MB; now 13,707 MB.
+
+  Slowest plugins to load (203 plugins took 139.4 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+     35.31 s  Modpack Harmonizer 0.1.11  (9_7_8-Modpack_Harmonizer)
+     20.79 s  No Unfair Traps 0.3.1  (9_7_8-No_Unfair_Traps)
+     12.29 s  More Ship Upgrades 3.14.3  (malco-Lategame_Upgrades)
+      4.84 s  ItemSCPs 0.1.5  (ProjectSCP-ItemSCPs)
+      3.86 s  Emergency Dice Updated 1.14.2  (slayer6409-Emergency_Dice_Updated)
+      3.39 s  Surfaced 1.7.1  (SurfacedTeam-Surfaced)
+      3.36 s  SCP2006 1.1.0  (ProjectSCP-SCP2006)
+      2.82 s  Custom Emotes API 1.18.0  (Gemumoddo-LethalEmotesAPI)
+      2.46 s  SCPCBDunGen 4.5.0  (TamTeam-SCPFoundationDungeonFork)
+      2.44 s  DawnLib.DuskMod 0.9.27  (TeamXiaolan-DawnLib)
+      2.09 s  HeavyItemSCPs 2.0.0  (ProjectSCP-HeavyItemSCPs)
+      2.04 s  Blood Witch 1.1.1  (Reiko88-BloodWitch)
+      1.84 s  SCP_106 1.1.4  (ProjectSCP-PSCP106)
+      1.65 s  Monster Plushies 1.2.9  (Scintesto-Monster_Plushies)
+      1.58 s  BrutalCompanyMinus 0.13.22  (DrinkableWater-Brutal_Company_Minus)
+
+  Asset bundles by mod, most memory first (101 mods; 168 bundles loaded at once, 18 in the background, 1,426 asset loads):
+     memory    time  bundles  assets  mod
+       466 MB   0.50 s      0      28  Magic_Wesley-Wesleys_Ememy_Variants  + 4 in the background (57 MB of files, done by 158.5 s)
+       341 MB   3.14 s      4      10  ProjectSCP-SCP2006
+       296 MB   0.81 s      0       8  Guodan-Crest  + 1 in the background (37 MB of files, done by 157.2 s)
+       275 MB   3.25 s     16      39  ProjectSCP-ItemSCPs
+       238 MB   3.00 s     11      23  SurfacedTeam-Surfaced
+       225 MB   1.78 s      2       5  Reiko88-BloodWitch
+       214 MB   1.88 s      5      14  ProjectSCP-HeavyItemSCPs
+       204 MB   2.32 s      1       3  TamTeam-SCPFoundationDungeonFork
+       181 MB   1.39 s      2      18  DrinkableWater-Brutal_Company_Minus
+       180 MB   2.05 s      1     190  malco-Lategame_Upgrades
+       157 MB   0.69 s     11      47  LethalMatt-Bozoros  + 1 in the background (5 MB of files, done by 158.0 s)
+       143 MB   0.56 s      0       8  LethalMatt-Outpost_31  + 2 in the background (82 MB of files, done by 247.3 s)
+       134 MB   0.34 s      0       8  Soul_Rayner-Site112  + 1 in the background (17 MB of files, done by 157.5 s)
+       125 MB   1.04 s      1      15  Bob123-Haunted_Harpist
+       121 MB   1.64 s      2      77  slayer6409-Emergency_Dice_Updated
+       120 MB   0.46 s      2      27  notnotnotswipez-MoreCompany
+       117 MB   1.29 s      1       4  Wexop-TheThing
+        96 MB   0.71 s      1      11  Jordo-NeedyCats
+        94 MB   0.65 s      1       5  SEXO67-DinguPet
+        94 MB   0.33 s      0       2  (bundle not seen loading: bozoros_moon/bozoros.lethalbundle)
+        89 MB   1.74 s      1       7  ProjectSCP-PSCP106
+        83 MB   0.56 s      1      35  9_7_8-SellBodiesFixed_v81_Fork
+        82 MB   1.04 s      8      40  super_fucking_cool_and_badass_team-Biodiversity
+        80 MB   0.94 s      4      10  ProjectSCP-SCP3166
+        74 MB   0.65 s      1       8  ProjectSCP-SCP1507
+    ... and 76 more mods.
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+     13.24 s at 101.6 s, after: [No Unfair Traps] Brutal Company Minus found: these events follow their trap's switch: Turrets, OutsideTurr…
+              next line: [No Unfair Traps] Emergency Dice found: effects for switched-off traps won't be rolled; took 4 out of its l…
+      9.51 s at 21.2 s, after: [BepInEx] Loading [More Ship Upgrades 3.14.3]
+              next line: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+      7.85 s at 77.2 s, after: [ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon filter - General/Enabled"
+              next line: [Modpack Harmonizer/MoonFilter] Patched DawnLib's DawnCommands.FilterCommand and MainGroupAlgorithm.Group: "filter weathe…
+      5.64 s at 114.8 s, after: [No Unfair Traps] Emergency Dice found: effects for switched-off traps won't be rolled; took 4 out of its l…
+              next line: [No Unfair Traps] DawnLib found: its traps follow their switches inside and (networked ones) outside.
+      4.60 s at 65.2 s, after: [ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MirrorDecor - General/Enabled"
+              next line: [Modpack Harmonizer/MirrorDecor] Mirror prefab: 1 camera(s) now take the mirror texture only while a mirror is in the ship.
+      4.14 s at 60.9 s, after: [ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/PackOrder"
+              next line: [Modpack Harmonizer/Suits] Modpack Harmonizer: suits 0.1.11 loaded
+      3.35 s at 152.0 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [PoisonPuffer] Loaded clip 'cough1'!
+      2.89 s at 90.7 s, after: [ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Emergency Dice - General/Enabled"
+              next line: [Modpack Harmonizer/dicequit] Patched Emergency Dice's Networker.OnNetworkDespawn: settings reset before its Instance i…
+      2.81 s at 35.4 s, after: [BepInEx] Loading [Custom Emotes API 1.18.0]
+              next line: [Custom Emotes API] display name wasn't set, using
+      2.80 s at 44.6 s, after: [Emergency Dice Updated] Surfaced compatibility enabled!
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent DiceGal's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow…
+  Blame Finder's own measuring took 21 ms.
+
+ERRORS BY MOD
+
+=== Emergency Dice Updated (slayer6409-Emergency_Dice_Updated 1.14.2): 1 distinct error, 2 times
+[1] Something went wrong in the generation of the fire exits! (ignorable if EntranceTeleportO… in StartOfRound.openingDoorsSequence (coroutine): 2 times, first seen in orbit at 22:43:12
+    Error from log source "Emergency Dice Updated": Something went wrong in the generation of the fire exits! (ignorable if EntranceTeleportOptimisation is installed)
+    Why: most likely Emergency Dice Updated: first mod code in the stack when it was logged
+    Mods patching RoundManager.FinishGeneratingNewLevelClientRpc: LethalLevelLoader (prefix), BozorosPlugin (prefix), Enemy Sound Fixes (postfix), LethalLevelLoader (postfix), JLL (postfix), BozorosPlugin (postfix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      MysteryDice.Networker.OnNewRoundStart (captured)
+      UnityEngine.Events.InvokableCall.Invoke (captured)
+      UnityEngine.Events.UnityEvent.Invoke (captured)
+      StartOfRound+<openingDoorsSequence>d__308.DMD<StartOfRound+<openingDoorsSequence>d__308::MoveNext> (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+      UnityEngine.MonoBehaviour.StartCoroutineManaged2 (captured)
+      UnityEngine.MonoBehaviour.StartCoroutine (captured)
+      RoundManager.DMD<RoundManager::FinishGeneratingNewLevelClientRpc> (captured)
+
+=== SnowyLib (Snowlance-SnowyLib 1.29.0): 1 distinct error, 1 time
+[2] SpawnStateException: 1 time, first seen on the moon (Outpost 31) at 22:44:13
+    Exception from Unity's log: SpawnStateException: Object is not spawned
+    Why: most likely SnowyLib: first mod code in the stack
+    Stack:
+      Unity.Netcode.NetworkSpawnManager.DespawnObject (Unity.Netcode.NetworkObject networkObject, System.Boolean destroyObject) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+      Unity.Netcode.NetworkObject.Despawn (System.Boolean destroy) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0012)
+      SnowyLib.Utils+<<DespawnNetworkObjectWhenSpawned>g__despawnNetworkObjectWhenSpawned|115_0>d.MoveNext () (at ./Utilities/Utils.cs:841)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+PLUGINS (203)
+  Always Pickup 1.0.0 (NutNutty.AlwaysPickup) from NutNutty-AlwaysPickup 1.2.0
+  Amnestics 1.0.0 (com.github.WhiteSpike.Amnestics) from ProjectSCP-SCPequipment 1.0.0
+  Arachnophilia 1.8.1 (impulse.Arachnophilia) from SillySquad-Arachnophilia 1.8.1
+  AudibleHydraulics 1.0.1 (dragonmcmx.AudibleHydraulics) from dragonmcmx-AudibleHydraulics 1.0.1
+  AutoFlyToCompany 1.0.1 (Blink.AutoFlyToCompany) from blink9803-AutoFlyToCompany 1.0.1
+  Barber Fixes 1.3.1 (butterystancakes.lethalcompany.barberfixes) from ButteryStancakes-BarberFixes 1.3.1
+  BarberMaterialTweaks 1.1.1 (dopadream.lethalcompany.BarberMaterialTweaks) from dopadream-BarberMaterialTweaks 1.1.1
+  Batteries 1.0.0 (com.github.WhiteSpike.Batteries) from ProjectSCP-SCPequipment 1.0.0
+  BetterStamina 1.5.7 (FlipMods.BetterStamina) from FlipMods-BetterStamina 1.5.7
+  BigEyes 1.3.10 (wexop.bigeyes) from Wexop-BigEyes 1.3.11
+  BigMouth 1.1.4 (wexop.bigmouth) from Wexop-BigMouth 1.1.5
+  Biodiversity 0.3.0 (com.github.biodiversitylc.Biodiversity) from super_fucking_cool_and_badass_team-Biodiversity 0.2.95
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Blood Witch 1.1.1 (reiko888.BloodWitch) from Reiko88-BloodWitch 1.1.1
+  BoomboxController 1.2.7 (KoderTech.BoomboxController) from KoderTeh-Boombox_Controller 1.2.7
+  BozorosPlugin 3.0.4 (LethalMatt.Bozoros) from LethalMatt-Bozoros 3.0.4
+  BrutalCompanyMinus 0.13.22 (Drinkable.BrutalCompanyMinus) from DrinkableWater-Brutal_Company_Minus 0.13.22
+  Buffed Presents 0.0.5 (com.redcrowbar.buffedpresents) from RedCrowbar-BuffedPresents 0.0.5
+  Buyable Knives 1.0.0 (IyeQ.BuyableKnives) from iyeq-Buyable_Kitchen_Knives 1.0.0
+  Buyable Shotgun 1.3.0 (MegaPiggy.BuyableShotgun) from MegaPiggy-BuyableShotgun 1.3.0
+  Buyable Shotgun Shells 1.3.0 (MegaPiggy.BuyableShotgunShells) from MegaPiggy-BuyableShotgunShells 1.3.0
+  ChargeableJailbird 1.0.0 (com.elmish.lethalcompany.chargeablejailbird) from ProjectSCP-SCPequipment 1.0.0
+  Cirno Fumo Scrap 2.0.1 (badham.lc.cirnoscrap) from Badham_Mods-CirnoFumoScrap 2.0.1
+  CoilHeadStare 1.1.0 (TDP.CoilHeadStare) from TwinDimensionalProductions-CoilHeadStare 1.1.0
+  Collider Fix 0.1.2 (nine78.colliderfix) from 9_7_8-ColliderFix 0.1.2
+  ColorfulJarOfPickles 1.1.5 (wexop.colorful_jar_of_pickles) from Wexop-ColorfulJarOfPickles 1.1.5
+  Company R&D 0.5.5 (nine78.companyrnd) from 9_7_8-CompanyRnD 0.5.5
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  Coroner - Integrations 1.0.0 (Turkeysteaks.coroner.integrations) from Turkeysteaks-CoronerIntegrations 0.7.0
+  CountryRoadCreature 1.0.9 (wexop.country_road_creature) from Wexop-CountryRoadCreature 1.0.9
+  Crew Expendable 0.1.4 (nine78.crewexpendable) from 9_7_8-CrewExpendable 0.1.4
+  CrossHair 1.1.1 (com.ctnoriginals.crosshair) from CTNOriginals-CrossHair 1.1.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Custom Emotes API 1.18.0 (com.weliveinasociety.CustomEmotesAPI) from Gemumoddo-LethalEmotesAPI 1.18.0
+  Custom Item Behaviour Library 1.2.11 (com.github.WhiteSpike.CustomItemBehaviourLibrary) from WhiteSpike-Custom_Item_Behaviour_Library 1.2.11
+  Custom Sounds v81 Fork 81.2.0 (CustomSounds) from 9_7_8-CustomSounds_v81_Fork 81.2.0
+  CustomDeathPenalty 1.9.5 (impulse.CustomDeathPenalty) from SillySquad-CustomDeathPenalty 1.9.5
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Death Animations 0.1.0 (com.chillosophia.deathanimations) from chillosopher-DeathAnimations 0.1.5
+  DeezNuts 1.1.0 (com.fakemarsh.DeezNuts) from MarshMan-DeezNuts 1.1.0
+  DestroyItemInSlotFix 1.0.0 (JacobG5.DestroyItemInSlotFix) from JacobG5-DestroyItemInSlotFix 1.0.0
+  DetailedScan 1.2.2 (fivetoofive.DetailedScan) from fivetoofive-DetailedScan 1.2.2
+  Dice Stranger Things Integration 1.0.0 (Slayer6409.DiceStrangerThingsIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Dice Twitch Integration 1.0.0 (Slayer6409.DiceTwitchIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DicePoltergeistCompat 1.0.0 (Slayer6409.DicePoltergeistCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DiceWeatherRegistryCompat 1.0.0 (Slayer6409.DiceWeatherRegistryCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DinguPet 0.8.0 (com.tavin.dingupet) from SEXO67-DinguPet 0.8.0
+  Don't Blink 1.1.2 (Orion.DontBlink) from CptDristyler-DontBlinkV81 1.1.2
+  DuckMod 1.6.0.0 (Dio93.DuckMod) from Dio93-DuckMod 1.6.0
+  Dungeon Generation Plus 1.5.1 (dev.ladyalice.dungenplus) from Alice-DungeonGenerationPlus 1.5.1
+  Emergency Dice Updated 1.14.2 (Theronguard.EmergencyDice) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Enemy Sound Fixes 1.9.23 (butterystancakes.lethalcompany.enemysoundfixes) from ButteryStancakes-EnemySoundFixes 1.9.23
+  EnemyScan 1.2.1 (299792458.EnemyScan) from 299792458-ScanForEnemies 1.2.1
+  EverythingCanDieAlternative 1.1.83 (nwnt.EverythingCanDieAlternative) from Lutschlon-EverythingCanDieAlternative 1.1.83
+  FacilityMeltdown 2.7.5 (me.loaforc.facilitymeltdown) from loaforc-FacilityMeltdown 2.7.5
+  FairerFireExits 2.0.2 (OreoM.FairerFireExits) from MikuOreo-Fairer_Fire_Exits 2.0.2
+  FastStartup 1.1.2 (dev.flero.lethal.FastStartup) from flerouwu-LC_FastStartup 1.1.2
+  FreeMoons 1.0.2 (SlushyRH.LethalCompany.FreeMoons) from SlushyRH-FreeeeeeMoooooons 1.2.0
+  GetLootForKills 1.0.0 (GoldenKitten.GetLootForKills) from TheFluff-GetLootForKills 1.2.5
+  Groan Tube Scrap 1.0.5 (Kittenji.GroanTubeScrap) from Kittenji-Groan_Tube_Scrap 1.0.5
+  HazardControl 1.0.1 (HazardControl) from Sehelitar-HazardControl 1.0.1
+  HealthMetrics 1.0.0 (Matsuura.HealthMetrics) from matsuura-HealthMetrics 1.0.2
+  HeavyItemSCPs 2.0.0 (ProjectSCP.HeavyItemSCPs) from ProjectSCP-HeavyItemSCPs 2.0.0
+  HoarderBugUseItems 1.0.0 (mattplays-HoarderBugUseItems) from mattplays-HoarderBugUseItems 1.0.3
+  HoldScanButton 1.0.0 (HoldScanButton) from FutureSavior-Hold_Scan_Button 1.1.2
+  Huntdown 1.6.4 (doggosuki.Huntdown) from doggosuki-Huntdown 1.6.5
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  ItemSCPs 0.1.5 (ProjectSCP.ItemSCPs) from ProjectSCP-ItemSCPs 0.1.5
+  itolib 0.10.1 (pacoito.itolib) from pacoito-itolib 0.10.1
+  JesterDoorSlam 1.0.0 (JesterDoorSlam) from Terraformer9x-JesterDoorSlam 1.0.0
+  JLL 1.10.1 (JacobG5.JLL) from JacobG5-JLL 1.10.1
+  JLLItemModule 1.3.7 (JacobG5.JLLItemModule) from JacobG5-JLL 1.10.1
+  Keep Unlocks 1.0.5 (butterystancakes.lethalcompany.keepunlocks) from ButteryStancakes-KeepUnlocks 1.0.5
+  KeepScrap 1.0.0 (KeepScrap) from Dammsugare-KeepScrap 1.0.0
+  KilledByAFake 1.0.1 (com.ztm.killedbyafake) from ZTM-KilledByAFake 1.0.1
+  KillItWithShovel 1.0.0 (MiffyL.KillItWithShovel) from MiffyL-Kill_It_With_Shovel 1.0.1
+  Land Mine Fart Reverb 1.0.3 (sunnobunno.landminefartreverb) from sunnobunno-LandMineFartReverb 1.0.3
+  LC Sound Tool v81 Fork 81.1.0 (LCSoundTool) from 9_7_8-LCSoundTool_v81_Fork 81.1.0
+  LCEliteFlashlight 1.1.0 (Missile.LCEliteFlashlight) from MissileMann-EliteFlashlight 1.1.0
+  LCMaxSoundsFix 1.2.0 (.LCMaxSoundsFix) from Hardy-LCMaxSoundsFix 1.2.0
+  Lethal Anomalies 0.3.1 (Zeldahu.LethalAnomalies) from Zeldahu-LethalAnomalies 0.3.1
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  Lethal Hands 23.0.2 (SlapitNow.LethalHands) from SlapItNow-LethalHands 23.0.2
+  LethalCompanyHarpGhost 1.3.24 (LethalCompanyHarpGhost) from Bob123-Haunted_Harpist 1.3.24
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalFashion 1.0.8 (LethalFashion) from BatTeam-LethalFashion 1.0.8
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  LethalNetworkAPI 3.4.2 (LethalNetworkAPI) from xilophor-LethalNetworkAPI 3.4.2
+  LethalSettings 1.4.1 (com.willis.lc.lethalsettings) from willis81808-LethalSettings 1.4.1
+  Lethal_Nuke 1.0.0 (Lethal_Nuke) from bcs4313-Lethal_Nuke 1.1.4
+  LobbyCompatibility 1.5.1 (BMX.LobbyCompatibility) from BMX-LobbyCompatibility 1.5.1
+  Locker 1.6.3 (com.zealsprince.locker) from zealsprince-Locker 1.6.3
+  Maneater Damage Patch 1.0.0 (com.github.WhiteSpike.ManeaterDamagePatch) from WhiteSpike-Maneater_Damage_Patch 1.0.1
+  Mask Fixes 1.6.3 (butterystancakes.lethalcompany.maskfixes) from ButteryStancakes-MaskFixes 1.6.3
+  MaskedInvisFix 0.0.3 (VirusTLNR.MaskedInvisFix) from VirusTLNR-MaskedInvisFix 0.0.3
+  MaxWasUnavailable.LethalModDataLib 1.2.2 (MaxWasUnavailable.LethalModDataLib) from MaxWasUnavailable-LethalModDataLib 1.2.2
+  Maxwell Scrap 1.0.2 (Kittenji.MaxwellScrap) from Kittenji-Maxwell_ScrapItem 1.0.2
+  menstalker_yaboiduckisnickerbar 1.2.2 (snickerbarYaboiDucki.menstalker_yaboiduckisnickerbar) from YaBoiDucki-men_stalker 3.1.2
+  MH Diag B 0.0.1 (local.mhdiagb) from MHDiagB
+  Mirage 1.29.2 (qwbarch.Mirage) from qwbarch-Mirage 1.29.1
+  Mirage.Core 1.0.4 (qwbarch.Mirage.Core) from qwbarch-MirageCore 1.0.4
+  MirrorDecor 1.3.3 (quackandcheese.mirrordecor) from quackandcheese-MirrorDecor 1.3.3
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.11 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.11
+  MoneyForKills 1.4.4 (Jack.MoneyForKills) from Plotection-MoneyForKills 1.4.4
+  Monster Plushies 1.2.9 (scin.monsterplushies) from Scintesto-Monster_Plushies 1.2.9
+  Moonswept 1.4.0 (MoonsweptTeam.Moonswept) from MoonsweptTeam-Moonswept 1.4.0
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreBlood 1.0.2 (FlipMods.MoreBlood) from FlipMods-MoreBlood 1.0.3
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  MysteryButton 1.0.0 (MysteryButton) from Tubbbe-Mystery_Button 1.2.2
+  NameplateTweaks 1.0.6 (taffyko.NameplateTweaks) from taffyko-NameplateTweaks 1.0.7
+  Needy Cats 1.2.5 (Jordo.NeedyCats) from Jordo-NeedyCats 1.2.5
+  NestFix 1.2.0 (PureFPSZac.NestFix) from PureFPSZac-NestFix 1.3.0
+  NiceChat 1.2.7 (taffyko.NiceChat) from taffyko-NiceChat 1.2.7
+  Night Sky Plugin 1.0.0 (NightSkyPlugin) from sfDesat-Aquatis 2.2.8
+  No Unfair Traps 0.3.1 (nine78.nounfairtraps) from 9_7_8-No_Unfair_Traps 0.3.1
+  NoMoreCompanyLogo 1.1.0 (io.daxcess.nomorecompanylogo) from DaXcess-NoMoreCompanyLogo 1.1.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Peepers 1.0.5 (x753.Peepers) from x753-Peepers 1.0.5
+  Pegasus in a Jar 0.1.3 (nine78.pegasusinajar) from 9_7_8-PegasusInAJar 0.1.3
+  Pincers 1.0.0 (ReindogFan1372.Pincers) from ProjectSCP-SCPequipment 1.0.0
+  PoisonPuffer 1.3.0 (TestAccount666.PoisonPuffer) from TestAccount666-PoisonPuffer 1.3.0
+  Progressive Deadline 2.0.0 (LethalOrg.ProgressiveDeadline) from LethalOrg-ProgressiveDeadline 2.0.0
+  PSCPLibrary 0.1.1 (ProjectSCP.PSCPLibrary) from ProjectSCP-PSCPLibrary 0.1.1
+  PSCPLibrary.IT 1.0.0 (ProjectSCP.PSCPLibrary.IT) from ProjectSCP-PSCPLibrary 0.1.1
+  Quick Drop 1.0.0.0 (Nases.QuickDrop) from Nases-Quick_Drop 1.0.1
+  QuickQuitToMenu 1.0.1 (Taffyko.LethalCompany.QuickQuitToMenu) from taffyko-QuickQuitToMenu 1.0.1
+  Rats 1.4.2 (Snowlance.Rats) from Snowlance-Rats 1.4.2
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  ReservedKeySlot 2.0.0 (Rogue.ReservedKeySlot) from RogueCodes-ReservedKeySlot 2.0.0
+  ReservedUtilitySlot 1.0.7 (FlipMods.ReservedUtilitySlot) from FlipMods-ReservedUtilitySlot 1.0.7
+  ReservedWalkieSlot 2.0.7 (FlipMods.ReservedWalkieSlot) from FlipMods-ReservedWalkieSlot 2.0.7
+  ReservedWeaponSlot 1.1.5 (FlipMods.ReservedWeaponSlot) from FlipMods-ReservedWeaponSlot 1.1.5
+  RollerEnemy 1.0.0 (RollerEnemy) from enmaai0737-RollerEnemy 1.0.6
+  Rolling Chair 1.0.0 (ccode.chair) from Ccode_lang-The_Rolling_Chair 1.0.4
+  Rolling Giant 2.6.3 (nomnomab.rollinggiant) from SoftDiamond-RollingGiant 2.6.3
+  RouteRandomRedexed 1.6.2 (Index154.RouteRandomRedexed) from Index154-RouteRandomRedexed 1.7.0
+  Rubber Chicken 1.0.3 (MoonJuice.RubberChicken) from MoonJuice-RubberChicken 1.0.3
+  ScanFix 1.0.3 (ScanFix) from Nebulaetrix-ScanFix 1.0.3
+  ScannableTools 1.1.4 (TestAccount666.ScannableTools) from TestAccount666-ScannableTools 1.1.4
+  ScanShipEverywhere 2.0.2 (TestAccount666.ScanShipEverywhere) from TestAccount666-ScanShipEverywhere 2.0.2
+  Scavenger Plushie 1.0.4 (scin.scavengerPlush) from Scintesto-Scavenger_Plushie 1.0.9
+  Scopophobia 1.3.5 (Scopophobia) from AuroraBytes-Scopophobia 1.3.5
+  SCP Container 1.0.0 (com.github.WhiteSpike.SCPContainer) from ProjectSCP-SCPequipment 1.0.0
+  scp053 1.0.5 (projectSCP.scp053) from ProjectSCP-SCP053 1.0.5
+  SCP1507 1.1.5 (ProjectSCP.SCP1507) from ProjectSCP-SCP1507 1.1.5
+  SCP173 1.0.3 (ProjectSCP.SCP173) from ProjectSCP-SCP173 1.0.3
+  SCP2006 1.1.0 (ProjectSCP.SCP2006) from ProjectSCP-SCP2006 1.1.0
+  SCP3166 1.1.1 (ProjectSCP.SCP3166) from ProjectSCP-SCP3166 1.1.1
+  SCP500 1.0.0 (ProjectSCP.SCP500) from Zaolchi-SCP500B 1.0.4
+  SCP682 1.0.6 (ProjectSCP.SCP682) from ProjectSCP-SCP682 1.0.6
+  SCP682.UnityRef 1.0.6 (ProjectSCP.SCP682.UnityRef) from ProjectSCP-SCP682 1.0.6
+  SCP939 1.0.4 (project_scp.scp939) from ProjectSCP-SCP939 1.0.4
+  SCPCBDunGen 4.5.0 (SCPCBDunGen) from TamTeam-SCPFoundationDungeonFork 4.6.2
+  SCPScrapBreached 1.0.0 (SCPScrapBreached) from Badham_Mods-SCP_Scrap_Breached 1.0.1
+  SCPWeapons 1.0.0 (com.github.xuuxiaolan.scpweapons) from ProjectSCP-SCPWeapons 1.0.0
+  SCP_106 1.1.4 (project_scp.scp_106) from ProjectSCP-PSCP106 1.1.4
+  ScrapCalculator 1.1.0 (ScrapCalculator) from granny-ScrapCalculator 1.1.0
+  Sell Bodies 81.1.1 (Entity378.sellbodies) from 9_7_8-SellBodiesFixed_v81_Fork 81.1.1
+  Sell Tracker 1.2.1 (NutNutty.SellTracker) from NutNutty-SellTracker 1.2.1
+  Ship Painter 0.1.0 (nine78.shippainter) from 9_7_8-ShipPainter 0.1.0
+  SkullEnemy 81.0.0 (SkullEnemy) from 9_7_8-SkullEnemy_v81_Fork 81.0.0
+  SmartEnemyPathfinding 0.0.4 (Zaggy1024.SmartEnemyPathfinding) from Zaggy1024-SmartEnemyPathfinding 0.0.4
+  SnowyLib 1.29.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.29.0
+  SoftMaskKiller 0.0.1 (XuuXiaolan.SoftMaskKiller) from XuXiaolan-SoftMaskKiller 0.0.1
+  Solid's Library 1.2.1 (solidlib) from SolidStone-SolidLib 1.3.1
+  Soul Devourer Enemy 1.0.0 (SoulDev) from bcs4313-Soul_Devourer_Enemy 1.3.5
+  Spawn Cycle Fixes 1.2.3 (butterystancakes.lethalcompany.spawncyclefixes) from ButteryStancakes-SpawnCycleFixes 1.2.3
+  SpectateEnemy 2.9.1 (SpectateEnemy) from AllToasters-SpectateEnemies 2.9.1
+  SpiderPositionFix 1.6.5 (fandovec03.SpiderPositionFix) from Fandovec03-SpiderPositionFix 1.6.5
+  Starlancer AI Fix 3.13.2 (AudioKnight.StarlancerAIFix) from AudioKnight-StarlancerAIFix 3.13.2
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  StopBeesOpeningDoors 1.1.0 (StopBeesOpeningDoors) from necrowing-StopBeesOpeningDoors 1.1.0
+  Suit Saver 1.2.1 (Hexnet.lethalcompany.suitsaver) from Hexnet111-SuitSaver 1.2.1
+  Suit Tailor 0.3.2 (nine78.suittailor) from 9_7_8-SuitTailor 0.3.2
+  Surfaced 1.7.1 (Surfaced) from SurfacedTeam-Surfaced 1.7.1
+  Terminal Api 1.5.6 (atomic.terminalapi) from NotAtomicBomb-TerminalApi 1.5.6
+  TerminalConflictFix 1.2.2 (SylviBlossom.TerminalConflictFix) from SylviBlossom-TerminalConflictFix 1.2.2
+  TestAccountCore 1.18.0 (TestAccount666.TestAccountCore) from TestAccount666-TestAccountCore 1.18.0
+  The Fiend 1.1.6 (com.TheFiend) from AuroraBytes-The_Fiend 1.1.6
+  TheCabinet 1.12.1 (VectorV.TheCabinet) from Cabinet_crew-TheCabinet 1.12.1
+  TheThing 1.0.8 (wexop.the_thing) from Wexop-TheThing 1.0.8
+  ToggleMute 1.3.1 (quackandcheese.togglemute) from quackandcheese-ToggleMute 1.3.1
+  Toilet Paper Normalizer 1.0.0 (giosuel.tpnormalizer) from giosuel-ToiletPaperNormalizer 1.0.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4
+  TransmitPunctuation 1.0.3 (TransmitPunctuation) from Unyucord-TransmitPunctuation 1.0.3
+  UsualScrap 2.0.9 (Emil.UsualScrap) from etherealemil-UsualScrap 2.1.1
+  V72LightFix 1.2.2 (watergun.v72lightfix) from WaterGun-V70PoweredLights_Fix 1.2.2
+  Vile Vending Machine v81 Fork 81.0.0 (LethalCompanyVileVendingMachine) from 9_7_8-VileVendingMachine_v81_Fork 81.0.0
+  VoodooEnemy 2.1.0 (VoodooEnemy) from Cantan-VoodooEnemy 2.1.0
+  WearableItemsAPI 0.3.2 (Snowlance.WearableItemsAPI) from Snowlance-WearableItemsAPI 0.3.2
+  WearableItemsAPI.UI 0.3.2 (Snowlance.WearableItemsAPI.UI) from Snowlance-WearableItemsAPI 0.3.2
+  WesleyMoonScripts 1.1.7 (JacobG5.WesleyMoonScripts) from JacobG5-JLL 1.10.1
+  Wesleys Interior Tools 1.0.3 (MagicWesley.WesleysInteriorTools) from Magic_Wesley-Wesleys_Shenanigans 1.0.26
+  Wheelbarrow 1.0.3 (com.github.WhiteSpike.Wheelbarrow) from WhiteSpike-Wheelbarrow 1.0.3
+  Yippee tbh mod 1.2.4 (sunnobunno.YippeeMod) from sunnobunno-YippeeMod 1.2.4
+  YippeeScrap 1.0.7 (ainavt.lc.yippee) from AinaVT-YippeeScrap 1.0.7

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Older moons' dropship** part: its settings section had an apostrophe, which BepInEx refuses, so the part could never
+  start. Section names now leave such characters out: the setting is **Older moons dropship - General / Enabled**. Solo game
+  runs (2026-12-05): no errors on Outpost 31 and Crest (10,830 and 9,559 without the part) and an order is delivered. The
+  Fines window, Moon filter, SCP-427-1 and Surfaced sea mines parts also behaved as described in those runs (test-logs/2026-12-05-B-TESTING.md)
 - **SCP-427-1** part: HeavyItemSCPs is now a soft dependency, so it always loads before the Harmonizer and the part
   always finds it (before, in some load orders the part could start before HeavyItemSCPs and stay off). No change otherwise
 - New small part **LethalHands tulip snakes** (on by default; LethalHands 23.0.2): a punch reaches less far and lower than a
