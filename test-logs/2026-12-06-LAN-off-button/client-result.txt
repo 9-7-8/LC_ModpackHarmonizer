@@ -1,0 +1,3 @@
+   16.2 s  main menu (LAN: True)
+  251.4 s  joined the ship scene: False (attempts 1)
+  251.4 s  RESULT client: could not join

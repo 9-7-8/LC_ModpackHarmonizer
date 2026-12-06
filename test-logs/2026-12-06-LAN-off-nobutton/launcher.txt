@@ -1,0 +1,7 @@
+10:16:26 memory available 6937 MB
+10:16:26 parts OFF; extra ['--mhc-nobutton']
+10:16:29 started host PID 12952
+10:16:54 started client PID 15564
+10:19:47 closing client PID 15564: the client is at the terminal (the leaver)
+10:20:47 run took 234 s
+10:20:47 closing host PID 12952: end of run

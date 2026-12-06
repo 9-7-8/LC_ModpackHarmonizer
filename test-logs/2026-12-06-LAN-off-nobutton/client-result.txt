@@ -1,0 +1,9 @@
+   16.5 s  main menu (LAN: True)
+  116.8 s  joined the ship scene: True (attempts 1)
+  116.8 s  RESULT CLIENT PLAYER: got a player: YES (player #1, controlled True)
+  125.8 s  RESULT CLIENT MOVE: moved 1.50 m
+  126.8 s  client at the terminal: True (terminalInUse True)
+  128.8 s  SHOTGUN typing 'shotgun'...
+  128.9 s  SHOTGUN 'shotgun' answered in 0.01 s: Courtesy of the Company / Happy Sunday. / Type "Help" for a list of commands. / shotgun / You could not afford these items! / Your balance is $60. Total cost of these items is $700.
+  131.9 s  SHOTGUN typing 'buy shotgun'...
+  131.9 s  SHOTGUN 'buy shotgun' answered in 0.01 s: shotgun / You could not afford these items! / Your balance is $60. Total cost of these items is $700. / buy shotgun / You could not afford these items! / Your balance is $60. Total cost of these items is $700.

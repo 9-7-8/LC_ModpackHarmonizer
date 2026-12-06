@@ -1,0 +1,7 @@
+10:10:40 memory available 6662 MB
+10:10:41 parts OFF; extra []
+10:10:43 started host PID 30400
+10:11:08 started client PID 17496
+10:16:10 run took 302 s
+10:16:10 closing host PID 30400: end of run
+10:16:11 closing client PID 17496: end of run

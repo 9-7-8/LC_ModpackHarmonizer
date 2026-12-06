@@ -1,0 +1,151 @@
+Blame Finder 0.2.0 report
+Written 2026-12-06 10:13:41, 2 min 21 s after the game started. Now: in orbit.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 31.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  MysteryButton (Tubbbe-Mystery_Button 1.2.2): 1 distinct error, 2 times
+  Lethal Hands (SlapItNow-LethalHands 23.0.2): 1 distinct error, 1 time
+  In total: 3 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 33 DLLs in 0.4 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.3 s  Blame Finder's preloader started     138 MB
+        2.5 s  preloader done                       194 MB
+        4.1 s  chainloader ready                    912 MB
+       26.2 s  plugins loaded                       1,628 MB
+       44.0 s  main menu                            3,811 MB
+       52.8 s  in the ship (first time)             4,498 MB
+  Highest commit up to the main menu: 3,831 MB.
+  Highest commit so far: 5,307 MB; now 5,183 MB.
+
+  Slowest plugins to load (31 plugins took 22.1 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+     11.07 s  More Ship Upgrades 3.14.3  (malco-Lategame_Upgrades)
+      2.96 s  Emergency Dice Updated 1.14.2  (slayer6409-Emergency_Dice_Updated)
+      2.07 s  Custom Emotes API 1.18.0  (Gemumoddo-LethalEmotesAPI)
+      1.54 s  Modpack Harmonizer 0.1.11  (9_7_8-Modpack_Harmonizer)
+      0.93 s  DawnLib 0.9.27  (TeamXiaolan-DawnLib)
+      0.83 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.41 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.38 s  DawnLib.DuskMod 0.9.27  (TeamXiaolan-DawnLib)
+      0.35 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.34 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.33 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.22 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.12 s  Lethal Hands 23.0.2  (SlapItNow-LethalHands)
+      0.11 s  MysteryButton 1.0.0  (Tubbbe-Mystery_Button)
+      0.08 s  LethalLib 1.2.0  (Evaisa-LethalLib)
+
+  Asset bundles by mod, most memory first (10 mods; 19 bundles loaded at once, 0 in the background, 644 asset loads):
+     memory    time  bundles  assets  mod
+       159 MB   1.23 s      1     273  malco-Lategame_Upgrades
+       151 MB   1.46 s      2      73  slayer6409-Emergency_Dice_Updated
+       135 MB   0.46 s      2      27  notnotnotswipez-MoreCompany
+        90 MB   1.64 s      6     213  Gemumoddo-LethalEmotesAPI
+         8 MB   0.04 s      3      10  TeamXiaolan-DawnLib
+         6 MB   0.03 s      1       1  Evaisa-LethalLib
+         4 MB   0.07 s      1       5  Tubbbe-Mystery_Button
+         3 MB   0.04 s      1      19  AinaVT-LethalConfig
+         1 MB   0.01 s      1       7  Rune580-LethalCompany_InputUtils
+         0 MB   0.00 s      1      16  SlapItNow-LethalHands
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      9.18 s at 26.3 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      9.11 s at 7.0 s, after: [BepInEx] Loading [More Ship Upgrades 3.14.3]
+              next line: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+      3.35 s at 40.6 s, after: [ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+              next line: [MoreCompany] LANMenu startLAN Patched
+      2.22 s at 21.6 s, after: [BepInEx] Loading [Emergency Dice Updated 1.14.2]
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent DiceGal's area mask from 0xFFFFFFFF to 0xFFFFFFFF to allow…
+      2.06 s at 18.9 s, after: [BepInEx] Loading [Custom Emotes API 1.18.0]
+              next line: [Custom Emotes API] display name wasn't set, using
+      1.97 s at 38.1 s, after: [Unity Log] Saving changed settings
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent MouthDog's area mask from 0x00002B5F to 0x02002B5F to allo…
+      1.52 s at 2.5 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      1.14 s at 16.2 s, after: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+              next line: [More Ship Upgrades] Registed sample for the enemy "centipede"...
+      1.08 s at 37.0 s, after: [Blame Finder] Missing method scan: 33 DLLs checked in 0.41 s on a background thread, 0 problem(s).
+              next line: [Unity Log] Saving changed settings
+      0.91 s at 35.4 s, after: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+              next line: [StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+  Blame Finder's own measuring took 9 ms.
+
+ERRORS BY MOD
+
+=== MysteryButton (Tubbbe-Mystery_Button 1.2.2): 1 distinct error, 2 times
+[1] NullReferenceException in MenuManager.StartHosting: 2 times, first seen in the main menu at 10:13:29
+    Exception from Unity's log: NullReferenceException
+    Why: most likely MysteryButton: first mod code in the stack
+    Stack:
+      UnityEngine.Object.get_name () (at <c39a522eee05469b8171a6cfeb646c59>:IL_0001)
+      Unity.Netcode.NetworkVariableBase.GetWritePermissionError () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0018)
+      Unity.Netcode.NetworkVariableBase.LogWritePermissionError () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+      Unity.Netcode.NetworkVariable`1[T].set_Value (T value) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0020)
+      MysteryButton.Scripts.MysteryButtonAI.InitNetworkVariables () (at ./Scripts/MysteryButtonAI.cs:211)
+      MysteryButton.Scripts.MysteryButtonAI.NetworkManager_OnClientConnectedCallback (System.UInt64 obj) (at ./Scripts/MysteryButtonAI.cs:194)
+      Unity.Netcode.NetworkConnectionManager.InvokeOnClientConnectedCallback (System.UInt64 clientId) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_000A)
+      UnityEngine.Debug:LogException(Exception)
+
+=== Lethal Hands (SlapItNow-LethalHands 23.0.2): 1 distinct error, 1 time
+[2] NullReferenceException in StartOfRound.Awake: 1 time, first seen in the main menu at 10:13:31
+    Exception from Unity's log: NullReferenceException
+    Why: most likely Lethal Hands: first mod code in the stack
+    Also in the stack: DawnLib (TeamXiaolan-DawnLib 0.9.27), DawnLib.DuskMod (TeamXiaolan-DawnLib 0.9.27), LethalLib (Evaisa-LethalLib 1.2.0)
+    Mods patching StartOfRound.Awake: LethalLevelLoader (prefix), More Ship Upgrades (prefix), ReservedItemSlotCore (prefix), Lethal Hands (postfix), Modpack Harmonizer (postfix)
+    Stack:
+      LethalHands.LethalHandsNetworker.OnNetworkSpawn () (at <bc8b50b3aa6f49fba29eb5f1fb42fa34>:IL_0028)
+      Unity.Netcode.NetworkBehaviour.VisibleOnNetworkSpawn () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+      UnityEngine.Debug:LogException(Exception)
+      Unity.Netcode.NetworkBehaviour:VisibleOnNetworkSpawn()
+      Unity.Netcode.NetworkObject:InvokeBehaviourNetworkSpawn()
+      Unity.Netcode.NetworkSpawnManager:SpawnNetworkObjectLocallyCommon(NetworkObject, UInt64, Boolean, Boolean, UInt64, Boolean)
+      Unity.Netcode.NetworkSpawnManager:SpawnNetworkObjectLocally(NetworkObject, UInt64, Boolean, Boolean, UInt64, Boolean)
+      Unity.Netcode.NetworkObject:SpawnInternal(Boolean, UInt64, Boolean)
+
+PLUGINS (31)
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Buyable Shotgun 1.3.0 (MegaPiggy.BuyableShotgun) from MegaPiggy-BuyableShotgun 1.3.0
+  Buyable Shotgun Shells 1.3.0 (MegaPiggy.BuyableShotgunShells) from MegaPiggy-BuyableShotgunShells 1.3.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Custom Emotes API 1.18.0 (com.weliveinasociety.CustomEmotesAPI) from Gemumoddo-LethalEmotesAPI 1.18.0
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Dice Stranger Things Integration 1.0.0 (Slayer6409.DiceStrangerThingsIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Dice Twitch Integration 1.0.0 (Slayer6409.DiceTwitchIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DicePoltergeistCompat 1.0.0 (Slayer6409.DicePoltergeistCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DiceWeatherRegistryCompat 1.0.0 (Slayer6409.DiceWeatherRegistryCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Emergency Dice Updated 1.14.2 (Theronguard.EmergencyDice) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  Lethal Hands 23.0.2 (SlapitNow.LethalHands) from SlapItNow-LethalHands 23.0.2
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH LAN C 0.0.1 (local.mhlanc) from MHLanC
+  Modpack Harmonizer 0.1.11 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.11
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  MysteryButton 1.0.0 (MysteryButton) from Tubbbe-Mystery_Button 1.2.2
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  Terminal Api 1.5.6 (atomic.terminalapi) from NotAtomicBomb-TerminalApi 1.5.6
+  TerminalConflictFix 1.2.2 (SylviBlossom.TerminalConflictFix) from SylviBlossom-TerminalConflictFix 1.2.2

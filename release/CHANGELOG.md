@@ -11,7 +11,7 @@
 - New small part **LethalHands tulip snakes** (on by default; LethalHands 23.0.2): a punch reaches less far and lower than a
   shovel and stops at the first thing it hits, so it only reached a Tulip Snake (a tiny hitbox on the ground) right at your feet.
   A punch that didn't hit one now also hits the nearest Tulip Snake a shovel swing would reach, with LethalHands' own punch.
-  Checked from the code only, not run in the game yet
+  Checked in automated two-copy LAN runs (off and on, 2026-12-06)
 - New small part **Surfaced sea mines** (on by default; Surfaced 1.7.1 with HazardControl 1.0.1): HazardControl makes the game's
   landmines go off when a monster walks onto them, but Surfaced's sea mines have their own trigger code and only went off for
   players. A monster now sets a sea mine off the same way (host only, through the mine's own explosion call), whenever
@@ -30,12 +30,12 @@
 - New part **Terminal after a leaver** (on by default; a v81 game bug, no mod needed): a player who left (or whose game froze and
   dropped out) while at the terminal kept it busy for everyone until the lobby was hosted again, because the game never frees a
   leaver's terminal. Every game now frees it (and its light) when that player leaves, as when someone steps off it; the same for any
-  other seat or trigger the leaver was locked into. Checked from the game's code only, not run in the game yet
+  other seat or trigger the leaver was locked into. Checked in automated two-copy LAN runs (off and on, 2026-12-06)
 - New part **Join and leave handlers** (on by default, any mod): Netcode calls every mod's join (and leave) handler as one chain,
   so the first that throws skips the rest, the game's own included. With Mystery Button 1.2.2, a button gone before anyone joined kept a
   dead join handler; after the host re-hosted, joiners got a black screen and no body. Each handler now runs on its own, the game's
   first; a handler whose object was destroyed is taken off (one error line naming its mod), other errors are still logged with the
-  mod's name. Checked from the code and the session's logs only, not run in the game yet
+  mod's name. Checked in automated two-copy LAN runs with Mystery Button (off and on, 2026-12-06)
 - New part **Older moons' dropship** (on by default, any moon): moons made before the Company Cruiser update (Outpost 31, Crest)
   have an item dropship without the ropes v81's dropship code reads every frame, so they threw a `NullReferenceException` every
   frame (lag; over 20,000 in one landing) and items bought there were never delivered. Their dropship gets a hidden stand-in rope.

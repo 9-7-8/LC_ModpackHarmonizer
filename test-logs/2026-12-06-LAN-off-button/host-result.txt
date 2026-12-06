@@ -1,0 +1,10 @@
+   15.0 s  main menu (LAN: True)
+   24.8 s  lobby 1: hosting, in the ship: True; join handlers: GameNetworkManager.Singleton_OnClientConnectedCallback
+   67.3 s  landed on 41 Experimentation: True
+   75.4 s  TULIP: punch range 1.2, camera 2.36 m above the feet; spot where LethalHands' own sweep misses and a shovel's hits: yaw 0, pitch 50, 0.6 m
+   77.4 s  RESULT TULIP: after one LethalHands punch the Tulip Snake is ALIVE
+   77.5 s  Mystery Button spawned: True (MysteryButton); join handlers now: GameNetworkManager.Singleton_OnClientConnectedCallback, MysteryButtonAI.NetworkManager_OnClientConnectedCallback
+  123.2 s  back in orbit: True; join handlers: GameNetworkManager.Singleton_OnClientConnectedCallback, MysteryButtonAI.NetworkManager_OnClientConnectedCallback [DESTROYED]
+  129.0 s  back at the main menu; join handlers: MysteryButtonAI.NetworkManager_OnClientConnectedCallback [DESTROYED]
+  139.4 s  lobby 2 (re-hosted): hosting, in the ship: True; join handlers: MysteryButtonAI.NetworkManager_OnClientConnectedCallback [DESTROYED], GameNetworkManager.Singleton_OnClientConnectedCallback
+  281.2 s  RESULT JOIN: client connected at the network level: True; client got a player on the host (connectedPlayersAmount 0, controlled players 1): NO; join handlers: MysteryButtonAI.NetworkManager_OnClientConnectedCallback [DESTROYED], GameNetworkManager.Singleton_OnClientConnectedCallback

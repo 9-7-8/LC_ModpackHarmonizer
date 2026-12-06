@@ -1,0 +1,7 @@
+10:05:57 memory available 6657 MB
+10:05:58 parts ON; extra []
+10:05:59 started host PID 9248
+10:06:24 started client PID 6784
+10:09:27 closing client PID 6784: the client is at the terminal (the leaver)
+10:10:21 run took 238 s
+10:10:21 closing host PID 9248: end of run
