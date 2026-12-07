@@ -1,0 +1,65 @@
+DONE
+1 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   14.8 s  OK   reached the main menu (LAN mode)
+   14.8 s  OK   Steam is off (LAN mode)
+   36.8 s  OK   joined the host at 127.0.0.1:7777 (attempts: 1)
+   36.8 s  OK   in the ship as player #1
+   83.1 s  OK   saw the ship land on 41 Experimentation
+  141.2 s  OK   client died on the moon
+  146.2 s  OK   host still alive while the client spectates
+  270.3 s  OK   ship took off, back in orbit
+  285.3 s  OK   client alive again in orbit
+
+--- facts ---
+FACT game_version = 10031
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 47443871
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 2
+FACT orbit_start.scrap_on_moon_value = 90
+FACT orbit_start.scrap_in_ship = 0
+FACT orbit_start.items_total = 4
+FACT orbit_start.item_names = clipboard x1, Plastic fish x1, Rusty x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 87786134
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 14
+FACT landed.scrap_on_moon_value = 567
+FACT landed.scrap_in_ship = 0
+FACT landed.items_total = 21
+FACT landed.item_names = Apparatus x1, Big bolt x3, clipboard x1, Code Rebirth Die x1, Gambler x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, Surfaced Die x1, V-type engine x2, Yield sign x1
+FACT landed.enemies = 4
+FACT landed.credits = 60
+FACT collect.scrap_in_ship_seen_by_client = 
+FACT client_dead.spectating = host
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 87786134
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 16
+FACT before_leaving.scrap_on_moon_value = 585
+FACT before_leaving.scrap_in_ship = 0
+FACT before_leaving.items_total = 23
+FACT before_leaving.item_names = Apparatus x1, Big bolt x3, Body x1, clipboard x1, Code Rebirth Die x1, Gambler x1, Gnome x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, Surfaced Die x1, V-type engine x2, Yield sign x1
+FACT before_leaving.enemies = 5
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 87786134
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 2
+FACT orbit_end.scrap_on_moon_value = 90
+FACT orbit_end.scrap_in_ship = 1
+FACT orbit_end.items_total = 5
+FACT orbit_end.item_names = clipboard x1, Metal sheet x1, Plastic fish x1, Rusty x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[ship leaving] Error: [Netcode] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:236] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    

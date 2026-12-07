@@ -1,0 +1,257 @@
+DONE
+1 exceptions, 82 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   14.6 s  OK   reached the main menu (LAN mode)
+   14.6 s  OK   Steam is off (LAN mode)
+   36.6 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   63.6 s  OK   the client joined (players connected: 2)
+  113.8 s  OK   landed on 41 Experimentation (interior built: True)
+  230.0 s  FAIL kill tests: 4 kills, 1 didn't die or were stopped
+  230.0 s  OK   found a scrap item to collect: Rusty
+  235.0 s  OK   picked up Rusty
+  242.0 s  OK   dropped Rusty in the ship (in ship: True)
+  302.0 s  OK   pulled the lever: ship took off, back in orbit
+  317.0 s  OK   both players alive in orbit (host's view)
+  319.0 s  OK   the client left
+
+--- facts ---
+FACT game_version = 10031
+FACT orbit.unspawned_nested_network_objects = 
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 61347070
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 1
+FACT orbit_start.items_total = 3
+FACT orbit_start.item_names = clipboard x1, Plastic fish x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 89041640
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 10
+FACT landed.scrap_on_moon_value = 532
+FACT landed.scrap_in_ship = 1
+FACT landed.items_total = 18
+FACT landed.item_names = Apparatus x1, Bottles x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, V-type engine x2
+FACT landed.enemies = 5
+FACT landed.credits = 60
+FACT collect.item = Rusty
+FACT collect.value = 51
+FACT collect.held_by_host = True
+FACT collect.in_ship = True
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 89041640
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 13
+FACT before_leaving.scrap_on_moon_value = 733
+FACT before_leaving.scrap_in_ship = 2
+FACT before_leaving.items_total = 22
+FACT before_leaving.item_names = Apparatus x1, Body x1, Bottles x1, Christmas Pjonk x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Pjonk's Golden Egg x1, Plastic fish x1, Rusty x1, Sticky note x1, Teeth x1, V-type engine x2
+FACT before_leaving.enemies = 7
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 89041640
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 2
+FACT orbit_end.items_total = 4
+FACT orbit_end.item_names = clipboard x1, Plastic fish x1, Rusty x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- kill tests ---
+PLAYER near: on
+PLAYER put inside at (-8.9, -219.5, 50.5), 4.0 m from the enemy, in sight of it
+ALIVE gnome: redGnome for 15 s: moved 2.4 m, from (-12.4, -219.2, 52.4) to (-11.0, -219.6, 50.9); behaviour states 0,1; targeted a player: True
+KILL gnome: redGnome by player: DIDN'T DIE at (-11.0, -219.6, 50.9)
+    enemy: still there at the end, at (-11.0, -219.6, 50.9)
+    credits: 60 -> 60
+    no items
+PLAYER put inside at (-9.3, -219.5, 37.1), 4.3 m from the enemy, in sight of it
+ALIVE goose: PjonkGoose for 15 s: moved 26.7 m, from (-12.3, -219.5, 34.0) to (-6.4, -219.7, 36.7); behaviour states 0,1,6; targeted a player: False
+KILL goose: PjonkGoose by direct: died at (-6.4, -219.7, 36.7)
+    enemy: still there at the end, at (-6.4, -219.7, 36.7)
+    credits: 60 -> 60
+    item Christmas Pjonk (41) appeared after 0.0 s, now at (-6.5, -220.1, 37.4): 0.9 m from where it died
+PLAYER near: off
+KILL thumper: Crawler by direct: died at (-22.0, -219.6, 52.3)
+    enemy: still there at the end, at (-22.0, -219.6, 52.3)
+    credits: 60 -> 60
+    item Teeth (16) appeared after 0.0 s, now at (-22.0, -219.6, 52.2): 0.1 m from where it died
+KILL hoarder: Hoarding bug by direct: died at (-41.0, -219.6, 69.4)
+    enemy: still there at the end, at (-41.0, -219.6, 69.4)
+    credits: 60 -> 60
+    no items
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[kill tests] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[collecting] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    
+[ship leaving] Error: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:232] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    

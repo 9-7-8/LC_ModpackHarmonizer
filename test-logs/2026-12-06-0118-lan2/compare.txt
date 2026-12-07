@@ -1,0 +1,48 @@
+info      before_leaving.credits: host 60 | client 60
+info      before_leaving.enemies: host 7 | client 6
+DIFFERENT before_leaving.item_names: host Apparatus x1, Body x1, Bottles x1, Christmas Pjonk x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Pjonk's Golden Egg x1, Plastic fish x1, Rusty x1, Sticky note x1, Teeth x1, V-type engine x2 | client Apparatus x1, Body x1, Bottles x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, V-type engine x2
+DIFFERENT before_leaving.items_total: host 22 | client 19
+SAME      before_leaving.moon: host 41 Experimentation | client 41 Experimentation
+SAME      before_leaving.players: host 2 | client 2
+DIFFERENT before_leaving.scrap_in_ship: host 2 | client 0
+DIFFERENT before_leaving.scrap_on_moon: host 13 | client 12
+DIFFERENT before_leaving.scrap_on_moon_value: host 733 | client 576
+SAME      before_leaving.seed: host 89041640 | client 89041640
+info      client_dead.spectating: host - | client host
+info      collect.held_by_host: host True | client -
+info      collect.in_ship: host True | client -
+info      collect.item: host Rusty | client -
+info      collect.scrap_in_ship_seen_by_client: host - | client 
+info      collect.value: host 51 | client -
+info      game_version: host 10031 | client 10031
+info      landed.credits: host 60 | client 60
+info      landed.enemies: host 5 | client 5
+SAME      landed.item_names: host Apparatus x1, Bottles x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, V-type engine x2 | client Apparatus x1, Bottles x1, clipboard x1, Code Rebirth Die x1, Dust pan x1, Hive x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, V-type engine x2
+SAME      landed.items_total: host 18 | client 18
+SAME      landed.moon: host 41 Experimentation | client 41 Experimentation
+SAME      landed.players: host 2 | client 2
+DIFFERENT landed.scrap_in_ship: host 1 | client 0
+DIFFERENT landed.scrap_on_moon: host 10 | client 11
+DIFFERENT landed.scrap_on_moon_value: host 532 | client 571
+SAME      landed.seed: host 89041640 | client 89041640
+info      orbit.unspawned_nested_network_objects: host  | client -
+info      orbit_end.credits: host 60 | client 60
+info      orbit_end.enemies: host 0 | client 0
+SAME      orbit_end.item_names: host clipboard x1, Plastic fish x1, Rusty x1, Sticky note x1 | client clipboard x1, Plastic fish x1, Rusty x1, Sticky note x1
+SAME      orbit_end.items_total: host 4 | client 4
+SAME      orbit_end.moon: host 41 Experimentation | client 41 Experimentation
+SAME      orbit_end.players: host 2 | client 2
+DIFFERENT orbit_end.scrap_in_ship: host 2 | client 1
+DIFFERENT orbit_end.scrap_on_moon: host 0 | client 1
+DIFFERENT orbit_end.scrap_on_moon_value: host 0 | client 39
+SAME      orbit_end.seed: host 89041640 | client 89041640
+info      orbit_start.credits: host 60 | client 60
+info      orbit_start.enemies: host 0 | client 0
+SAME      orbit_start.item_names: host clipboard x1, Plastic fish x1, Sticky note x1 | client clipboard x1, Plastic fish x1, Sticky note x1
+SAME      orbit_start.items_total: host 3 | client 3
+SAME      orbit_start.moon: host 41 Experimentation | client 41 Experimentation
+SAME      orbit_start.players: host 2 | client 2
+DIFFERENT orbit_start.scrap_in_ship: host 1 | client 0
+DIFFERENT orbit_start.scrap_on_moon: host 0 | client 1
+DIFFERENT orbit_start.scrap_on_moon_value: host 0 | client 39
+SAME      orbit_start.seed: host 61347070 | client 61347070

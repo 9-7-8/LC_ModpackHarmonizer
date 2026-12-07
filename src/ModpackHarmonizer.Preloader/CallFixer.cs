@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        const string FixerVersion = "2";
+        const string FixerVersion = "3";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
         public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -33,6 +33,8 @@ namespace ModpackHarmonizer.Preloader
             ["ScarySpringMan.dll"] = "Scary Coil Head",
             ["DramaMask.dll"] = "Stealthy Masks (DramaMask)",
             ["AnomalousDucks.dll"] = "Anomalous Ducks",
+            ["Gnomes.dll"] = "Gnomes",
+            ["PjonkGoose.dll"] = "PjonkGoose",
         };
 
         /// <summary>What happened, per mod (read by the plugin's part for the log and the terminal menu).</summary>
@@ -190,7 +192,10 @@ namespace ModpackHarmonizer.Preloader
             var clip6 = Import(rm, "PlayRandomClip", 6);
             // DropAllHeldItemsAndSync() is gone; DropAllHeldItemsAndSyncNonexact() does what it did
             var drop = Import(pcb, "DropAllHeldItemsAndSyncNonexact", 0);
+            // DropAllHeldItems(itemsFall, disconnecting, setInShip = false, setInElevator = false, then five positions = default)
+            var drop9 = Import(pcb, "DropAllHeldItems", 9);
             AssemblyNameReference dunGen = null;
+            MethodReference zero = null, exitPoint = null;
 
             foreach (var t in mod.GetTypes())
             {
@@ -209,6 +214,14 @@ namespace ModpackHarmonizer.Preloader
                     var il = m.Body.GetILProcessor();
                     foreach (var ins in m.Body.Instructions.ToList())
                     {
+                        if (ins.OpCode == OpCodes.Ldfld && ins.Operand is FieldReference fr && fr.Name == "exitPoint" && fr.DeclaringType.FullName == "EntranceTeleport")
+                        {
+                            // v81 removed EntranceTeleport.exitPoint (the other side's entrancePoint, set by FindExitPoint): a helper in
+                            // the mod itself finds the other side and gives its entrancePoint
+                            exitPoint ??= AddExitPointHelper(mod, game);
+                            ins.OpCode = OpCodes.Call; ins.Operand = exitPoint; made.Add("EntranceTeleport.exitPoint");
+                            continue;
+                        }
                         if (ins.Operand is MethodReference r && (ins.OpCode == OpCodes.Call || ins.OpCode == OpCodes.Callvirt || ins.OpCode == OpCodes.Newobj))
                         {
                             string owner = r.DeclaringType.FullName;
@@ -222,6 +235,19 @@ namespace ModpackHarmonizer.Preloader
                             { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4, 1000)); ins.Operand = clip6; made.Add("RoundManager.PlayRandomClip"); }
                             else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsAndSync" && r.Parameters.Count == 0)
                             { ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsAndSync"); }
+                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsServerRpc" && r.Parameters.Count == 0)
+                            {
+                                // the old server RPC dropped the player's items on every game; v81's DropAllHeldItemsAndSyncNonexact does that
+                                ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsServerRpc");
+                            }
+                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItems" && r.Parameters.Count == 2)
+                            {
+                                // v81 added setInShip, setInElevator (false) and five synced positions (default, Vector3.zero)
+                                zero ??= mod.ImportReference(ResolveVector3Zero(resolver));
+                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0));
+                                for (int z = 0; z < 5; z++) il.InsertBefore(ins, il.Create(OpCodes.Call, zero));
+                                ins.Operand = drop9; made.Add("PlayerControllerB.DropAllHeldItems");
+                            }
                             else if (r.DeclaringType.Namespace == "DunGen" && r.DeclaringType.Scope is AssemblyNameReference sc && sc.Name == "Assembly-CSharp" && enemyAI.Module.GetType(r.DeclaringType.FullName) == null)
                             {
                                 // DunGen's types moved from Assembly-CSharp to DunGen.dll in v81 (DunGen.CoroutineHelper)
@@ -369,6 +395,44 @@ namespace ModpackHarmonizer.Preloader
                                       il.Create(OpCodes.Ldnull), il.Create(OpCodes.Newobj, ctor), il.Create(OpCodes.Stelem_Ref) })
                 il.InsertBefore(before, x);
             return true;
+        }
+
+        static MethodReference ResolveVector3Zero(IAssemblyResolver resolver)
+        {
+            var core = resolver.Resolve(new AssemblyNameReference("UnityEngine.CoreModule", new Version(0, 0, 0, 0))).MainModule;
+            return core.GetType("UnityEngine.Vector3").Methods.First(m => m.Name == "get_zero" && m.IsStatic);
+        }
+
+        /// <summary>Adds <c>static Transform MH_v81ExitPoint(EntranceTeleport e)</c> to the mod: what pre-v81 <c>e.exitPoint</c> held,
+        /// <c>e.exitScript.entrancePoint</c> after <c>e.FindExitPoint()</c> when the exit isn't known yet; null when there is none.</summary>
+        static MethodReference AddExitPointHelper(ModuleDefinition mod, ModuleDefinition game)
+        {
+            var et = game.GetType("EntranceTeleport");
+            var transform = et.Fields.First(f => f.Name == "entrancePoint").FieldType;
+            var holder = new TypeDefinition("ModpackHarmonizerV81", "CallFixes", Mono.Cecil.TypeAttributes.Public | Mono.Cecil.TypeAttributes.Abstract | Mono.Cecil.TypeAttributes.Sealed | Mono.Cecil.TypeAttributes.Class, mod.TypeSystem.Object);
+            mod.Types.Add(holder);
+            var m = new MethodDefinition("MH_v81ExitPoint", Mono.Cecil.MethodAttributes.Public | Mono.Cecil.MethodAttributes.Static | Mono.Cecil.MethodAttributes.HideBySig, mod.ImportReference(transform));
+            m.Parameters.Add(new ParameterDefinition("e", Mono.Cecil.ParameterAttributes.None, mod.ImportReference(et)));
+            holder.Methods.Add(m);
+            var exitScript = mod.ImportReference(et.Fields.First(f => f.Name == "exitScript"));
+            var entrancePoint = mod.ImportReference(et.Fields.First(f => f.Name == "entrancePoint"));
+            var find = mod.ImportReference(et.Methods.First(x => x.Name == "FindExitPoint" && x.Parameters.Count == 0));
+            var unityObject = et.Module.AssemblyResolver.Resolve(new AssemblyNameReference("UnityEngine.CoreModule", new Version(0, 0, 0, 0))).MainModule.GetType("UnityEngine.Object");
+            var isNull = mod.ImportReference(unityObject.Methods.First(x => x.Name == "op_Equality" && x.Parameters.Count == 2));
+            var il = m.Body.GetILProcessor();
+            var retNull = il.Create(OpCodes.Ldnull);
+            var haveExit = il.Create(OpCodes.Ldarg_0);
+            var ret = il.Create(OpCodes.Ret);
+            // if (e == null) return null;
+            il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Call, isNull); il.Emit(OpCodes.Brtrue, retNull);
+            // if (e.exitScript == null) e.FindExitPoint();
+            il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Ldfld, exitScript); il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Call, isNull); il.Emit(OpCodes.Brfalse, haveExit);
+            il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Call, find); il.Emit(OpCodes.Pop);
+            // if (e.exitScript == null) return null; return e.exitScript.entrancePoint;
+            il.Append(haveExit); il.Emit(OpCodes.Ldfld, exitScript); il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Call, isNull); il.Emit(OpCodes.Brtrue, retNull);
+            il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Ldfld, exitScript); il.Emit(OpCodes.Ldfld, entrancePoint); il.Append(ret);
+            il.Append(retNull); il.Emit(OpCodes.Ret);
+            return m;
         }
 
         static int LdcValue(Instruction i)

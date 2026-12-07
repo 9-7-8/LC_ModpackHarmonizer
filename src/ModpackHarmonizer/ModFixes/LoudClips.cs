@@ -1,9 +1,10 @@
 namespace ModpackHarmonizer.ModFixes
 {
     /// <summary>The Loudness cap part's built-in list: every modded clip in the friends pack (2026-12-05 measurement,
-    /// friends-pack/loudness-2026-12-05.md) whose loudest 0.4 seconds is above -12.25 dBFS, by name and length, leaving out
-    /// clips that are copies of a vanilla clip (same name, length and level). Most modded clips are stored compressed, and the game
-    /// can't read a compressed clip's samples, so these levels can't be measured while playing. Generated; 288 clips.</summary>
+    /// friends-pack/loudness-2026-12-05.md, plus the mods added up to 2026-12-06, measured the same way) whose loudest 0.4 seconds is
+    /// above -16 dBFS, by name and length, leaving out vanilla clips and copies of them (same name and length; those are in
+    /// <see cref="VanillaClips"/>). Most modded clips are stored compressed, and the game can't read a compressed clip's samples, so
+    /// these levels can't be measured while playing. Generated; 769 clips.</summary>
     internal static class LoudClips
     {
         internal readonly struct Clip
@@ -21,57 +22,113 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("LowAction", 7.77f, -1.82f), // Inculta-SCP087B_Death_Music_Replacement
             new Clip("BerthaBoom", 4.50f, -2.06f), // SurfacedTeam-Surfaced
             new Clip("dawg", 1.93f, -2.68f), // slayer6409-Emergency_Dice_Updated
+            new Clip("ShipImpact", 22.55f, -3.24f), // Magic_Wesley-Junic
             new Clip("roamingNoises", 77.11f, -3.28f), // ProjectSCP-HeavyItemSCPs
             new Clip("EncounterEyelessdog1", 9.67f, -3.35f), // ProjectSCP-SCP2006
             new Clip("death2 1", 1.31f, -3.52f), // YaBoiDucki-men_stalker
             new Clip("alarmcurse", 2.04f, -3.56f), // slayer6409-Emergency_Dice_Updated
+            new Clip("Sirenchatter4", 8.46f, -4.00f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter3", 13.27f, -4.01f), // Ccode_lang-SirenHead
             new Clip("NukeExplosion", 31.63f, -4.02f), // bcs4313-Lethal_Nuke
             new Clip("AnnouncementEnemies", 19.45f, -4.05f), // LethalMatt-Bozoros
+            new Clip("LivingSpeach", 24.57f, -4.11f), // Magic_Wesley-Junic
+            new Clip("Sirenchatter5", 24.84f, -4.11f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter7", 14.58f, -4.12f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter10", 16.66f, -4.13f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter14", 19.71f, -4.13f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter8", 10.87f, -4.15f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter9", 11.96f, -4.15f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter11", 15.35f, -4.16f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter12", 11.20f, -4.16f), // Ccode_lang-SirenHead
             new Clip("breathingHaste", 20.30f, -4.16f), // YaBoiDucki-men_stalker
             new Clip("Bonus7", 28.94f, -4.20f), // ProjectSCP-SCP2006
+            new Clip("SafeBonkSFX", 0.22f, -4.28f), // SimonTendo-LCGoldScrapMod
+            new Clip("Sirenchatter6", 16.77f, -4.28f), // Ccode_lang-SirenHead
+            new Clip("unworhty", 31.74f, -4.32f), // Magic_Wesley-Junic
+            new Clip("Sirenchatter16", 8.60f, -4.42f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter18", 12.05f, -4.48f), // Ccode_lang-SirenHead
             new Clip("EncounterManstalker1", 28.92f, -4.49f), // ProjectSCP-SCP2006
+            new Clip("Sirenchatter17", 3.60f, -4.50f), // Ccode_lang-SirenHead
             new Clip("Bonus5", 24.82f, -4.51f), // ProjectSCP-SCP2006
+            new Clip("ShipImpactFar", 41.37f, -4.51f), // Magic_Wesley-Junic
+            new Clip("Sirenchatter13", 16.05f, -4.53f), // Ccode_lang-SirenHead
+            new Clip("Sirenchatter15", 20.12f, -4.56f), // Ccode_lang-SirenHead
             new Clip("BerthaBoomFar", 4.50f, -4.59f), // SurfacedTeam-Surfaced
             new Clip("ArachnoheadExplode", 5.41f, -4.89f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("HalloweenSong3", 99.02f, -4.89f), // mrgrm7-LethalCasino
             new Clip("NukeExplosionImmediate", 25.13f, -5.06f), // bcs4313-Lethal_Nuke
             new Clip("rockdeath", 4.71f, -5.20f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("scream1", 3.06f, -5.23f), // AuroraBytes-The_Fiend
+            new Clip("HalloweenSong1", 82.99f, -5.26f), // mrgrm7-LethalCasino
             new Clip("doorWooshSFX", 2.98f, -5.26f), // ProjectSCP-SCP682
+            new Clip("HalloweenSong2", 103.58f, -5.29f), // mrgrm7-LethalCasino
+            new Clip("GoldfatherOpen", 0.55f, -5.30f), // SimonTendo-LCGoldScrapMod
             new Clip("BigMouthScream", 3.97f, -5.31f), // Wexop-BigMouth
             new Clip("scream2", 3.07f, -5.31f), // AuroraBytes-The_Fiend
             new Clip("MantisONEPUNCHLouder", 2.35f, -5.42f), // SurfacedTeam-Surfaced
+            new Clip("HalloweenSong5", 129.55f, -5.50f), // mrgrm7-LethalCasino
+            new Clip("worthy", 31.74f, -5.52f), // Magic_Wesley-Junic
             new Clip("wendigoBash", 1.46f, -5.53f), // ProjectSCP-HeavyItemSCPs
             new Clip("blood_boil", 41.17f, -5.54f), // Reiko88-BloodWitch
             new Clip("SeamineExplosionClose", 2.11f, -5.60f), // SurfacedTeam-Surfaced
             new Clip("SCPDoorOpenFast", 3.96f, -5.75f), // TamTeam-SCPFoundationDungeonFork
+            new Clip("GeoffreyLogAsteroid", 114.28f, -5.81f), // Magic_Wesley-Asteroid13
+            new Clip("HalloweenSong4", 240.02f, -5.81f), // mrgrm7-LethalCasino
+            new Clip("BlackOrbTeleportSFX", 8.64f, -5.84f), // N4ghtwolf-EnemyLoot
             new Clip("Bonus1", 6.82f, -5.85f), // ProjectSCP-SCP2006
+            new Clip("FlamePipe", 19.81f, -5.86f), // Magic_Wesley-Dreck
+            new Clip("HalloweenSong8", 198.50f, -5.91f), // mrgrm7-LethalCasino
+            new Clip("HalloweenSong10", 133.75f, -5.98f), // mrgrm7-LethalCasino
+            new Clip("HalloweenSong99", 12.94f, -5.98f), // mrgrm7-LethalCasino
             new Clip("HorseLaunch", 0.55f, -6.04f), // SurfacedTeam-Surfaced
             new Clip("coughHeavy", 4.68f, -6.10f), // ProjectSCP-ItemSCPs
+            new Clip("RobotToyCheer", 59.95f, -6.14f), // SimonTendo-LCGoldScrapMod
+            new Clip("sirenheadspot11", 7.54f, -6.21f), // Ccode_lang-SirenHead
             new Clip("bombinomicon_loop", 21.58f, -6.22f), // 9_7_8-SkullEnemy_v81_Fork
+            new Clip("DeadlockTunnelAmbiance", 38.00f, -6.23f), // TheWildSkelaah-81Deadlock
             new Clip("SeamineExplosionFar", 2.11f, -6.31f), // SurfacedTeam-Surfaced
+            new Clip("HalloweenSong7", 37.20f, -6.35f), // mrgrm7-LethalCasino
             new Clip("StrangeNoise3_0", 0.65f, -6.37f), // Beaniebe-82_Solitude
             new Clip("Bonus2", 2.98f, -6.49f), // ProjectSCP-SCP2006
+            new Clip("ToiletFlushSFX", 10.72f, -6.60f), // SimonTendo-LCGoldScrapMod
             new Clip("MantisONEPUNCH", 2.35f, -6.63f), // SurfacedTeam-Surfaced
             new Clip("BeingHit8", 10.95f, -6.71f), // ProjectSCP-SCP2006
             new Clip("EncounterBaboonhawk1", 5.67f, -6.71f), // ProjectSCP-SCP2006
+            new Clip("DeviceFindShipGlobal", 8.82f, -6.73f), // Magic_Wesley-Dreck
+            new Clip("ShipImpactInside", 47.39f, -6.90f), // Magic_Wesley-Junic
             new Clip("Bell1", 7.26f, -6.92f), // slayer6409-Emergency_Dice_Updated
             new Clip("growl", 9.54f, -7.06f), // AuroraBytes-The_Fiend
             new Clip("HarpMusic3", 135.05f, -7.08f), // Bob123-Haunted_Harpist
             new Clip("breathinghaste6 1", 16.10f, -7.11f), // YaBoiDucki-men_stalker
             new Clip("SnatcherRam3", 2.34f, -7.12f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("stun", 0.72f, -7.13f), // Bob123-Haunted_Harpist
+            new Clip("RockHit3", 9.45f, -7.16f), // Magic_Wesley-Dreck
             new Clip("SnatcherHurt", 1.08f, -7.17f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("ambientInsideMineshaft", 16.52f, -7.19f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("GeoffreyLogJunic", 90.22f, -7.26f), // Magic_Wesley-Junic
+            new Clip("RockHit1", 9.45f, -7.26f), // Magic_Wesley-Dreck
+            new Clip("RockHit2", 9.45f, -7.29f), // Magic_Wesley-Dreck
             new Clip("cough9", 6.22f, -7.30f), // TestAccount666-PoisonPuffer
             new Clip("ShotgunBlast", 3.03f, -7.31f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("GoldenGloveStun", 2.47f, -7.39f), // SimonTendo-LCGoldScrapMod
+            new Clip("Song1", 272.45f, -7.43f), // mrgrm7-LethalCasino
             new Clip("if-you-dont-let-me-in-jon-you-will-101soundboards", 3.24f, -7.44f), // ProjectSCP-SCP3166
+            new Clip("RockHit4", 9.45f, -7.45f), // Magic_Wesley-Dreck
+            new Clip("Song4", 218.06f, -7.49f), // mrgrm7-LethalCasino
             new Clip("die", 1.51f, -7.51f), // Bob123-Haunted_Harpist
+            new Clip("Bite01", 1.34f, -7.54f), // 347956-JPOGTrex
+            new Clip("Sirenfoot5", 1.33f, -7.58f), // Ccode_lang-SirenHead
+            new Clip("GoldenGloveJump", 1.60f, -7.62f), // SimonTendo-LCGoldScrapMod
             new Clip("OgopogowarningMuffled", 11.96f, -7.69f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("SnatcherRam1", 1.59f, -7.69f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("HalloweenSong6", 127.68f, -7.74f), // mrgrm7-LethalCasino
             new Clip("KeepDice", 4.46f, -7.78f), // slayer6409-Emergency_Dice_Updated
             new Clip("Alpha honk 2", 1.20f, -7.79f), // ProjectSCP-SCP1507
             new Clip("DroopmanBuildUp", 1.32f, -7.79f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("fart", 1.18f, -7.79f), // Bob123-Haunted_Harpist
+            new Clip("BlackjackDealerWins", 2.53f, -7.81f), // mrgrm7-LethalCasino
+            new Clip("WarningGlitchFinal", 2.00f, -7.84f), // Magic_Wesley-Asteroid13
+            new Clip("Song7", 244.20f, -7.86f), // mrgrm7-LethalCasino
             new Clip("AERoar2", 2.76f, -7.87f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("run-while-you-still-can-101soundboards", 1.99f, -7.87f), // ProjectSCP-SCP3166
             new Clip("bad", 7.05f, -7.89f), // slayer6409-Emergency_Dice_Updated
@@ -80,8 +137,11 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("spawnSFX_48662__sea-fury__monster-compressed-mono", 5.69f, -8.01f), // ProjectSCP-SCP682
             new Clip("doorWoosh", 3.53f, -8.03f), // ProjectSCP-HeavyItemSCPs
             new Clip("ShotgunBlast2", 3.03f, -8.04f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("DeathText", 1.00f, -8.06f), // Magic_Wesley-Asteroid13
             new Clip("heartbeat", 0.78f, -8.06f), // slayer6409-Emergency_Dice_Updated
             new Clip("Bonus4", 3.24f, -8.08f), // ProjectSCP-SCP2006
+            new Clip("Song3", 196.56f, -8.08f), // mrgrm7-LethalCasino
+            new Clip("Song9", 237.55f, -8.09f), // mrgrm7-LethalCasino
             new Clip("BreakDoor", 2.51f, -8.11f), // ProjectSCP-SCP1507
             new Clip("cough10", 9.58f, -8.12f), // TestAccount666-PoisonPuffer
             new Clip("SnatcherRoar2", 3.70f, -8.13f), // Magic_Wesley-Wesleys_Ememy_Variants
@@ -91,6 +151,10 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("SnatcherRam2", 1.52f, -8.28f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("Worthikids - IN YOUR HEART", 152.11f, -8.30f), // LethalMatt-Bozoros
             new Clip("thump_2", 0.98f, -8.30f), // ProjectSCP-HeavyItemSCPs
+            new Clip("PowerSwitchActivation", 13.79f, -8.31f), // DemonMae-Makron_moon
+            new Clip("sirenfoot3", 1.23f, -8.31f), // Ccode_lang-SirenHead
+            new Clip("Path_reveal", 11.31f, -8.32f), // Magic_Wesley-Junic
+            new Clip("Song8", 213.62f, -8.32f), // mrgrm7-LethalCasino
             new Clip("skeleton_break", 1.98f, -8.32f), // 9_7_8-SkullEnemy_v81_Fork
             new Clip("voz_sermao_2", 5.88f, -8.33f), // SEXO67-DinguPet
             new Clip("hitting-wall", 0.91f, -8.39f), // ProjectSCP-HeavyItemSCPs
@@ -102,14 +166,19 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("AERoar1", 1.83f, -8.53f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("WormEmerge", 8.06f, -8.53f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("killplayer053", 6.07f, -8.54f), // ProjectSCP-SCP053
+            new Clip("Sirenfoot1", 1.16f, -8.59f), // Ccode_lang-SirenHead
             new Clip("bullets-dont-hurt-me-101soundboards", 2.66f, -8.60f), // ProjectSCP-SCP3166
             new Clip("PlayerFollowingWhileInSneak1", 9.12f, -8.62f), // ProjectSCP-SCP2006
             new Clip("Reactionsucces1", 4.47f, -8.63f), // ProjectSCP-SCP2006
             new Clip("BOOMLeaderCall", 4.77f, -8.64f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("Sirenfoot2", 1.27f, -8.64f), // Ccode_lang-SirenHead
+            new Clip("fallingtree", 7.45f, -8.65f), // Magic_Wesley-Junic
             new Clip("iSeeHim2", 7.58f, -8.65f), // ProjectSCP-SCP173
             new Clip("metalDoorSmash", 7.10f, -8.67f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Song2", 227.40f, -8.68f), // mrgrm7-LethalCasino
             new Clip("SnatcherDie", 4.00f, -8.72f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("cough13", 7.45f, -8.72f), // TestAccount666-PoisonPuffer
+            new Clip("HalloweenSong9", 143.38f, -8.78f), // mrgrm7-LethalCasino
             new Clip("CorpseStalkerAttack", 0.68f, -8.79f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("Horror14", 6.40f, -8.81f), // ProjectSCP-HeavyItemSCPs
             new Clip("AEBurst", 6.70f, -8.83f), // Magic_Wesley-Wesleys_Ememy_Variants
@@ -120,15 +189,24 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("BerthaPingFar", 4.82f, -8.92f), // SurfacedTeam-Surfaced
             new Clip("gma_voice_female_b_scream_low_05_1124", 2.88f, -8.92f), // Reiko88-BloodWitch
             new Clip("HarpMusic1", 139.22f, -8.93f), // Bob123-Haunted_Harpist
+            new Clip("Sirenfoot4", 1.28f, -8.94f), // Ccode_lang-SirenHead
             new Clip("gma_water_blast_projectile_spell_02_1297", 1.30f, -8.94f), // Reiko88-BloodWitch
+            new Clip("Song10", 270.38f, -8.96f), // mrgrm7-LethalCasino
             new Clip("ISeeHim4", 3.34f, -8.97f), // ProjectSCP-SCP173
+            new Clip("GoldenGlovePunch", 0.90f, -8.99f), // SimonTendo-LCGoldScrapMod
             new Clip("Fran Bow Pills Duotine Music Ambience", 178.74f, -9.04f), // AuroraBytes-The_Fiend
+            new Clip("IdleBreath01", 3.07f, -9.14f), // 347956-JPOGTrex
+            new Clip("BlackjackWin4", 1.44f, -9.15f), // mrgrm7-LethalCasino
             new Clip("BerthaPing", 4.82f, -9.17f), // SurfacedTeam-Surfaced
             new Clip("Step", 0.30f, -9.17f), // AuroraBytes-The_Fiend
+            new Clip("sirenheadspot10", 15.51f, -9.17f), // Ccode_lang-SirenHead
+            new Clip("Song5", 272.18f, -9.24f), // mrgrm7-LethalCasino
             new Clip("Wall", 1.25f, -9.24f), // enmaai0737-RollerEnemy
+            new Clip("junic_trap_big", 3.99f, -9.25f), // Magic_Wesley-Junic
             new Clip("locker-reset", 2.78f, -9.26f), // zealsprince-Locker
             new Clip("scav_held_7", 54.33f, -9.26f), // malco-Lategame_Upgrades
             new Clip("scav_held_1", 1.41f, -9.27f), // malco-Lategame_Upgrades
+            new Clip("sirenheadspot6", 4.06f, -9.27f), // Ccode_lang-SirenHead
             new Clip("Stun096", 1.32f, -9.31f), // AuroraBytes-Scopophobia
             new Clip("locker-consume", 3.71f, -9.32f), // zealsprince-Locker
             new Clip("AERoar3", 1.67f, -9.35f), // Magic_Wesley-Wesleys_Ememy_Variants
@@ -157,9 +235,12 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("ShockHit", 0.44f, -9.78f), // etherealemil-UsualScrap
             new Clip("096chasecb", 10.17f, -9.88f), // AuroraBytes-Scopophobia
             new Clip("Roll", 4.11f, -9.88f), // enmaai0737-RollerEnemy
+            new Clip("WheelLoseBig", 2.41f, -9.89f), // mrgrm7-LethalCasino
             new Clip("shocked3", 1.13f, -9.91f), // Bob123-Haunted_Harpist
+            new Clip("Song6", 252.31f, -9.95f), // mrgrm7-LethalCasino
             new Clip("dont-underestimate-me-101soundboards", 2.40f, -9.95f), // ProjectSCP-SCP3166
             new Clip("Imprisoned", 240.06f, -9.98f), // AuroraBytes-The_Fiend
+            new Clip("junic_trap_small", 3.99f, -10.01f), // Magic_Wesley-Junic
             new Clip("NukeWarning2", 8.28f, -10.03f), // bcs4313-Lethal_Nuke
             new Clip("BreakNeck3", 1.57f, -10.04f), // ProjectSCP-SCP173
             new Clip("thump_1", 0.98f, -10.06f), // ProjectSCP-HeavyItemSCPs
@@ -180,6 +261,7 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("heartbeatFast", 5.69f, -10.39f), // ProjectSCP-ItemSCPs
             new Clip("BabyAttackScary1", 2.73f, -10.43f), // SurfacedTeam-Surfaced
             new Clip("killplayer", 3.02f, -10.46f), // AuroraBytes-Scopophobia
+            new Clip("BlackjackWin1", 3.33f, -10.47f), // mrgrm7-LethalCasino
             new Clip("Bad1", 1.20f, -10.48f), // slayer6409-Emergency_Dice_Updated
             new Clip("duckQuack1", 0.98f, -10.48f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("HeadAngry", 22.48f, -10.49f), // Magic_Wesley-Wesleys_Ememy_Variants
@@ -198,10 +280,13 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("I3D (5)", 1.95f, -10.66f), // ProjectSCP-HeavyItemSCPs
             new Clip("shocked1", 0.94f, -10.68f), // Bob123-Haunted_Harpist
             new Clip("Pain", 4.64f, -10.69f), // AuroraBytes-The_Fiend
+            new Clip("SafeCloseTrapSFX", 1.20f, -10.69f), // SimonTendo-LCGoldScrapMod
             new Clip("DroopmanStep4", 2.65f, -10.70f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("WheelWinMedium", 3.58f, -10.70f), // mrgrm7-LethalCasino
             new Clip("DroopmanStep3", 2.65f, -10.73f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("skelly_giant_01", 1.60f, -10.74f), // 9_7_8-SkullEnemy_v81_Fork
             new Clip("IcewormRoar2", 5.78f, -10.77f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("WheelWinLarge", 3.55f, -10.79f), // mrgrm7-LethalCasino
             new Clip("hit2", 0.60f, -10.81f), // Bob123-Haunted_Harpist
             new Clip("voz_ajudado_2", 2.83f, -10.81f), // SEXO67-DinguPet
             new Clip("I3D (25)", 1.68f, -10.82f), // ProjectSCP-HeavyItemSCPs
@@ -209,14 +294,18 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("FatManTubaSong", 2.52f, -10.86f), // Bob123-Haunted_Harpist
             new Clip("SnatcherAttack", 0.75f, -10.87f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("voz_seguir_3", 4.22f, -10.87f), // SEXO67-DinguPet
+            new Clip("Oh_my_god_its", 15.44f, -10.88f), // Ccode_lang-SirenHead
             new Clip("GoreDrop", 4.07f, -10.89f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("SlotsBuzzer2", 0.56f, -10.91f), // mrgrm7-LethalCasino
             new Clip("im-losing-my-patience-jon", 2.40f, -10.92f), // ProjectSCP-SCP3166
+            new Clip("SlotsBigJackpot", 6.11f, -10.95f), // mrgrm7-LethalCasino
             new Clip("wip_roar", 4.49f, -10.95f), // ProjectSCP-HeavyItemSCPs
             new Clip("ScaryKikiw", 5.63f, -10.97f), // SurfacedTeam-Surfaced
             new Clip("096screams", 13.08f, -10.98f), // AuroraBytes-Scopophobia
             new Clip("rubberchicken-drown1", 3.07f, -10.99f), // MoonJuice-RubberChicken
             new Clip("PM_ROCKCrsh_Designed_Rock_Impact_Carsh_Big_Cinematic_51_PMSFX_RI2_3896", 1.46f, -11.00f), // Reiko88-BloodWitch
             new Clip("leafHit", 0.44f, -11.00f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("SpookyAmbience", 18.47f, -11.01f), // Magic_Wesley-Junic
             new Clip("old096cbchase", 12.22f, -11.01f), // AuroraBytes-Scopophobia
             new Clip("SCPElevMoving", 10.27f, -11.02f), // TamTeam-SCPFoundationDungeonFork
             new Clip("voz_sermao_3", 8.69f, -11.02f), // SEXO67-DinguPet
@@ -241,18 +330,23 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("voz_ficar_3", 4.62f, -11.30f), // SEXO67-DinguPet
             new Clip("SeeingMonsterbeingKilled2", 4.75f, -11.31f), // ProjectSCP-SCP2006
             new Clip("scp939Attack", 3.13f, -11.31f), // ProjectSCP-SCP939
+            new Clip("TrexRoar01-main", 3.55f, -11.33f), // 347956-JPOGTrex
             new Clip("BeingHit3", 4.94f, -11.34f), // ProjectSCP-SCP2006
             new Clip("ISeeHim", 8.57f, -11.34f), // ProjectSCP-SCP173
             new Clip("scream", 8.55f, -11.34f), // ProjectSCP-PSCP106
             new Clip("CorpseStalkerNotice2", 3.17f, -11.36f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("stun2", 0.96f, -11.36f), // Bob123-Haunted_Harpist
             new Clip("SqueezeRubberDuck", 0.76f, -11.38f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("AirRaidSiren", 63.95f, -11.40f), // Reiko88-Observer
             new Clip("rubberchicken-squeeze3", 3.51f, -11.40f), // MoonJuice-RubberChicken
+            new Clip("asteroid_outside_loop", 40.01f, -11.41f), // Magic_Wesley-Asteroid13
             new Clip("i-wont-hurt-you-jon-as-long-as-you-feed-me-lasagne", 5.56f, -11.43f), // ProjectSCP-SCP3166
             new Clip("Honk 2", 0.50f, -11.44f), // ProjectSCP-SCP1507
+            new Clip("TrexRoar01", 4.14f, -11.44f), // 347956-JPOGTrex
             new Clip("AloeFoundV6_8", 4.16f, -11.47f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("eat_lasagna", 19.30f, -11.47f), // ProjectSCP-SCP3166
             new Clip("voz_luto_2", 4.66f, -11.48f), // SEXO67-DinguPet
+            new Clip("asteroid_power_off", 5.00f, -11.53f), // Magic_Wesley-Asteroid13
             new Clip("zapsplat_fantasy_magic_dark_water_movement_reversed_spell_002_107627", 2.68f, -11.53f), // Reiko88-BloodWitch
             new Clip("PlayerFollowingWhileInSneak3", 5.80f, -11.56f), // ProjectSCP-SCP2006
             new Clip("old096cbtrigger", 36.75f, -11.56f), // AuroraBytes-Scopophobia
@@ -260,8 +354,10 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("voz_sino_2", 3.05f, -11.59f), // SEXO67-DinguPet
             new Clip("Boop", 1.02f, -11.62f), // etherealemil-UsualScrap
             new Clip("Bell2", 2.09f, -11.65f), // slayer6409-Emergency_Dice_Updated
+            new Clip("TrexGrowl01-main", 2.48f, -11.65f), // 347956-JPOGTrex
             new Clip("scav_safe_3", 4.21f, -11.65f), // malco-Lategame_Upgrades
             new Clip("AmbiancePartyHorn", 1.03f, -11.66f), // LethalMatt-Bozoros
+            new Clip("SlotsBuzzer1", 0.43f, -11.68f), // mrgrm7-LethalCasino
             new Clip("stun1", 0.55f, -11.69f), // Bob123-Haunted_Harpist
             new Clip("AloeChase", 36.09f, -11.71f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("EncounterCoilhead1", 8.59f, -11.71f), // ProjectSCP-SCP2006
@@ -276,7 +372,9 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("voz_acordar_1", 7.58f, -11.81f), // SEXO67-DinguPet
             new Clip("i-warned-you-jon", 2.22f, -11.82f), // ProjectSCP-SCP3166
             new Clip("laugh1", 2.28f, -11.86f), // Bob123-Haunted_Harpist
+            new Clip("GoldenGloveExtendStop", 0.67f, -11.87f), // SimonTendo-LCGoldScrapMod
             new Clip("gma_voice_female_b_scream_low_07_1126", 2.69f, -11.88f), // Reiko88-BloodWitch
+            new Clip("Song99", 62.90f, -11.89f), // mrgrm7-LethalCasino
             new Clip("scav_held_4", 2.01f, -11.89f), // malco-Lategame_Upgrades
             new Clip("GenericReaction2", 6.48f, -11.90f), // ProjectSCP-SCP2006
             new Clip("im-infinite-101soundboards", 1.99f, -11.93f), // ProjectSCP-SCP3166
@@ -284,6 +382,7 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("shocked2", 1.20f, -11.95f), // Bob123-Haunted_Harpist
             new Clip("laught", 4.13f, -11.96f), // Wexop-CountryRoadCreature
             new Clip("AloeFoundV6_2", 3.94f, -11.97f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("SlotsLose", 3.22f, -11.97f), // mrgrm7-LethalCasino
             new Clip("voz_sermao_5", 8.34f, -11.98f), // SEXO67-DinguPet
             new Clip("ShardHum", 16.27f, -12.00f), // LethalMatt-Bozoros
             new Clip("voz_danca_2", 4.91f, -12.00f), // SEXO67-DinguPet
@@ -292,7 +391,11 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("AloeFoundV6_6", 3.89f, -12.04f), // super_fucking_cool_and_badass_team-Biodiversity
             new Clip("CreakerDeath", 2.25f, -12.05f), // Magic_Wesley-Wesleys_Ememy_Variants
             new Clip("BWEnter", 2.05f, -12.06f), // Reiko88-BloodWitch
+            new Clip("ChaserEnter", 2.05f, -12.06f), // Reiko88-Observer
             new Clip("tornado_teleport", 10.97f, -12.07f), // Bob123-Haunted_Harpist
+            new Clip("PopSound", 0.12f, -12.08f), // mrgrm7-LethalCasino
+            new Clip("ToiletChargeSFX", 10.00f, -12.08f), // SimonTendo-LCGoldScrapMod
+            new Clip("BlackOrbSFX1", 15.19f, -12.09f), // N4ghtwolf-EnemyLoot
             new Clip("BagpipeMusic", 246.14f, -12.10f), // Bob123-Haunted_Harpist
             new Clip("GameboyError", 0.33f, -12.12f), // 9_7_8-SellBodiesFixed_v81_Fork
             new Clip("scav_lost_4", 1.44f, -12.16f), // malco-Lategame_Upgrades
@@ -302,6 +405,385 @@ namespace ModpackHarmonizer.ModFixes
             new Clip("you-are-safe-for-now-jon", 2.32f, -12.20f), // ProjectSCP-SCP3166
             new Clip("SeeingMonsterbeingKilled1", 3.47f, -12.23f), // ProjectSCP-SCP2006
             new Clip("BerthaCollide", 7.47f, -12.24f), // slayer6409-Emergency_Dice_Updated
+            new Clip("voz_ficar_1", 1.62f, -12.25f), // SEXO67-DinguPet
+            new Clip("voz_vindo_2", 4.06f, -12.29f), // SEXO67-DinguPet
+            new Clip("SCP-513-1Scare-03", 10.80f, -12.30f), // ProjectSCP-HeavyItemSCPs
+            new Clip("scav_safe_5", 2.06f, -12.31f), // malco-Lategame_Upgrades
+            new Clip("GoldenGuardianExplode", 2.73f, -12.33f), // SimonTendo-LCGoldScrapMod
+            new Clip("coilshellShock", 1.21f, -12.37f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("Ambient9 1", 7.57f, -12.38f), // ProjectSCP-HeavyItemSCPs
+            new Clip("DiscmanStop", 4.66f, -12.38f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("EmployeeHit", 0.94f, -12.39f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("monsterstep001", 0.68f, -12.39f), // Reiko88-BloodWitch
+            new Clip("voz_seguir_2", 6.26f, -12.40f), // SEXO67-DinguPet
+            new Clip("fala_2", 4.67f, -12.44f), // SEXO67-DinguPet
+            new Clip("scav_held_3", 2.64f, -12.44f), // malco-Lategame_Upgrades
+            new Clip("2Attack1", 5.67f, -12.46f), // ProjectSCP-SCP939
+            new Clip("HeadWhistle2", 4.81f, -12.47f), // N4ghtwolf-EnemyLoot
+            new Clip("drop_typewriter", 1.16f, -12.47f), // Magic_Wesley-Asteroid13
+            new Clip("DeadlockTrainClose", 9.50f, -12.48f), // TheWildSkelaah-81Deadlock
+            new Clip("Shane Ivers - Clowning Around", 188.57f, -12.49f), // LethalMatt-Bozoros
+            new Clip("ShyGuyBreakAndEnter", 2.59f, -12.49f), // AuroraBytes-Scopophobia
+            new Clip("docileidle", 60.04f, -12.49f), // AuroraBytes-Scopophobia
+            new Clip("Axe Drop", 1.15f, -12.51f), // etherealemil-UsualScrap
+            new Clip("HoneyWaspDie", 1.41f, -12.51f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("bl1", 0.15f, -12.52f), // Magic_Wesley-Junic
+            new Clip("scav_lost_1", 1.54f, -12.52f), // malco-Lategame_Upgrades
+            new Clip("GBACheeseLand", 75.23f, -12.53f), // Nikki-130_Gorgonzola
+            new Clip("RodrigoUse7", 0.31f, -12.54f), // SurfacedTeam-Surfaced
+            new Clip("EatingPlayer01", 4.46f, -12.55f), // 347956-JPOGTrex
+            new Clip("thunderstorm", 82.30f, -12.55f), // RosiePies-290_Summit
+            new Clip("AquaStingraySpitLong", 6.93f, -12.56f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("you-cant-run-jon-i-am-101soundboards", 3.60f, -12.57f), // ProjectSCP-SCP3166
+            new Clip("you-better-be-looking-for-lasagne-jon", 4.13f, -12.58f), // ProjectSCP-SCP3166
+            new Clip("dragon-studio-elemental-spell-impact-electric-448567", 9.72f, -12.59f), // Reiko88-Observer
+            new Clip("CreatureSeePlayer", 9.20f, -12.60f), // Wexop-CountryRoadCreature
+            new Clip("flashbangsfx", 4.00f, -12.62f), // malco-Lategame_Upgrades
+            new Clip("Bite1", 0.85f, -12.63f), // SurfacedTeam-Surfaced
+            new Clip("SharkBite1SFX", 0.85f, -12.63f), // Zehs-BlahajPlush
+            new Clip("axehit", 0.51f, -12.63f), // DuskWise-WiseWeapons
+            new Clip("rubberchicken-squeeze1", 3.51f, -12.63f), // MoonJuice-RubberChicken
+            new Clip("scav_lost_6", 2.43f, -12.63f), // malco-Lategame_Upgrades
+            new Clip("scream", 19.80f, -12.65f), // enmaai0737-RollerEnemy
+            new Clip("shockwave", 1.70f, -12.65f), // loaforc-FacilityMeltdown
+            new Clip("Roaming1", 4.41f, -12.66f), // ProjectSCP-SCP2006
+            new Clip("beemangheahjkgasjhgfd (1)", 6.71f, -12.66f), // Beaniebe-82_Solitude
+            new Clip("there-you-are-jon", 2.25f, -12.68f), // ProjectSCP-SCP3166
+            new Clip("PeeperEject_9_SFX", 0.52f, -12.69f), // x753-Peepers
+            new Clip("laugh-level3plus", 3.67f, -12.71f), // Reiko88-BloodWitch
+            new Clip("voz_vindo_3", 4.42f, -12.72f), // SEXO67-DinguPet
+            new Clip("I3DF (4)", 1.52f, -12.73f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Damage2", 3.47f, -12.74f), // ProjectSCP-PSCP106
+            new Clip("esm_ancient_game_ravage_spell_magic_1_fantasy_tonal_accent_hit_stab", 3.25f, -12.75f), // Reiko88-BloodWitch
+            new Clip("TrexStep", 1.66f, -12.79f), // 347956-JPOGTrex
+            new Clip("scav_held_6", 2.61f, -12.82f), // malco-Lategame_Upgrades
+            new Clip("IcewormRoar", 4.41f, -12.83f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("scav_held_2", 3.87f, -12.83f), // malco-Lategame_Upgrades
+            new Clip("fala_5", 4.49f, -12.84f), // SEXO67-DinguPet
+            new Clip("UrchinDie", 2.04f, -12.85f), // SurfacedTeam-Surfaced
+            new Clip("jaws", 31.63f, -12.85f), // slayer6409-Emergency_Dice_Updated
+            new Clip("voz_acordar_2", 8.78f, -12.86f), // SEXO67-DinguPet
+            new Clip("Roaming3", 4.41f, -12.87f), // ProjectSCP-SCP2006
+            new Clip("ExplosionSFX", 3.43f, -12.88f), // SimonTendo-LCGoldScrapMod
+            new Clip("Bite2", 0.93f, -12.89f), // SurfacedTeam-Surfaced
+            new Clip("ScreamEdited", 5.57f, -12.89f), // enmaai0737-RollerEnemy
+            new Clip("SharkBite2SFX", 0.93f, -12.89f), // Zehs-BlahajPlush
+            new Clip("ScreamCreature", 10.34f, -12.91f), // Wexop-CountryRoadCreature
+            new Clip("cough12", 5.51f, -12.91f), // TestAccount666-PoisonPuffer
+            new Clip("voz_sozinho_2", 4.77f, -12.91f), // SEXO67-DinguPet
+            new Clip("laugh1", 2.18f, -12.92f), // Bob123-Haunted_Harpist
+            new Clip("Ogopogowarning", 7.71f, -12.95f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("hey-its-me-101soundboards", 2.04f, -12.95f), // ProjectSCP-SCP3166
+            new Clip("CorpseStalkerVomit", 1.46f, -12.96f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("voz_acordar_3", 5.24f, -12.97f), // SEXO67-DinguPet
+            new Clip("bashSFX", 1.51f, -12.98f), // ProjectSCP-SCP682
+            new Clip("hit1", 0.96f, -12.98f), // Bob123-Haunted_Harpist
+            new Clip("Alpha honk", 0.89f, -13.02f), // ProjectSCP-SCP1507
+            new Clip("ScaryInduceFear", 4.70f, -13.02f), // SurfacedTeam-Surfaced
+            new Clip("zapsplat_horror_monster_medium_nasty_growl_grunt_deep_113954", 1.88f, -13.02f), // Reiko88-BloodWitch
+            new Clip("Ambient9 2", 11.73f, -13.03f), // ProjectSCP-HeavyItemSCPs
+            new Clip("BlackOrbCDSFX", 3.38f, -13.03f), // N4ghtwolf-EnemyLoot
+            new Clip("taunt1", 1.39f, -13.03f), // Bob123-Haunted_Harpist
+            new Clip("scav_lost_2", 1.67f, -13.04f), // malco-Lategame_Upgrades
+            new Clip("you-are-starting-to-smell-a-lot-like-lasagne-jon", 4.55f, -13.05f), // ProjectSCP-SCP3166
+            new Clip("rubberchicken-drown2", 2.99f, -13.07f), // MoonJuice-RubberChicken
+            new Clip("GoldfatherPunch", 0.52f, -13.08f), // SimonTendo-LCGoldScrapMod
+            new Clip("idlesound", 10.27f, -13.08f), // Wexop-BigEyes
+            new Clip("voz_altar_2", 3.96f, -13.08f), // SEXO67-DinguPet
+            new Clip("SCP-513-1Scare-04", 12.29f, -13.09f), // ProjectSCP-HeavyItemSCPs
+            new Clip("TrexGrowl01-ending", 2.25f, -13.09f), // 347956-JPOGTrex
+            new Clip("1Attack3", 5.07f, -13.10f), // ProjectSCP-SCP939
+            new Clip("EncounterBracken2 ", 9.80f, -13.12f), // ProjectSCP-SCP2006
+            new Clip("NukeWarning3", 3.76f, -13.12f), // bcs4313-Lethal_Nuke
+            new Clip("TrexGrowl02", 3.88f, -13.12f), // 347956-JPOGTrex
+            new Clip("WheelLoseSmall", 0.84f, -13.12f), // mrgrm7-LethalCasino
+            new Clip("laugh_level3plus002", 7.00f, -13.12f), // Reiko88-BloodWitch
+            new Clip("SeenWhileSneaking2", 2.87f, -13.13f), // ProjectSCP-SCP2006
+            new Clip("duckQuack2", 0.98f, -13.13f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("voz_pegar_2", 2.73f, -13.13f), // SEXO67-DinguPet
+            new Clip("Idle", 42.08f, -13.17f), // bcs4313-Soul_Devourer_Enemy
+            new Clip("PeeperEject_6_SFX", 0.60f, -13.17f), // x753-Peepers
+            new Clip("scav_heal", 1.78f, -13.18f), // malco-Lategame_Upgrades
+            new Clip("HoneyWaspHit", 0.42f, -13.19f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("horrorbuild053", 10.97f, -13.20f), // ProjectSCP-SCP053
+            new Clip("voz_tombo_2", 4.65f, -13.21f), // SEXO67-DinguPet
+            new Clip("PeeperDie_1_SFX", 0.47f, -13.22f), // x753-Peepers
+            new Clip("SCP-513-1Scare-02", 9.74f, -13.22f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Shyguy_Successfulattack", 3.01f, -13.23f), // AuroraBytes-Scopophobia
+            new Clip("buttletLOUD", 10.97f, -13.23f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("PeeperJumping_8_SFX", 0.57f, -13.24f), // x753-Peepers
+            new Clip("STREAMING-whoosh-scary-strings-glitchedtones-1-00-04", 4.08f, -13.24f), // Wexop-TheThing
+            new Clip("laugh003", 10.10f, -13.25f), // Reiko88-BloodWitch
+            new Clip("MessageBackground2", 1.94f, -13.26f), // Magic_Wesley-Asteroid13
+            new Clip("BeingHit5", 2.61f, -13.27f), // ProjectSCP-SCP2006
+            new Clip("TrexHurt", 0.55f, -13.27f), // 347956-JPOGTrex
+            new Clip("I3DF (5)", 1.54f, -13.28f), // ProjectSCP-HeavyItemSCPs
+            new Clip("AloeHealing", 7.99f, -13.29f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("CheetoCrunch", 0.96f, -13.29f), // Nikki-130_Gorgonzola
+            new Clip("ShipApproach", 34.87f, -13.29f), // Magic_Wesley-Junic
+            new Clip("BlackjackWin2", 2.93f, -13.30f), // mrgrm7-LethalCasino
+            new Clip("witchgiggle2", 4.72f, -13.31f), // Reiko88-BloodWitch
+            new Clip("zapsplat_horror_monster_medium_nasty_growl_close_heavy_calm_113953", 1.85f, -13.31f), // Reiko88-BloodWitch
+            new Clip("tombo", 3.35f, -13.33f), // SEXO67-DinguPet
+            new Clip("BeingHit4", 3.63f, -13.34f), // ProjectSCP-SCP2006
+            new Clip("shaking01", 4.06f, -13.35f), // 347956-JPOGTrex
+            new Clip("witchgiggle", 2.21f, -13.35f), // Reiko88-BloodWitch
+            new Clip("gma_voice_female_b_scream_low_06_1125", 2.78f, -13.36f), // Reiko88-BloodWitch
+            new Clip("fala_1", 4.34f, -13.37f), // SEXO67-DinguPet
+            new Clip("rubberchicken-drown3", 2.87f, -13.37f), // MoonJuice-RubberChicken
+            new Clip("bl5", 0.19f, -13.38f), // Magic_Wesley-Junic
+            new Clip("SeamineBeep", 1.87f, -13.39f), // SurfacedTeam-Surfaced
+            new Clip("fala_3", 4.16f, -13.39f), // SEXO67-DinguPet
+            new Clip("EncounterBracken1", 7.08f, -13.40f), // ProjectSCP-SCP2006
+            new Clip("Horror1", 4.08f, -13.40f), // ProjectSCP-SCP173
+            new Clip("O3DF", 2.12f, -13.41f), // ProjectSCP-HeavyItemSCPs
+            new Clip("whisper", 16.73f, -13.41f), // malco-Lategame_Upgrades
+            new Clip("voz_largar_1", 1.62f, -13.42f), // SEXO67-DinguPet
+            new Clip("I3DF (6)", 2.40f, -13.43f), // ProjectSCP-HeavyItemSCPs
+            new Clip("BeingHit6", 3.42f, -13.44f), // ProjectSCP-SCP2006
+            new Clip("GildedJesterPop", 5.79f, -13.46f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("Insult Box - Monster Damages Player 7", 1.90f, -13.48f), // ProjectSCP-ItemSCPs
+            new Clip("AloeStunned", 1.13f, -13.49f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("0Lure2", 2.35f, -13.50f), // ProjectSCP-SCP939
+            new Clip("Ambient4", 5.32f, -13.52f), // ProjectSCP-HeavyItemSCPs
+            new Clip("voz_luto_1", 4.72f, -13.52f), // SEXO67-DinguPet
+            new Clip("BeingHit7", 4.05f, -13.53f), // ProjectSCP-SCP2006
+            new Clip("the-world-is-ending-101soundboards", 2.06f, -13.55f), // ProjectSCP-SCP3166
+            new Clip("WhiteOrbDestroySFX", 9.06f, -13.56f), // N4ghtwolf-EnemyLoot
+            new Clip("jon-101soundboards", 1.10f, -13.56f), // ProjectSCP-SCP3166
+            new Clip("Ambient6 - Copy", 4.50f, -13.57f), // ProjectSCP-HeavyItemSCPs
+            new Clip("fala_4", 4.62f, -13.57f), // SEXO67-DinguPet
+            new Clip("GildedJesterStomp3", 1.75f, -13.58f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("boomBoxAudio", 212.04f, -13.60f), // mattplays-HoarderBugUseItems
+            new Clip("doorbell-cat", 0.82f, -13.60f), // Kittenji-Maxwell_ScrapItem
+            new Clip("drop_computer", 0.59f, -13.64f), // Magic_Wesley-Asteroid13
+            new Clip("you-tasted-almost-as-good-as-lasagne-jon", 5.33f, -13.65f), // ProjectSCP-SCP3166
+            new Clip("voz_tombo_3", 5.22f, -13.66f), // SEXO67-DinguPet
+            new Clip("CrAlerted", 1.03f, -13.67f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("I2D (6)", 5.68f, -13.68f), // ProjectSCP-HeavyItemSCPs
+            new Clip("let-me-in-101soundboards", 1.68f, -13.68f), // ProjectSCP-SCP3166
+            new Clip("do-you-think-that-is-enough-to-stop-me-jon", 3.19f, -13.69f), // ProjectSCP-SCP3166
+            new Clip("portal", 5.38f, -13.70f), // malco-Lategame_Upgrades
+            new Clip("Ogopogojumpscare", 4.93f, -13.72f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("hit3", 0.96f, -13.72f), // Bob123-Haunted_Harpist
+            new Clip("InteriorMusic", 100.86f, -13.73f), // RosiePies-290_Summit
+            new Clip("OilyStingRayFlopping", 8.95f, -13.74f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("0Attack3", 6.87f, -13.75f), // ProjectSCP-SCP939
+            new Clip("CabinetKillPlayerV1", 7.45f, -13.75f), // Cabinet_crew-TheCabinet
+            new Clip("Portal End", 4.56f, -13.76f), // Reiko88-BloodWitch
+            new Clip("Death", 1.42f, -13.77f), // SurfacedTeam-Surfaced
+            new Clip("wendigoDeath", 4.25f, -13.77f), // ProjectSCP-HeavyItemSCPs
+            new Clip("voz_sozinho_1", 2.81f, -13.78f), // SEXO67-DinguPet
+            new Clip("rubberchicken-step1", 0.93f, -13.81f), // MoonJuice-RubberChicken
+            new Clip("voz_recusar_1", 1.96f, -13.83f), // SEXO67-DinguPet
+            new Clip("Glitchimnotbald", 0.75f, -13.85f), // slayer6409-Emergency_Dice_Updated
+            new Clip("Horror15", 8.99f, -13.85f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Stun5", 15.12f, -13.88f), // bcs4313-Soul_Devourer_Enemy
+            new Clip("voz_pegar_3", 2.42f, -13.88f), // SEXO67-DinguPet
+            new Clip("wendigo roar opt2", 3.76f, -13.88f), // ProjectSCP-HeavyItemSCPs
+            new Clip("warning_roar", 4.21f, -13.91f), // ProjectSCP-HeavyItemSCPs
+            new Clip("laugh2", 1.25f, -13.95f), // Bob123-Haunted_Harpist
+            new Clip("voz_seguir_1", 2.85f, -13.95f), // SEXO67-DinguPet
+            new Clip("amulet_effect", 13.33f, -13.99f), // ProjectSCP-HeavyItemSCPs
+            new Clip("voz_ficar_2", 3.29f, -13.99f), // SEXO67-DinguPet
+            new Clip("FartSFX4", 3.82f, -14.00f), // SimonTendo-LCGoldScrapMod
+            new Clip("defeatedSFX", 4.23f, -14.04f), // ProjectSCP-SCP682
+            new Clip("Bonus6", 5.56f, -14.05f), // ProjectSCP-SCP2006
+            new Clip("The Pain2", 43.89f, -14.05f), // bcs4313-Soul_Devourer_Enemy
+            new Clip("voz_danca_3", 3.31f, -14.05f), // SEXO67-DinguPet
+            new Clip("Freebird", 266.79f, -14.07f), // slayer6409-Emergency_Dice_Updated
+            new Clip("wheres-the-lasagne-jon-101soundboards", 2.18f, -14.07f), // ProjectSCP-SCP3166
+            new Clip("Returningtothewater", 9.25f, -14.11f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("HeadNeckCrack", 2.79f, -14.12f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("towerattackfar", 7.39f, -14.14f), // Zeldahu-LethalAnomalies
+            new Clip("I3DF (3)", 1.52f, -14.15f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Insult Box - Monster Damages Player 6", 2.30f, -14.15f), // ProjectSCP-ItemSCPs
+            new Clip("im-starving-jon", 1.88f, -14.15f), // ProjectSCP-SCP3166
+            new Clip("BeingHit1", 4.60f, -14.18f), // ProjectSCP-SCP2006
+            new Clip("GoldBirdAlarm", 3.97f, -14.20f), // SimonTendo-LCGoldScrapMod
+            new Clip("proto_hit", 0.83f, -14.20f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("duckQuack3", 0.98f, -14.21f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("GoldenGloveExtendStart", 0.78f, -14.23f), // SimonTendo-LCGoldScrapMod
+            new Clip("Good1", 1.75f, -14.24f), // slayer6409-Emergency_Dice_Updated
+            new Clip("PeeperJumping_6_SFX", 0.60f, -14.26f), // x753-Peepers
+            new Clip("Portal Start", 1.85f, -14.26f), // Reiko88-BloodWitch
+            new Clip("laugh001", 3.62f, -14.26f), // Reiko88-BloodWitch
+            new Clip("Jailbirdswing1", 1.32f, -14.28f), // ProjectSCP-SCPequipment
+            new Clip("CorpseStalkerStomp", 1.04f, -14.31f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("OrangeOrbSFX2", 5.07f, -14.31f), // N4ghtwolf-EnemyLoot
+            new Clip("drop_banana", 0.92f, -14.31f), // Magic_Wesley-Asteroid13
+            new Clip("I3D", 1.45f, -14.34f), // ProjectSCP-HeavyItemSCPs
+            new Clip("O3D", 3.94f, -14.34f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Lizard Friend 2", 2.48f, -14.35f), // ProjectSCP-SCP053
+            new Clip("IntroStinger2", 26.40f, -14.37f), // theMenagerie-LiminalPools
+            new Clip("Capture", 7.93f, -14.38f), // ProjectSCP-PSCP106
+            new Clip("threenotesoddity", 8.66f, -14.38f), // Zeldahu-LethalAnomalies
+            new Clip("Watchingtape1", 3.63f, -14.40f), // ProjectSCP-SCP2006
+            new Clip("docileidlesit", 61.59f, -14.40f), // AuroraBytes-Scopophobia
+            new Clip("PeeperEject_7_SFX", 0.43f, -14.42f), // x753-Peepers
+            new Clip("Good2", 0.94f, -14.43f), // slayer6409-Emergency_Dice_Updated
+            new Clip("TerminalTranslator2", 6.19f, -14.43f), // Magic_Wesley-Asteroid13
+            new Clip("sizzling", 11.88f, -14.44f), // ProjectSCP-ItemSCPs
+            new Clip("STREAMING-synth-jump-scare-scream-tomas-herudek-1-00-06", 6.82f, -14.47f), // Wexop-TheThing
+            new Clip("bl4", 0.16f, -14.47f), // Magic_Wesley-Junic
+            new Clip("its-been-so-long-jon-im-starving", 3.87f, -14.47f), // ProjectSCP-SCP3166
+            new Clip("Laugh", 3.87f, -14.48f), // ProjectSCP-PSCP106
+            new Clip("jumpAttackSFX", 5.43f, -14.48f), // ProjectSCP-SCP682
+            new Clip("STREAMING-demonic-monster-screaming-joshua-chivers-1-00-03", 3.32f, -14.50f), // Wexop-TheThing
+            new Clip("Insult Box - Monster Damages Player 1", 4.10f, -14.51f), // ProjectSCP-ItemSCPs
+            new Clip("NukeWarning1", 1.88f, -14.53f), // bcs4313-Lethal_Nuke
+            new Clip("explosionwarning", 11.23f, -14.54f), // Zeldahu-LethalAnomalies
+            new Clip("growl-02", 1.67f, -14.54f), // ProjectSCP-HeavyItemSCPs
+            new Clip("PaintingCry2", 6.73f, -14.56f), // AuroraBytes-Scopophobia
+            new Clip("PeeperEject_4_SFX", 1.57f, -14.57f), // x753-Peepers
+            new Clip("EncounterButler1", 6.09f, -14.60f), // ProjectSCP-SCP2006
+            new Clip("HeadWhistle1", 4.57f, -14.61f), // N4ghtwolf-EnemyLoot
+            new Clip("OrangeOrbActivationSFX", 7.05f, -14.61f), // N4ghtwolf-EnemyLoot
+            new Clip("growl-01", 1.41f, -14.62f), // ProjectSCP-HeavyItemSCPs
+            new Clip("BearTrapSnapOnPlayer", 0.70f, -14.63f), // slayer6409-Emergency_Dice_Updated
+            new Clip("GildedJesterStomp1", 1.67f, -14.64f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("JesterScary3", 17.70f, -14.64f), // SurfacedTeam-Surfaced
+            new Clip("GildedJesterStomp2", 1.72f, -14.65f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("Insult Box - Player Takes Damage 6", 3.26f, -14.66f), // ProjectSCP-ItemSCPs
+            new Clip("voz_tombo_1", 2.31f, -14.66f), // SEXO67-DinguPet
+            new Clip("PeeperDie_4_SFX", 0.65f, -14.67f), // x753-Peepers
+            new Clip("lasagne-now-jon", 2.40f, -14.68f), // ProjectSCP-SCP3166
+            new Clip("levantar", 3.40f, -14.68f), // SEXO67-DinguPet
+            new Clip("shield_break2", 0.98f, -14.68f), // Bob123-Haunted_Harpist
+            new Clip("voz_murmurio_5", 4.19f, -14.68f), // SEXO67-DinguPet
+            new Clip("SpookyAmbienceInside", 18.47f, -14.71f), // Magic_Wesley-Junic
+            new Clip("Insult Box - Taking Fall Damage 8", 2.09f, -14.72f), // ProjectSCP-ItemSCPs
+            new Clip("O3D (2)", 2.65f, -14.73f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Roar_0", 2.65f, -14.73f), // ProjectSCP-SCP2006
+            new Clip("voz_recusar_2", 4.21f, -14.73f), // SEXO67-DinguPet
+            new Clip("transformDistant", 5.20f, -14.74f), // Reiko88-BloodWitch
+            new Clip("Insult Box - Player Death 7", 5.59f, -14.75f), // ProjectSCP-ItemSCPs
+            new Clip("voz_seguir_4", 2.36f, -14.78f), // SEXO67-DinguPet
+            new Clip("ArachnoheadDeath", 1.67f, -14.80f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("CrystallumAmb", 141.64f, -14.80f), // Tolian-Crystallum
+            new Clip("IceCreamEntertainerFar", 72.19f, -14.80f), // LethalMatt-Bozoros
+            new Clip("laugh2", 1.32f, -14.84f), // Bob123-Haunted_Harpist
+            new Clip("HorsePush", 0.55f, -14.86f), // SurfacedTeam-Surfaced
+            new Clip("voz_largar_2", 2.25f, -14.86f), // SEXO67-DinguPet
+            new Clip("0Lure8", 3.16f, -14.87f), // ProjectSCP-SCP939
+            new Clip("coilshellDrop", 0.71f, -14.87f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("1Attack2", 3.53f, -14.88f), // ProjectSCP-SCP939
+            new Clip("BunkerSoundEffect", 1.46f, -14.92f), // DrinkableWater-Brutal_Company_Minus
+            new Clip("ColdWind", 59.06f, -14.92f), // RosiePies-290_Summit
+            new Clip("2Attack2", 3.53f, -14.93f), // ProjectSCP-SCP939
+            new Clip("PeeperJumping_5_SFX", 0.62f, -14.93f), // x753-Peepers
+            new Clip("I2D (8)", 2.94f, -14.95f), // ProjectSCP-HeavyItemSCPs
+            new Clip("running", 3.00f, -14.95f), // Wexop-CountryRoadCreature
+            new Clip("0Attack2", 3.53f, -14.96f), // ProjectSCP-SCP939
+            new Clip("THESOUND", 1.68f, -14.96f), // DuskWise-WiseWeapons
+            new Clip("junic_inside_loop", 40.03f, -14.96f), // Magic_Wesley-Junic
+            new Clip("Quack", 3.14f, -14.97f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("BeerPour2", 12.89f, -14.98f), // mrgrm7-LethalCasino
+            new Clip("WalkAudioCut", 0.21f, -15.00f), // ProjectSCP-SCP1507
+            new Clip("I3D (3)", 2.64f, -15.01f), // ProjectSCP-HeavyItemSCPs
+            new Clip("HeadWhistleLong", 8.07f, -15.02f), // N4ghtwolf-EnemyLoot
+            new Clip("voz_ajudado_1", 4.46f, -15.02f), // SEXO67-DinguPet
+            new Clip("Insult Box - Player Takes Damage 5", 2.30f, -15.04f), // ProjectSCP-ItemSCPs
+            new Clip("PeeperDie_3_SFX", 0.30f, -15.04f), // x753-Peepers
+            new Clip("sino", 5.60f, -15.06f), // SEXO67-DinguPet
+            new Clip("GoldfatherCrash", 0.43f, -15.07f), // SimonTendo-LCGoldScrapMod
+            new Clip("asteroid_power_on", 5.00f, -15.09f), // Magic_Wesley-Asteroid13
+            new Clip("cough7", 1.10f, -15.09f), // ProjectSCP-ItemSCPs
+            new Clip("012Golgotha", 23.93f, -15.10f), // ProjectSCP-ItemSCPs
+            new Clip("GoldScrapShopGroovyGoldMusic", 52.35f, -15.10f), // SimonTendo-LCGoldScrapMod
+            new Clip("PaintingCry3", 5.79f, -15.10f), // AuroraBytes-Scopophobia
+            new Clip("ive-been-looking-for-you-jon", 2.59f, -15.10f), // ProjectSCP-SCP3166
+            new Clip("PullLever", 0.99f, -15.11f), // mrgrm7-LethalCasino
+            new Clip("ReelClick", 0.21f, -15.12f), // mrgrm7-LethalCasino
+            new Clip("StickPickUp", 0.04f, -15.13f), // SurfacedTeam-Surfaced
+            new Clip("parry-ultrakill (1)", 0.74f, -15.13f), // SurfacedTeam-Surfaced
+            new Clip("voz_danca_1", 2.08f, -15.13f), // SEXO67-DinguPet
+            new Clip("shield_break1", 0.98f, -15.14f), // Bob123-Haunted_Harpist
+            new Clip("towerattack", 7.19f, -15.15f), // Zeldahu-LethalAnomalies
+            new Clip("laugh002", 7.20f, -15.16f), // Reiko88-BloodWitch
+            new Clip("voz_altar_1", 1.59f, -15.16f), // SEXO67-DinguPet
+            new Clip("telep_aggro", 48.00f, -15.17f), // Cantan-VoodooEnemy
+            new Clip("shorttowerattack", 1.98f, -15.19f), // Zeldahu-LethalAnomalies
+            new Clip("scav_safe_1", 2.51f, -15.20f), // malco-Lategame_Upgrades
+            new Clip("JimHonk", 0.63f, -15.21f), // slayer6409-Emergency_Dice_Updated
+            new Clip("zapsplat_horror_demon_monster_evil_scream_screech_114117", 1.41f, -15.22f), // Reiko88-BloodWitch
+            new Clip("2Alert2", 3.50f, -15.24f), // ProjectSCP-SCP939
+            new Clip("Ambient1 1", 4.90f, -15.26f), // ProjectSCP-HeavyItemSCPs
+            new Clip("The_Button_Melody", 40.02f, -15.27f), // Tubbbe-Mystery_Button
+            new Clip("monsterstep002", 0.67f, -15.28f), // Reiko88-BloodWitch
+            new Clip("CreakerHurt", 0.69f, -15.30f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("vending_blend", 2.04f, -15.31f), // 9_7_8-VileVendingMachine_v81_Fork
+            new Clip("Normal_Hit", 0.70f, -15.34f), // ProjectSCP-SCPequipment
+            new Clip("PlayerFollowingWhileInSneak2", 4.31f, -15.34f), // ProjectSCP-SCP2006
+            new Clip("why-are-you-making-this-so-hard-jon", 3.84f, -15.35f), // ProjectSCP-SCP3166
+            new Clip("IcyStingraySpitLong", 3.63f, -15.36f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("RouletteBallRoll", 9.68f, -15.36f), // mrgrm7-LethalCasino
+            new Clip("Insult Box - Player Takes Damage 4", 2.62f, -15.37f), // ProjectSCP-ItemSCPs
+            new Clip("I3D (13)", 0.87f, -15.38f), // ProjectSCP-HeavyItemSCPs
+            new Clip("distantScream001", 2.88f, -15.40f), // Reiko88-BloodWitch
+            new Clip("Large plastic drop", 0.74f, -15.43f), // etherealemil-UsualScrap
+            new Clip("SteamFlow", 11.23f, -15.43f), // MoonsweptTeam-Moonswept
+            new Clip("Comedy Squeeze2", 1.15f, -15.44f), // Scintesto-Monster_Plushies
+            new Clip("zapsplat_horror_demon_monster_evil_moan_screech_114116", 2.98f, -15.44f), // Reiko88-BloodWitch
+            new Clip("GoldenGloveStruggle", 0.55f, -15.45f), // SimonTendo-LCGoldScrapMod
+            new Clip("GrabIronDog", 0.79f, -15.45f), // super_fucking_cool_and_badass_team-Biodiversity
+            new Clip("I3D (2)", 3.84f, -15.45f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Soul_Roar", 4.05f, -15.45f), // bcs4313-Soul_Devourer_Enemy
+            new Clip("Spring1_0", 3.84f, -15.45f), // ProjectSCP-SCP2006
+            new Clip("NukeDrop", 1.15f, -15.47f), // bcs4313-Lethal_Nuke
+            new Clip("you-cant-hide-from-me-jon", 3.66f, -15.47f), // ProjectSCP-SCP3166
+            new Clip("taunt3", 1.37f, -15.48f), // Bob123-Haunted_Harpist
+            new Clip("HeavyHollow_Drop", 1.16f, -15.51f), // etherealemil-UsualScrap
+            new Clip("cough4", 3.10f, -15.51f), // ProjectSCP-ItemSCPs
+            new Clip("damage2", 0.38f, -15.57f), // Bob123-Haunted_Harpist
+            new Clip("GoldmineTriggerSFX", 0.40f, -15.58f), // SimonTendo-LCGoldScrapMod
+            new Clip("PlasticMechanicalJiggle1", 0.95f, -15.58f), // Magic_Wesley-Asteroid13
+            new Clip("ScaryPoof", 0.83f, -15.58f), // SurfacedTeam-Surfaced
+            new Clip("biteSFX_2", 2.67f, -15.59f), // ProjectSCP-SCP682
+            new Clip("PjonkHonk7SoundClip", 0.55f, -15.63f), // XuXiaolan-PjonkGoose
+            new Clip("SCP-513-1Scare-01", 12.60f, -15.63f), // ProjectSCP-HeavyItemSCPs
+            new Clip("GoreSpike", 1.31f, -15.65f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("PlasticMechanicalJiggle5", 0.95f, -15.66f), // Magic_Wesley-Asteroid13
+            new Clip("delicious-jon", 1.96f, -15.67f), // ProjectSCP-SCP3166
+            new Clip("NutcrackerScary", 8.90f, -15.68f), // SurfacedTeam-Surfaced
+            new Clip("metal-beaten-sfx-230501", 1.15f, -15.68f), // ProjectSCP-SCPequipment
+            new Clip("shorttowerattackfar", 2.18f, -15.69f), // Zeldahu-LethalAnomalies
+            new Clip("SCP-513-1Scare-05", 6.72f, -15.71f), // ProjectSCP-HeavyItemSCPs
+            new Clip("Yeehaw", 0.67f, -15.71f), // slayer6409-Emergency_Dice_Updated
+            new Clip("biteSFX", 2.67f, -15.72f), // ProjectSCP-SCP682
+            new Clip("BlackjackWin3", 0.42f, -15.73f), // mrgrm7-LethalCasino
+            new Clip("junic_rocks", 6.62f, -15.73f), // Magic_Wesley-Junic
+            new Clip("096crycb", 34.91f, -15.74f), // AuroraBytes-Scopophobia
+            new Clip("Insult Box - Taking Fall Damage 9", 4.03f, -15.74f), // ProjectSCP-ItemSCPs
+            new Clip("ShipApproachInside", 47.39f, -15.74f), // Magic_Wesley-Junic
+            new Clip("PlasticMechanicalJiggle2", 0.95f, -15.76f), // Magic_Wesley-Asteroid13
+            new Clip("ToZone2", 9.01f, -15.77f), // ProjectSCP-HeavyItemSCPs
+            new Clip("zapsplat_horror_breath_sinister_evil_large_reverb_005_61599", 15.43f, -15.77f), // Reiko88-Observer
+            new Clip("0Alert3", 2.66f, -15.78f), // ProjectSCP-SCP939
+            new Clip("BlackOrbSFX2", 13.08f, -15.78f), // N4ghtwolf-EnemyLoot
+            new Clip("Chips3", 0.38f, -15.78f), // mrgrm7-LethalCasino
+            new Clip("PeeperEject_8_SFX", 0.55f, -15.78f), // x753-Peepers
+            new Clip("drop_coil", 0.37f, -15.81f), // Magic_Wesley-Asteroid13
+            new Clip("biteSFX_3", 2.67f, -15.82f), // ProjectSCP-SCP682
+            new Clip("TrexRoar01-windup", 0.76f, -15.85f), // 347956-JPOGTrex
+            new Clip("if-i-cant-eat-lasagne-jon-ill-eat-101soundboards", 4.03f, -15.87f), // ProjectSCP-SCP3166
+            new Clip("scp939Bite", 2.80f, -15.87f), // ProjectSCP-SCP939
+            new Clip("Mr Bitey", 3.32f, -15.90f), // ProjectSCP-SCP053
+            new Clip("O3DF (4)", 5.28f, -15.91f), // ProjectSCP-HeavyItemSCPs
+            new Clip("sneeze3", 3.26f, -15.91f), // ProjectSCP-ItemSCPs
+            new Clip("DiscmanStop2", 2.01f, -15.92f), // Magic_Wesley-Wesleys_Ememy_Variants
+            new Clip("voz_pegar_1", 1.14f, -15.94f), // SEXO67-DinguPet
+            new Clip("Insult Box - Player Takes Damage 3", 2.90f, -15.95f), // ProjectSCP-ItemSCPs
+            new Clip("O3DF (5)", 12.22f, -15.95f), // ProjectSCP-HeavyItemSCPs
+            new Clip("spring", 1.03f, -15.95f), // SurfacedTeam-Surfaced
+            new Clip("summitFacilityShutdown", 5.38f, -15.95f), // RosiePies-290_Summit
+            new Clip("CannonFall", 7.59f, -15.97f), // LethalMatt-Bozoros
+            new Clip("I3DF (7)", 8.43f, -15.97f), // ProjectSCP-HeavyItemSCPs
+            new Clip("i-dont-get-tired-101soundboards", 2.78f, -15.97f), // ProjectSCP-SCP3166
+            new Clip("Squeak", 0.59f, -15.98f), // SurfacedTeam-Surfaced
+            new Clip("creatureWalkStep3", 0.50f, -15.98f), // Wexop-CountryRoadCreature
+            new Clip("OrangeOrbCDSFX", 6.06f, -15.99f), // N4ghtwolf-EnemyLoot
+            new Clip("i-can-smell-you-j-101soundboards", 2.30f, -15.99f), // ProjectSCP-SCP3166
         };
     }
 }

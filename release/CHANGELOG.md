@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.18
+
+2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.
+
+- **Loudness cap** levels sounds against the game's own: a sound a sound-replacer mod (LCSoundTool, CustomSounds) swapped in is at
+  most 3 dB louder than the game sound it replaces (setting `Replacement headroom (dB)`), and a new modded sound is no louder than the
+  game's loudest sound of its kind: enemy, item, ambience (looping), music (40 s or more), UI (flat, non-3D), each with its own
+  setting. Built-in levels for the game's 1,308 clips and 769 loud modded clips. Still only ever turns down; the game's own sounds,
+  voice chat, the boombox and our mods' sounds are left alone
+- New small part **EnemyLoot with GetLootForKills** (on by default): EnemyLoot drops its loot only for enemies that have no unique
+  drop of their own in GetLootForKills' table, so a killed enemy no longer drops both
+- **v81 call fixer** also fixes **Gnomes** 2.1.21 (its gnomes' AI used old game calls) and **PjonkGoose** 2.0.1 (a removed door
+  field at spawn and at doors, an old drop call)
+- New small part **PjonkGoose for guests** (on by default): registers PjonkGoose's network helper, which the mod never did, so a
+  guest no longer gets "Failed to create object locally" when joining and receives what the goose sends through it
+
 ## 0.1.17
 
 2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.

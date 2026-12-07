@@ -8,7 +8,7 @@ using BepInEx.Logging;
 namespace ModpackHarmonizer.CallFix
 {
     /// <summary>The v81 call fixer part (added 2026-12-04 night; her answer to the broken-mods plan: "In Modpack Harmonizer"). Older mods
-    /// that call game methods whose parameters v81 changed (Scary Coil Head, Stealthy Masks / DramaMask, Anomalous Ducks) can't run that
+    /// that call game methods whose parameters v81 changed (Scary Coil Head, Stealthy Masks / DramaMask, Anomalous Ducks, Gnomes, PjonkGoose) can't run that
     /// code, and Harmony can't patch it. The fix is in ModpackHarmonizer.Preloader.dll (BepInEx/patchers, CallFixer): it loads a fixed
     /// copy of each such mod from BepInEx/cache before the mod loads. This part binds its on/off setting and shows what the preloader
     /// did in the log and the terminal menu. It adds no patches of its own.</summary>
@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.CallFix
         internal static void Start(ConfigFile config)
         {
             Enabled = config.Bind(Part.SectionName(Title, "General"), "Enabled", true,
-                "Scary Coil Head, Stealthy Masks (DramaMask) and Anomalous Ducks: these older mods call game methods that v81 changed, so parts of them can't run (their monsters freeze or error, the mask's stealth meter breaks). Before they load, a fixed copy of each is made in BepInEx/cache with those calls changed to v81's (their own files aren't touched), and that copy loads instead. Works from the next game start.");
+                "Scary Coil Head, Stealthy Masks (DramaMask), Anomalous Ducks, Gnomes and PjonkGoose: these older mods call game methods (or read a field) that v81 changed, so parts of them can't run (their monsters freeze or error, the goose can't use doors, the mask's stealth meter breaks). Before they load, a fixed copy of each is made in BepInEx/cache with those calls changed to v81's (their own files aren't touched), and that copy loads instead. Works from the next game start.");
             LethalConfigSupport.TryRegister(config, null, Log);
             var fixer = Type.GetType(PreloaderType, false);
             if (fixer == null)

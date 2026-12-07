@@ -1,0 +1,28 @@
+DONE
+1 exceptions, 5 errors
+1 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   25.4 s  OK   reached the main menu
+   79.6 s  OK   new save, in the ship
+  126.1 s  OK   landed on 41 Experimentation (interior built: True)
+  149.1 s  OK   died
+  180.5 s  OK   ship took off, back in orbit
+  200.5 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[before the smoke test loaded] Exception: TypeLoadException: Failure has occurred while loading a type.
+    NaturalSelection.Script.Patch () (at ./Script.cs:231)
+    NaturalSelection.Script.Awake () (at ./Script.cs:124)
+    UnityEngine.GameObject:AddComponent(Type)
+    BepInEx.Bootstrap.Chainloader:DMD<BepInEx.Bootstrap.Chainloader::Start>()
+    UnityEngine.XR.Management.XRGeneralSettings:Awake()
+[main menu] Error: NetworkPrefab (SpikeRoofTrapHazard) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error: NetworkPrefab (TurretContainer) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (mineshaft-beacon): ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft. Installed: Buttery Fixes, More Ship Upgrades.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: 1 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
+    
+[landing] Error: Material 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' with Shader 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' doesn't have a texture property '_SoftMask'
+    

@@ -1,0 +1,13 @@
+start 20:38:20
+vanilla-game-3d: holder - clip-in ShotgunBlast2|0.76 played ShotgunBlast2|0.78|- volume 1.000
+vanilla-game-2d: holder - clip-in HighAction1|13.74 played HighAction1|13.74|- volume 1.000
+replacement-play: holder - clip-in Laugh2|0.77 played Laugh2|5.90|- volume 1.000
+replacement-oneshot: holder - clip-in Laugh2|0.77 played Laugh2|5.90|1.000 volume 1.000
+enemy-modded: holder menstalker_yaboiduckisnickerbar/Menstalker_ybdkSKB clip-in death2 1|1.31 played death2 1|1.31|- volume 1.000
+item-modded-oneshot: holder MysteryDice/BlobspawnerBehaviour clip-in alarmcurse|2.04 played alarmcurse|2.04|1.000 volume 1.000
+music: holder - clip-in HarpMusic3|135.05 played HarpMusic3|135.05|- volume 1.000
+music-ramp: mod set volume 1, two frames later 1.000
+ui-2d: holder - clip-in dawg|1.93 played dawg|1.93|- volume 1.000
+ambience-loop: holder - clip-in breathingHaste|20.30 played breathingHaste|20.30|- volume 1.000
+other-3d: holder - clip-in BerthaBoomLouder|4.50 played BerthaBoomLouder|4.50|- volume 1.000
+DONE

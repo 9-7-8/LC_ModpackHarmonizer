@@ -1,0 +1,156 @@
+Blame Finder 0.2.0 report
+Written 2026-12-06 20:55:55, 5 min 17 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 36.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 3 distinct errors, 83 times
+  In total: 83 errors (3 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 37 DLLs in 0.4 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): Gnomes.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/Gnomes/5552BF169C4B8B8A/Gnomes.dll), PjonkGoose.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/PjonkGoose/6DCF85FD1E6D6D3C/PjonkGoose.dll).
+  LethalCompanyHarpGhost (Bob123-Haunted_Harpist 1.3.24):
+    calls EnemyAI.EnableEnemyMesh(bool, bool), which this game version doesn't have (used in <ExitTheGameThroughOutsideNode>d__45.MoveNext)
+  If that code runs, it fails with MissingMethodException, MissingFieldException or TypeLoadException. The mod needs an update for this game version.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.7 s  Blame Finder's preloader started     137 MB
+        3.7 s  preloader done                       194 MB
+        5.6 s  chainloader ready                    880 MB
+       19.7 s  plugins loaded                       1,427 MB
+       36.4 s  main menu                            3,719 MB
+       56.1 s  in the ship (first time)             4,394 MB
+  Highest commit up to the main menu: 3,946 MB.
+  Highest commit so far: 5,443 MB; now 5,441 MB.
+
+  Slowest plugins to load (36 plugins took 13.7 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+      4.39 s  Emergency Dice Updated 1.14.2  (slayer6409-Emergency_Dice_Updated)
+      2.07 s  Modpack Harmonizer 0.1.18  (9_7_8-Modpack_Harmonizer)
+      1.29 s  BaconMemory 1.1.0  (baconya-BaconMemory)
+      0.96 s  DawnLib 0.9.27  (TeamXiaolan-DawnLib)
+      0.94 s  LethalCompanyHarpGhost 1.3.24  (Bob123-Haunted_Harpist)
+      0.51 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.49 s  DawnLib.DuskMod 0.9.27  (TeamXiaolan-DawnLib)
+      0.47 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.44 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.35 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.32 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.24 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.20 s  PathfindingLagFix 2.4.2  (Zaggy1024-PathfindingLagFix)
+      0.18 s  PjonkGoose 2.0.1  (XuXiaolan-PjonkGoose)
+      0.16 s  EnemyLoot 0.3.4  (N4ghtwolf-EnemyLoot)
+
+  Asset bundles by mod, most memory first (12 mods; 17 bundles loaded at once, 0 in the background, 195 asset loads):
+     memory    time  bundles  assets  mod
+       117 MB   0.13 s      2      27  notnotnotswipez-MoreCompany
+       100 MB   0.11 s      1      13  Bob123-Haunted_Harpist
+        87 MB   0.18 s      2      73  slayer6409-Emergency_Dice_Updated
+        35 MB   0.10 s      1      19  AinaVT-LethalConfig
+        32 MB   0.02 s      1      33  N4ghtwolf-EnemyLoot
+        19 MB   0.10 s      2       6  XuXiaolan-PjonkGoose
+        10 MB   0.15 s      3      10  TeamXiaolan-DawnLib
+         6 MB   0.07 s      1       3  Sconeys-Gnomes
+         6 MB   0.02 s      1       3  YaBoiDucki-men_stalker
+         5 MB   0.04 s      1       1  Evaisa-LethalLib
+         1 MB   0.03 s      1       1  Verity-TooManySuits
+         1 MB   0.04 s      1       6  Rune580-LethalCompany_InputUtils
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      6.18 s at 22.4 s, after: [HauntedHarpist|1.3.24] Bagpipes audio clip 'BagpipeMusic' loaded asynchronously
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      3.21 s at 33.2 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [MoreCompany] LANMenu startLAN Patched
+      2.69 s at 19.7 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [HauntedHarpist|1.3.24] Harp audio clip 'HarpMusic1' loaded asynchronously
+      2.66 s at 12.7 s, after: [BepInEx] Loading [Emergency Dice Updated 1.14.2]
+              next line: [BepInExFasterLoadAssetBundlesPatcher] Loading uncompressed bundle "mysterydice_-1892833958.assetbundle"
+      1.93 s at 3.7 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      1.59 s at 30.8 s, after: [Unity Log] Failed to apply requested ExclusiveFullScreen resolution (800x600)...will try again
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent DressGirl's area mask from 0xFFFFFFFF to 0xFFFFFFFF to all…
+      1.48 s at 15.5 s, after: [PathfindingLib] Changed prefabbed NavMeshAgent AgentObject's area mask from 0xFFFFFFFF to 0xFFFFFFFF to a…
+              next line: [Coroner] Injecting patch into Turret.Update...
+      0.96 s at 2.7 s, after: [InjectionLibrary] Adding setter of 'DawnInfo' to DunGen.Graph.DungeonFlow'
+              next line: [Trace] [LethalLevelLoader.Patcher] Patching...
+      0.84 s at 10.9 s, after: [BepInExFasterLoadAssetBundlesPatcher] Original bundle is already uncompressed, using it instead
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent HarpGhost's area mask from 0xFFFFFFFF to 0xFFFFFFFF to all…
+      0.80 s at 6.3 s, after: [BepInEx] Loading [BaconMemory 1.1.0]
+              next line: [HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDa…
+  Blame Finder's own measuring took 5 ms.
+
+ERRORS BY MOD
+
+=== No mod named: 3 distinct errors, 83 times
+[1] Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search. in EnemyAI.CurrentSearchCoroutine (coroutine): 81 times, first seen on the moon (41 Experimentation) at 20:53:49
+    Error from Unity's log: Error! 'redGnome' #5 eliminated all possible nodes, so it cannot search.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      EnemyAI+<CurrentSearchCoroutine>d__109.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+[2] NullReferenceException in IngamePlayerSettings.waitToLoadSettings (coroutine): 1 time, first seen starting up at 20:50:41
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack:
+      IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[3] [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectI…: 1 time, first seen while the ship was leaving 41 Experimentation at 20:55:23
+    Error from Unity's log: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:232] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      Unity.Netcode.NetworkLog.LogErrorServerLocal (captured)
+      Unity.Netcode.ServerLogMessage.Handle (captured)
+      Unity.Netcode.NetworkMessageManager.ReceiveMessage (captured)
+      Unity.Netcode.NetworkMessageManager.HandleMessage (captured)
+      Unity.Netcode.NetworkMessageManager.ProcessIncomingMessageQueue (captured)
+      Unity.Netcode.NetworkManager.NetworkUpdate (captured)
+      Unity.Netcode.NetworkUpdateLoop.RunNetworkUpdateStage (captured)
+      Unity.Netcode.NetworkUpdateLoop+NetworkEarlyUpdate+<>c.<CreateLoopSystem>b__0_0 (captured)
+
+PLUGINS (36)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Custom Sounds v81 Fork 81.2.0 (CustomSounds) from 9_7_8-CustomSounds_v81_Fork 81.2.0
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Dice Stranger Things Integration 1.0.0 (Slayer6409.DiceStrangerThingsIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Dice Twitch Integration 1.0.0 (Slayer6409.DiceTwitchIntegration) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DicePoltergeistCompat 1.0.0 (Slayer6409.DicePoltergeistCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  DiceWeatherRegistryCompat 1.0.0 (Slayer6409.DiceWeatherRegistryCompat) from slayer6409-Emergency_Dice_Updated 1.14.2
+  Emergency Dice Updated 1.14.2 (Theronguard.EmergencyDice) from slayer6409-Emergency_Dice_Updated 1.14.2
+  EnemyLoot 0.3.4 (SilasMeyer.EnemyLoot) from N4ghtwolf-EnemyLoot 0.3.4
+  GetLootForKills 1.0.0 (GoldenKitten.GetLootForKills) from TheFluff-GetLootForKills 1.2.5
+  Gnomes 2.1.7 (sconeys.Gnomes) from Sconeys-Gnomes 2.1.21
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  LC Sound Tool v81 Fork 81.1.0 (LCSoundTool) from 9_7_8-LCSoundTool_v81_Fork 81.1.0
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalCompanyHarpGhost 1.3.24 (LethalCompanyHarpGhost) from Bob123-Haunted_Harpist 1.3.24
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  menstalker_yaboiduckisnickerbar 1.2.2 (snickerbarYaboiDucki.menstalker_yaboiduckisnickerbar) from YaBoiDucki-men_stalker 3.1.2
+  MH 0118 loudness test 0.0.1 (local.mh0118) from MH0118
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.18 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.17
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLagFix 2.4.2 (Zaggy1024.PathfindingLagFix) from Zaggy1024-PathfindingLagFix 2.4.2
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  PjonkGoose 2.0.1 (PjonkGoose) from XuXiaolan-PjonkGoose 2.0.1
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

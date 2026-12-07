@@ -42,10 +42,12 @@ checked any of these by hand or with two players yet.**
 | [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) | 1.14.2 | slayer6409 | Not a v81 break: leaving a game, `Networker.OnNetworkDespawn` clears its `Instance` before its reset uses it: a `NullReferenceException`, and the rest of the reset (flying, meteors, lever shake, ...) never runs | Runs the reset first, then clears `Instance` | [Emergency Dice](#emergency-dice) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
 | [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) | 2.0.2 | MikuOreo | Not a v81 break: closing the game while hosting logs `NullReferenceException` ("Error while disconnecting"): its `Disconnect` prefix looks for Netcode's `NetworkManager` after it's gone | Skips that step when there's no network left | [Fairer Fire Exits](#fairer-fire-exits) - General / Enabled | one-player game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHApparatus-value)): the game was closed while hosting, the part skipped the step, no error (before: the friends pack test of 2026-12-05 logged "Error while disconnecting" from `FFENetworkManager.DespawnNetworkHandler`) |
 | [Boombox Controller](https://thunderstore.io/c/lethal-company/p/KoderTeh/Boombox_Controller/) | 1.2.7 | KoderTeh | Its prefix replaces the game's pick-up tip (`SetHoverTipAndCurrentInteractTrigger`) and calls its own pre-v81 copy of `FirstEmptyItemSlot`, which reads `ItemSlots[currentItemSlot]`; with an item on the v81 belt slot (slot 50) that throws `IndexOutOfRangeException` every frame you look at an item (host log, 2026-12-06: hundreds) | Its slot check gets the same answer without reading past the end | [Boombox Controller belt slot](#boombox-controller-belt-slot) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB` |
+| [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) with GetLootForKills 1.2.5 | 0.3.4 | N4ghtwolf | Not a v81 break: both drop loot when an enemy dies, so a killed Thumper dropped a Thumper Sample and an Orange Orb; EnemyLoot's settings can't turn its drops off per enemy | EnemyLoot drops only for enemies without their own unique GetLootForKills drop | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) - General / Enabled | Automated one-player run (2026-12-06): four killed enemies dropped only GetLootForKills' items |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
 | [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) | 0.1.5 | ProjectSCP | Not a v81 break: SCP-498, the alarm clock, rings two minutes after every snooze and its `CalculateVolumes` raises it to full volume over five minutes (its clip `ExtraLoudAlarm` is -1.3 dBFS for its loudest 0.4 s, louder than any vanilla sound, -6.25); ItemSCPs has no setting to silence it (only `Snooze Time` and `Time To Max Volume`) | Mutes its alarm sources on every player's game; it stays scrap and snoozable, its other effects unchanged | [SCP-498 mute](#scp-498-mute) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: its decompiled `SCP498Behavior` |
 | [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | TheFluff | Not a v81 break: the loot a killed enemy drops gets its value only on the host's game; its `SyncScrapValuesClientRpc` is a plain static method (the DLL was never run through Netcode's patcher), so guests see that loot as $0 (scan, "collected" box, the round's total) | The host sends each loot item's value to the guests | [GetLootForKills values for guests](#getlootforkills-values-for-guests) - General / Enabled | Automated two-copy LAN runs (2026-12-06): on, the guest's loot was worth $77 like the host's; off, $0 |
+| [Gnomes](https://thunderstore.io/c/lethal-company/p/Sconeys/Gnomes/) | 2.1.21 | Sconeys | Its gnome AIs call `EnemyAI.PlayerIsTargetable`, `TargetClosestPlayer` and `PlayerControllerB.HasLineOfSightToPosition` with pre-v81 parameters and `DropAllHeldItemsServerRpc`, which v81 removed, so that code can't run (`MissingMethodException`); its gnome item's RPCs use the old NetcodePatcher table | The [v81 call fixer](#v81-call-fixer) loads a fixed copy | [v81 call fixer](#v81-call-fixer) - General / Enabled | Automated one-player run (2026-12-06): a spawned gnome ran its AI with no error |
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | ProjectSCP | Not a v81 break: when SCP-427-1 throws a player it freezes them for 2 seconds with a coroutine (`SCP4271AI.FreezePlayer`), and its `KillEnemy` calls `StopAllCoroutines`. Killed inside those 2 seconds, the unfreeze never runs: the player can't move, look or interact until revived at the end of the day (live play, 2026-12-05: a shovel kill; even the spectator camera stayed stuck) | When SCP-427-1 is killed or removed, the player it was still holding still is unfrozen (only if the flags are still set) | [SCP-427-1](#scp-427-1) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): SCP-427-1 spawned, its `FreezePlayer` called, killed 0.5 s later: with the part off the player was still frozen 3 s later, with it on unfrozen (also in the whole friends pack). Also: the session's log and the decompiled `SCP4271AI` |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
@@ -59,6 +61,7 @@ checked any of these by hand or with two players yet.**
 | [Mystery Button](https://thunderstore.io/c/lethal-company/p/Tubbbe/Mystery_Button/) | 1.2.2 | Tubbbe | Not a v81 break: on the host, each button subscribes to Netcode's `OnClientConnectedCallback` and only unsubscribes when the first player joins, never on despawn. A button gone before anyone joined leaves a dead handler that throws `NullReferenceException` on every later join, and Netcode then skips every join handler after it. After the host quit to menu and re-hosted, the game's own (which gives the joiner their body) was one of those: the joiner got a black screen and couldn't move (live play, 2026-12-05) | Calls each join and leave handler on its own, the game's first; a handler whose object was destroyed is taken off the event (any mod) | [Join and leave handlers](#join-and-leave-handlers) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): a button despawned, the host quit and hosted again; with it on the client joined and moved, off it never got a player. The session's logs; Mystery Button's and Netcode's decompiled code |
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) | 2.0.0 | LethalMatt | The same as Crest: its dropship has no ropes, so a `NullReferenceException` every frame on the moon (22,007 and 18,713 in two landings, lag), and bought items never arrive there | The same: a hidden stand-in rope | [Older moons dropship](#older-moons-dropship) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): with the part off, 10,830 (Outpost 31) and 9,559 (Crest) `ItemDropship.Update` errors and an order never delivered; with it on, 0 errors and the order delivered after 28 s, on both moons and in the whole friends pack. Also: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the first error counts are from a friends session (2026-12-05) |
+| [PjonkGoose](https://thunderstore.io/c/lethal-company/p/XuXiaolan/PjonkGoose/) | 2.0.1 | XuXiaolan | It reads `EntranceTeleport.exitPoint`, which v81 removed (at spawn, and to go through doors), and calls `DropAllHeldItems(bool, bool)` with pre-v81 parameters (moving a body): `MissingFieldException` / `MissingMethodException`. Also (not a v81 break) its network helper was never registered, so a guest couldn't create it when joining | The [v81 call fixer](#v81-call-fixer) loads a fixed copy; [PjonkGoose for guests](#pjonkgoose-for-guests) registers the helper | [v81 call fixer](#v81-call-fixer) - General / Enabled; [PjonkGoose for guests](#pjonkgoose-for-guests) - General / Enabled | Automated one-player run (2026-12-06): a spawned goose ran with no error, its door code ran |
 | [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: closing the game, each item destroyed after the network is gone throws `NullReferenceException` in its `GrabbableObject.OnDestroy` postfix (`Plugin.IsServerOrHost` has no null check) | No network = not the host, so those items are skipped | [Rats](#rats) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
 | [Rolling Giant](https://thunderstore.io/c/lethal-company/p/SoftDiamond/RollingGiant/) | 2.6.3 | SoftDiamond | Not a v81 break: closing the game logs "Error while disconnecting" (`NullReferenceException` in `CustomConfig.SetCurrentAi`, no null check on `NetworkManager.Singleton`) | No network = not the host (no giants to reset); its settings are restored as before | [Rolling Giant](#rolling-giant) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 1 error while quitting before, 0 with the part |
@@ -127,12 +130,14 @@ It has fifty-two parts. The first three are older harmonizers of ours, with thei
 | [Item slot guard](#item-slot-guard) | (new, 0.1.13) | A mod asking to remove an item from a slot that doesn't exist is skipped, instead of an error on every player's game |
 | [Boombox Controller belt slot](#boombox-controller-belt-slot) | (new, 0.1.13; fixed 0.1.14) | Small v81 fix for one mod: Boombox Controller's pick-up tip knows the belt slot (no error every frame) |
 | [SCP-498 mute](#scp-498-mute) | (new, 0.1.15) | ItemSCPs' SCP-498 alarm clock makes no sound (still scrap, still snoozable) |
-| [Loudness cap](#loudness-cap) | (new, 0.1.15) | Modded sounds are never louder than the game's loudest sound (only turns down; ramps held too) |
+| [Loudness cap](#loudness-cap) | (new, 0.1.15; levelling 0.1.18) | Replaced game sounds at most 3 dB louder than the game's; new modded sounds no louder than the game's loudest of their kind (enemy, item, ambience, music, UI); only turns down, ramps held too |
 | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) | (new, 0.1.16) | A blocked ShipInventoryUpdated chute says so, naming what's in its tray, instead of showing no prompt |
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
+| [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
+| [PjonkGoose for guests](#pjonkgoose-for-guests) | (new, 0.1.18) | Registers PjonkGoose's network helper, which the mod never does, so a guest can create it when joining |
 | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) | (new, 0.1.17) | Trap copies LethalLevelLoader deletes also leave the network prefab list, so a save loads (no "fog, no ship") |
-| [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
+| [v81 call fixer](#v81-call-fixer) | (new, 0.1.6; Gnomes and PjonkGoose 0.1.18) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks, Gnomes, PjonkGoose): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the fifty-two parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
@@ -1755,39 +1760,82 @@ Files: `src/ModpackHarmonizer/ModFixes/Scp498.cs`.
 ## Loudness cap
 <!-- part: loudnesscap -->
 A guard against any mod. Her idea (morning brief 2026-12-06, question 2: only ever turn down), built on her words (2026-12-06): "our
-noise level max should've caught this cause it's actually getting dangerously loud" (the SCP-498 alarm above). The numbers come
-from the friends-pack measurement of 2026-12-05: every vanilla clip (1,309) and every clip in the pack's bundles (3,305), each
-measured as its **loudest 0.4 seconds** (RMS over a 400 ms window, 100 ms steps, all channels; an unweighted momentary loudness).
-Vanilla's loudest clip of any kind is -6.25 dBFS (`StrangeNoise3`); modded clips went up to -1.3 (SCP-498's `ExtraLoudAlarm`),
--1.6 (Surfaced's `BerthaBoomLouder`) and -1.8 (the removed SCP-087-B fear stings).
+noise level max should've caught this cause it's actually getting dangerously loud" (the SCP-498 alarm above). Widened in 0.1.18
+on her answer to the brief's rule ("a replaced clip at most 3 dB louder than the vanilla one it replaces, a ceiling per kind, only
+ever turn down"): "Yes, because sounds being too loud makes the game unplayable". The numbers come from the friends-pack
+measurement of 2026-12-05, redone for the game's files and the mods added since on 2026-12-06: every vanilla clip (1,308) and every
+clip in the pack's bundles, each measured as its **loudest 0.4 seconds** (RMS over a 400 ms window, 100 ms steps, all channels; an
+unweighted momentary loudness). Vanilla's loudest clip of any kind is -6.25 dBFS (`StrangeNoise3`); modded clips went up to -1.3
+(SCP-498's `ExtraLoudAlarm`), -1.6 (Surfaced's `BerthaBoomLouder`) and -1.8 (the removed SCP-087-B fear stings, which replaced
+the game's -31.4 dBFS stings: 30 dB louder).
 
-**What this part does** (settings **Loudness cap - General / Enabled**, on by default, and **Ceiling (dB)**, 0 by default, from -6 to
-0, works at once). A sound's level is its clip's loudest 0.4 s plus 20·log10(the source's volume × the one-shot volume scale); the
-ceiling is -6.25 dBFS plus the Ceiling setting (0 = as loud as the game's loudest sound, -6 = half as loud). A sound over the
-ceiling is turned down to it. It only ever turns down.
-- **A clip's level** comes from a built-in list of the 288 modded clips in the friends pack louder than -12.25 dBFS (by name and
-  length; copies of vanilla clips left out; `ModFixes/LoudClips.cs`, generated from the measurement), or is measured once from the
-  clip's samples when the game can read them (an uncompressed clip up to 30 s; a compressed clip reads as zeros and stays unknown).
-  An unknown clip is left as it is.
-- **`AudioSource.Play()`, `Play(ulong)`, `PlayDelayed(float)`, `PlayScheduled(double)`** (prefixes): when the clip could go over the
-  ceiling, the source goes on a watch list and its volume is turned down now if it's over. A `LateUpdate` (one hidden object of
-  ours) turns it back down whenever a mod raises it, which is how SCP-498's five-minute ramp (`CalculateVolumes`) is held at the
-  ceiling. When the source changes clip, or has been stopped for 10 seconds, it leaves the list and gets back the volume its mod
-  last asked for (only if the volume is still the one we set).
-- **`AudioSource.PlayOneShot(AudioClip, float)`** (prefix): lowers the volume scale so the one-shot stays under the ceiling; a
-  modded object's one-shot of an unknown clip is never played above volume scale 1. **`PlayOneShot(AudioClip)`** (prefix): the
-  same, through the two-argument one. `AudioSource.PlayClipAtPoint` plays through `Play()`, so it's covered too.
-- **Left alone:** voice chat (any component from Dissonance), Mirage's voice copies, the boombox (`BoomboxItem`), sounds from our
-  own mods (Company R&D, Pegasus in a Jar, Crew Expendable, Ship Painter, our forks, ...), and the game's own sound: a source with
-  only the game's own components (from its `Managed` folder) playing a clip no louder than vanilla's loudest. A game object
-  playing a clip louder than anything in vanilla (a sound replacement) is capped.
+**What this part does** (settings **Loudness cap - General / Enabled**, on by default; **Ceiling (dB)**, 0, from -6 to 0;
+**Replacement headroom (dB)**, 3, from 0 to 3; **Enemy / Item / Ambience / Music / UI ceiling (dB)**, 0, from -12 to 0; all but
+Enabled work at once). A sound's level is its clip's loudest 0.4 s plus 20·log10(the source's volume × the one-shot volume scale).
+A sound over its ceiling is turned down to it. It only ever turns down. The ceiling depends on the clip:
+- **A replacement of a game sound** (a sound-replacer mod such as LCSoundTool or CustomSounds swapped the clip while it was being
+  played, or one of the game's own objects plays a clip named like a vanilla clip that isn't that clip): **the replaced vanilla
+  clip's level plus the Replacement headroom** (3 dB: at most about 1.4 times as loud), and never above its kind's ceiling.
+- **A new modded sound**: **the game's loudest sound of its kind**, plus the Ceiling setting, plus the kind's own setting.
+  The kind comes from what holds the sound, else from how it plays:
+
+  | Kind | Which sounds | Ceiling (vanilla's loudest of that kind) |
+  |---|---|---|
+  | Enemy | the source is on an enemy (an `EnemyAI`) | -7.34 dBFS (`Roar`, 10 s) |
+  | Item | the source is on an item (a `GrabbableObject`, not the boombox) | -8.13 (`ShotgunBlast2`) |
+  | Music | a clip of 40 s or more, or a source on a mixer group named "music" | -11.44 (`Boombox6QuestionMark`) |
+  | Ambience | a looping source | -6.25 (`StrangeNoise3`, outdoor noise) |
+  | UI | a flat (2D, not 3D) source that doesn't loop | -11.62 (`FiredVoiceline`, the loudest flat game sound that isn't music) |
+  | Other | anything else | -6.25 (`StrangeNoise3`, the loudest vanilla clip) |
+- **A vanilla clip**: left alone on the game's own objects (the game's sound as it is); on a modded object, vanilla's loudest
+  (-6.25) plus the Ceiling setting, as in 0.1.15.
+
+How it knows:
+- **A clip's level and whether it's vanilla** come from two built-in lists, by name and length: the game's 1,308 clips
+  (`ModFixes/VanillaClips.cs`) and the 769 modded clips in the friends pack louder than -16 dBFS (`ModFixes/LoudClips.cs`, copies
+  of vanilla clips left out); both generated from the measurement. Otherwise the clip is measured once from its samples when the
+  game can read them (an uncompressed clip up to 30 s, which includes the .wav files sound-replacer mods load); a compressed clip
+  reads as zeros and stays unknown. An unknown clip is left as it is.
+- **`AudioSource.Play()`, `Play(ulong)`, `PlayDelayed(float)`, `PlayScheduled(double)`**: two prefixes, one that runs first (notes
+  the source's clip) and one that runs last, after any sound replacer's own prefix (LCSoundTool swaps the clip there). A clip that
+  changed in between, from a vanilla clip to one that isn't, is a replacement, and is remembered as one. When the sound could go
+  over its ceiling, the source goes on a watch list and its volume is turned down now. A `LateUpdate` (one hidden object of ours)
+  turns it back down whenever a mod raises it, which is how SCP-498's five-minute ramp (`CalculateVolumes`) is held at the ceiling.
+  When the source changes clip, or has been stopped for 10 seconds, it leaves the list and gets back the volume its mod last asked
+  for (only if the volume is still the one we set).
+- **`AudioSource.PlayOneShot(AudioClip, float)`** (prefix): lowers the volume scale so the one-shot stays under its ceiling; a
+  modded object's one-shot of an unknown clip is never played above volume scale 1. **`PlayOneShot(AudioClip)`** (prefix): the same,
+  through the two-argument one. **`AudioSource.PlayOneShotHelper`** (the engine call both end in; prefix, last): LCSoundTool swaps a
+  one-shot's clip here, so a clip that changed since `PlayOneShot` is held to the game sound it replaces. If that engine method
+  can't be patched, the log says so and only replaced one-shots go uncaught. `AudioSource.PlayClipAtPoint` plays through `Play()`,
+  so it's covered too.
+- **Left alone:** voice chat (any component from Dissonance), Mirage's voice copies, the boombox (`BoomboxItem`), and sounds from our
+  own mods (Company R&D, Pegasus in a Jar, Crew Expendable, Ship Painter, our forks, ...). The helper component LCSoundTool puts on
+  the game's play-on-awake sources doesn't make them modded.
 - Not counted: distance, the mixer and the player's volume setting (they apply to every sound alike). Small engine methods like
   `Play()` can in principle be compiled into a caller before the patch (inlined), and such a call isn't seen; the watch list
-  still catches the source the next time it's played through a patched method. In the friends pack this caps, among others,
-  SCP-498's alarm (to volume 0.57), Surfaced's Bertha booms, Emergency Dice's `dawg` and `alarmcurse`, SCP-2006's encounter
-  sounds and Lethal Nuke's explosion. With the [SCP-498 mute](#scp-498-mute) on, the alarm is silent anyway; with the mute
-  off, this part keeps it at the ceiling.
-Files: `src/ModpackHarmonizer/ModFixes/LoudnessCap.cs`, `src/ModpackHarmonizer/ModFixes/LoudClips.cs`. Checked: Not run in a game by us: the user tests it live (2026-12-06). Code read: the game's `UnityEngine.AudioModule` (`AudioSource`, `AudioClip`) and the decompiled `SCP498Behavior`; the levels are the 2026-12-05 measurement (`friends-pack/loudness-2026-12-05.md`, not in this repo).
+  still catches the source the next time it's played through a patched method. Each player's game does its own turning down.
+
+**Measured in the game** (2026-12-06, Release build, one player on a copy of the friends pack, Blame Finder and the core
+essentials in it; a local test plugin played known loud clips through new sources and read back the volume or one-shot scale; the
+level is the clip's loudest 0.4 s plus 20·log10(volume × scale)). [Part off](test-logs/2026-12-06-0118-solo-off): every sound at
+volume 1. [Part on](test-logs/2026-12-06-0118-solo-on):
+
+| Sound (mod) | How it played | Clip level | Off | On (volume) | On (level) | Ceiling |
+|---|---|---|---|---|---|---|
+| `Laugh2` (CreepyGirl through CustomSounds / LCSoundTool, replacing the Ghost girl's -26.74 dBFS `Laugh2`) | `Play()` on a game object; swapped by LCSoundTool | -20.07 (measured from the .wav) | -20.1 | 0.655 | -23.7 | replacement: -26.7 + 3 |
+| the same | `PlayOneShot`; swapped in `PlayOneShotHelper` | -20.07 | -20.1 | scale 0.655 | -23.7 | replacement: -26.7 + 3 |
+| `death2 1` (men_stalker) | `Play()` on a modded enemy | -3.52 | -3.5 | 0.644 | -7.3 | enemy -7.34 |
+| `alarmcurse` (Emergency Dice) | `PlayOneShot` on a modded item | -3.56 | -3.6 | scale 0.591 | -8.1 | item -8.13 |
+| `HarpMusic3` (Haunted Harpist, 135 s) | `Play()`, looping | -7.08 | -7.1 | 0.605 | -11.4 | music -11.44 |
+| `dawg` (Emergency Dice) | `Play()`, flat (2D) | -2.68 | -2.7 | 0.357 | -11.6 | UI -11.62 |
+| `breathingHaste` (men_stalker, 20 s) | `Play()`, looping, 3D | -4.16 | -4.2 | 0.786 | -6.3 | ambience -6.25 |
+| `BerthaBoomLouder` (Surfaced) | `Play()`, 3D | -1.62 | -1.6 | 0.587 | -6.3 | other -6.25 |
+| `ShotgunBlast2`, `HighAction1` (vanilla) | `Play()` on a game object, 3D and 2D | -8.13, -31.41 | as is | 1.000 | as is | left alone |
+
+A mod setting the music source's volume back to 1 was turned down again within two frames (0.605). A two-copy LAN run on one PC ([log](test-logs/2026-12-06-0118-lan), a 41-mod profile with these mods, Blame Finder and the core essentials) gave the same volumes on the host and the guest. The smoke test
+(new save, land, die, take off) passed in every run, with no error from this part.
+Files: `src/ModpackHarmonizer/ModFixes/LoudnessCap.cs`, `src/ModpackHarmonizer/ModFixes/LoudClips.cs`, `src/ModpackHarmonizer/ModFixes/VanillaClips.cs`. Checked: Automated runs only (2026-12-06), see the table above. Code read: the game's `UnityEngine.AudioModule` (`AudioSource`, `AudioClip`), our LCSoundTool v81 fork (`AudioSourcePatch`: where it swaps clips) and the decompiled `SCP498Behavior`; the levels are the 2026-12-05 measurement (`friends-pack/loudness-2026-12-05.md`, not in this repo), redone on 2026-12-06 for the game's files and the mods added since.
 <!-- /part: loudnesscap -->
 
 ## ShipInventory chute blocked tip
@@ -1870,6 +1918,56 @@ Files: `src/ModpackHarmonizer/ModFixes/LootValues.cs`.
 |---|---|---|---|
 | [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | `GoldenKitten.GetLootForKills` | Automated two-copy LAN runs (2026-12-06): the host dropped an Old phone through `DropItemHost` with value 77; [on](test-logs/2026-12-06-0116-lan), the guest's copy was worth 77 (scan node `Value: $77`); [off](test-logs/2026-12-06-0116-lan-off), 0. Code read: decompiled mod (`KillPatch`) |
 <!-- /part: lootvalues -->
+
+## EnemyLoot with GetLootForKills
+<!-- part: enemylootunique -->
+[EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) 0.3.4 (N4ghtwolf, plugin `SilasMeyer.EnemyLoot`) with
+[GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) 1.2.5 (plugin `GoldenKitten.GetLootForKills`).
+Queue 5gh, the user's words (2026-12-06): "Keep both, but make it so that our enemy loot only drops loot for enemies which don't
+already have their own unique loot drop". Not a v81 break: two mods doing the same job on the same enemy.
+
+**The problem.** Both drop loot when an enemy dies. EnemyLoot has eleven postfixes on vanilla enemies' `KillEnemy` (Butler spoon,
+Eyeless dog eye, Maneater, Tulip snake, Bracken black orb, Baboon hawk, Hoarding bug Guilty Gear case, Masked mask, Snare flea white
+orb, Bunker spider egg, Thumper orange orb); GetLootForKills drops what its `[Mobs]` table says. A killed Thumper dropped a Thumper
+Sample and an Orange Orb (2026-12-06 run). EnemyLoot's own settings can't turn its drops off per enemy: its "Drop ..." switches are
+shared between enemies (the Eyeless dog's eye follows "Drop Spider Egg") and "Drop Mask" works backwards.
+
+**What this part does** (setting **EnemyLoot with GetLootForKills - General / Enabled**, on by default; only the host's counts, both
+mods drop on the host). A prefix on each of EnemyLoot's drop postfixes (`EnemyLoot.Patches.ButlerDrop.Patch`, `EyelessDogDrop`,
+`ManeaterDrop`, `SnakeDrop`, `BrakenDrop`, `HawkDrop`, `HoarderBugDrop`, `MaskedDrop`, `SnareFleaDrop`, `SpiderDrop`, `ThumperDrop`)
+skips it when GetLootForKills gives that enemy its own unique drop: an item in the enemy's `[Mobs]` entry, with a chance above 0,
+that no other enemy's entry has. Read live from GetLootForKills' settings and matched the way it matches (the enemy's name, letters
+and digits only, any case). An enemy with no such drop (a "None" entry, no entry, or only items other enemies share) still gets
+EnemyLoot's. In the friends pack every one of EnemyLoot's eleven enemies has its own GetLootForKills drop, so EnemyLoot drops nothing
+there; its items still exist (shop, other spawns). Without GetLootForKills installed the part does nothing.
+Files: `src/ModpackHarmonizer/ModFixes/EnemyLootUnique.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) | 0.3.4 | `SilasMeyer.EnemyLoot` | Automated one-player run on a copy of the friends pack ([log](test-logs/2026-12-06-0118-solo-on-kills), 2026-12-06): a killed Thumper, Hoarding bug, Bunker spider and Masked each dropped only GetLootForKills' items (Thumper Sample, Hoarding Bug Sample, Bunker Spider Sample, Comedy and Tragedy), no Orange Orb, Guilty Gear case, egg or mask; two-copy LAN run ([log](test-logs/2026-12-06-0118-lan)): the same skips on host and guest; there a Thumper's and a Hoarding bug's unique GetLootForKills items are mod items that profile doesn't have, which first made EnemyLoot drop nothing for them, so since then only an item the game has counts. Code read: decompiled mod (its drop patches, `MyConfig`) |
+| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | `GoldenKitten.GetLootForKills` | Its settings read, not patched. Code read: decompiled mod (`Plugin.GetMobItems`, `KillPatch`) |
+<!-- /part: enemylootunique -->
+
+## PjonkGoose for guests
+<!-- part: pjonkgooseutils -->
+[PjonkGoose](https://thunderstore.io/c/lethal-company/p/XuXiaolan/PjonkGoose/) 2.0.1 (XuXiaolan, plugin `PjonkGoose`). Queue 5gf, the
+user's words (2026-12-06): "Yes please" (make it work on v81). Found in the two-copy LAN run after the v81 call fixer had made the goose
+itself run.
+
+**The problem.** The host spawns PjonkGoose's network helper (`PjonkGooseEnemyUtils`, from `StartOfRoundPatch.CreateNetworkManager` when
+the round starts), but the mod never registers it as a network prefab. A guest can't create it: "[Netcode] Failed to create object
+locally ... NetworkPrefab could not be found" while joining (hash 794407476, the helper's), and everything the goose sends through it
+(its scrap's scan values) never reached the guest.
+
+**What this part does** (setting **PjonkGoose for guests - General / Enabled**, on by default; everyone needs it). A prefix on
+`GameNetworkManager.Start` (where the game and LethalLib fill the network prefab list) adds the helper (`PjonkGooseEnemy.Plugin.UtilsPrefab`)
+to `NetworkManager`'s prefab list, once, unless it's already there. Nothing else of the mod is touched.
+Files: `src/ModpackHarmonizer/ModFixes/PjonkGooseUtils.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [PjonkGoose](https://thunderstore.io/c/lethal-company/p/XuXiaolan/PjonkGoose/) | 2.0.1 | `PjonkGoose` | Two-copy LAN run on one PC (2026-12-06): without it the guest logged "Failed to create object locally [globalObjectIdHash=794407476]" when joining ([log](test-logs/2026-12-06-0118-lan1)); with it the host and the guest each logged the helper registered (hash 794407476) and the guest logged no such error ([log](test-logs/2026-12-06-0118-lan)). Code read: decompiled mod (`Plugin.Awake`, `StartOfRoundPatch.CreateNetworkManager`, `PjonkGooseEnemyUtils`) |
+<!-- /part: pjonkgooseutils -->
 
 ## LethalLevelLoader restored traps
 <!-- part: deadnetworkprefabs -->
@@ -1973,7 +2071,7 @@ Harmony can't patch it (it has to copy the broken call first; tried for Voodoo E
 
 **What it does** (setting **v81 call fixer - General / Enabled**; the fix is in `ModpackHarmonizer.Preloader.dll`, BepInEx/patchers,
 `CallFixer.cs`, made from our tested VoodooEnemy v81 Patch loader): before mods load, for each mod it knows (`ScarySpringMan.dll`,
-`DramaMask.dll`, `AnomalousDucks.dll`) it makes a fixed copy in `BepInEx/cache/ModpackHarmonizer-v81CallFixer/` (once; rebuilt when
+`DramaMask.dll`, `AnomalousDucks.dll`, `Gnomes.dll`, `PjonkGoose.dll`) it makes a fixed copy in `BepInEx/cache/ModpackHarmonizer-v81CallFixer/` (once; rebuilt when
 the mod, the fixer or the game changes) and points BepInEx's `Assembly.LoadFile`/`LoadFrom` and FixPluginTypesSerialization's list at
 it. The mod's own folder is never written to. The changes (Mono.Cecil, each one found by scanning those DLLs against v81's
 Assembly-CSharp for references that don't resolve):
@@ -1981,7 +2079,14 @@ Assembly-CSharp for references that don't resolve):
 - `EnemyAI.TargetClosestPlayer(float, bool, float)` → v81's 6-parameter version (`false, false, true`)
 - `PlayerControllerB.HasLineOfSightToPosition(Vector3, float, int, float)` → v81's 5-parameter version (`layerMask = -1`)
 - `RoundManager.PlayRandomClip` (5 → 6 parameters) and `DropAllHeldItemsAndSync()` → `DropAllHeldItemsAndSyncNonexact()`, as in our
-  VoodooEnemy patch (none of the three uses them today)
+  VoodooEnemy patch
+- `PlayerControllerB.DropAllHeldItemsServerRpc()` (gone in v81; it dropped the player's items on every game) → `DropAllHeldItemsAndSyncNonexact()`,
+  which does that (Gnomes: a held gnome's teleport)
+- `PlayerControllerB.DropAllHeldItems(bool, bool)` → v81's 9-parameter version (`setInShip = false, setInElevator = false`, the five
+  synced positions `Vector3.zero`, v81's defaults) (PjonkGoose: moving a body)
+- `EntranceTeleport.exitPoint` (a field v81 removed: the other side's `entrancePoint`, which `FindExitPoint` used to set) → a small
+  method added to the copy, `ModpackHarmonizerV81.CallFixes.MH_v81ExitPoint(EntranceTeleport)`: calls `FindExitPoint()` if the exit
+  isn't known yet and gives `exitScript.entrancePoint`, or null (PjonkGoose: going through doors, and its list of doors in `Start`)
 - DunGen types the mod expects in Assembly-CSharp (`DunGen.CoroutineHelper`) → DunGen.dll, where v81 moved them
 - DramaMask: its `[HarmonyPatch(typeof(GrabbableObject), "ActivateItemServerRpc")]` → `"ActivateItemRpc"` (v81's name, same
   parameters), and its `ItemActivatePatch.Postfix` no longer skips every other use on the host (the old server RPC ran twice on the
@@ -2015,6 +2120,8 @@ A mod version that needs none of these loads as it is. What it did is in the log
 | [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | 3 × `PlayerIsTargetable`, 2 × `HasLineOfSightToPosition` | Rewritten copy rescanned: no unresolved game reference; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | `DunGen.CoroutineHelper`, the `ActivateItemRpc` patch, the host skip, the Clay Surgeon transpiler's call, its loop checks' counters, its NetworkHandler's RPC list | Rewritten copy rescanned and decompiled, its transpilers run offline on v81's code; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the 2026-12-05 rerun ([log](test-logs/2026-12-05-MHSmall-rerun)) confirmed the Clay Surgeon and RPC fixes load, and found the loop counters (fixed the same day, checked offline, not run again yet) |
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | 6 × `PlayerIsTargetable`, 6 × `TargetClosestPlayer`, 8 × `HasLineOfSightToPosition`, the duck's RPC list | Rewritten copy rescanned and decompiled; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
+| [Gnomes](https://thunderstore.io/c/lethal-company/p/Sconeys/Gnomes/) | 2.1.21 | 5 × `PlayerIsTargetable`, 6 × `TargetClosestPlayer`, 7 × `HasLineOfSightToPosition`, `DropAllHeldItemsServerRpc`, the gnome item's RPC list | Automated one-player run on a copy of the friends pack ([log](test-logs/2026-12-06-0118-solo-on-kills), 2026-12-06): the fixed copy loaded, Blame Finder's scan of it found no missing game member, a spawned gnome ran its AI for 15 s (moved 15 m, targeted the player) with no error, and dropped its loot when killed; two-copy LAN run ([log](test-logs/2026-12-06-0118-lan)): the gnome ran on host and guest with no error; the test tool's kill call (owner only) didn't remove it there, so killing it with two players is not checked |
+| [PjonkGoose](https://thunderstore.io/c/lethal-company/p/XuXiaolan/PjonkGoose/) | 2.0.1 | 3 × `EntranceTeleport.exitPoint`, 1 × `DropAllHeldItems(bool, bool)` | Same run: the fixed copy loaded with no missing game member, a spawned goose ran 20 s (moved 54 m) with no error, its `GoThroughEntrance` ran without error, the added method gave each of the moon's four doors the other side's position, and it dropped its loot when killed; two-copy LAN run ([log](test-logs/2026-12-06-0118-lan)): goose ran and died on host and guest with no error, the guest got its loot's value; at the end of that round the guest's game no longer listed Christmas Pjonk and the Golden Egg (cause not found) |
 <!-- /part: callfix -->
 
 ## How it works
@@ -2124,7 +2231,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips), `ChuteBlocked.cs`, `CookieAtlas.cs`, `LootValues.cs`, `DeadNetworkPrefabs.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs`, `LoudClips.cs` (its list of loud modded clips) and `VanillaClips.cs` (the game's own clips), `EnemyLootUnique.cs`, `PjonkGooseUtils.cs`, `ChuteBlocked.cs`, `CookieAtlas.cs`, `LootValues.cs`, `DeadNetworkPrefabs.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -2230,8 +2337,12 @@ mod's own Harmony name.
 | `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
 | `ItemSCPs.SCP.SCP498Behavior.Update` (ItemSCPs) | Postfix | SCP-498 mute | Sets `mute` on its alarm source and its entrance portal sources |
-| `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix | Loudness cap | A clip over the ceiling: the source's volume turned down and kept down (watch list, `LateUpdate`) |
-| `UnityEngine.AudioSource.PlayOneShot(AudioClip)`, `.PlayOneShot(AudioClip, float)` | Prefix | Loudness cap | The volume scale lowered to the ceiling; above 1 never for a modded object's unknown clip |
+| `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix (first) | Loudness cap | Notes the source's clip before any sound replacer's prefix swaps it |
+| `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix (last) | Loudness cap | A clip swapped since the first prefix is a replacement; a sound over its ceiling: the source's volume turned down and kept down (watch list, `LateUpdate`) |
+| `UnityEngine.AudioSource.PlayOneShot(AudioClip)`, `.PlayOneShot(AudioClip, float)` | Prefix | Loudness cap | The volume scale lowered to its ceiling; above 1 never for a modded object's unknown clip |
+| `UnityEngine.AudioSource.PlayOneShotHelper(AudioSource, AudioClip, float)` (engine call) | Prefix (last) | Loudness cap | A one-shot whose clip a sound replacer (LCSoundTool) swapped there: the volume scale lowered to the replaced game sound's level plus the headroom |
+| `EnemyLoot.Patches.ButlerDrop.Patch`, `EyelessDogDrop.Patch`, `ManeaterDrop.Patch`, `SnakeDrop.Patch`, `BrakenDrop.Patch`, `HawkDrop.Patch`, `HoarderBugDrop.Patch`, `MaskedDrop.Patch`, `SnareFleaDrop.Patch`, `SpiderDrop.Patch`, `ThumperDrop.Patch` (EnemyLoot) | Prefix | EnemyLoot with GetLootForKills | Skipped when GetLootForKills gives that enemy its own unique drop |
+| `GameNetworkManager.Start` | Prefix | PjonkGoose for guests | Adds PjonkGoose's network helper (`PjonkGooseEnemyUtils`) to `NetworkManager`'s prefab list |
 | `SCP966.Ai.Scp966.DoAIInterval`, `.SendIfTargetHasLowStamServerRpc`, `.HitEnemy` (SCP-966) | Prefix, Prefix, Transpiler | SCP-966 | No attack without a target |
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
@@ -2239,7 +2350,7 @@ mod's own Harmony name.
 | `FairerFireExits.Networking.FFENetworkManager.DespawnNetworkHandler` (Fairer Fire Exits) | Prefix | Fairer Fire Exits | Skipped when Netcode's `NetworkManager` is gone (game closing) |
 | `Symbiosis.ModBehaviours.Mod_HoarderBug.PostKillEnemy`, `Symbiosis.ModBehaviours.Mod_ExtensionLadder.PreItemActivate` (Symbiosis) | Transpiler | Symbiosis | Their calls to `HoarderBugAI.DropItemAndCallDropRPC` and `DropItem` (private in v81) go through a helper that calls the same method |
 | `DramaMask.Patches.Enemies.ModifyPlayerArrayPatchBase.AddOobCheckToLoopPredicate` (Stealthy Masks) | Prefix (from the preloader, when DramaMask loads) | v81 call fixer | Its loop check loads v81's loop counter |
-| `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll` or `AnomalousDucks.dll` from the plugins folder loads the fixed copy instead |
+| `System.Reflection.Assembly.LoadFile(string)`, `LoadFrom(string)` | Prefix (first, from the preloader) | v81 call fixer | Loading `ScarySpringMan.dll`, `DramaMask.dll`, `AnomalousDucks.dll`, `Gnomes.dll` or `PjonkGoose.dll` from the plugins folder loads the fixed copy instead |
 | `BrutalCompanyMinus.Minus.MonoBehaviours.DDay.DestroyInstance` (Brutal Company Minus) | Prefix | Brutal Company Minus | Despawns only a spawned Warzone object, on the server |
 | `BrutalCompanyMinus.Assets.GetItem(string)`, `Assets.GetEnemy(string)`, `BrutalCompanyMinus.Minus.Manager.RemoveSpawn(string)` (Brutal Company Minus) | Prefix | Brutal Company Minus names | Old item and enemy names to the current ones |
 | `Rats.Plugin.IsServerOrHost` (Rats) | Transpiler | Rats | Null check on `NetworkManager.Singleton` |
@@ -2259,7 +2370,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0, works at once), **ShipInventory chute blocked tip - General**, **Light cookie overflow - General**, **GetLootForKills values for guests - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0; `Replacement headroom (dB)`: 3, from 0 to 3; `Enemy ceiling (dB)`, `Item ceiling (dB)`, `Ambience ceiling (dB)`, `Music ceiling (dB)`, `UI ceiling (dB)`: 0, from -12 to 0; all work at once), **ShipInventory chute blocked tip - General**, **Light cookie overflow - General**, **GetLootForKills values for guests - General**, **EnemyLoot with GetLootForKills - General**, **PjonkGoose for guests - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

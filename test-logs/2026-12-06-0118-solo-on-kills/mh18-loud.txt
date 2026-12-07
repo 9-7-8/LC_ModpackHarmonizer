@@ -1,0 +1,19 @@
+goose: loaded from %USERPROFILE%\AppData\Roaming\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\MB-FriendsL18\BepInEx\cache\ModpackHarmonizer-v81CallFixer\PjonkGoose\05FD97B05499FA34\PjonkGoose.dll; helper present
+start 20:31:25
+vanilla-game-3d: holder - clip-in ShotgunBlast2|0.76 played ShotgunBlast2|0.78|- volume 1.000
+vanilla-game-2d: holder - clip-in HighAction1|13.74 played HighAction1|13.74|- volume 1.000
+replacement-play: holder - clip-in Laugh2|0.77 played Laugh2|5.90|- volume 0.655
+replacement-oneshot: holder - clip-in Laugh2|0.77 played Laugh2|5.90|0.655 volume 1.000
+enemy-modded: holder menstalker_yaboiduckisnickerbar/Menstalker_ybdkSKB clip-in death2 1|1.31 played death2 1|1.31|- volume 0.644
+item-modded-oneshot: holder MysteryDice/BlobspawnerBehaviour clip-in alarmcurse|2.04 played alarmcurse|2.04|0.591 volume 1.000
+music: holder - clip-in HarpMusic3|135.05 played HarpMusic3|135.05|- volume 0.605
+music-ramp: mod set volume 1, two frames later 0.605
+ui-2d: holder - clip-in dawg|1.93 played dawg|1.93|- volume 0.357
+ambience-loop: holder - clip-in breathingHaste|20.30 played breathingHaste|20.30|- volume 0.786
+other-3d: holder - clip-in BerthaBoomLouder|4.50 played BerthaBoomLouder|4.50|- volume 0.587
+DONE
+goose helper: entrance 0 inside=False -> (-16.36, -219.46, 65.89)
+goose helper: entrance 1 inside=False -> (17.55, -231.98, 132.40)
+goose helper: entrance 1 inside=True -> (-131.54, 25.49, -48.43)
+goose helper: entrance 0 inside=True -> (-113.19, 3.06, -17.65)
+goose GoThroughEntrance(false): ok, at (10.97, -219.61, 63.73) -> (10.97, -219.61, 63.73)

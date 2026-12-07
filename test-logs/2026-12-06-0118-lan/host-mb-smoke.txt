@@ -1,0 +1,96 @@
+DONE
+1 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.0 s  OK   reached the main menu (LAN mode)
+   15.0 s  OK   Steam is off (LAN mode)
+   36.6 s  OK   hosting a LAN lobby on 127.0.0.1, in the ship
+   64.7 s  OK   the client joined (players connected: 2)
+  109.0 s  OK   landed on 41 Experimentation (interior built: True)
+  225.2 s  FAIL kill tests: 4 kills, 1 didn't die or were stopped
+  225.2 s  OK   found a scrap item to collect: Metal sheet
+  230.2 s  OK   picked up Metal sheet
+  237.2 s  OK   dropped Metal sheet in the ship (in ship: True)
+  297.1 s  OK   pulled the lever: ship took off, back in orbit
+  312.1 s  OK   both players alive in orbit (host's view)
+  314.1 s  OK   the client left
+
+--- facts ---
+FACT game_version = 10031
+FACT orbit.unspawned_nested_network_objects = 
+FACT orbit_start.moon = 41 Experimentation
+FACT orbit_start.seed = 47443871
+FACT orbit_start.players = 2
+FACT orbit_start.scrap_on_moon = 0
+FACT orbit_start.scrap_on_moon_value = 0
+FACT orbit_start.scrap_in_ship = 2
+FACT orbit_start.items_total = 4
+FACT orbit_start.item_names = clipboard x1, Plastic fish x1, Rusty x1, Sticky note x1
+FACT orbit_start.enemies = 0
+FACT orbit_start.credits = 60
+FACT landed.moon = 41 Experimentation
+FACT landed.seed = 87786134
+FACT landed.players = 2
+FACT landed.scrap_on_moon = 12
+FACT landed.scrap_on_moon_value = 477
+FACT landed.scrap_in_ship = 2
+FACT landed.items_total = 21
+FACT landed.item_names = Apparatus x1, Big bolt x3, clipboard x1, Code Rebirth Die x1, Gambler x1, Key x5, Metal sheet x2, Plastic fish x1, Rusty x1, Sticky note x1, Surfaced Die x1, V-type engine x2, Yield sign x1
+FACT landed.enemies = 4
+FACT landed.credits = 60
+FACT collect.item = Metal sheet
+FACT collect.value = 16
+FACT collect.held_by_host = True
+FACT collect.in_ship = True
+FACT before_leaving.moon = 41 Experimentation
+FACT before_leaving.seed = 87786134
+FACT before_leaving.players = 2
+FACT before_leaving.scrap_on_moon = 15
+FACT before_leaving.scrap_on_moon_value = 716
+FACT before_leaving.scrap_in_ship = 3
+FACT before_leaving.items_total = 25
+FACT before_leaving.item_names = Apparatus x1, Big bolt x3, Body x1, Christmas Pjonk x1, clipboard x1, Code Rebirth Die x1, Gambler x1, Gnome x1, Key x5, Metal sheet x2, Pjonk's Golden Egg x1, Plastic fish x1, Rusty x1, Sticky note x1, Surfaced Die x1, V-type engine x2, Yield sign x1
+FACT before_leaving.enemies = 5
+FACT before_leaving.credits = 60
+FACT orbit_end.moon = 41 Experimentation
+FACT orbit_end.seed = 87786134
+FACT orbit_end.players = 2
+FACT orbit_end.scrap_on_moon = 0
+FACT orbit_end.scrap_on_moon_value = 0
+FACT orbit_end.scrap_in_ship = 3
+FACT orbit_end.items_total = 5
+FACT orbit_end.item_names = clipboard x1, Metal sheet x1, Plastic fish x1, Rusty x1, Sticky note x1
+FACT orbit_end.enemies = 0
+FACT orbit_end.credits = 60
+
+--- kill tests ---
+PLAYER near: on
+PLAYER put inside at (-16.3, -219.2, 56.4), 5.2 m from the enemy, in sight of it
+ALIVE gnome: redGnome for 15 s: moved 4.0 m, from (-12.5, -219.2, 59.9) to (-15.1, -219.6, 57.4); behaviour states 0,1; targeted a player: True
+KILL gnome: redGnome by direct: DIDN'T DIE at (-15.1, -219.6, 57.4)
+    enemy: still there at the end, at (-15.1, -219.6, 57.4)
+    credits: 60 -> 60
+    item Body (5) appeared after 0.0 s, now at (1.6, 1.1, -15.4): 233.0 m from where it died
+    item Gnome (13) appeared after 0.0 s, now at (-15.3, -219.6, 58.1): 0.7 m from where it died
+PLAYER put inside at (-7.0, -219.2, 56.4), 8.1 m from the enemy, in sight of it
+ALIVE goose: PjonkGoose for 15 s: moved 28.1 m, from (1.1, -219.2, 56.4) to (-7.2, -219.7, 54.7); behaviour states 0,1,6; targeted a player: False
+KILL goose: PjonkGoose by direct: died at (-7.2, -219.7, 54.7)
+    enemy: still there at the end, at (-7.2, -219.7, 54.7)
+    credits: 60 -> 60
+    item Christmas Pjonk (56) appeared after 0.0 s, now at (-7.9, -219.1, 54.2): 1.1 m from where it died
+PLAYER near: off
+KILL thumper: Crawler by direct: died at (6.0, -219.6, 69.9)
+    enemy: still there at the end, at (6.0, -219.6, 69.9)
+    credits: 60 -> 60
+    no items
+KILL hoarder: Hoarding bug by direct: died at (14.3, -219.6, 44.3)
+    enemy: still there at the end, at (14.3, -219.6, 44.3)
+    credits: 60 -> 60
+    no items
+
+--- errors and exceptions ---
+[main menu] Exception: NullReferenceException: Object reference not set to an instance of an object
+    IngamePlayerSettings+<waitToLoadSettings>d__21.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_0065)
+    UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+[ship leaving] Error: [Netcode-Server Sender=1] [Invalid Destroy][RagdollGrabbableObject(Clone)][NetworkObjectId:236] Destroy a spawned NetworkObject on a non-host client is not valid. Call Destroy or Despawn on the server/host instead.
+    
