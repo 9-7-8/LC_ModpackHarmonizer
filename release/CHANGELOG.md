@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.21
+
+2026-12-07, GitHub pre-release. Fixes 0.1.20's Quota part, which never started: one of its setting names
+(`Leaving the Company ends a met quota's last day`) has an apostrophe, which BepInEx refuses in setting names, so the whole part
+stopped with an error at game start and stayed off. The setting is now `Leaving the Company ends a met quota on its last day`
+(same meaning, on by default). Checked in a solo game run that the part now starts with no config errors; what it does with
+MoneyForKills is still untested (MoneyForKills support is deprecated). No other part had a setting name BepInEx refuses
+(new check: `tools/check_config_names.py`, also run by the release packager).
+
 ## 0.1.20
 
 2026-12-07, GitHub pre-release. **Untested:** built only (it compiles with no warnings); not run in a game and not played by
@@ -12,7 +21,7 @@ releases or tests.
 - **Quota**: the last day no longer loops at the Company. Leaving the Company added time instead of using it up (the day's clock
   never starts there), so with MoneyForKills holding a met quota the deadline never came and AutoFlyToCompany kept sending the ship
   back. Now leaving the Company never adds time, and with the quota met and less than a day left it ends the deadline, so the new
-  quota starts (setting `Leaving the Company ends a met quota's last day`, on by default)
+  quota starts (setting `Leaving the Company ends a met quota's last day`, on by default; renamed in 0.1.21)
 - The Quota part now also loads with MoneyForKills alone (before, it needed ProgressiveDeadline, Lategame Upgrades or Emergency Dice)
 
 ## 0.1.19

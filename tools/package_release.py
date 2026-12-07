@@ -114,6 +114,10 @@ if not given:
     found = sorted(set(re.findall(TEST_CLASSES + '|' + TEST_CODE, pre.stdout)))
     need(not found, 'test code in the preloader DLL: ' + ', '.join(found))
 print(f'  {len(classes)} classes in the DLL, none for tests, and no test code in its decompiled code')
+# every setting key must be one BepInEx accepts, or its part never starts (0.1.20's Quota part: an apostrophe)
+names = subprocess.run([sys.executable, '-I', at('tools', 'check_config_names.py')], capture_output=True, text=True, encoding='utf8')
+need(names.returncode == 0, 'a setting name BepInEx refuses: ' + names.stdout[-500:])
+print('  every setting key is one BepInEx accepts')
 if '--check' in sys.argv:  # stop before making the zip
     sys.exit(0)
 

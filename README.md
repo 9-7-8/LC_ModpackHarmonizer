@@ -783,7 +783,7 @@ Files: `src/ModpackHarmonizer/RouteRandom/`.
 
 ## Quota
 <!-- part: quota -->
-> **Deprecated (2026-12-05). Last change 0.1.20 (2026-12-07), untested.** MoneyForKills support gets no more releases or tests. 0.1.20 added one last pair of fixes, built only (they compile with no warnings) and never run in a game, so anyone who finds this can use or copy them: guests get the quota MoneyForKills carries over (before, only the host had it), and the last day no longer loops at the Company with AutoFlyToCompany. If they don't work for you, turn them off in the settings, or turn MoneyForKills' quota features off, or leave the mod out.
+> **Deprecated (2026-12-05). Last change 0.1.20 (2026-12-07), untested; 0.1.21 only makes the part start (0.1.20's setting name stopped it).** MoneyForKills support gets no more releases or tests. 0.1.20 added one last pair of fixes, built only (they compile with no warnings) and never run in a game, so anyone who finds this can use or copy them: guests get the quota MoneyForKills carries over (before, only the host had it), and the last day no longer loops at the Company with AutoFlyToCompany. If they don't work for you, turn them off in the settings, or turn MoneyForKills' quota features off, or leave the mod out.
 
 **The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection) has a prefix on `TimeOfDay.SetNewProfitQuota`, `MoneyPatch.ResetQuota`, that returns
 false (skips the game's method) while `timeUntilDeadline > 0`. That's on purpose: it keeps the quota until the deadline, instead of
@@ -816,6 +816,8 @@ the game's early new quota (on v81, `StartOfRound.EndOfGame` calls `SetNewProfit
 - Its patches on the three mods' methods are added before its own patch on `SetNewProfitQuota`, so Harmony builds that method's
   replacement after them. Done the other way round, the simulation below showed Emergency Dice's tiny method inlined unpatched.
 
+**0.1.21 fix:** in 0.1.20 the whole Quota part never started: the setting `Leaving the Company ends a met quota's last day` has an apostrophe, which BepInEx refuses in setting names (`ConfigDefinition.CheckInvalidConfigChars`, ArgumentException at game start), so the part turned itself off. 0.1.21 renames it `Leaving the Company ends a met quota on its last day`; a solo game run confirmed the part starts. `tools/check_config_names.py` (also run by `package_release.py`) now fails the release if any setting key has a character BepInEx refuses (sections already go through `Part.SectionName`).
+
 **Added in 0.1.20 (untested; the last MoneyForKills change).** Both load with MoneyForKills alone; since 0.1.20 the part no longer
 needs one of the three mods above.
 
@@ -832,7 +834,7 @@ needs one of the three mods above.
   then `UpdateProfitQuotaCurrentTime` redraws the monitor. The handler is registered after `PlayerControllerB.ConnectClientToPlayerObject`.
   A player who joins later gets the host's number from the game itself (`StartOfRound.OnPlayerConnectedClientRpc`). Guests need the
   Harmonizer too; without it they see 0, as before.
-- **Leaving the Company ends a met quota's last day** (setting `Leaving the Company ends a met quota's last day`, queue 5dr). The
+- **Leaving the Company ends a met quota's last day** (setting `Leaving the Company ends a met quota on its last day`, queue 5dr). The
   problem (a live session, 2026-12-05): with the quota met (503 / 495) and less than a day left, [AutoFlyToCompany](https://thunderstore.io/c/lethal-company/p/blink9803/AutoFlyToCompany/)
   1.0.1 (its `StartMatchLever.Update` prefix changes the level to Gordion and starts the game whenever `daysUntilDeadline == 0`)
   sent the ship to the Company again and again. `StartOfRound.PassTimeToNextDay` subtracts `globalTimeAtEndOfDay - globalTime`
@@ -912,7 +914,7 @@ Setting **Deadline - General / Enabled**. Files: `src/ModpackHarmonizer/Deadline
 
 ## Kill money
 <!-- part: killmoney -->
-> **Deprecated (2026-12-05). Last change 0.1.20 (2026-12-07), untested.** MoneyForKills support gets no more releases or tests. 0.1.20 added one last pair of fixes, built only (they compile with no warnings) and never run in a game, so anyone who finds this can use or copy them: guests get the quota MoneyForKills carries over (before, only the host had it), and the last day no longer loops at the Company with AutoFlyToCompany. If they don't work for you, turn them off in the settings, or turn MoneyForKills' quota features off, or leave the mod out.
+> **Deprecated (2026-12-05). Last change 0.1.20 (2026-12-07), untested; 0.1.21 only makes the part start (0.1.20's setting name stopped it).** MoneyForKills support gets no more releases or tests. 0.1.20 added one last pair of fixes, built only (they compile with no warnings) and never run in a game, so anyone who finds this can use or copy them: guests get the quota MoneyForKills carries over (before, only the host had it), and the last day no longer loops at the Company with AutoFlyToCompany. If they don't work for you, turn them off in the settings, or turn MoneyForKills' quota features off, or leave the mod out.
 
 **The problem.** [MoneyForKills](https://thunderstore.io/c/lethal-company/p/Plotection/MoneyForKills/) 1.4.4 (Plotection, plugin `Jack.MoneyForKills`) pays its bounty in a postfix on
 `EnemyAI.KillEnemy`, `MoneyPatch.KillEnemyPatch`, with no check at all. So it pays for **every** call of `KillEnemy`, not only deaths:
@@ -2435,7 +2437,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General** (also `Guests get the carried-over quota` and `Leaving the Company ends a met quota's last day`, both on, 0.1.20, untested), **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0; `Replacement headroom (dB)`: 3, from 0 to 3; `Enemy ceiling (dB)`, `Item ceiling (dB)`, `Ambience ceiling (dB)`, `Music ceiling (dB)`, `UI ceiling (dB)`: 0, from -12 to 0; all work at once), **ShipInventory chute blocked tip - General**, **Light cookie overflow - General**, **GetLootForKills values for guests - General**, **EnemyLoot with GetLootForKills - General**, **PjonkGoose for guests - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General** (also `Guests get the carried-over quota` and `Leaving the Company ends a met quota on its last day`, both on, 0.1.20, untested; the second renamed in 0.1.21 because BepInEx refused its apostrophe), **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0; `Replacement headroom (dB)`: 3, from 0 to 3; `Enemy ceiling (dB)`, `Item ceiling (dB)`, `Ambience ceiling (dB)`, `Music ceiling (dB)`, `UI ceiling (dB)`: 0, from -12 to 0; all work at once), **ShipInventory chute blocked tip - General**, **Light cookie overflow - General**, **GetLootForKills values for guests - General**, **EnemyLoot with GetLootForKills - General**, **PjonkGoose for guests - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
@@ -2453,6 +2455,15 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.21 Quota part starts again (2026-12-07, automated smoke run, one player)
+Profile: Core essentials, Blame Finder, MoneyForKills 1.4.4 (and Lategame Upgrades from the core set), Modpack Harmonizer 0.1.21
+from its release zip. One smoke run (main menu, new save, land on 41 Experimentation, die, ship leaves, alive in orbit): all steps
+OK. The log shows `Modpack Harmonizer: Quota 0.1.21 loaded` with all three patches (Lategame Upgrades' SetNewProfitQuotaPrefix,
+the carried-over quota for guests, the Company deadline) and no config error; in every 0.1.20 run it logged "The \"Quota\" part
+couldn't start" (ArgumentException from BepInEx's CheckInvalidConfigChars). The run's only error is LethalLevelLoader's usual
+"Could not match 'globalTimeSpeedMultiplier' field". Not checked: what the part does with MoneyForKills (deprecated, untested by
+her say), two players. Logs: [test-logs/2026-12-07-0121-quota-starts/](test-logs/2026-12-07-0121-quota-starts/).
 
 ### 0.1.17 part (2026-12-06, automated, one player, the full friends pack)
 Release build. Profile: the friends pack after update D12 (277 mods, her settings, Blame Finder 0.2.0). One player on 41 Experimentation.

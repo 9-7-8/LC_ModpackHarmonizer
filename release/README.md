@@ -102,6 +102,7 @@ this does the same.
   host's game. Since 0.1.20 the host sends its number to everyone when a new quota starts.
 - **Stuck at the Company on the last day, sent back again and again?** With the quota met and less than a day left, leaving the
   Company now ends the deadline so the new quota starts, and a Company day never adds time (since 0.1.20).
+- **Quota part off in 0.1.20?** A setting name BepInEx refuses stopped the whole part from starting; fixed in 0.1.21.
 - **MoneyForKills support is deprecated:** the 0.1.20 additions were built but never tested in a game, and there will be no more
   fixes, releases or tests for it.
 
@@ -193,6 +194,14 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
+
+<details><summary>Test run for 0.1.21 (automated, one player)</summary>
+
+| Run | Result |
+|---|---|
+| Smoke run with MoneyForKills: menu, new save, land, die, take off | All steps OK; the Quota part started (in 0.1.20 it never did); no config errors |
+
+</details>
 
 <details><summary>Test runs for 0.1.19 (automated, two copies of the game over LAN)</summary>
 
