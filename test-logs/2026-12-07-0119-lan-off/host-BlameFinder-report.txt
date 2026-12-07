@@ -1,0 +1,170 @@
+Blame Finder 0.2.0 report
+Written 2026-12-07 06:38:13, 5 min 28 s after the game started. Now: in orbit.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 32.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  BoomboxController (KoderTeh-Boombox_Controller 1.2.7): 1 distinct error, 186 times
+  LethalPosters (femboytv-LethalPosters 1.2.3): 2 distinct errors, 2 times
+  MH 0119 test (MH0119): 1 distinct error, 1 time
+  In total: 189 errors (4 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 33 DLLs in 0.4 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.4 s  Blame Finder's preloader started     139 MB
+        3.0 s  preloader done                       195 MB
+        4.8 s  chainloader ready                    877 MB
+       16.0 s  plugins loaded                       1,432 MB
+       33.3 s  main menu                            3,776 MB
+       42.4 s  in the ship (first time)             4,392 MB
+  Highest commit up to the main menu: 3,830 MB.
+  Highest commit so far: 5,153 MB; now 5,153 MB.
+
+  Slowest plugins to load (32 plugins took 10.9 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+      2.96 s  ItemSCPs 0.1.5  (ProjectSCP-ItemSCPs)
+      1.76 s  Modpack Harmonizer 0.1.19  (9_7_8-Modpack_Harmonizer)
+      1.13 s  BaconMemory 1.1.0  (baconya-BaconMemory)
+      0.97 s  DawnLib 0.9.27  (TeamXiaolan-DawnLib)
+      0.53 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.51 s  DawnLib.DuskMod 0.9.27  (TeamXiaolan-DawnLib)
+      0.46 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.37 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.32 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.31 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.30 s  BoomboxController 1.2.7  (KoderTeh-Boombox_Controller)
+      0.25 s  ShipInventoryUpdated 2.0.10  (LethalCompanyModding-ShipInventoryUpdated)
+      0.22 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.12 s  SnowyLib 1.29.0  (Snowlance-SnowyLib)
+      0.10 s  LethalLib 1.2.0  (Evaisa-LethalLib)
+
+  Asset bundles by mod, most memory first (11 mods; 29 bundles loaded at once, 0 in the background, 111 asset loads):
+     memory    time  bundles  assets  mod
+       221 MB   1.53 s     16      37  ProjectSCP-ItemSCPs
+       101 MB   0.14 s      2      27  notnotnotswipez-MoreCompany
+        41 MB   0.06 s      1       5  LethalCompanyModding-ShipInventoryUpdated
+        35 MB   0.09 s      1      19  AinaVT-LethalConfig
+         9 MB   0.16 s      3      10  TeamXiaolan-DawnLib
+         4 MB   0.04 s      1       3  seechela-CustomPosters
+         3 MB   0.05 s      1       1  Snowlance-WearableItemsAPI
+         1 MB   0.03 s      1       1  Verity-TooManySuits
+         1 MB   0.06 s      1       1  Evaisa-LethalLib
+         1 MB   0.06 s      1       5  Rune580-LethalCompany_InputUtils
+         0 MB   0.04 s      1       2  Snowlance-SnowyLib
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      8.95 s at 16.1 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      3.46 s at 29.8 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [MoreCompany] LANMenu startLAN Patched
+      1.79 s at 3.0 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      1.66 s at 27.7 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [PathfindingLib] Changed prefabbed NavMeshAgent LassoMan's area mask from 0x0000265F to 0x0200265F to allo…
+      0.91 s at 2.1 s, after: [InjectionLibrary] Adding setter of 'DawnInfo' to DunGen.Graph.DungeonFlow'
+              next line: [Trace] [LethalLevelLoader.Patcher] Patching...
+      0.67 s at 5.4 s, after: [BepInEx] Loading [BaconMemory 1.1.0]
+              next line: [HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDa…
+      0.64 s at 7.1 s, after: [DawnLib] [ExtendedTOML] Registered converter for 'NamespacedKey'
+              next line: [DawnLib] transpiling Terminal::TextPostProcess with UseFailedNameResults. instructions: 821
+      0.61 s at 26.5 s, after: [Blame Finder] Missing method scan: 33 DLLs checked in 0.36 s on a background thread, 0 problem(s).
+              next line: [Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+      0.59 s at 25.9 s, after: [Blame Finder] Indexed 32 plugins in 27 ms on the main thread.
+              next line: [Blame Finder] Missing method scan: 33 DLLs checked in 0.36 s on a background thread, 0 problem(s).
+      0.59 s at 25.2 s, after: [BaconMemory] Game sounds: freed 4 of the game's sounds after InitSceneLaunchOptions loaded, 1 MB unpac…
+              next line: [StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+  Blame Finder's own measuring took 12 ms.
+
+ERRORS BY MOD
+
+=== BoomboxController (KoderTeh-Boombox_Controller 1.2.7): 1 distinct error, 186 times
+[1] IndexOutOfRangeException in PlayerControllerB.SetHoverTipAndCurrentInteractTrigger: 186 times, first seen in orbit at 06:37:52
+    Exception from Unity's log: IndexOutOfRangeException: Index was outside the bounds of the array.
+    Why: most likely BoomboxController: first mod code in the stack
+    Mods patching PlayerControllerB.SetHoverTipAndCurrentInteractTrigger: BoomboxController (prefix), Modpack Harmonizer (postfix)
+    Mods patching PlayerControllerB.LateUpdate: ReservedItemSlotCore (prefix), ReservedItemSlotCore (postfix)
+    Stack:
+      BoomboxController.Vision.VisionManager.FirstEmptyItemSlot (GameNetcodeStuff.PlayerControllerB __instance) (at <a20d59bba4d144f68eec659ac01bd1b2>:IL_0003)
+      BoomboxController.Vision.VisionManager.SetHoverTipAndCurrentInteractTrigger_PlayerControllerB (GameNetcodeStuff.PlayerControllerB __instance, UnityEngine.RaycastHit& ___hit, UnityEngine.Ray& ___interactRay, System.Int32& ___playerMask, System.Int32& ___interactableObjectsMask) (at <a20d59bba4d144f68eec659ac01bd1b2>:IL_022E)
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB.DMD<GameNetcodeStuff.PlayerControllerB::SetHoverTipAndCurrentInteractTrigger>(GameNetcodeStuff.PlayerControllerB)
+      (wrapper dynamic-method) GameNetcodeStuff.PlayerControllerB.DMD<GameNetcodeStuff.PlayerControllerB::LateUpdate>(GameNetcodeStuff.PlayerControllerB)
+
+=== LethalPosters (femboytv-LethalPosters 1.2.3): 2 distinct errors, 2 times
+[2] NullReferenceException in RoundManager.GenerateNewLevelClientRpc: 1 time, first seen in orbit at 06:33:40
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely LethalPosters: first mod code in the stack
+    Mods patching RoundManager.GenerateNewLevelClientRpc: LethalLevelLoader (prefix), LethalPosters (postfix), LethalLevelLoader (transpiler)
+    Stack:
+      LethalPosters.Patches.UpdateMaterials (System.Int32 seed) (at <e23e190d3230434d912f9fe56cb88686>:IL_0024)
+      LethalPosters.Patches.GenerateNewLevelClientRpcPatch (System.Int32 randomSeed) (at <e23e190d3230434d912f9fe56cb88686>:IL_000F)
+      (wrapper dynamic-method) RoundManager.DMD<RoundManager::GenerateNewLevelClientRpc>(RoundManager,int,int,int,int,int[])
+      RoundManager.__rpc_handler_3073943002 (Unity.Netcode.NetworkBehaviour target, Unity.Netcode.FastBufferReader reader, Unity.Netcode.__RpcParams rpcParams) (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_00A7)
+      Unity.Netcode.RpcMessageHelpers.Handle (Unity.Netcode.NetworkContext& context, Unity.Netcode.RpcMetadata& metadata, Unity.Netcode.FastBufferReader& payload, Unity.Netcode.__RpcParams& rpcParams) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00A6)
+      Rethrow as Exception: Unhandled RPC exception!
+      UnityEngine.Debug:LogException(Exception)
+      Unity.Netcode.RpcMessageHelpers:Handle(NetworkContext&, RpcMetadata&, FastBufferReader&, __RpcParams&)
+[3] NullReferenceException in RoundManager.GenerateNewLevelClientRpc: 1 time, first seen in orbit at 06:33:40
+    Exception from Unity's log: NullReferenceException: Object reference not set to an instance of an object
+    Why: most likely LethalPosters: first mod code in the stack
+    Mods patching RoundManager.GenerateNewLevelClientRpc: LethalLevelLoader (prefix), LethalPosters (postfix), LethalLevelLoader (transpiler)
+    Stack:
+      LethalPosters.Patches.UpdateMaterials (System.Int32 seed) (at <e23e190d3230434d912f9fe56cb88686>:IL_0024)
+      LethalPosters.Patches.GenerateNewLevelClientRpcPatch (System.Int32 randomSeed) (at <e23e190d3230434d912f9fe56cb88686>:IL_000F)
+      (wrapper dynamic-method) RoundManager.DMD<RoundManager::GenerateNewLevelClientRpc>(RoundManager,int,int,int,int,int[])
+      RoundManager+<LoadNewLevelWait>d__167.MoveNext () (at <aca1e98d6f844d3f85cd22b6f7be2f9b>:IL_04FC)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (System.Collections.IEnumerator enumerator, System.IntPtr returnValueAddress) (at <c39a522eee05469b8171a6cfeb646c59>:IL_0026)
+
+=== MH 0119 test (MH0119): 1 distinct error, 1 time
+[4] Destroy item in slot called for a slot (slot 60) which is empty or incorrect in PlayerControllerB.DestroyItemInSlotAndSync: 1 time, first seen in orbit at 06:38:13
+    Error from Unity's log: Destroy item in slot called for a slot (slot 60) which is empty or incorrect
+    Why: most likely MH 0119 test: first mod code in the stack when it was logged
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      GameNetcodeStuff.PlayerControllerB.DestroyItemInSlotAndSync (captured)
+      MH0119.Runner+<Host>d__22.MoveNext (captured)
+      UnityEngine.SetupCoroutine.InvokeMoveNext (captured)
+
+PLUGINS (32)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  BoomboxController 1.2.7 (KoderTech.BoomboxController) from KoderTeh-Boombox_Controller 1.2.7
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  CustomPosters 4.0.4 (CustomPosters) from seechela-CustomPosters
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  ItemSCPs 0.1.5 (ProjectSCP.ItemSCPs) from ProjectSCP-ItemSCPs 0.1.5
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  LethalNetworkAPI 3.4.2 (LethalNetworkAPI) from xilophor-LethalNetworkAPI 3.4.2
+  LethalPosters 1.0.0 (LethalPosters) from femboytv-LethalPosters 1.2.3
+  MH 0119 test 0.0.1 (local.mh0119) from MH0119
+  Modpack Harmonizer 0.1.19 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.18
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  PSCPLibrary 0.1.1 (ProjectSCP.PSCPLibrary) from ProjectSCP-PSCPLibrary 0.1.1
+  PSCPLibrary.IT 1.0.0 (ProjectSCP.PSCPLibrary.IT) from ProjectSCP-PSCPLibrary 0.1.1
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  SnowyLib 1.29.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.29.0
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4
+  WearableItemsAPI 0.3.2 (Snowlance.WearableItemsAPI) from Snowlance-WearableItemsAPI 0.3.2
+  WearableItemsAPI.UI 0.3.2 (Snowlance.WearableItemsAPI.UI) from Snowlance-WearableItemsAPI 0.3.2

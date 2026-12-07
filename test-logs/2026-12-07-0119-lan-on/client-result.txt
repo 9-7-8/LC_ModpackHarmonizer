@@ -1,0 +1,10 @@
+   15.5 s  main menu (LAN: True)
+   25.4 s  joined: True (attempts 1)
+   25.4 s  client player controlled: True
+   31.5 s  RESULT POSTERS orbit client: game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 0
+   77.1 s  RESULT POSTERS landing client: LethalPosters errors during the landing 0 (expect 0 with the part); game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 0
+  105.1 s  RESULT GUARD client: IndexOutOfRange errors in DestroyItemInSlot while the host asked for slot 60: 0 (expect 0)
+  107.2 s  grab Spray paint: ray SprayPaintItem(Clone) layer 6 tag PhysicsProp at 2.44; distance 2.50; grabbable True; gameHasStarted True
+  110.2 s  RESULT CHUTE client belt: before Spray paint in belt(50); [0:-, 1:-, 2:-, 3:-, 4:-] belt:Spray paint selected:50 held:Spray paint; after: item gone, [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:50 held:- (expect gone, belt empty)
+  119.5 s  RESULT SCP498 client: alarm playing True, muted True, volume 0.000; door sources muted 4/4; snooze tip 'Snooze [E]'
+  119.5 s  client exceptions in total 0; Boombox errors 0; slot errors 0; LethalPosters errors 0

@@ -25,7 +25,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) 0.3.4 with GetLootForKills | A killed enemy dropped both mods' loot (not a v81 break) | EnemyLoot drops only for enemies without their own GetLootForKills drop | One automated game run |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) 1.3.1 | In some big packs, an error every frame on a moon and no faster dropship | Gives it the ship's terminal when it has lost it | Code only |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
-| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) 0.1.5 | SCP-498, the alarm clock, rings louder than any vanilla sound and nothing in its settings silences it (not a v81 break) | Its alarm is silent; still scrap, still snoozable | Not run in a game by us yet (the user tests it live) |
+| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) 0.1.5 | SCP-498, the alarm clock, rings louder than any vanilla sound and nothing in its settings silences it (not a v81 break) | Its alarm is silent; still scrap, still snoozable | Automated two-copy LAN runs (2026-12-07), on and off |
 | [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) 1.2.5 | Guests saw the loot a killed enemy drops as $0 (only the host's game got its value; not a v81 break) | The host sends each loot item's value to the guests | Automated two-copy LAN runs: $77 on, $0 off |
 | [Gnomes](https://thunderstore.io/c/lethal-company/p/Sconeys/Gnomes/) 2.1.21 | Its gnomes couldn't run their AI (old game calls) | A fixed copy loads (v81 call fixer) | Gnome spawned and ran in one automated game run |
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) 2.0.0 | Killing SCP-427-1 right after it threw you left you frozen (no moving, looking or using anything) until you were revived (not a v81 break) | Killing it unfreezes you | Automated one-player game runs, off and on (frozen off, unfrozen on) |
@@ -50,7 +50,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) 1.0.4 | Hundreds of "CalculatePolygonPath can only be called on an active agent" errors on every player's game (not a v81 break) | A path request it can't make gets "no path" at once, without the error | Automated runs: 0 errors on, an error off |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 | **Every player death threw an error** (with SnowyLib 1.28.0) | Fixed | Loads in one game run |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
-| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | The chute removed the slot you had selected, not always the one the stored item was in (belt slot, extra slots); a friend's game crashed right after the host stored a belt item | The chute removes the slot the stored item is really in | Not run in a game by us yet (the user tests it live) |
+| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | The chute removed the slot you had selected, not always the one the stored item was in (belt slot, extra slots); a friend's game crashed right after the host stored a belt item | The chute removes the slot the stored item is really in | Automated two-copy LAN runs (2026-12-07), on and off |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | With anything in its tray, the chute took nothing and showed no prompt at all, so it looked broken (not a v81 break) | It says "[Chute blocked: take out the ...]" naming what's in the way | Automated runs, one player and two-copy LAN |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) 1.7.1 | **Clownfish speed/jump boosts could stay for good** | Taken back when the fish goes or the round ends | One-player automated game run (2026-12-05) |
@@ -136,6 +136,11 @@ this does the same.
 - **Chute stopped taking items, with no prompt?** Something is sitting in its tray (the check area is bigger than the tray
   looks). Now the chute tells you: `[Chute blocked: take out the Soccer ball]`. Take it out and it works again.
 
+**Posters** (LethalPosters with CustomPosters)
+- **Ship stuck and never landing, with both poster mods?** CustomPosters puts up its own posters and removes the game's poster
+  board; LethalPosters then failed every time a moon loaded, and on the host that stopped the landing. Now LethalPosters leaves
+  the board alone while CustomPosters' posters are up.
+
 **Loot and lights** (GetLootForKills; any moon)
 - **Your friend sees $0 on monster loot?** GetLootForKills set the value of what a killed monster drops only on the host's
   game. Now every player sees the real value, on the scanner and in the ship.
@@ -182,6 +187,20 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
+
+<details><summary>Test runs for 0.1.19 (automated, two copies of the game over LAN)</summary>
+
+| Part | On | Off |
+|---|---|---|
+| LethalPosters with CustomPosters | Landed, no errors, CustomPosters' posters up | The ship never landed |
+| ShipInventory chute | Stored items removed from their real slot (normal, belt; host and guest) | With the selected slot and held item disagreeing, another item was destroyed |
+| Item slot guard | A bad slot request skipped, no error on either game | `IndexOutOfRangeException` |
+| Boombox Controller belt slot | 0 errors holding a belt item | 60 errors in 60 frames |
+| SCP-498 mute | Ringing but muted on both games | Ringing, not muted |
+
+Full details: [the 0.1.19 test notes](https://github.com/9-7-8/LC_ModpackHarmonizer/blob/master/test-logs/2026-12-07-0119-TESTING.md).
+
+</details>
 
 <details><summary>Test runs for the 0.1.3 fixes (automated, one player)</summary>
 

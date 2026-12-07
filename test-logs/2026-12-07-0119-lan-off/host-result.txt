@@ -1,0 +1,25 @@
+   14.7 s  main menu (LAN: True)
+   26.0 s  hosting, in the ship: True
+   56.1 s  client joined: True
+   60.2 s  RESULT POSTERS orbit host: game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 0
+  303.0 s  landed on 41 Experimentation: False
+  308.1 s  RESULT POSTERS landing host: LethalPosters errors during the landing 2 (expect 0 with the part); game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 2
+  308.3 s  chute there: True; inventory count 0
+  309.9 s  grab Old phone: ray OldPhone(Clone) layer 6 tag PhysicsProp at 2.51; distance 2.56; grabbable True; gameHasStarted True
+  312.3 s  RESULT CHUTE normal slot: before Old phone in slot 0; [0:Old phone, 1:-, 2:-, 3:-, 4:-] belt:- selected:0 held:Old phone; after: item gone, [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:0 held:-; inventory 0 -> 1 (expect gone, nothing held)
+  312.4 s  belt tool: Spray paint
+  313.9 s  grab Spray paint: ray SprayPaintItem(Clone) layer 6 tag PhysicsProp at 2.42; distance 2.49; grabbable True; gameHasStarted True
+  314.7 s  tool picked up: Spray paint in belt(50); [0:-, 1:-, 2:-, 3:-, 4:-] belt:Spray paint selected:50 held:Spray paint
+  318.2 s  RESULT BOOMBOX: holding belt(50) (selected 50), looking at Old phone: FirstEmptyItemSlot errors 60 in 60 frames (expect 0); tips seen: ' {OldPhone(Clone) layer 6 tag PhysicsProp at 2.51}' (expect a pick-up tip, not 'Inventory full!')
+  319.8 s  RESULT CHUTE belt slot: before Spray paint in belt(50); [0:-, 1:-, 2:-, 3:-, 4:-] belt:Spray paint selected:50 held:Spray paint; after: item gone, [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:50 held:-; inventory 1 -> 2 (expect gone, belt empty)
+  321.4 s  grab Flashlight: ray BBFlashlight(Clone) layer 6 tag PhysicsProp at 2.38; distance 2.49; grabbable True; gameHasStarted True
+  326.9 s  RESULT CHUTE reserved slot: before Flashlight in slot 4; [0:-, 1:-, 2:-, 3:-, 4:Flashlight] belt:- selected:0 held:-; after: item slot 4, [0:-, 1:-, 2:-, 3:-, 4:Flashlight] belt:- selected:0 held:-; inventory 2 -> 2 (expect gone)
+  328.4 s  grab Old phone: ray OldPhone(Clone) layer 6 tag PhysicsProp at 2.51; distance 2.56; grabbable True; gameHasStarted True
+  330.8 s  grab Old phone: ray OldPhone(Clone) layer 6 tag PhysicsProp at 2.51; distance 2.56; grabbable True; gameHasStarted True
+  331.7 s  mismatch set-up: first phone in slot 0, second (held) in slot 1; [0:Old phone, 1:Old phone, 2:-, 3:-, 4:Flashlight] belt:- selected:1 held:Old phone
+  333.2 s  RESULT CHUTE mismatch: held phone (slot 1) now slot 1; the other phone (slot 0) now gone (DESTROYED: lost); [0:-, 1:Old phone, 2:-, 3:-, 4:Flashlight] belt:- selected:0 held:Old phone (expect the held one gone, the other kept: in a slot, or dropped by the game)
+  335.3 s  DestroyItemInSlotAndSync(60) threw to the caller: IndexOutOfRangeException
+  338.3 s  RESULT GUARD host: IndexOutOfRange errors in DestroyItemInSlot after DestroyItemInSlotAndSync(60): 0 (expect 0); [0:-, 1:-, 2:-, 3:-, 4:Flashlight] belt:- selected:0 held:-
+  352.2 s  RESULT CHUTE client belt (host's view): client tool not in a slot; client [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:0 held:-; inventory 3 -> 3
+  352.3 s  RESULT SCP498: not tested (item found, landed False)
+  385.1 s  host exceptions in total 188; Boombox errors 186; slot errors 0; LethalPosters errors 2

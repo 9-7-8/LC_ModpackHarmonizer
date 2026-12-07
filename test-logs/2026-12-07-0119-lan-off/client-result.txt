@@ -1,0 +1,9 @@
+   15.6 s  main menu (LAN: True)
+   25.7 s  joined: True (attempts 1)
+   25.7 s  client player controlled: True
+   31.8 s  RESULT POSTERS orbit client: game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 0
+  287.5 s  RESULT POSTERS landing client: LethalPosters errors during the landing 1 (expect 0 with the part); game poster board GONE; CustomPosters posters 6; LethalPosters errors so far 1
+  316.6 s  RESULT GUARD client: IndexOutOfRange errors in DestroyItemInSlot while the host asked for slot 60: 0 (expect 0)
+  318.7 s  grab Spray paint: ray ShipInside layer 8 tag Aluminum at 1.98; distance 2.40; grabbable True; gameHasStarted False
+  327.4 s  RESULT CHUTE client belt: before Spray paint in not in a slot; [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:0 held:-; after: item not in a slot, [0:-, 1:-, 2:-, 3:-, 4:-] belt:- selected:0 held:- (expect gone, belt empty)
+  362.4 s  client exceptions in total 1; Boombox errors 0; slot errors 0; LethalPosters errors 1

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.19
+
+2026-12-07, GitHub pre-release. Automated game runs only (two copies of the game over LAN); not played by people yet.
+
+- New small part **LethalPosters with CustomPosters** (on by default; both installed): CustomPosters removes the game's poster
+  board, and LethalPosters then threw an error every time a moon loaded, which on the host stopped the landing (the ship never
+  landed). LethalPosters now skips painting while the board is gone
+- **ShipInventory chute**, **Item slot guard** and **SCP-498 mute** checked in two-copy LAN runs, on and off
+- **Boombox Controller belt slot**: a test against the real mod (`tools/boomboxbelt/sim`, 18 checks) and the same LAN runs
+  (0 errors on, 60 in 60 frames off). No code change: 0.1.14 already fixed it, and no play log since has the error
+
 ## 0.1.18
 
 2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.
