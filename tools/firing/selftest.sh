@@ -49,6 +49,10 @@ python -I "$TOOLS/save_guard.py" selftest > "$OUT/save-guard-selftest.txt" || { 
 python -I "$TOOLS/save_guard.py" before "$(cygpath -w "$OUT/saves-before")" || { echo "Couldn't copy the saves: not starting."; exit 4; }
 cp "$DLL" "$BASE/BepInEx/plugins/ModpackHarmonizer/" && cmp -s "$DLL" "$BASE/BepInEx/plugins/ModpackHarmonizer/ModpackHarmonizer.dll" || exit 2
 [ "$1" = "alone" ] && export MB_NO_CORE=1   # alone = only this mod and what it needs, on purpose
+# Blame Finder in every mod test, "alone" too (her rule, 2026-12-05); it only reads the log. Skipped with MB_NO_BLAME=1
+BLAME="$REPO/../blame-finder/tools/add-to-profile.sh"
+if [ -f "$BLAME" ]; then sh "$BLAME" "$BASE"; else echo "WARNING: $BLAME not found, so this run is without Blame Finder"; fi
+rm -f "$BASE/BepInEx/BlameFinder-report.txt"
 # Core essentials in every mod test (her rule, 2026-12-05): adds whatever the profile is missing; MB_NO_CORE=1 skips (bare control runs only)
 CORE="$REPO/../modpack-builder/tools/smoketest/core.py"
 if [ -f "$CORE" ]; then python -I "$CORE" ensure "$PROFILE" || { echo "Core essentials missing: not starting."; exit 2; }; else echo "WARNING: $CORE not found, so the Core essentials were not checked"; fi
@@ -85,6 +89,7 @@ i=0; while [ $i -lt 900 ] && running; do sleep 2; i=$((i+1)); done
 cp "$BASE/BepInEx/LogOutput.log" "$OUT/" 2>/dev/null
 cp "$(cygpath -u "$LOCALAPPDATA")/../LocalLow/ZeekerssRBLX/Lethal Company/Player.log" "$OUT/" 2>/dev/null   # has Unity's own errors
 cp "$RESULTS" "$OUT/" 2>/dev/null
+cp "$BASE/BepInEx/BlameFinder-report.txt" "$OUT/" 2>/dev/null   # read it with the log
 if running; then
   # never close it by name: it might not be the test's game
   echo "FAILED: the game is still open, so the saves haven't been put back. Once it's closed, run:"
