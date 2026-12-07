@@ -48,6 +48,10 @@ mkdir -p "$OUT" "$BASE/BepInEx/plugins/ModpackHarmonizer" || exit 2
 python -I "$TOOLS/save_guard.py" selftest > "$OUT/save-guard-selftest.txt" || { echo "The save guard's own tests failed: not starting."; exit 4; }
 python -I "$TOOLS/save_guard.py" before "$(cygpath -w "$OUT/saves-before")" || { echo "Couldn't copy the saves: not starting."; exit 4; }
 cp "$DLL" "$BASE/BepInEx/plugins/ModpackHarmonizer/" && cmp -s "$DLL" "$BASE/BepInEx/plugins/ModpackHarmonizer/ModpackHarmonizer.dll" || exit 2
+[ "$1" = "alone" ] && export MB_NO_CORE=1   # alone = only this mod and what it needs, on purpose
+# Core essentials in every mod test (her rule, 2026-12-05): adds whatever the profile is missing; MB_NO_CORE=1 skips (bare control runs only)
+CORE="$REPO/../modpack-builder/tools/smoketest/core.py"
+if [ -f "$CORE" ]; then python -I "$CORE" ensure "$PROFILE" || { echo "Core essentials missing: not starting."; exit 2; }; else echo "WARNING: $CORE not found, so the Core essentials were not checked"; fi
 rm -f "$RESULTS" "$BASE/BepInEx/LogOutput.log"
 rm -rf "$BASE/BepInEx/plugins/FTWPBadMod"
 if [ "$1" = "errors" ]; then
