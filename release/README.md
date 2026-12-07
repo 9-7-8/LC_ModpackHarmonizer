@@ -98,6 +98,12 @@ this does the same.
   a new deadline every day you'd already met it, so the deadline never came. Now it waits for the real new quota.
 - Lategame Upgrades gives the quota's Player Credits once per quota (not again every day), and Emergency Dice's "Increased Rate"
   lasts the whole quota, as it says.
+- **Guests' "quota so far" lower than the host's?** MoneyForKills carries a met quota's extra into the next one, but only on the
+  host's game. Since 0.1.20 the host sends its number to everyone when a new quota starts.
+- **Stuck at the Company on the last day, sent back again and again?** With the quota met and less than a day left, leaving the
+  Company now ends the deadline so the new quota starts, and a Company day never adds time (since 0.1.20).
+- **MoneyForKills support is deprecated:** the 0.1.20 additions were built but never tested in a game, and there will be no more
+  fixes, releases or tests for it.
 
 **Deadline mods together** (Configurable Quota, ProgressiveDeadline, ExtraDaysToDeadline, Extend Deadline)
 - **Deadline jumping around, or "3 days left" with 4 left?** Only one deadline counts now: ExtraDaysToDeadline steps aside for

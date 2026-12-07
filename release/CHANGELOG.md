@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.20
+
+2026-12-07, GitHub pre-release. **Untested:** built only (it compiles with no warnings); not run in a game and not played by
+people. These are the last changes for MoneyForKills: its support (the Quota and Kill money parts) is deprecated, with no more
+releases or tests.
+
+- **Quota**: guests get MoneyForKills' carried-over quota. MoneyForKills writes a met quota's extra back into "quota so far" on the
+  host only, while the game sets every guest's to 0, so the host's number stayed higher. Now the host sends it to every guest when
+  a new quota starts (setting `Guests get the carried-over quota`, on by default)
+- **Quota**: the last day no longer loops at the Company. Leaving the Company added time instead of using it up (the day's clock
+  never starts there), so with MoneyForKills holding a met quota the deadline never came and AutoFlyToCompany kept sending the ship
+  back. Now leaving the Company never adds time, and with the quota met and less than a day left it ends the deadline, so the new
+  quota starts (setting `Leaving the Company ends a met quota's last day`, on by default)
+- The Quota part now also loads with MoneyForKills alone (before, it needed ProgressiveDeadline, Lategame Upgrades or Emergency Dice)
+
 ## 0.1.19
 
 2026-12-07, GitHub pre-release. Automated game runs only (two copies of the game over LAN); not played by people yet.
