@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test of the Boombox Controller belt slot part: the REAL BoomboxController.dll (from the pack), the REAL game PlayerControllerB and
+       the REAL built ModpackHarmonizer.dll prefix, patched with the HarmonyX from the pack's BepInEx core. No game needed.
+       Build the Harmonizer first (dotnet build -c Release src/ModpackHarmonizer). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
+    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\Friends Pack</Profile>
+    <Core>$(Profile)\BepInEx\core</Core>
+    <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
+    <Harmonizer>..\..\..\src\ModpackHarmonizer\bin\Release\netstandard2.1\ModpackHarmonizer.dll</Harmonizer>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="0Harmony"><HintPath>$(Core)\0Harmony.dll</HintPath></Reference>
+    <Reference Include="MonoMod.RuntimeDetour"><HintPath>$(Core)\MonoMod.RuntimeDetour.dll</HintPath></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>$(Core)\MonoMod.Utils.dll</HintPath></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(Core)\Mono.Cecil.dll</HintPath></Reference>
+    <Reference Include="BepInEx"><HintPath>$(Core)\BepInEx.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll</HintPath></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameManaged)\UnityEngine.CoreModule.dll</HintPath></Reference>
+    <Reference Include="Unity.Netcode.Runtime"><HintPath>$(GameManaged)\Unity.Netcode.Runtime.dll</HintPath></Reference>
+    <Reference Include="BoomboxController"><HintPath>$(Profile)\BepInEx\plugins\KoderTeh-Boombox_Controller\BoomboxController.dll</HintPath></Reference>
+    <Reference Include="ModpackHarmonizer"><HintPath>$(Harmonizer)</HintPath></Reference>
+  </ItemGroup>
+</Project>
