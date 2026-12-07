@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.17
+
+2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.
+
+- New small part **LethalLevelLoader restored traps** (on by default; LethalLevelLoader 1.7.13): interiors and moons that bring
+  their own copies of the game's landmine, turret and spike trap (Tomb, LiminalPools, Liminal House, the FNAF moon) left those
+  copies on the network prefab list after LethalLevelLoader deleted them, and Mirage then failed when a save loaded: you loaded
+  into fog with no ship. Now the deleted copies are taken off the list right after LethalLevelLoader deletes them
+
 ## 0.1.16
 
 2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.

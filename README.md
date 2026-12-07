@@ -51,6 +51,7 @@ checked any of these by hand or with two players yet.**
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | With moons and items that bring many lights with their own cookie (the pattern a lamp throws), HDRP's cookie atlas overflows: "No more space in the 2D Cookie Texture Atlas" every frame (355 times on 84 Junic in a guest's log, 2026-12-06) and some lights draw wrong | The farthest lights draw plain, the nearest keep their cookie; all come back when the ship leaves. The atlas is not made bigger | [Light cookie overflow](#light-cookie-overflow) - General / Enabled | Automated runs (2026-12-06): 64 test lights with their own cookie: on, 15 errors in the first second then none, the 4 nearest kept theirs; off, errors every second |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): with it on, the host could use the terminal after the client's game was closed at it; off, it stayed busy. The game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | IAmBatby | Not a v81 break: with interiors or moons that bring their own copies of the game's traps (Tomb, LiminalPools, Liminal House, the FNAF moon), its `ContentRestorer` deletes those copies but leaves them on the network prefab list; Mirage's `StartOfRound.Awake` hook then throws a `NullReferenceException` and the host loads into fog with no ship, every time | Takes the deleted copies off the list right after they are deleted | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) - General / Enabled | Automated one-player runs of the full friends pack (2026-12-06): [without it](test-logs/2026-12-06-D12-friends-pack-off) no ship (stuck in fog); [with it](test-logs/2026-12-06-D12-friends-pack-on) every step passed |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | 23.0.2 | SlapItNow | Not a v81 break: its punch (`PunchThrow`) sweeps a 0.8 m sphere straight ahead of the camera for `PunchRange` (1.2 m) and stops at the first thing it can hit; the Tulip Snake's only hitbox is a 0.7 m box on the ground, so a punch only reached it right at your feet, looking straight down, and never behind a friend it rides (live play, 2026-12-05: "should let you hit tulip snakes") | A punch that didn't hit a Tulip Snake also hits the nearest one a shovel swing would reach, with LethalHands' own punch | [LethalHands tulip snakes](#lethalhands-tulip-snakes) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): one punch at a snake only a shovel reached killed it with the part on, missed it off. LethalHands' decompiled `PunchThrow`, the game's `Shovel.HitShovel`, the Tulip Snake prefab's hitbox |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
@@ -130,6 +131,7 @@ It has fifty-two parts. The first three are older harmonizers of ours, with thei
 | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) | (new, 0.1.16) | A blocked ShipInventoryUpdated chute says so, naming what's in its tray, instead of showing no prompt |
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
+| [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) | (new, 0.1.17) | Trap copies LethalLevelLoader deletes also leave the network prefab list, so a save loads (no "fog, no ship") |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the fifty-two parts, and each part's own menu opens under it. The old
@@ -1869,6 +1871,37 @@ Files: `src/ModpackHarmonizer/ModFixes/LootValues.cs`.
 | [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | `GoldenKitten.GetLootForKills` | Automated two-copy LAN runs (2026-12-06): the host dropped an Old phone through `DropItemHost` with value 77; [on](test-logs/2026-12-06-0116-lan), the guest's copy was worth 77 (scan node `Value: $77`); [off](test-logs/2026-12-06-0116-lan-off), 0. Code read: decompiled mod (`KillPatch`) |
 <!-- /part: lootvalues -->
 
+## LethalLevelLoader restored traps
+<!-- part: deadnetworkprefabs -->
+[LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 (IAmBatby, plugin `imabatby.lethallevelloader`), with interiors or moons whose bundles carry their own copies of
+the game's traps. Queue 5ft (friends pack update D12, 2026-12-06): with Tomb, LiminalPools, Liminal House and the FNAF moon added, the host
+loaded into fog and HUD with no ship, every time. Not a v81 break: a clash between LethalLevelLoader and every mod that reads the network
+prefab list (Mirage here).
+
+**The problem.** An interior's `IndoorMapHazards` can point at its own copies of `Landmine`, `SpikeRoofTrapHazard` and `TurretContainer`
+(Tomb's bundle has all three; LiminalPools', Liminal House's and the FNAF moon's have some). LethalLevelLoader registers them as network
+prefabs (`AssetBundleLoader.NetworkRegisterDungeonContent`, then `LethalLevelLoaderNetworkManager.RegisterPrefabs` from its
+`GameNetworkManager.Start` prefix; the "duplicate GlobalObjectIdHash source entry value of: 0" errors at the menu). In its
+`StartOfRound.Awake` prefix, `ContentRestorer.DestroyRestoredAssets` swaps those copies for the game's own traps and deletes them
+(`Object.DestroyImmediate`), but their entries stay in `NetworkManager.NetworkConfig.Prefabs`, now pointing at deleted objects. Mirage's
+`StartOfRound.Awake` hook (`Mirage.Hook.Config.syncConfig`) calls `GetComponent<EnemyAI>()` on every entry and throws a
+`NullReferenceException`, which ends `StartOfRound.Awake` for the hooks around it: the local player is never set up, and the log repeats
+`soumdmanager: True; False` every frame. Found with a local probe plugin that logged each registration and deletion with its stack trace.
+
+**What this part does** (setting **LethalLevelLoader restored traps - General / Enabled**, on by default). A postfix on
+`LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` removes every entry of `NetworkConfig.Prefabs` (no override) whose
+prefab has been deleted, with `NetworkPrefabs.Remove`. That method takes the entry off its lists, then reads the deleted prefab's hash
+for its override maps and throws `InvalidOperationException`, which the part catches (the entry is already off the list, checked; those
+copies were registered with hash 0, so no real prefab's override is touched). The copies are never spawned (the game's own traps are used
+instead), so nothing that worked is lost. The menu-time "duplicate GlobalObjectIdHash" errors still show (they come before the
+deletion). Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/DeadNetworkPrefabs.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | `imabatby.lethallevelloader` | Automated one-player runs of the full friends pack (2026-12-06, 277 mods, Blame Finder 0.2.0): [without the part](test-logs/2026-12-06-D12-friends-pack-off) "new save, in the ship" FAILED (Mirage's NullReferenceException, `soumdmanager` every frame); [with it](test-logs/2026-12-06-D12-friends-pack-on) one deleted entry (Landmine) was taken off and every step passed (in the ship, landed on 41 Experimentation, died, took off, alive in orbit). Code read: decompiled LethalLevelLoader 1.7.13 and Unity Netcode's `NetworkPrefabs.Remove` |
+<!-- /part: deadnetworkprefabs -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -2091,7 +2124,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips), `ChuteBlocked.cs`, `CookieAtlas.cs`, `LootValues.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips), `ChuteBlocked.cs`, `CookieAtlas.cs`, `LootValues.cs`, `DeadNetworkPrefabs.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -2194,6 +2227,7 @@ mod's own Harmony name.
 | `UnityEngine.Rendering.HighDefinition.LightCookieManager.LayoutIfNeeded` (HDRP) | Postfix | Light cookie overflow | When the atlas is full, the farthest lights' cookies are set to none (given back as you move and when the ship leaves) |
 | `StartOfRound.ShipHasLeft` | Postfix | Light cookie overflow | Gives every cookie back |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
+| `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
 | `ItemSCPs.SCP.SCP498Behavior.Update` (ItemSCPs) | Postfix | SCP-498 mute | Sets `mute` on its alarm source and its entrance portal sources |
 | `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix | Loudness cap | A clip over the ceiling: the source's volume turned down and kept down (watch list, `LateUpdate`) |
@@ -2243,6 +2277,15 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.17 part (2026-12-06, automated, one player, the full friends pack)
+Release build. Profile: the friends pack after update D12 (277 mods, her settings, Blame Finder 0.2.0). One player on 41 Experimentation.
+Saves were put back byte for byte afterwards.
+
+| Run | New save, in the ship | Mirage error in `StartOfRound.Awake` | Entries taken off |
+|---|---|---|---|
+| [without the part](test-logs/2026-12-06-D12-friends-pack-off) (0.1.16) | **FAIL** (fog, no ship) | yes | (none) |
+| [with it](test-logs/2026-12-06-D12-friends-pack-on) (0.1.17) | OK, and every later step | none | 1 (Landmine) |
 
 ### 0.1.16 parts (2026-12-06, automated, one player and two copies of the game on one PC)
 Debug build of the 0.1.16 code. Profile: ShipInventoryUpdated 2.0.10, GetLootForKills 1.2.5, SCP-939 1.0.4, Blame Finder 0.2.0, the

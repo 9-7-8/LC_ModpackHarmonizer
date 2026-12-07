@@ -81,6 +81,6 @@ namespace ModpackHarmonizer.ModFixes
         }
 
         /// <summary>All of them, in the order they show in the menu.</summary>
-        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666(), new CasinoRoulette(), new Radiation(), new Symbiosis(), new FireExits(), new BrutalWarzone(), new BrutalNames(), new RatsQuit(), new RollingGiantQuit(), new DiceQuit(), new HuntdownRewards(), new Scp4271(), new Seamines(), new TulipPunch(), new ChuteSlot(), new ChuteBlocked(), new SlotGuard(), new BoomboxBelt(), new Scp498(), new LoudnessCap(), new CookieAtlas(), new LootValues() };
+        internal static readonly ModFix[] All = { new Scp3199(), new Scp966(), new Observer(), new Scp4666(), new CasinoRoulette(), new Radiation(), new Symbiosis(), new FireExits(), new BrutalWarzone(), new BrutalNames(), new RatsQuit(), new RollingGiantQuit(), new DiceQuit(), new HuntdownRewards(), new Scp4271(), new Seamines(), new TulipPunch(), new ChuteSlot(), new ChuteBlocked(), new SlotGuard(), new BoomboxBelt(), new Scp498(), new LoudnessCap(), new CookieAtlas(), new LootValues(), new DeadNetworkPrefabs() };
     }
 }

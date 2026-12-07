@@ -31,6 +31,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 | An error at the main menu, and betting at the roulette threw an error | Both work; **no Casino v81 Patch needed** (fine to keep it too) | Main menu and a roulette bet checked in one-player game runs |
 | Lethal Company itself (v81, not a mod) | With many modded lights, "No more space in the 2D Cookie Texture Atlas" every frame and some lights drawn wrong | The farthest lights draw plain light, the nearest keep their pattern; all come back when the ship leaves (the atlas isn't made bigger) | Automated runs: errors stopped within a second on, every second off |
 | Lethal Company itself (v81, not a mod) | A player who left (or whose game froze) while at the terminal kept it busy for everyone until the lobby was hosted again | Every game frees the terminal when that player leaves | Automated two-copy LAN runs (2026-12-06): on, the other player could use it; off, it stayed busy |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 | With some interiors and moons (Tomb, LiminalPools, Liminal House, the FNAF moon) and Mirage, you loaded into fog with no ship, every time (trap copies it deleted stayed on the network list; not a v81 break) | Takes the deleted copies off that list | Automated one-player run of a 277-mod pack: no ship without it, every step passed with it |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) 23.0.2 | Punches almost never reached a Tulip Snake (its hitbox is tiny and on the ground; not a v81 break) | A punch hits a Tulip Snake wherever a shovel swing would | Automated LAN runs (2026-12-06): one punch killed a snake only a shovel reached; off, it missed |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) 1.2.2 | Its text at the entrance hid the game's "[Near activity detected!]" warning, and "[Radiation detected!]" flickered once the apparatus was out (not a v81 break) | The warning shows again; the radiation text is steady. With Facility Meltdown, the higher apparatus value wins | Automated one-player run with Facility Meltdown: steady text at both entrances, warning shows, 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Empty terminal page; with DawnLib, an error every time the terminal starts | Gives the soundboard its info page | Automated |
@@ -137,6 +138,8 @@ this does the same.
   game. Now every player sees the real value, on the scanner and in the ship.
 - **Log full of "No more space in the 2D Cookie Texture Atlas"?** Moons with lots of lamps overflow the game's light-pattern
   space. Now the lamps farthest from you shine plain and the nearest keep their pattern; no error spam, no extra video memory.
+- **Loaded into fog with no ship?** Some interiors bring their own copies of the landmine, turret and spike trap; LethalLevelLoader
+  deleted them but left them listed, and Mirage then failed as the save loaded. Now the deleted copies are taken off the list.
 - **SCP-939 filling the log with path errors?** Now a path it can't ask for gets "no path" quietly, as the game would answer anyway.
 
 **Too loud** (any mod)

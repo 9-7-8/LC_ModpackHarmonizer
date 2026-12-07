@@ -1,0 +1,36 @@
+INCOMPLETE
+3 exceptions, 5 errors
+2 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   31.0 s  OK   reached the main menu
+  257.5 s  FAIL new save, in the ship
+
+--- errors and exceptions ---
+[before the smoke test loaded] Error from BepInEx: Could not load [MiscFixes 1.6.2] because it has missing dependencies: ___riskofthunder.RoR2BepInExPack
+    
+[before the smoke test loaded] Exception: TypeLoadException: Failure has occurred while loading a type.
+    NaturalSelection.Script.Patch () (at ./Script.cs:231)
+    NaturalSelection.Script.Awake () (at ./Script.cs:124)
+    UnityEngine.GameObject:AddComponent(Type)
+    BepInEx.Bootstrap.Chainloader:DMD<BepInEx.Bootstrap.Chainloader::Start>()
+    UnityEngine.XR.Management.XRGeneralSettings:Awake()
+[main menu] Error: NetworkPrefab (SpikeRoofTrapHazard) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error: NetworkPrefab (TurretContainer) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (mineshaft-beacon): ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft. Installed: Buttery Fixes, More Ship Upgrades.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: 1 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
+    
+[hosting] Exception: NullReferenceException
+    UnityEngine.GameObject.GetComponent[T] () (at <c39a522eee05469b8171a6cfeb646c59>:IL_0021)
+    Mirage.Hook.Config+syncConfig@28-2.Invoke (On.StartOfRound+orig_Awake orig, StartOfRound self) (at ./Mirage/Hook/Config.fs:31)
+    (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Hook<StartOfRound::Awake>?-690264552(StartOfRound)
+[hosting] Exception: ArgumentOutOfRangeException: Specified argument was out of the range of valid values.
+Parameter name: reference is invalid.
+    Dawn.Utils.PlayerControllerReference.op_Implicit (Dawn.Utils.PlayerControllerReference reference) (at ./src/Utils/INetworkSerializables/PlayerControllerReference.cs:32)
+    Dawn.Internal.DawnMoonNetworker.PlayerSetBundleStateRpc (Dawn.Utils.PlayerControllerReference reference, Dawn.Internal.DawnMoonNetworker+BundleState state) (at ./src/Internal/DawnMoonNetworker.cs:129)
+    Dawn.Internal.DawnMoonNetworker.__rpc_handler_1144476733 (Unity.Netcode.NetworkBehaviour target, Unity.Netcode.FastBufferReader reader, Unity.Netcode.__RpcParams rpcParams) (at <c5a77741f9f143e6b81be535ebd37b39>:IL_008E)
+    Unity.Netcode.RpcMessageHelpers.Handle (Unity.Netcode.NetworkContext& context, Unity.Netcode.RpcMetadata& metadata, Unity.Netcode.FastBufferReader& payload, Unity.Netcode.__RpcParams& rpcParams) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_00A6)
+    Rethrow as Exception: Unhandled RPC exception!
+    UnityEngine.Debug:LogException(Exception)
