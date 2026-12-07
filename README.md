@@ -44,6 +44,7 @@ checked any of these by hand or with two players yet.**
 | [Boombox Controller](https://thunderstore.io/c/lethal-company/p/KoderTeh/Boombox_Controller/) | 1.2.7 | KoderTeh | Its prefix replaces the game's pick-up tip (`SetHoverTipAndCurrentInteractTrigger`) and calls its own pre-v81 copy of `FirstEmptyItemSlot`, which reads `ItemSlots[currentItemSlot]`; with an item on the v81 belt slot (slot 50) that throws `IndexOutOfRangeException` every frame you look at an item (host log, 2026-12-06: hundreds) | Its slot check gets the same answer without reading past the end | [Boombox Controller belt slot](#boombox-controller-belt-slot) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB` |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
+| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) | 0.1.5 | ProjectSCP | Not a v81 break: SCP-498, the alarm clock, rings two minutes after every snooze and its `CalculateVolumes` raises it to full volume over five minutes (its clip `ExtraLoudAlarm` is -1.3 dBFS for its loudest 0.4 s, louder than any vanilla sound, -6.25); ItemSCPs has no setting to silence it (only `Snooze Time` and `Time To Max Volume`) | Mutes its alarm sources on every player's game; it stays scrap and snoozable, its other effects unchanged | [SCP-498 mute](#scp-498-mute) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: its decompiled `SCP498Behavior` |
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | ProjectSCP | Not a v81 break: when SCP-427-1 throws a player it freezes them for 2 seconds with a coroutine (`SCP4271AI.FreezePlayer`), and its `KillEnemy` calls `StopAllCoroutines`. Killed inside those 2 seconds, the unfreeze never runs: the player can't move, look or interact until revived at the end of the day (live play, 2026-12-05: a shovel kill; even the spectator camera stayed stuck) | When SCP-427-1 is killed or removed, the player it was still holding still is unfrozen (only if the flags are still set) | [SCP-427-1](#scp-427-1) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): SCP-427-1 spawned, its `FreezePlayer` called, killed 0.5 s later: with the part off the player was still frozen 3 s later, with it on unfrozen (also in the whole friends pack). Also: the session's log and the decompiled `SCP4271AI` |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
@@ -80,7 +81,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has forty-four parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has forty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -120,9 +121,11 @@ It has forty-four parts. The first three are older harmonizers of ours, with the
 | [ShipInventory chute](#shipinventory-chute) | (new, 0.1.13) | Small fix for one mod: ShipInventoryUpdated's chute removes the slot the stored item is really in (the v81 belt slot included) |
 | [Item slot guard](#item-slot-guard) | (new, 0.1.13) | A mod asking to remove an item from a slot that doesn't exist is skipped, instead of an error on every player's game |
 | [Boombox Controller belt slot](#boombox-controller-belt-slot) | (new, 0.1.13; fixed 0.1.14) | Small v81 fix for one mod: Boombox Controller's pick-up tip knows the belt slot (no error every frame) |
+| [SCP-498 mute](#scp-498-mute) | (new, 0.1.15) | ItemSCPs' SCP-498 alarm clock makes no sound (still scrap, still snoozable) |
+| [Loudness cap](#loudness-cap) | (new, 0.1.15) | Modded sounds are never louder than the game's loudest sound (only turns down; ramps held too) |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the forty-seven parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the forty-nine parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1702,6 +1705,70 @@ Files: `src/ModpackHarmonizer/ModFixes/BoomboxBelt.cs`.
 | [Boombox Controller](https://thunderstore.io/c/lethal-company/p/KoderTeh/Boombox_Controller/) | 1.2.7 | `KoderTech.BoomboxController` | Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB`; its decompiled `VisionManager` |
 <!-- /part: boomboxbelt -->
 
+## SCP-498 mute
+<!-- part: scp498 -->
+[ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) 0.1.5 (ProjectSCP, plugin `ProjectSCP.ItemSCPs`). The user's words (2026-12-06): "one of the
+scps we picked up is an alarm clock constantly beeping and it's super annoying, see if there's a config way to mute it and if not,
+build one into mod harmonizer right now"; asked settings file or Harmonizer mute: "harmonizer mute". Not a v81 break: a mute she
+asked for in the Harmonizer.
+
+**The problem.** `ItemSCPs.SCP.SCP498Behavior` is the alarm clock. Two minutes (`SCP-498 | Snooze Time`, 120) after it's snoozed,
+its `Update` plays `audioSource` (the clip `ExtraLoudAlarm`, -1.3 dBFS for its loudest 0.4 s; vanilla's loudest sound of any kind is
+-6.25) and one "audio portal" source behind each entrance (the private `audioSources` dictionary, made in `CreateAudioSources`), all
+at volume 0; `CalculateVolumes` raises them every second to the alarm's intensity, which reaches 1 after `SCP-498 | Time To Max
+Volume` (300 s), and the range grows with it. Its only settings are those two numbers: nothing silences it.
+
+**What this part does** (setting **SCP-498 mute - General / Enabled**, on by default; nothing without ItemSCPs). A postfix on
+`SCP498Behavior.Update` sets `mute` on `audioSource` and on every portal source (ItemSCPs never touches `mute`, so its own volume
+changes don't undo it). Each player's game mutes its own copy, so every player needs the Harmonizer (the friends pack has it).
+Nothing else changes: it's still scrap, its clock still shows the time, it can still be snoozed (E, or use it), and its other effects
+still run: near it at high intensity the screen shakes, you get a little drunk and take small damage, and at full intensity the
+ship leaves early. If its fields or `Update` aren't there (another version), the part turns itself off with one error line.
+Files: `src/ModpackHarmonizer/ModFixes/Scp498.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) | 0.1.5 | `ProjectSCP.ItemSCPs` | Not run in a game by us: the user tests it live (2026-12-06). Code read: its decompiled `SCP498Behavior` (`Update`, `CalculateVolumes`, `CreateAudioSources`, `SnoozeRpc`, `InitConfigs`) |
+<!-- /part: scp498 -->
+
+## Loudness cap
+<!-- part: loudnesscap -->
+A guard against any mod. Her idea (morning brief 2026-12-06, question 2: only ever turn down), built on her words (2026-12-06): "our
+noise level max should've caught this cause it's actually getting dangerously loud" (the SCP-498 alarm above). The numbers come
+from the friends-pack measurement of 2026-12-05: every vanilla clip (1,309) and every clip in the pack's bundles (3,305), each
+measured as its **loudest 0.4 seconds** (RMS over a 400 ms window, 100 ms steps, all channels; an unweighted momentary loudness).
+Vanilla's loudest clip of any kind is -6.25 dBFS (`StrangeNoise3`); modded clips went up to -1.3 (SCP-498's `ExtraLoudAlarm`),
+-1.6 (Surfaced's `BerthaBoomLouder`) and -1.8 (the removed SCP-087-B fear stings).
+
+**What this part does** (settings **Loudness cap - General / Enabled**, on by default, and **Ceiling (dB)**, 0 by default, from -6 to
+0, works at once). A sound's level is its clip's loudest 0.4 s plus 20·log10(the source's volume × the one-shot volume scale); the
+ceiling is -6.25 dBFS plus the Ceiling setting (0 = as loud as the game's loudest sound, -6 = half as loud). A sound over the
+ceiling is turned down to it. It only ever turns down.
+- **A clip's level** comes from a built-in list of the 288 modded clips in the friends pack louder than -12.25 dBFS (by name and
+  length; copies of vanilla clips left out; `ModFixes/LoudClips.cs`, generated from the measurement), or is measured once from the
+  clip's samples when the game can read them (an uncompressed clip up to 30 s; a compressed clip reads as zeros and stays unknown).
+  An unknown clip is left as it is.
+- **`AudioSource.Play()`, `Play(ulong)`, `PlayDelayed(float)`, `PlayScheduled(double)`** (prefixes): when the clip could go over the
+  ceiling, the source goes on a watch list and its volume is turned down now if it's over. A `LateUpdate` (one hidden object of
+  ours) turns it back down whenever a mod raises it, which is how SCP-498's five-minute ramp (`CalculateVolumes`) is held at the
+  ceiling. When the source changes clip, or has been stopped for 10 seconds, it leaves the list and gets back the volume its mod
+  last asked for (only if the volume is still the one we set).
+- **`AudioSource.PlayOneShot(AudioClip, float)`** (prefix): lowers the volume scale so the one-shot stays under the ceiling; a
+  modded object's one-shot of an unknown clip is never played above volume scale 1. **`PlayOneShot(AudioClip)`** (prefix): the
+  same, through the two-argument one. `AudioSource.PlayClipAtPoint` plays through `Play()`, so it's covered too.
+- **Left alone:** voice chat (any component from Dissonance), Mirage's voice copies, the boombox (`BoomboxItem`), sounds from our
+  own mods (Company R&D, Pegasus in a Jar, Crew Expendable, Ship Painter, our forks, ...), and the game's own sound: a source with
+  only the game's own components (from its `Managed` folder) playing a clip no louder than vanilla's loudest. A game object
+  playing a clip louder than anything in vanilla (a sound replacement) is capped.
+- Not counted: distance, the mixer and the player's volume setting (they apply to every sound alike). Small engine methods like
+  `Play()` can in principle be compiled into a caller before the patch (inlined), and such a call isn't seen; the watch list
+  still catches the source the next time it's played through a patched method. In the friends pack this caps, among others,
+  SCP-498's alarm (to volume 0.57), Surfaced's Bertha booms, Emergency Dice's `dawg` and `alarmcurse`, SCP-2006's encounter
+  sounds and Lethal Nuke's explosion. With the [SCP-498 mute](#scp-498-mute) on, the alarm is silent anyway; with the mute
+  off, this part keeps it at the ceiling.
+Files: `src/ModpackHarmonizer/ModFixes/LoudnessCap.cs`, `src/ModpackHarmonizer/ModFixes/LoudClips.cs`. Checked: Not run in a game by us: the user tests it live (2026-12-06). Code read: the game's `UnityEngine.AudioModule` (`AudioSource`, `AudioClip`) and the decompiled `SCP498Behavior`; the levels are the 2026-12-05 measurement (`friends-pack/loudness-2026-12-05.md`, not in this repo).
+<!-- /part: loudnesscap -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -1924,7 +1991,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips) |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -2021,6 +2088,9 @@ mod's own Harmony name.
 | `ShipInventoryUpdated.Scripts.ChuteStore.StoreHeldItem` (ShipInventoryUpdated) | Transpiler | ShipInventory chute | Its one `DestroyItemInSlotAndSync(currentItemSlot)` call removes the slot the stored item is really in (50 for the belt) |
 | `PlayerControllerB.DestroyItemInSlotAndSync`, `PlayerControllerB.DestroyItemInSlot` | Prefix (first) | Item slot guard | Skips a call for a slot that doesn't exist, with a warning naming the caller |
 | `BoomboxController.Vision.VisionManager.FirstEmptyItemSlot` (Boombox Controller) | Prefix | Boombox Controller belt slot | The same answer without reading `ItemSlots[50]` |
+| `ItemSCPs.SCP.SCP498Behavior.Update` (ItemSCPs) | Postfix | SCP-498 mute | Sets `mute` on its alarm source and its entrance portal sources |
+| `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix | Loudness cap | A clip over the ceiling: the source's volume turned down and kept down (watch list, `LateUpdate`) |
+| `UnityEngine.AudioSource.PlayOneShot(AudioClip)`, `.PlayOneShot(AudioClip, float)` | Prefix | Loudness cap | The volume scale lowered to the ceiling; above 1 never for a modded object's unknown clip |
 | `SCP966.Ai.Scp966.DoAIInterval`, `.SendIfTargetHasLowStamServerRpc`, `.HitEnemy` (SCP-966) | Prefix, Prefix, Transpiler | SCP-966 | No attack without a target |
 | `Observers.ObserversAI.PlayAtmosphereClientRpc` (Observer) | Prefix | Observer | Fills a missing sound source |
 | `SCP4666.Items.ChildSackPatches.KillPlayerPostfix` (SCP-4666) | Prefix (replaces it) | SCP-4666 | Its `OnPlayerDeath` with SnowyLib 1.28.0's `ChangePlayerSizeRpc` |
@@ -2048,7 +2118,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0, works at once), **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.

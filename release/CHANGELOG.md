@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.15
+
+2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.
+
+- New small part **SCP-498 mute** (on by default; ItemSCPs 0.1.5): SCP-498, the alarm clock, makes no sound. It is still scrap,
+  can still be snoozed, and its other effects are unchanged. ItemSCPs has no setting to silence it
+- New part **Loudness cap** (on by default): a modded sound is never louder than the game's loudest sound (clip level plus the
+  source's volume; levels from a built-in list of the friends pack's loud clips, or measured from the clip when the game can read
+  it). A volume a mod keeps raising (SCP-498's five-minute ramp) is held at that level too. Only ever turns down; the game's own
+  sounds, voice chat, the boombox and our own mods' sounds are left alone. Setting `Ceiling (dB)` (0 to -6) for quieter still
+
 ## 0.1.14
 
 2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.

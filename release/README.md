@@ -24,6 +24,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [Fairer Fire Exits](https://thunderstore.io/c/lethal-company/p/MikuOreo/Fairer_Fire_Exits/) 2.0.2 | Closing the game while hosting logged an error (not a v81 break) | No error | Automated one-player run: closed while hosting, 0 errors |
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) 1.3.1 | In some big packs, an error every frame on a moon and no faster dropship | Gives it the ship's terminal when it has lost it | Code only |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 | In a big modpack it gave up skipping the splash screens and logged an error | Waits until the game has really finished loading | Automated, ~125-mod pack |
+| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) 0.1.5 | SCP-498, the alarm clock, rings louder than any vanilla sound and nothing in its settings silences it (not a v81 break) | Its alarm is silent; still scrap, still snoozable | Not run in a game by us yet (the user tests it live) |
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) 2.0.0 | Killing SCP-427-1 right after it threw you left you frozen (no moving, looking or using anything) until you were revived (not a v81 break) | Killing it unfreezes you | Automated one-player game runs, off and on (frozen off, unfrozen on) |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) 1.6.5 | A hunt's reward could be an Emergency Dice die it couldn't find by name: an error, and the reward came late or never (not a v81 break) | Rewards are always items the game has | Automated one-player run: the Sacrificer die found, reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 | An error at the main menu, and betting at the roulette threw an error | Both work; **no Casino v81 Patch needed** (fine to keep it too) | Main menu and a roulette bet checked in one-player game runs |
@@ -124,6 +125,13 @@ this does the same.
   item was in. Now it removes the right one, and a mod asking to remove an item from a slot that doesn't exist is skipped instead
   of breaking every player's game.
 - **Errors while holding an item on your belt?** Boombox Controller's pick-up tip didn't know the v81 belt slot. Now it does.
+
+**Too loud** (any mod)
+- **An alarm clock that never stops?** SCP-498 (ItemSCPs) rings two minutes after every snooze and gets louder for five minutes.
+  Now it's silent; you can still sell it and snooze it.
+- **Modded sounds louder than anything in the game?** Some mods' sounds are mastered far louder than vanilla's loudest. Now no
+  modded sound plays louder than the game's loudest sound, even one a mod keeps turning up. It only ever turns sounds down;
+  the game's own sounds, voice chat and the boombox are left alone. Want them quieter still? Lower `Ceiling (dB)` (down to -6).
 
 **Keybinds** (every mod's keys)
 - **Two mods on the same key?** Pressing F toggled your flashlight AND played a random emote; C opened the emote wheel AND
