@@ -801,7 +801,7 @@ the game's early new quota (on v81, `StartOfRound.EndOfGame` calls `SetNewProfit
 - [Emergency Dice Updated](https://thunderstore.io/c/lethal-company/p/slayer6409/Emergency_Dice_Updated/) 1.14.2 (slayer6409): its postfix `TimeOfDayPatch.OnNewProfitQuota` ends the "Increased Rate" dice effect (described as
   "Increased company buying rate for this quota") **while the quota goes on**.
 
-**What this part does** (only when MoneyForKills and at least one of the three are installed; each mod found by its plugin GUID):
+**What this part does** (only with MoneyForKills installed; each piece below only when its mod is installed, each found by its plugin GUID; the two 0.1.20 fixes further down with MoneyForKills alone):
 - A prefix on `TimeOfDay.SetNewProfitQuota` at `Priority.First` (and `HarmonyBefore` the four mods) notes `timesFulfilledQuota`,
   which the game's method adds one to whenever it runs on the host; a finalizer clears the note.
 - A prefix on ProgressiveDeadline's `ProgressiveDeadline` and on Emergency Dice's `OnNewProfitQuota` returns false (skips them for
