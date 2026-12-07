@@ -1,0 +1,8 @@
+17:10:14 memory available 7229 MB; mode lan
+17:10:14 the four 0.1.16 parts: false
+17:10:17 started host PID 32612
+17:10:37 started client PID 36792
+17:13:21 run took 164 s
+17:13:21 closing host PID 32612
+17:13:22 closing client PID 36792
+17:13:28 LocalLow restored byte-identical

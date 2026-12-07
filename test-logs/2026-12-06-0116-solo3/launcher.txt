@@ -1,0 +1,5 @@
+17:03:35 memory available 4634 MB; mode solo
+17:03:35 started host PID 21788
+17:06:05 run took 130 s
+17:06:05 closing host PID 21788
+17:06:10 LocalLow restored byte-identical

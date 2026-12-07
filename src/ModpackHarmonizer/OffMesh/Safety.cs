@@ -32,6 +32,9 @@ namespace ModpackHarmonizer.OffMesh
                 var roundEnd = AccessTools.Method(typeof(StartOfRound), nameof(StartOfRound.ShipHasLeft));
                 if (roundEnd != null) harmony.Patch(roundEnd, postfix: new HarmonyMethod(typeof(Safety), nameof(Forget)));
                 Plugin.Log.LogInfo("Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.");
+                var path = AccessTools.Method(typeof(EnemyAI), nameof(EnemyAI.SetDestinationToPosition), new[] { typeof(Vector3), typeof(bool) }) ?? throw new MissingMethodException("EnemyAI.SetDestinationToPosition(Vector3, bool)");
+                harmony.Patch(path, prefix: new HarmonyMethod(typeof(Safety), nameof(PathPrefix)) { priority = Priority.First });
+                Plugin.Log.LogInfo("Patched EnemyAI.SetDestinationToPosition: no path search for an enemy whose agent is off the navmesh or turned off.");
             }
             catch (Exception e)
             {
@@ -42,6 +45,31 @@ namespace ModpackHarmonizer.OffMesh
         }
 
         static void Forget() => offMesh.Clear();
+
+        /// <summary>Path requests (added 0.1.16, queue 5fq). EnemyAI.SetDestinationToPosition(position, checkForPath: true) asks the agent for
+        /// a path (NavMeshAgent.CalculatePath). When the agent is turned off or not on the navmesh, Unity logs "\"CalculatePolygonPath\" can
+        /// only be called on an active agent that has been placed on a NavMesh." and the call returns false. ProjectSCP's SCP-939 1.0.4
+        /// sends its destination to every player (SetDestinationClientRpc) and each game makes that call, also where the agent can't path
+        /// (Blame Finder, a guest's log of 2026-12-06: ~360 times, first on 164 Dreck). This prefix gives the same answer (false, nothing
+        /// changed) without asking the agent, so the error isn't made; once the agent is back on the navmesh (the AI tick above puts it
+        /// back) path requests go through as before. Calls without checkForPath ask no path and are left alone.</summary>
+        static readonly HashSet<string> toldPath = new HashSet<string>();
+
+        static bool PathPrefix(EnemyAI __instance, bool checkForPath, ref bool __result)
+        {
+            try
+            {
+                if (!checkForPath || __instance == null) return true;
+                var agent = __instance.agent;
+                if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh) return true;
+                __result = false;
+                string name = __instance.enemyType?.enemyName ?? __instance.name;
+                if (toldPath.Count < 50 && toldPath.Add(name))
+                    Plugin.Log.LogInfo($"'{name}' asked for a path while its agent is {(agent == null ? "missing" : !agent.isActiveAndEnabled ? "turned off" : "off the navmesh")} on {StartOfRound.Instance?.currentLevel?.PlanetName}: answered \"no path\" without asking the agent (told once per enemy type).");
+                return false;
+            }
+            catch (Exception e) { Plugin.Log.LogError($"Checking an enemy's path request went wrong; it goes on as before: {e}"); return true; }
+        }
 
         static void Prefix(EnemyAI __instance)
         {

@@ -1,0 +1,6 @@
+17:13:51 memory available 4185 MB; mode solo
+17:13:51 the four 0.1.16 parts: false
+17:13:51 started host PID 31900
+17:16:25 run took 134 s
+17:16:25 closing host PID 31900
+17:16:31 LocalLow restored byte-identical

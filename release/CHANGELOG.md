@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.16
+
+2026-12-06, GitHub pre-release. Automated game runs only (one player, and two copies of the game over LAN); not played by people yet.
+
+- New small part **GetLootForKills values for guests** (on by default; GetLootForKills 1.2.5): guests saw the loot a killed
+  enemy drops as $0 (scan, "collected" box, the round's total), because its "send to everyone" call never left the host's game.
+  Now the host sends each loot item's value to the guests
+- New small part **ShipInventory chute blocked tip** (on by default; ShipInventoryUpdated 2.0.10): while anything sits in the
+  chute's tray, the chute takes nothing and showed no prompt at all. Now looking at it shows
+  "[Chute blocked: take out the ...]" with the name of what's in the way. The chute itself is unchanged
+- New part **Light cookie overflow** (on by default): when the game's light-cookie atlas is full ("No more space in the 2D Cookie
+  Texture Atlas" every frame), the lights farthest from you draw plain light and the nearest keep their pattern, so it fits again
+  within a few frames; every cookie comes back when the ship leaves. The atlas is not made bigger
+- **Enemies off the navmesh**: an enemy that asks for a path while it's off the navmesh or its walking is turned off gets "no
+  path" straight away (the game's own answer), without the "CalculatePolygonPath can only be called on an active agent" error
+  (SCP-939 1.0.4 asks on every player's game)
+
 ## 0.1.15
 
 2026-12-06, GitHub pre-release. Untested by us: the user tests it live in the friends pack.

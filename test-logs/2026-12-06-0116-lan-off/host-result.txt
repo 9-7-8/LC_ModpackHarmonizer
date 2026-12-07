@@ -1,0 +1,21 @@
+   15.2 s  main menu (LAN: True)
+   27.4 s  hosting, in the ship: True
+   48.6 s  client joined: True
+   89.2 s  landed on 41 Experimentation: True
+  100.3 s  RESULT PATH: agent on -> True; agent off -> False (expect False); CalculatePolygonPath errors during the calls: 1 (expect 0)
+  100.5 s  SCP-939 spawned: True (SCP 939)
+  125.5 s  RESULT SCP939: host CalculatePolygonPath errors in 25 s: 0
+  125.6 s  LOOT dropped Old phone: id 225, host value 77
+  130.7 s  chute unlockable index 34 (ship inventory)
+  131.3 s  chute at (3.17, 1.28, -12.00), tray (3.17, 0.95, -12.13), trigger layer InteractableObject
+  131.7 s  CHUTE stance 0: wall in the way, tip '' {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  132.8 s  CHUTE stance 3: hovers the trigger, tip '[Nothing to store]' {vanilla hit nothing; chute missed}
+  132.8 s  CHUTE blocker Soccer ball placed in the tray
+  134.8 s  trigger layer now Ignore Raycast
+  135.8 s  RESULT CHUTE blocked, from the usable stance: '[Chute blocked: take out the Soccer ball] {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' (expect '[Chute blocked: take out the Soccer ball]')
+  136.2 s  RESULT CHUTE blocked, through the wall: '' (expect empty) {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  138.7 s  CHUTE tip after taking it out: '[Nothing to store]', trigger layer InteractableObject
+  140.2 s  COOKIE made 64 spot lights with their own 512x512 cookie in view (HDAdditionalLightData: True)
+  150.4 s  COOKIE kept-cookie ranks by distance from the gameplay camera: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]; activeCamera MainCamera at 0.0 m from it
+  150.4 s  RESULT COOKIE: atlas errors per second over 10 s: [40, 46, 46, 43, 39, 46, 42, 41, 40, 41] (expect a few at first, then 0); 'cannot fetch' errors 0; 0 of 64 lights draw plain; of the 64 nearest 0 plain (expect 0)
+  161.5 s  host total CalculatePolygonPath errors: 1

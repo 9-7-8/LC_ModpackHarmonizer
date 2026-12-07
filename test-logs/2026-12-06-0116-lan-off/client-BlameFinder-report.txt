@@ -1,0 +1,120 @@
+Blame Finder 0.2.0 report
+Written 2026-12-06 17:13:19, 2 min 19 s after the game started. Now: on the moon (41 Experimentation).
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 20.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  SCP939 (ProjectSCP-SCP939 1.0.4): 1 distinct error, 35 times
+  In total: 35 errors (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 20 DLLs in 0.3 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.7 s  Blame Finder's preloader started     137 MB
+        3.1 s  preloader done                       172 MB
+        4.9 s  chainloader ready                    853 MB
+       11.8 s  plugins loaded                       1,205 MB
+       30.5 s  main menu                            3,564 MB
+       38.0 s  in the ship (first time)             4,160 MB
+  Highest commit up to the main menu: 3,614 MB.
+  Highest commit so far: 4,851 MB; now 4,824 MB.
+
+  Slowest plugins to load (20 plugins took 6.3 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+      1.59 s  Modpack Harmonizer 0.1.16  (9_7_8-Modpack_Harmonizer)
+      1.00 s  BaconMemory 1.1.0  (baconya-BaconMemory)
+      0.61 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.56 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.54 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.49 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.29 s  ShipInventoryUpdated 2.0.10  (LethalCompanyModding-ShipInventoryUpdated)
+      0.27 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.24 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.19 s  SCP939 1.0.4  (ProjectSCP-SCP939)
+      0.16 s  LethalLib 1.2.0  (Evaisa-LethalLib)
+      0.09 s  ReservedFlashlightSlot 2.0.10  (FlipMods-ReservedFlashlightSlot)
+      0.07 s  Blame Finder 0.2.0  (9_7_8-BlameFinder)
+      0.07 s  TooManySuits 2.0.4  (Verity-TooManySuits)
+      0.05 s  More Suits 1.5.4  (x753-More_Suits)
+
+  Asset bundles by mod, most memory first (7 mods; 8 bundles loaded at once, 0 in the background, 61 asset loads):
+     memory    time  bundles  assets  mod
+       112 MB   0.14 s      2      27  notnotnotswipez-MoreCompany
+        51 MB   0.10 s      1       3  ProjectSCP-SCP939
+        33 MB   0.05 s      1       1  Evaisa-LethalLib
+        30 MB   0.11 s      1      19  AinaVT-LethalConfig
+         7 MB   0.06 s      1       5  LethalCompanyModding-ShipInventoryUpdated
+         1 MB   0.03 s      1       1  Verity-TooManySuits
+         1 MB   0.06 s      1       5  Rune580-LethalCompany_InputUtils
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      9.66 s at 11.9 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      3.14 s at 27.3 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [MoreCompany] LANMenu startLAN Patched
+      2.26 s at 24.6 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [BaconMemory] Game sounds: freed 303 of the game's sounds after InitSceneLANMode loaded, 89 MB unpacked
+      1.78 s at 3.1 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      0.88 s at 2.2 s, after: [BepInEx] Patching [Unity.InputSystem] with [TypeLoadExceptionFixer.Patcher]
+              next line: [Trace] [LethalLevelLoader.Patcher] Patching...
+      0.75 s at 22.5 s, after: [Blame Finder] Indexed 20 plugins in 65 ms on the main thread.
+              next line: [Blame Finder] Missing method scan: 20 DLLs checked in 0.31 s on a background thread, 0 problem(s).
+      0.66 s at 23.2 s, after: [Blame Finder] Missing method scan: 20 DLLs checked in 0.31 s on a background thread, 0 problem(s).
+              next line: [Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+      0.60 s at 21.8 s, after: [BaconMemory] Game sounds: freed 3 of the game's sounds after InitSceneLaunchOptions loaded, 1 MB unpac…
+              next line: [StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+      0.59 s at 5.8 s, after: [BepInEx] Loading [BaconMemory 1.1.0]
+              next line: [HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDa…
+      0.54 s at 7.8 s, after: [ReservedItemSlotCore-2.0.55] BindingConfigs
+              next line: [ReservedItemSlotCore-2.0.55] ReservedItemSlotCore loaded
+  Blame Finder's own measuring took 11 ms.
+
+ERRORS BY MOD
+
+=== SCP939 (ProjectSCP-SCP939 1.0.4): 1 distinct error, 35 times
+[1] "CalculatePolygonPath" can only be called on an active agent that has been placed on a Na… in EnemyAI.SetDestinationToPosition: 35 times, first seen on the moon (41 Experimentation) at 17:12:14
+    Error from Unity's log: "CalculatePolygonPath" can only be called on an active agent that has been placed on a NavMesh.
+    Why: most likely SCP939: first mod code in the stack when it was logged
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      UnityEngine.AI.NavMeshAgent.CalculatePathInternal_Injected (captured)
+      UnityEngine.AI.NavMeshAgent.CalculatePathInternal (captured)
+      UnityEngine.AI.NavMeshAgent.CalculatePath (captured)
+      EnemyAI.SetDestinationToPosition (captured)
+      SCP939.Scripts.SCP939EnemyAI.SetDestinationClientRpc (captured)
+      SCP939.Scripts.SCP939EnemyAI.__rpc_handler_1499440625 (captured)
+      Unity.Netcode.RpcMessageHelpers.Handle (captured)
+      Unity.Netcode.ClientRpcMessage.Handle (captured)
+
+PLUGINS (20)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  GetLootForKills 1.0.0 (GoldenKitten.GetLootForKills) from TheFluff-GetLootForKills 1.2.5
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH 0116 test 0.0.1 (local.mh0116) from MH0116
+  Modpack Harmonizer 0.1.16 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.15
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  SCP939 1.0.4 (project_scp.scp939) from ProjectSCP-SCP939 1.0.4
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

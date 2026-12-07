@@ -1,0 +1,20 @@
+   17.1 s  main menu (LAN: True)
+   27.6 s  hosting, in the ship: True
+   70.0 s  landed on 41 Experimentation: True
+   81.0 s  RESULT PATH: agent on -> True; agent off -> False (expect False); CalculatePolygonPath errors during the calls: 0 (expect 0)
+   81.1 s  SCP-939 spawned: True (SCP 939)
+  106.1 s  RESULT SCP939: host CalculatePolygonPath errors in 25 s: 0
+  106.2 s  LOOT dropped Old phone: id 218, host value 77
+  111.3 s  chute unlockable index 34 (ship inventory)
+  111.8 s  chute at (3.17, 1.28, -12.00), tray (3.17, 0.95, -12.13), trigger layer InteractableObject
+  112.1 s  CHUTE stance 0: wall in the way, tip '' {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  113.1 s  CHUTE stance 3: hovers the trigger, tip '[Nothing to store]' {vanilla hit nothing; chute missed}
+  113.1 s  CHUTE blocker Soccer ball placed in the tray
+  115.2 s  trigger layer now Ignore Raycast
+  116.2 s  RESULT CHUTE blocked, from the usable stance: '[Chute blocked: take out the Soccer ball] {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' (expect '[Chute blocked: take out the Soccer ball]')
+  116.5 s  RESULT CHUTE blocked, through the wall: '' (expect empty) {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  118.8 s  CHUTE tip after taking it out: '[Nothing to store]', trigger layer InteractableObject
+  120.1 s  COOKIE made 64 spot lights with their own 512x512 cookie in view (HDAdditionalLightData: True)
+  130.2 s  COOKIE kept-cookie ranks by distance from the gameplay camera: [0,1,2,3]; activeCamera MainCamera at 0.0 m from it
+  130.2 s  RESULT COOKIE: atlas errors per second over 10 s: [15, 0, 0, 0, 0, 0, 0, 0, 0, 0] (expect a few at first, then 0); 'cannot fetch' errors 0; 60 of 64 lights draw plain; of the 4 nearest 0 plain (expect 0)
+  130.2 s  host total CalculatePolygonPath errors: 0

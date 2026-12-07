@@ -18,7 +18,7 @@ in the release zip).
 > suits part (see [Testing](#testing)). Each older harmonizer was checked on its own, as far as its own README said. Modpack
 > Harmonizer itself has only been started in automated two-copy LAN runs: two on 2026-12-03, which checked the suits part (the
 > other three parts started without errors there, but what they do wasn't checked), and four on 2026-12-06, which checked the
-> Join and leave handlers, Terminal after a leaver and LethalHands tulip snakes parts. Expect problems, and please report them.
+> Join and leave handlers, Terminal after a leaver and LethalHands tulip snakes parts, and two more that evening for the 0.1.16 parts. Expect problems, and please report them.
 >
 > - **Back up your saves before you use it,** especially in multiplayer. They're in
 >   `%USERPROFILE%\AppData\LocalLow\ZeekerssRBLX\Lethal Company`.
@@ -45,9 +45,11 @@ checked any of these by hand or with two players yet.**
 | [FasterItemDropship](https://thunderstore.io/c/lethal-company/p/FlipMods/FasterItemDropship/) | 1.3.1 | FlipMods | When its own copy of the ship's terminal is missing (it only takes one in a prefix on `Terminal.Start`), its `ItemDropship.Update` prefix throws a `NullReferenceException` every frame on a moon (3,541 in one run of a ~125-mod pack), and the dropship isn't faster | Gives it the terminal (and delivery list) the dropship itself uses, only when its copy is missing | [FasterItemDropship](#fasteritemdropship) - General / Enabled | Code only: alone it never throws (0 errors before and after; the dropship came after 10 s instead of 20). The big pack where it threw couldn't host in our run, so the fix wasn't seen working there |
 | [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) | 1.1.2 | flerouwu | In a big pack it gives up skipping the splash screens at once and logs `Failed to remove splash screen: 15 seconds has passed since startup!` (it counts its 15 seconds from game start, and mod loading alone takes longer) | Its splash loop counts its 15 seconds from when the game has finished loading (the first scene) instead. Its settings aren't changed | [Startup](#startup) - General / Enabled | Automated: error with 0.1.1 in a ~125-mod pack (run A), gone with 0.1.2 (run D). Whether the splash visibly ends sooner wasn't watched |
 | [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) | 0.1.5 | ProjectSCP | Not a v81 break: SCP-498, the alarm clock, rings two minutes after every snooze and its `CalculateVolumes` raises it to full volume over five minutes (its clip `ExtraLoudAlarm` is -1.3 dBFS for its loudest 0.4 s, louder than any vanilla sound, -6.25); ItemSCPs has no setting to silence it (only `Snooze Time` and `Time To Max Volume`) | Mutes its alarm sources on every player's game; it stays scrap and snoozable, its other effects unchanged | [SCP-498 mute](#scp-498-mute) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: its decompiled `SCP498Behavior` |
+| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | TheFluff | Not a v81 break: the loot a killed enemy drops gets its value only on the host's game; its `SyncScrapValuesClientRpc` is a plain static method (the DLL was never run through Netcode's patcher), so guests see that loot as $0 (scan, "collected" box, the round's total) | The host sends each loot item's value to the guests | [GetLootForKills values for guests](#getlootforkills-values-for-guests) - General / Enabled | Automated two-copy LAN runs (2026-12-06): on, the guest's loot was worth $77 like the host's; off, $0 |
 | [HeavyItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/HeavyItemSCPs/) | 2.0.0 | ProjectSCP | Not a v81 break: when SCP-427-1 throws a player it freezes them for 2 seconds with a coroutine (`SCP4271AI.FreezePlayer`), and its `KillEnemy` calls `StopAllCoroutines`. Killed inside those 2 seconds, the unfreeze never runs: the player can't move, look or interact until revived at the end of the day (live play, 2026-12-05: a shovel kill; even the spectator camera stayed stuck) | When SCP-427-1 is killed or removed, the player it was still holding still is unfrozen (only if the flags are still set) | [SCP-427-1](#scp-427-1) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): SCP-427-1 spawned, its `FreezePlayer` called, killed 0.5 s later: with the part off the player was still frozen 3 s later, with it on unfrozen (also in the whole friends pack). Also: the session's log and the decompiled `SCP4271AI` |
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) | 1.6.5 | doggosuki | Not a v81 break: it finds reward items by exact asset name, and Emergency Dice Updated names its dice differently (`SacrificerItem`, ...), so picking one throws `NullReferenceException` and the reward comes late or never | Finds those items again (name ignoring case, spaces and a trailing "Item"); drops any still missing from the pool | [Huntdown](#huntdown) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): Thumper mission only (its pool has the Sacrificer die); the part found "Sacrificer (Item)" as `SacrificerItem`, the reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) | 1.1.3 | mrgrm7 | `MissingMethodException` at the main menu (`MenuManager.DisplayMenuNotification(string, string)` gained a parameter), and placing a roulette bet throws `MissingFieldException` (`HUDManager.loadingDarkenScreen` is gone). lethal_coder's [Casino v81 Patch](https://thunderstore.io/c/lethal-company/p/lethal_coder/Casino_v81_Patch/) only skips the first | Its main-menu check uses v81's call; the roulette's bet list is shown by our copy without the removed line. **The Casino v81 Patch isn't needed**; with it installed too, both work | [Lethal Casino](#lethal-casino) - General / Enabled | one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)): the main menu has no error; one-player game run 2026-12-05 with lethal_coder's Casino v81 Patch also installed ([log](test-logs/2026-12-05-MB-MHCasino2)): a bet of 40 on 7 placed at the Company's roulette through its own PlaceBetServerRpc, the bet list showed on the HUD, 0 errors |
+| Lethal Company itself (the game, not a mod) | v81 | Zeekerss | With moons and items that bring many lights with their own cookie (the pattern a lamp throws), HDRP's cookie atlas overflows: "No more space in the 2D Cookie Texture Atlas" every frame (355 times on 84 Junic in a guest's log, 2026-12-06) and some lights draw wrong | The farthest lights draw plain, the nearest keep their cookie; all come back when the ship leaves. The atlas is not made bigger | [Light cookie overflow](#light-cookie-overflow) - General / Enabled | Automated runs (2026-12-06): 64 test lights with their own cookie: on, 15 errors in the first second then none, the 4 nearest kept theirs; off, errors every second |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): with it on, the host could use the terminal after the client's game was closed at it; off, it stayed busy. The game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | 23.0.2 | SlapItNow | Not a v81 break: its punch (`PunchThrow`) sweeps a 0.8 m sphere straight ahead of the camera for `PunchRange` (1.2 m) and stops at the first thing it can hit; the Tulip Snake's only hitbox is a 0.7 m box on the ground, so a punch only reached it right at your feet, looking straight down, and never behind a friend it rides (live play, 2026-12-05: "should let you hit tulip snakes") | A punch that didn't hit a Tulip Snake also hits the nearest one a shovel swing would reach, with LethalHands' own punch | [LethalHands tulip snakes](#lethalhands-tulip-snakes) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): one punch at a snake only a shovel reached killed it with the part on, missed it off. LethalHands' decompiled `PunchThrow`, the game's `Shovel.HitShovel`, the Tulip Snake prefab's hitbox |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
@@ -62,8 +64,10 @@ checked any of these by hand or with two players yet.**
 | [RouteRandomRedexed](https://thunderstore.io/c/lethal-company/p/Index154/RouteRandomRedexed/) | 1.7.0 | Index154 | Its `route random` and `route randomfilterweather` terminal pages have no text (`displayText` null). Players never see them, but mods that read every page's text can throw on them (as DawnLib did on MemeSoundboard's). Actively maintained: a bug report to its author is being drafted | Gives those two pages an empty text (`""`); turns itself off when a RouteRandomRedexed version gives them text | [RouteRandomRedexed](#routerandomredexed) - General / Enabled | Automated: Blame Finder's two "page with no text" lines with 0.1.2, gone with 0.1.3; `route random` still picks a moon |
 | [Scary Coil Head](https://thunderstore.io/c/lethal-company/p/Goobius/Scary_Coil_Head/) | 1.0.1 | Goobius | Calls `EnemyAI.PlayerIsTargetable` and `PlayerControllerB.HasLineOfSightToPosition` with their pre-v81 parameters, so its "moves while you watch" code can't run | The [v81 call fixer](#v81-call-fixer) loads a fixed copy | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [SCP-3199](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3199/) | 1.0.3 | ProjectSCP | `UnityException: Tag: treat is not defined` in its AI's `Start`, so the monster's AI never starts | Skips the undefined tag (nothing used it) | [SCP-3199](#scp-3199) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
+| [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) | 1.0.4 | ProjectSCP | Not a v81 break: it sends its destination to every player and each game asks its agent for a path, also where the agent can't walk; Unity logs "CalculatePolygonPath can only be called on an active agent" each time (~360 in a guest's log, 2026-12-06) | Such a request gets "no path" straight away, the game's own answer, without the error | [Enemies off the navmesh](#enemies-off-the-navmesh) - General / Enabled | Automated runs (2026-12-06): SCP-939 near the ship for 25 s in a two-copy LAN run: the guest logged the error 31 times off, 0 times on; a path request with the agent turned off: 1 error off, 0 on |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) | 1.2.0 | ProjectSCP | With SnowyLib 1.28.0, **every player death** throws `MissingMethodException` (it calls `ChangePlayerSizeRpc(ulong, float)`, which SnowyLib changed) | Makes that call the new way | [SCP-4666](#scp-4666) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) | 1.1.7 | ProjectSCP | Hit by another monster (EverythingCanDieAlternative), it attacks with no target: a `NullReferenceException` every AI tick, and it stands still; again when it dies | Goes back to roaming, as when it loses a player | [SCP-966](#scp-966) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
+| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break: while anything sits in the chute's tray (a check box bigger than the tray looks), the chute takes nothing and shows no prompt at all, so it looks broken | Looking at a blocked chute shows "[Chute blocked: take out the ...]" naming what's in the way; the chute is unchanged | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) - General / Enabled | Automated runs (2026-12-06, one player and two-copy LAN): the tip shows from where you use the chute, not through the wall, and the normal prompt is back once the tray is empty |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break as such: the chute (`ChuteStore.StoreHeldItem`) stores the held item, then removes `player.currentItemSlot`, trusting that the selected slot holds it; with the v81 belt slot and mods that add or change slots, they can differ (a friend's game crashed right after the host stored a belt item, 2026-12-06) | The chute removes the slot the stored item is really in | [ShipInventory chute](#shipinventory-chute) - General / Enabled | Not run in a game by us: the user tests it live (2026-12-06). Code read: decompiled mod and the game's v81 `PlayerControllerB` |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | necrowing | "Undefined target method" for its mask-use patch (`GrabbableObject.ActivateItemServerRpc` is `ActivateItemRpc` in v81) and a `TypeLoadException` for `DunGen.CoroutineHelper` (moved to DunGen.dll) in `HUDManager.Start`, so the stealth meter breaks; and its Clay Surgeon patch is invalid on v81, which stops the rest of its patching: a `NullReferenceException` every frame and **deaths that never finish** | The [v81 call fixer](#v81-call-fixer) loads a fixed copy: the patch aimed at `ActivateItemRpc`, the type pointed at DunGen.dll, its "every other use on the host" skip taken out (v81's call runs once there, not twice), the Clay Surgeon patch's call given v81's 4th argument, its RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | A clownfish's effects (speed, jump, reach) stayed **for good** when the fish was destroyed while they ran (its `OnDisable` undo throws after the first effect, and the death boost was never undone) | Takes back exactly what each effect added, when the fish goes or the round ends | [Surfaced clownfish](#surfaced-clownfish) - General / Enabled | one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) |
@@ -81,7 +85,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has forty-nine parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has fifty-two parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -102,7 +106,7 @@ It has forty-nine parts. The first three are older harmonizers of ours, with the
 | [Surfaced clownfish](#surfaced-clownfish) | (new, 0.1.6) | Surfaced's clownfish effects with the fish being destroyed (they stayed for good) |
 | [Moon page](#moon-page) | (new, 0.1.6) | Brutal Company Minus' numbers on the moons page with one line saying what they mean |
 | [Moon filter](#moon-filter) | (new, 0.1.12) | LethalLevelLoader's `filter weather` and `filter price` with DawnLib's `filter` command and moons page |
-| [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6) | Modded enemies and moons with the navmesh: an enemy left off it is put back |
+| [Enemies off the navmesh](#enemies-off-the-navmesh) | (new, 0.1.6; path requests 0.1.16) | Modded enemies and moons with the navmesh: an enemy left off it is put back; a path request it can't make gets "no path" without an error (SCP-939) |
 | [Join and leave handlers](#join-and-leave-handlers) | (new, 0.1.12) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
 | [Terminal after a leaver](#terminal-after-a-leaver) | (new, 0.1.12) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
 | [Older moons' dropship](#older-moons-dropship) | (new, 0.1.12) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
@@ -123,9 +127,12 @@ It has forty-nine parts. The first three are older harmonizers of ours, with the
 | [Boombox Controller belt slot](#boombox-controller-belt-slot) | (new, 0.1.13; fixed 0.1.14) | Small v81 fix for one mod: Boombox Controller's pick-up tip knows the belt slot (no error every frame) |
 | [SCP-498 mute](#scp-498-mute) | (new, 0.1.15) | ItemSCPs' SCP-498 alarm clock makes no sound (still scrap, still snoozable) |
 | [Loudness cap](#loudness-cap) | (new, 0.1.15) | Modded sounds are never louder than the game's loudest sound (only turns down; ramps held too) |
+| [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) | (new, 0.1.16) | A blocked ShipInventoryUpdated chute says so, naming what's in its tray, instead of showing no prompt |
+| [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
+| [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the forty-nine parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the fifty-two parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -1011,6 +1018,18 @@ nearest navmesh within 10 m (`NavMesh.SamplePosition`, the agent's own area mask
 logging one warning per enemy. If there's none, it logs that once and leaves the enemy. Enemies whose agent is off (flying,
 burrowing, carried) or that aren't walking anywhere are never touched. Files: `src/ModpackHarmonizer/OffMesh/`.
 
+**Path requests (0.1.16, queue 5fq).** `EnemyAI.SetDestinationToPosition(position, checkForPath: true)` asks the agent for a path
+(`NavMeshAgent.CalculatePath`). When the agent is turned off or not on the navmesh, Unity logs `"CalculatePolygonPath" can only be
+called on an active agent that has been placed on a NavMesh.` and the call returns false. [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) 1.0.4
+(`SCP939.Scripts.SCP939EnemyAI.SetDestinationClientRpc`) sends its destination to every player and each game makes that call; in a
+guest's log of 2026-12-06 Blame Finder named it for ~360 of those errors (first on 164 Dreck). A prefix (first) on
+`SetDestinationToPosition` answers false at once, changing nothing, when `checkForPath` is true and the agent is missing, turned off
+or off the navmesh: the same answer without the error. Once the agent is back on the navmesh (the AI-tick prefix above), requests
+go through as before. Calls without `checkForPath` ask no path and are left alone. Logged once per enemy type. Runs on every game.
+Checked (2026-12-06, [one player](test-logs/2026-12-06-0116-solo3), [two copies over LAN](test-logs/2026-12-06-0116-lan), [LAN with the parts off](test-logs/2026-12-06-0116-lan-off)): a Hoarding bug
+with its agent turned off asked for a path: on, false and 0 errors; off, false and 1 error. SCP-939 ran 25 s near the ship: the
+guest's game logged the error 31 times with the part off and 0 times with it on (the host 0 both times).
+
 Checked: loads and patches in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); not yet seen putting an enemy back
 <!-- /part: offmesh -->
 
@@ -1769,6 +1788,87 @@ ceiling is turned down to it. It only ever turns down.
 Files: `src/ModpackHarmonizer/ModFixes/LoudnessCap.cs`, `src/ModpackHarmonizer/ModFixes/LoudClips.cs`. Checked: Not run in a game by us: the user tests it live (2026-12-06). Code read: the game's `UnityEngine.AudioModule` (`AudioSource`, `AudioClip`) and the decompiled `SCP498Behavior`; the levels are the 2026-12-05 measurement (`friends-pack/loudness-2026-12-05.md`, not in this repo).
 <!-- /part: loudnesscap -->
 
+## ShipInventory chute blocked tip
+<!-- part: chuteblocked -->
+[ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 (LethalCompanyModding, plugin `org.lethalcompanymodding.shipinventoryupdated`; still its newest
+release on 2026-12-06). Queue 5fc, the user's words (2026-12-06): "there should be an error info where the prompt would be saying the chute is
+blocked. The behavior we were seeing is 'look at chute, no prompt at all'", then "Something was blocking it, but it wasn't
+intersecting at all. So the MPH fix is the way to go."
+
+**The problem.** `ShipInventoryUpdated.Scripts.ChuteRetrieve.FixedUpdate` looks for anything on the Props layer in a box at the
+chute's tray (`Physics.OverlapBoxNonAlloc` into its one-slot `_buffer`) and, while there is something, moves the store trigger to
+the "Ignore Raycast" layer, so your look ray passes through it (the item in the tray can be grabbed) and the chute shows nothing at
+all. The box is bigger than the tray looks, so the blocker can be an item that doesn't seem to touch the chute.
+
+**What this part does** (setting **ShipInventory chute blocked tip - General / Enabled**, on by default; nothing without
+ShipInventoryUpdated). Nothing in the chute changes. A postfix on `ChuteRetrieve.FixedUpdate` notes which chute is blocked and by
+what (the item's name from `_buffer`, else the object's name). A postfix (last) on `PlayerControllerB.SetHoverTipAndCurrentInteractTrigger`,
+for your own player only, when the game found nothing to show (no trigger, empty tip): if your look ray (`interactRay`, within
+`grabDistance`) meets a blocked chute's trigger and nothing in `interactableObjectsMask` is nearer (no tip through a wall), it shows
+the game's own crosshair tip `[Chute blocked: take out the Soccer ball]` (the stylebook's state form, no icon). Looking at the
+blocking item itself still shows `Grab : [E]`. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/ChuteBlocked.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | `org.lethalcompanymodding.shipinventoryupdated` | Automated runs (2026-12-06, [one player](test-logs/2026-12-06-0116-solo3), [two-copy LAN](test-logs/2026-12-06-0116-lan)): chute bought, a Soccer ball put in its tray; from where the game's own ray hovers the chute: `[Nothing to store]` before, `[Chute blocked: take out the Soccer ball]` while blocked, `[Nothing to store]` again once it was taken out; from behind the ship wall: no tip. Code read: its source (`ChuteRetrieve.cs`, `ChuteTrigger.cs`, `InteractionHelper.cs`) |
+<!-- /part: chuteblocked -->
+
+## Light cookie overflow
+<!-- part: cookieatlas -->
+Lethal Company itself (v81, HDRP), with moons and items that bring many lights. Queue 5fq, the user's pick (2026-12-06): "Wait, queue
+both": extra lights drop the cookie and draw plain, the nearest keep theirs; never a bigger atlas (video memory).
+
+**The problem.** HDRP packs the cookie (the pattern a flashlight or lamp throws) of every visible light into one atlas each frame:
+`LightCookieManager.NewFrame` forgets the last frame's requests, `ReserveSpace` asks a place for each cookie, and when they don't fit,
+`LayoutIfNeeded` re-packs them (`PowerOfTwoTextureAtlas.RelayoutEntries`). If that fails too, it logs `No more space in the 2D Cookie
+Texture Atlas. To solve this issue, increase the resolution of the cookie atlas in the HDRP settings.` and sets `m_NoMoreSpace`,
+and lights whose cookie found no place draw with a broken one, every frame. A guest's log of 2026-12-06 has it 355 times on 84 Junic.
+
+**What this part does** (setting **Light cookie overflow - General / Enabled**, on by default). A postfix on
+`UnityEngine.Rendering.HighDefinition.LightCookieManager.LayoutIfNeeded` reads `m_NoMoreSpace`. When it is set (once per frame at
+most), it lowers how many lights may keep a cookie by a fifth (at least one), finds every light with a cookie
+(`FindObjectsOfType<Light>`, only on those frames; directional lights, the sun and moon, are never touched), sorts them by
+distance from the camera you're looking through (`StartOfRound.activeCamera`), and sets `Light.cookie` to none on the farthest
+ones, keeping the old cookie to give back. It fits within a few frames. Every 2 seconds, while some draw plain, the nearest ones
+are picked again as you move. When the ship leaves (`StartOfRound.ShipHasLeft` postfix), every cookie is given back and the limit
+is lifted. A light whose cookie another mod changed meanwhile is left as it is. The game's own error line still shows for the
+frames before it fits, and the part logs a warning on the first three overflows (then every hundredth). The atlas size is not
+changed. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/CookieAtlas.cs`.
+
+Checked (2026-12-06, [one player](test-logs/2026-12-06-0116-solo3), [two-copy LAN](test-logs/2026-12-06-0116-lan), [parts off](test-logs/2026-12-06-0116-lan-off)): 64 test spot lights, each with
+its own 512x512 cookie, in view on 41 Experimentation. On: errors per second over 10 s `[15, 0, 0, 0, 0, 0, 0, 0, 0, 0]`; 60 lights
+drew plain and the 4 nearest kept their cookie. Off: the error every frame for the whole 10 s (see Testing).
+<!-- /part: cookieatlas -->
+
+## GetLootForKills values for guests
+<!-- part: lootvalues -->
+[GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) 1.2.5 (TheFluff, plugin `GoldenKitten.GetLootForKills`). Queue 5er, the user's words (2026-12-06):
+"[my friend] is seeing 0 value for scrap when she drops it in the ship, I'm seeing the correct value". Not a v81 break: a multiplayer bug in
+the one mod (the user's ruling 2026-12-02: fixing a supported mod's multiplayer drop bugs is allowed).
+
+**The problem.** `GetLootForKills.Patches.KillPatch.DropItemHost` (on the host) spawns the loot item, sets its value, then calls
+`KillPatch.SyncScrapValuesClientRpc(PlayerControllerB, NetworkObjectReference[], int[])`. That method (and `DropItemServerRpc`) is a
+static method that only carries the `[ClientRpc]` attribute: the DLL was never run through Netcode's patcher (no `__rpc_handler`,
+no `__beginSendClientRpc`), so it is an ordinary local call on the host. Guests get the item but not its value: its scan node, the
+"collected" box when it's put in the ship and the round's total show $0. The host log of 2026-12-06 has 127 "clientRPC scrap values
+length" lines; every log of the guest has none.
+
+**What this part does** (setting **GetLootForKills values for guests - General / Enabled**, on by default; every player needs it
+on). A postfix on `SyncScrapValuesClientRpc`, on the host, sends each item's network id and value to every guest (named message
+`ModpackHarmonizer.LootValues`). Each guest's game sets them as that method would have: `itemProperties.isScrap`, `SetScrapValue`
+(scan node text) and `RoundManager.totalScrapValueInLevel`. An item that hasn't arrived yet gets its value when it starts
+(`GrabbableObject.Start` postfix). Messages that don't come from the host are ignored. Nothing changes on the host. The random
+mesh/material variant GetLootForKills picks is not sent (looks only). Not fixed: when a guest's game owns the dying enemy,
+GetLootForKills runs `DropItemHost` there and the spawn fails ("Problem Dropping Item"); not seen in the logs.
+Files: `src/ModpackHarmonizer/ModFixes/LootValues.cs`.
+
+| Mod | Version | Plugin | Checked |
+|---|---|---|---|
+| [GetLootForKills](https://thunderstore.io/c/lethal-company/p/TheFluff/GetLootForKills/) | 1.2.5 | `GoldenKitten.GetLootForKills` | Automated two-copy LAN runs (2026-12-06): the host dropped an Old phone through `DropItemHost` with value 77; [on](test-logs/2026-12-06-0116-lan), the guest's copy was worth 77 (scan node `Value: $77`); [off](test-logs/2026-12-06-0116-lan-off), 0. Code read: decompiled mod (`KillPatch`) |
+<!-- /part: lootvalues -->
+
 ## Keybinds
 <!-- part: keybinds -->
 Her words (queue 5cc + 5cf, 2026-12-05): "create a mod harmonizer patch to automatically fix keybind conflicts, and to try to always
@@ -1991,7 +2091,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips) |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs` and `LoudClips.cs` (its list of loud clips), `ChuteBlocked.cs`, `CookieAtlas.cs`, `LootValues.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -2075,6 +2175,7 @@ mod's own Harmony name.
 | `StartOfRound.OnPlayerDC` | Prefix + Postfix | Terminal after a leaver | A leaving player's terminal (or other trigger) is freed on every game, as when they step off it; the terminal's light and "in use" go off |
 | `ItemDropship.Start` | Postfix | Older moons' dropship | A dropship with no ropes (a moon made before v55) gets a hidden stand-in rope |
 | `EnemyAI.DoAIInterval` | Prefix (first) | Enemies off the navmesh | An enemy walking while off the navmesh is warped to the nearest navmesh within 10 m |
+| `EnemyAI.SetDestinationToPosition(Vector3, bool)` | Prefix (first) | Enemies off the navmesh | With `checkForPath` and an agent that is missing, off or off the navmesh: answers false without asking the agent |
 | `StartOfRound.ShipHasLeft` | Postfix | Enemies off the navmesh | Forgets the round's enemies |
 | `RoundManager.SpawnRandomOutsideEnemy` | Prefix (last), Finalizer | Outside spawn hold | Before the hour, dangerous outside monsters are `spawningDisabled` for that call only |
 | `LungProp.Start` | Postfix (in place of Lethal Radiation's, which it takes out) | Lethal Radiation | With Lethal Radiation's value override on: the higher of its value and Facility Meltdown's stays (Lethal Radiation's alone without Facility Meltdown's override) |
@@ -2088,6 +2189,12 @@ mod's own Harmony name.
 | `ShipInventoryUpdated.Scripts.ChuteStore.StoreHeldItem` (ShipInventoryUpdated) | Transpiler | ShipInventory chute | Its one `DestroyItemInSlotAndSync(currentItemSlot)` call removes the slot the stored item is really in (50 for the belt) |
 | `PlayerControllerB.DestroyItemInSlotAndSync`, `PlayerControllerB.DestroyItemInSlot` | Prefix (first) | Item slot guard | Skips a call for a slot that doesn't exist, with a warning naming the caller |
 | `BoomboxController.Vision.VisionManager.FirstEmptyItemSlot` (Boombox Controller) | Prefix | Boombox Controller belt slot | The same answer without reading `ItemSlots[50]` |
+| `ShipInventoryUpdated.Scripts.ChuteRetrieve.FixedUpdate` (ShipInventoryUpdated) | Postfix | ShipInventory chute blocked tip | Notes whether the chute is blocked and by what |
+| `PlayerControllerB.SetHoverTipAndCurrentInteractTrigger` | Postfix (last) | ShipInventory chute blocked tip | Your own player, nothing else shown, looking at a blocked chute: the tip `[Chute blocked: take out the ...]` |
+| `UnityEngine.Rendering.HighDefinition.LightCookieManager.LayoutIfNeeded` (HDRP) | Postfix | Light cookie overflow | When the atlas is full, the farthest lights' cookies are set to none (given back as you move and when the ship leaves) |
+| `StartOfRound.ShipHasLeft` | Postfix | Light cookie overflow | Gives every cookie back |
+| `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
+| `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
 | `ItemSCPs.SCP.SCP498Behavior.Update` (ItemSCPs) | Postfix | SCP-498 mute | Sets `mute` on its alarm source and its entrance portal sources |
 | `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix | Loudness cap | A clip over the ceiling: the source's volume turned down and kept down (watch list, `LateUpdate`) |
 | `UnityEngine.AudioSource.PlayOneShot(AudioClip)`, `.PlayOneShot(AudioClip, float)` | Prefix | Loudness cap | The volume scale lowered to the ceiling; above 1 never for a modded object's unknown clip |
@@ -2118,7 +2225,7 @@ sections that start with the part's name:
 - **Tweaks - General / Lines / Picks**: who can change the lobby-wide lines at the terminal, each line's value and which mod does
   it, and the mod picks.
 - **Startup - General**, **MemeSoundboard - General**, **MirrorDecor - General**, **Tokucade Scrap - General**, **CreepyBrackens - General**,
-  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0, works at once), **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
+  **FasterItemDropship - General**, **RouteRandomRedexed - General**, **Quota - General**, **Kill money - General**, **Surfaced clownfish - General**, **Moon page - General**, **Enemies off the navmesh - General**, **Older moons dropship - General**, **Join and leave handlers - General**, **Terminal after a leaver - General**, **Fines window - General**, **Moon filter - General**, **SCP-3199 - General**, **SCP-966 - General**, **Observer - General**, **SCP-4666 - General**, **Lethal Casino - General**, **Symbiosis - General**, **Lethal Radiation - General**, **Fairer Fire Exits - General**, **Brutal Company Minus - General**, **Rats - General**, **Rolling Giant - General**, **Emergency Dice - General**, **Huntdown - General**, **SCP-427-1 - General**, **Surfaced sea mines - General**, **LethalHands tulip snakes - General**, **ShipInventory chute - General**, **Item slot guard - General**, **Boombox Controller belt slot - General**, **SCP-498 mute - General**, **Loudness cap - General** (also `Ceiling (dB)`: 0, from -6 to 0, works at once), **ShipInventory chute blocked tip - General**, **Light cookie overflow - General**, **GetLootForKills values for guests - General**, **v81 call fixer - General**: `Enabled` (on by default) for each fix; each works
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
@@ -2136,6 +2243,22 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.16 parts (2026-12-06, automated, one player and two copies of the game on one PC)
+Debug build of the 0.1.16 code. Profile: ShipInventoryUpdated 2.0.10, GetLootForKills 1.2.5, SCP-939 1.0.4, Blame Finder 0.2.0, the
+core essentials and their dependencies (28 mods, settings from the friends pack). A local diagnostic plugin (not published) did the
+steps on 41 Experimentation; the host did all of them, the guest (LAN) read the loot value and counted path errors. Saves were
+put back byte for byte after each run.
+
+| Run | Path request, agent off | SCP-939, 25 s | Guest's loot value | Chute tip while blocked | Cookie errors per second (10 s) |
+|---|---|---|---|---|---|
+| [one player](test-logs/2026-12-06-0116-solo3), parts on | false, 0 errors | 0 errors | (no guest) | `[Chute blocked: take out the Soccer ball]`; none through the wall | 15, then 0; 4 nearest kept their cookie |
+| [LAN](test-logs/2026-12-06-0116-lan), parts on | false, 0 errors | 0 errors (host and guest) | **$77** (host $77) | same | 15, then 0 |
+| [LAN](test-logs/2026-12-06-0116-lan-off), parts off | false, **1 error** | host 0, **guest 31 errors** | **$0** (host $77) | (the script left this part on in this run; see the next row) | **40 to 46 every second**, all 64 kept their cookie |
+| [one player](test-logs/2026-12-06-0116-solo-off), parts off | false, 1 error | 0 errors | (no guest) | **no tip at all** (the bug) | 54 to 61 every second |
+
+Other error lines in these runs: none. With the parts on, the only error lines were the 15 cookie-atlas lines of the first second.
+Two earlier one-player runs only fixed the diagnostic plugin's aiming and are not kept.
 
 ### Alone (2026-12-03, automated smoke run, one player)
 The Release build after "nothing on screen but the terminal menu", with only Interactive Terminal API, InputUtils and

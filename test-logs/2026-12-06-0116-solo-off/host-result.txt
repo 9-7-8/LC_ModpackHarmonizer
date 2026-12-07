@@ -1,0 +1,20 @@
+   16.1 s  main menu (LAN: True)
+   27.3 s  hosting, in the ship: True
+   70.4 s  landed on 41 Experimentation: True
+   81.5 s  RESULT PATH: agent on -> True; agent off -> False (expect False); CalculatePolygonPath errors during the calls: 1 (expect 0)
+   81.6 s  SCP-939 spawned: True (SCP 939)
+  106.6 s  RESULT SCP939: host CalculatePolygonPath errors in 25 s: 0
+  106.7 s  LOOT dropped Old phone: id 219, host value 77
+  111.8 s  chute unlockable index 34 (ship inventory)
+  112.3 s  chute at (3.17, 1.28, -12.00), tray (3.17, 0.95, -12.13), trigger layer InteractableObject
+  112.6 s  CHUTE stance 0: wall in the way, tip '' {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  113.7 s  CHUTE stance 3: hovers the trigger, tip '[Nothing to store]' {vanilla hit nothing; chute missed}
+  113.7 s  CHUTE blocker Soccer ball placed in the tray
+  115.7 s  trigger layer now Ignore Raycast
+  116.7 s  RESULT CHUTE blocked, from the usable stance: ' {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' | ' {vanilla hit nothing; chute missed}' (expect '[Chute blocked: take out the Soccer ball]')
+  117.0 s  RESULT CHUTE blocked, through the wall: '' (expect empty) {vanilla hit ShipInside layer 8 tag Aluminum at 0.48; chute missed}
+  119.4 s  CHUTE tip after taking it out: '[Nothing to store]', trigger layer InteractableObject
+  120.7 s  COOKIE made 64 spot lights with their own 512x512 cookie in view (HDAdditionalLightData: True)
+  130.8 s  COOKIE kept-cookie ranks by distance from the gameplay camera: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63]; activeCamera MainCamera at 0.0 m from it
+  130.8 s  RESULT COOKIE: atlas errors per second over 10 s: [54, 60, 61, 60, 60, 61, 59, 59, 60, 60] (expect a few at first, then 0); 'cannot fetch' errors 0; 0 of 64 lights draw plain; of the 64 nearest 0 plain (expect 0)
+  130.8 s  host total CalculatePolygonPath errors: 1

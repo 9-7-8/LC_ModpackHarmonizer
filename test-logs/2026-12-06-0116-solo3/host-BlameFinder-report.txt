@@ -1,0 +1,121 @@
+Blame Finder 0.2.0 report
+Written 2026-12-06 17:05:53, 1 min 58 s after the game started. Now: on the moon (41 Experimentation).
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 20.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  No mod named: 1 distinct error, 15 times
+  In total: 15 errors (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 20 DLLs in 0.2 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.2 s  Blame Finder's preloader started     147 MB
+        2.1 s  preloader done                       168 MB
+        4.1 s  chainloader ready                    850 MB
+       10.6 s  plugins loaded                       1,161 MB
+       30.2 s  main menu                            3,516 MB
+       39.0 s  in the ship (first time)             4,134 MB
+  Highest commit up to the main menu: 3,565 MB.
+  Highest commit so far: 5,024 MB; now 5,024 MB.
+
+  Slowest plugins to load (20 plugins took 5.7 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+      1.47 s  Modpack Harmonizer 0.1.16  (9_7_8-Modpack_Harmonizer)
+      0.99 s  BaconMemory 1.1.0  (baconya-BaconMemory)
+      0.52 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.49 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.43 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.42 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.37 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.27 s  ShipInventoryUpdated 2.0.10  (LethalCompanyModding-ShipInventoryUpdated)
+      0.20 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.14 s  LethalLib 1.2.0  (Evaisa-LethalLib)
+      0.12 s  SCP939 1.0.4  (ProjectSCP-SCP939)
+      0.07 s  Blame Finder 0.2.0  (9_7_8-BlameFinder)
+      0.06 s  TooManySuits 2.0.4  (Verity-TooManySuits)
+      0.05 s  ReservedFlashlightSlot 2.0.10  (FlipMods-ReservedFlashlightSlot)
+      0.04 s  More Suits 1.5.4  (x753-More_Suits)
+
+  Asset bundles by mod, most memory first (7 mods; 8 bundles loaded at once, 0 in the background, 61 asset loads):
+     memory    time  bundles  assets  mod
+       112 MB   0.11 s      2      27  notnotnotswipez-MoreCompany
+        35 MB   0.18 s      1      19  AinaVT-LethalConfig
+        22 MB   0.05 s      1       3  ProjectSCP-SCP939
+         7 MB   0.08 s      1       5  LethalCompanyModding-ShipInventoryUpdated
+         6 MB   0.05 s      1       1  Evaisa-LethalLib
+         1 MB   0.03 s      1       1  Verity-TooManySuits
+         1 MB   0.05 s      1       5  Rune580-LethalCompany_InputUtils
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      9.01 s at 10.6 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      4.58 s at 25.6 s, after: [ainavt.lc.lethalconfig] Injecting mod config menu into main menu...
+              next line: [MoreCompany] LANMenu startLAN Patched
+      3.15 s at 22.1 s, after: [Unity Log] Saving changed settings
+              next line: [BaconMemory] Game sounds: freed 303 of the game's sounds after InitSceneLANMode loaded, 89 MB unpacked
+      1.99 s at 2.1 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      0.62 s at 5.3 s, after: [BepInEx] Loading [BaconMemory 1.1.0]
+              next line: [HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDa…
+      0.62 s at 21.0 s, after: [Blame Finder] Missing method scan: 20 DLLs checked in 0.22 s on a background thread, 0 problem(s).
+              next line: [Unity Log] dxgi: swapchain SetFullscreenState failed (887a0022).
+      0.57 s at 19.9 s, after: [BaconMemory] Game sounds: freed 3 of the game's sounds after InitSceneLaunchOptions loaded, 1 MB unpac…
+              next line: [StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+      0.52 s at 20.5 s, after: [Blame Finder] Indexed 20 plugins in 19 ms on the main thread.
+              next line: [Blame Finder] Missing method scan: 20 DLLs checked in 0.22 s on a background thread, 0 problem(s).
+      0.49 s at 7.1 s, after: [ReservedItemSlotCore-2.0.55] BindingConfigs
+              next line: [ReservedItemSlotCore-2.0.55] ReservedItemSlotCore loaded
+      0.47 s at 1.6 s, after: [BepInEx] Patching [Unity.InputSystem] with [TypeLoadExceptionFixer.Patcher]
+              next line: [Trace] [LethalLevelLoader.Patcher] Patching...
+  Blame Finder's own measuring took 5 ms.
+
+ERRORS BY MOD
+
+=== No mod named: 1 distinct error, 15 times
+[1] No more space in the 2D Cookie Texture Atlas. To solve this issue, increase the resolutio… in LightCookieManager.LayoutIfNeeded: 15 times, first seen on the moon (41 Experimentation) at 17:05:48
+    Error from Unity's log: No more space in the 2D Cookie Texture Atlas. To solve this issue, increase the resolution of the cookie atlas in the HDRP settings.
+    Why: no mod code in the stack (only the game, Unity or BepInEx)
+    Mods patching LightCookieManager.LayoutIfNeeded: Modpack Harmonizer (postfix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      UnityEngine.Rendering.HighDefinition.LightCookieManager.DMD<UnityEngine.Rendering.HighDefinition.LightCookieManager::LayoutIfNeeded> (captured)
+      UnityEngine.Rendering.HighDefinition.HDGpuLightsBuilder.Build (captured)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.PrepareGPULightdata (captured)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.PrepareLightsForGPU (captured)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.ExecuteRenderRequest (captured)
+      UnityEngine.Rendering.HighDefinition.HDRenderPipeline.Render (captured)
+      UnityEngine.Rendering.RenderPipeline.InternalRender (captured)
+      UnityEngine.Rendering.RenderPipelineManager.DoRenderLoop_Internal (captured)
+
+PLUGINS (20)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  GetLootForKills 1.0.0 (GoldenKitten.GetLootForKills) from TheFluff-GetLootForKills 1.2.5
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  MH 0116 test 0.0.1 (local.mh0116) from MH0116
+  Modpack Harmonizer 0.1.16 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.15
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  SCP939 1.0.4 (project_scp.scp939) from ProjectSCP-SCP939 1.0.4
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

@@ -1,0 +1,5 @@
+   15.5 s  main menu (LAN: True)
+   26.7 s  joined: True (attempts 1)
+   26.7 s  client player controlled: True
+  109.5 s  RESULT LOOT client: item 225 Old phone value 0 (host 77); scan node: 'Value: '
+  140.8 s  RESULT client total CalculatePolygonPath errors: 31
