@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.22
+
+2026-12-07, GitHub pre-release. New part **Decals with no material** (on by default): a decal projector with no material (the
+Liminal Pools interior has two, in one of its rooms) made HDRP throw `ArgumentNullException` in `DecalSystem` (`DecalSet.SetCullResult`)
+and stop that frame's drawing part-way, from about 50 times a landing in a big pack to thousands in a small one. Now such a decal
+draws nothing, as it would anyway, and the log names it once per landing. It isn't tied to Liminal Pools: any interior, moon or item
+with such a decal is covered. Checked in automated one-player runs with Liminal Pools forced: thousands of errors with the part off,
+none with it on.
+
 ## 0.1.21
 
 2026-12-07, GitHub pre-release. Fixes 0.1.20's Quota part, which never started: one of its setting names

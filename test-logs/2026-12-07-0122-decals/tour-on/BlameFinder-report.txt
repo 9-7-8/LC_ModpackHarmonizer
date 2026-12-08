@@ -1,0 +1,139 @@
+Blame Finder 0.2.0 report
+Written 2026-12-07 15:20:42, 9 min 28 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 20.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  LiminalPoolRooms (theMenagerie-LiminalPools 1.0.17): 1 distinct error, 7 times
+  LethalLevelLoader (IAmBatby-LethalLevelLoader 1.7.13): 1 distinct error, 1 time
+  In total: 8 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 20 DLLs in 0.2 s.
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Seconds after the game process started, with the game's memory then
+  (commit: memory Windows has promised the game; running out of it crashes the game):
+        1.6 s  Blame Finder's preloader started     137 MB
+        3.1 s  preloader done                       171 MB
+        5.5 s  chainloader ready                    853 MB
+       20.3 s  plugins loaded                       1,294 MB
+       38.4 s  main menu                            3,726 MB
+       62.0 s  in the ship (first time)             4,369 MB
+  Highest commit up to the main menu: 3,762 MB.
+  Highest commit so far: 5,561 MB; now 5,525 MB.
+
+  Slowest plugins to load (20 plugins took 14.4 s in all). Each is the time from BepInEx's "Loading [plugin]"
+  line to the next one: the plugin's Awake, including its Harmony patches. Work it does later (Start, coroutines) isn't in it.
+      9.86 s  More Ship Upgrades 3.14.3  (malco-Lategame_Upgrades)
+      1.09 s  Modpack Harmonizer 0.1.22  (9_7_8-Modpack_Harmonizer)
+      0.87 s  BaconMemory 1.1.0  (baconya-BaconMemory)
+      0.45 s  MoreCompany 1.14.0  (notnotnotswipez-MoreCompany)
+      0.43 s  LethalLevelLoader 1.7.13  (IAmBatby-LethalLevelLoader)
+      0.40 s  Coroner 2.3.0  (EliteMasterEric-Coroner)
+      0.33 s  ReservedItemSlotCore 2.0.55  (FlipMods-ReservedItemSlotCore)
+      0.25 s  Lethal Company Input Utils 0.7.14  (Rune580-LethalCompany_InputUtils)
+      0.23 s  LethalConfig 1.4.6  (AinaVT-LethalConfig)
+      0.14 s  LethalLib 1.2.0  (Evaisa-LethalLib)
+      0.13 s  ShipInventoryUpdated 2.0.10  (LethalCompanyModding-ShipInventoryUpdated)
+      0.05 s  LiminalPoolRooms 1.0.17  (theMenagerie-LiminalPools)
+      0.04 s  ReservedFlashlightSlot 2.0.10  (FlipMods-ReservedFlashlightSlot)
+      0.03 s  Interactive Terminal API 1.3.3  (WhiteSpike-Interactive_Terminal_API)
+      0.03 s  Blame Finder 0.2.0  (9_7_8-BlameFinder)
+
+  Asset bundles by mod, most memory first (9 mods; 8 bundles loaded at once, 1 in the background, 250 asset loads):
+     memory    time  bundles  assets  mod
+       119 MB   0.19 s      1     188  malco-Lategame_Upgrades
+       112 MB   0.07 s      2      27  notnotnotswipez-MoreCompany
+       100 MB   0.31 s      0       3  (bundle not seen loading: drakospoolrooms)
+        39 MB   0.03 s      1       5  LethalCompanyModding-ShipInventoryUpdated
+        35 MB   0.09 s      1      19  AinaVT-LethalConfig
+         6 MB   0.05 s      1       1  Evaisa-LethalLib
+         1 MB   0.01 s      1       1  Verity-TooManySuits
+         0 MB   0.05 s      1       6  Rune580-LethalCompany_InputUtils
+         0 MB   0.00 s      0       0  theMenagerie-LiminalPools  + 1 in the background (27 MB of files, done by 23.6 s)
+    Memory is the change in the game's commit while that mod's bundles and assets loaded: approximate, because other
+    threads allocate at the same time (it can even be negative). Bundles loaded in the background (LethalLevelLoader's moons)
+    overlap, so only their file size is shown. Memory used by a mod's code isn't measured.
+
+  Longest pauses in the log before the main menu (the slow work happened after the first line):
+      8.79 s at 8.2 s, after: [BepInEx] Loading [More Ship Upgrades 3.14.3]
+              next line: [CSync] Successfully registered config instance InstanceKey { Guid = com.malco.lethalcompany.more…
+      5.83 s at 23.6 s, after: [LethalLevelLoader] Custom Content Processed. Unlocking Main Menu.
+              next line: [ReservedFlashlightSlot-2.0.10] Initializing hotkeys.
+      3.47 s at 34.9 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [MoreCompany] LANMenu startLAN Patched
+      3.22 s at 20.3 s, after: [LethalLevelLoader] Additional LethalLevelLoader Compatibilities Done.
+              next line: [LethalLevelLoader] drakospoolrooms.lethalbundle (27.23 MB) Loaded (15.31s)!
+      2.37 s at 3.1 s, after: [BepInEx] Preloader finished
+              next line: [BepInEx] BepInEx 5.4.23.5 - Lethal Company (4/5/2026 11:32:50 AM)
+      1.55 s at 33.1 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [BaconMemory] Game sounds: freed 303 of the game's sounds after InitSceneLANMode loaded, 89 MB unpacked
+      1.54 s at 31.4 s, after: [Unity Log] Failed to change display to ExclusiveFullscreen...reverting to FullscreenWindow
+              next line: [Unity Log] Saving changed settings
+      0.82 s at 2.3 s, after: [BepInEx] Patching [Unity.InputSystem] with [TypeLoadExceptionFixer.Patcher]
+              next line: [Trace] [LethalLevelLoader.Patcher] Patching...
+      0.73 s at 29.6 s, after: [BaconMemory] Game sounds: freed 3 of the game's sounds after InitSceneLaunchOptions loaded, 1 MB unpac…
+              next line: [StaticNetcodeLib] Patched ReportCauseOfDeathServerRpc!
+      0.52 s at 6.1 s, after: [BepInEx] Loading [BaconMemory 1.1.0]
+              next line: [HarmonyX] AccessTools.TypeByName: Could not find type named loaforcsSoundAPI.SoundPacks.SoundPackDa…
+  Blame Finder's own measuring took 10 ms.
+
+ERRORS BY MOD
+
+=== LiminalPoolRooms (theMenagerie-LiminalPools 1.0.17): 1 distinct error, 7 times
+[1] ArgumentException: 7 times, first seen while the ship was leaving 41 Experimentation at 15:14:27
+    Exception from Unity's log: ArgumentException: Serialization has not been generated for type System.Single. This can be addressed by adding a [GenerateSerializationForGenericParameterAttribute] to your generic class that serializes this value (if you are using one), adding [GenerateSerializationForTypeAttribute(typeof(System.Single)] to the class or method that is attempting to serialize it, or creating a field on a Network…
+    Why: most likely LiminalPoolRooms: first mod code in the stack
+    Stack:
+      Unity.Netcode.FallbackSerializer`1[T].ThrowArgumentError () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0061)
+      Unity.Netcode.FallbackSerializer`1[T].Duplicate (T& value, T& duplicatedValue) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0015)
+      Unity.Netcode.FallbackSerializer`1[T].Unity.Netcode.INetworkVariableSerializer<T>.Duplicate (T& value, T& duplicatedValue) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+      Unity.Netcode.NetworkVariableSerialization`1[T].Duplicate (T& value, T& duplicatedValue) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_0000)
+      Unity.Netcode.NetworkVariable`1[T].OnInitialize () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_000D)
+      Unity.Netcode.NetworkVariableBase.Initialize (Unity.Netcode.NetworkBehaviour networkBehaviour) (at <97ae41d8913f4f12b6133336c5f4f494>:IL_006E)
+      PooluginRooms.SliderGoonSesh.__initializeVariables () (at <234b121804ec4b0ea61580c57ecdde3a>:IL_001E)
+      Unity.Netcode.NetworkBehaviour.InitializeVariables () (at <97ae41d8913f4f12b6133336c5f4f494>:IL_003D)
+
+=== LethalLevelLoader (IAmBatby-LethalLevelLoader 1.7.13): 1 distinct error, 1 time
+[2] Could not match 'globalTimeSpeedMultiplier' field. in ILManipulator.WriteTo: 1 time, first seen starting up at 15:11:03
+    Error from log source "LethalLevelLoader": Could not match 'globalTimeSpeedMultiplier' field.
+    Why: most likely LethalLevelLoader: first mod code in the stack when it was logged
+    Also in the stack: LethalLevelLoader.Patcher.dll (LethalLevelLoader.Patcher.dll)
+    Mods patching Chainloader.Start: BepInExFasterLoadAssetBundles (postfix), LethalLevelLoader.Patcher (postfix)
+    Stack when it was logged (Unity gave none; Blame Finder took it):
+      LethalLevelLoader.DebugHelper.LogError (captured)
+      LethalLevelLoader.TimeOfDayPatches.TimeOfDayMoveGlobalTime_Transpiler (captured)
+      System.Reflection.RuntimeMethodInfo.InternalInvoke (captured)
+      System.Reflection.RuntimeMethodInfo.Invoke (captured)
+      System.Reflection.MethodBase.Invoke (captured)
+      HarmonyLib.Internal.Patching.ILManipulator.ApplyTranspilers (captured)
+      HarmonyLib.Internal.Patching.ILManipulator.DMD<HarmonyLib.Internal.Patching.ILManipulator::WriteTo> (captured)
+      HarmonyLib.Public.Patching.HarmonyManipulator.WriteTranspilers (captured)
+
+PLUGINS (20)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.0 (nine78.blamefinder) from 9_7_8-BlameFinder 0.2.0
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  LiminalPoolRooms 1.0.17 (LiminalPoolRooms) from theMenagerie-LiminalPools 1.0.17
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.22 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.19
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4

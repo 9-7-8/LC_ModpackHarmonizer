@@ -32,6 +32,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [Huntdown](https://thunderstore.io/c/lethal-company/p/doggosuki/Huntdown/) 1.6.5 | A hunt's reward could be an Emergency Dice die it couldn't find by name: an error, and the reward came late or never (not a v81 break) | Rewards are always items the game has | Automated one-player run: the Sacrificer die found, reward spawned, 0 errors |
 | [Lethal Casino](https://thunderstore.io/c/lethal-company/p/mrgrm7/LethalCasino/) 1.1.3 | An error at the main menu, and betting at the roulette threw an error | Both work; **no Casino v81 Patch needed** (fine to keep it too) | Main menu and a roulette bet checked in one-player game runs |
 | Lethal Company itself (v81, not a mod) | With many modded lights, "No more space in the 2D Cookie Texture Atlas" every frame and some lights drawn wrong | The farthest lights draw plain light, the nearest keep their pattern; all come back when the ship leaves (the atlas isn't made bigger) | Automated runs: errors stopped within a second on, every second off |
+| Lethal Company itself (v81, not a mod) | An interior with a decal that has no material (Liminal Pools has two) made the game throw an error in its decal drawing over and over, and skip part of the frame | That decal simply draws nothing, as it would anyway; works for any interior, moon or item with one | Automated runs with Liminal Pools: thousands of errors off, none on |
 | Lethal Company itself (v81, not a mod) | A player who left (or whose game froze) while at the terminal kept it busy for everyone until the lobby was hosted again | Every game frees the terminal when that player leaves | Automated two-copy LAN runs (2026-12-06): on, the other player could use it; off, it stayed busy |
 | [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 | With some interiors and moons (Tomb, LiminalPools, Liminal House, the FNAF moon) and Mirage, you loaded into fog with no ship, every time (trap copies it deleted stayed on the network list; not a v81 break) | Takes the deleted copies off that list | Automated one-player run of a 277-mod pack: no ship without it, every step passed with it |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) 23.0.2 | Punches almost never reached a Tulip Snake (its hitbox is tiny and on the ground; not a v81 break) | A punch hits a Tulip Snake wherever a shovel swing would | Automated LAN runs (2026-12-06): one punch killed a snake only a shovel reached; off, it missed |
@@ -153,6 +154,8 @@ this does the same.
   game. Now every player sees the real value, on the scanner and in the ship.
 - **Log full of "No more space in the 2D Cookie Texture Atlas"?** Moons with lots of lamps overflow the game's light-pattern
   space. Now the lamps farthest from you shine plain and the nearest keep their pattern; no error spam, no extra video memory.
+- **Log full of `ArgumentNullException` in `DecalSystem` on some interiors?** A decal that comes with no material (Liminal Pools
+  has two) made the game's decal drawing fail, again and again. Now such a decal just draws nothing; the log names it once.
 - **Loaded into fog with no ship?** Some interiors bring their own copies of the landmine, turret and spike trap; LethalLevelLoader
   deleted them but left them listed, and Mirage then failed as the save loaded. Now the deleted copies are taken off the list.
 - **SCP-939 filling the log with path errors?** Now a path it can't ask for gets "no path" quietly, as the game would answer anyway.
@@ -194,6 +197,15 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
+
+<details><summary>Test runs for 0.1.22 (automated, one player)</summary>
+
+| Run | Result |
+|---|---|
+| Liminal Pools forced, six landings, part off (two runs) | 11,795 and 5,677 decal errors; a forced empty result set threw every time |
+| Same, part on (four runs) | 0 decal errors; every forced empty result set was caught; the log named the empty decals |
+
+</details>
 
 <details><summary>Test run for 0.1.21 (automated, one player)</summary>
 
