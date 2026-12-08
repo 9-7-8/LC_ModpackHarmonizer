@@ -51,6 +51,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) 1.0.4 | Hundreds of "CalculatePolygonPath can only be called on an active agent" errors on every player's game (not a v81 break) | A path request it can't make gets "no path" at once, without the error | Automated runs: 0 errors on, an error off |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) 1.2.0 | **Every player death threw an error** (with SnowyLib 1.28.0) | Fixed | Loads in one game run |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) 1.1.7 | Hit by another monster, it froze with an error every moment | Goes back to roaming | Loads in one game run |
+| [SCP-999](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP999/) 2.4.0 with SnowyLib 1.29.0 | Once a monster with no eyes was on the map (the Ghost Girl, a worm, Locust Bees, Biodiversity's Prototax...), SCP-999 threw an error every moment and stopped thinking | It looks at that monster's body instead | Automated runs in a copy of a big pack: 2,243 errors off, none on |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | The chute removed the slot you had selected, not always the one the stored item was in (belt slot, extra slots); a friend's game crashed right after the host stored a belt item | The chute removes the slot the stored item is really in | Automated two-copy LAN runs (2026-12-07), on and off |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 | With anything in its tray, the chute took nothing and showed no prompt at all, so it looked broken (not a v81 break) | It says "[Chute blocked: take out the ...]" naming what's in the way | Automated runs, one player and two-copy LAN |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) 2.1.4 | Its mask hook and stealth meter broke; **an error every moment, and a death never finished** | A fixed copy loads (v81 call fixer) | Loads in one game run; latest fix not run yet |
@@ -156,6 +157,8 @@ this does the same.
   space. Now the lamps farthest from you shine plain and the nearest keep their pattern; no error spam, no extra video memory.
 - **Log full of `ArgumentNullException` in `DecalSystem` on some interiors?** A decal that comes with no material (Liminal Pools
   has two) made the game's decal drawing fail, again and again. Now such a decal just draws nothing; the log names it once.
+- **SCP-999 frozen, log full of `NullReferenceException` in SnowyLib's `TargetClosestEnemy`?** SnowyLib looked for every
+  monster's eyes, and many have none. Now a monster with no eyes is looked at by its body.
 - **Loaded into fog with no ship?** Some interiors bring their own copies of the landmine, turret and spike trap; LethalLevelLoader
   deleted them but left them listed, and Mirage then failed as the save loaded. Now the deleted copies are taken off the list.
 - **SCP-939 filling the log with path errors?** Now a path it can't ask for gets "no path" quietly, as the game would answer anyway.
@@ -197,6 +200,15 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
+
+<details><summary>Test runs for 0.1.23 (automated, one player)</summary>
+
+| Run | Result |
+|---|---|
+| Copy of a ~300-mod pack + SCP-999, SCP-999 spawned for 40 s, part off | 2,243 SnowyLib errors (an eye-less Prototax was on the map) |
+| Same, part on | 0 SnowyLib or SCP-999 errors, two Prototax on the map |
+
+</details>
 
 <details><summary>Test runs for 0.1.22 (automated, one player)</summary>
 

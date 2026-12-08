@@ -1,0 +1,9 @@
+list
+prefabs
+spawned
+kill|Hoarding bug|player|5|bug killed
+kill|Bunker Spider|destroy|5|spider removed
+spawned
+kill|SCP-999|destroy|10|999 a|40
+kill|SCP999|destroy|10|999 b|40
+spawned

@@ -1,0 +1,78 @@
+DONE
+1 exceptions, 5 errors
+1 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   19.0 s  OK   reached the main menu
+   60.1 s  OK   new save, in the ship
+  102.5 s  OK   landed on 41 Experimentation (interior built: True)
+  187.5 s  FAIL kill tests: 4 kills, 1 didn't die or were stopped
+  190.5 s  OK   died
+  221.8 s  OK   ship took off, back in orbit
+  241.9 s  OK   alive again in orbit
+
+--- kill tests ---
+ENEMIES Aloe hp=6 ; AquaStingray hp=4 ; Arachnohead hp=2 ; Assimilated employee hp=28 ; Assimilated growth [can't die] hp=3 ; Baboon hawk (outside) hp=4 ; BagpipeGhost hp=6 ; BellCrab hp=3 ; BigEyes [can't die] hp=3 ; BigMouth hp=3 ; Blob [can't die] hp=3 ; Blood Witch hp=3 ; Boom bird (outside) hp=3 ; Bruce (outside) [can't die] hp=0 ; Bunker Spider hp=5 ; Bush Wolf (outside) hp=7 ; Butler Bees [can't die] hp=3 ; Butler hp=8 ; Cabinet hp=20 ; Cadaver Bloom hp=4 ; Cadaver Growths [can't die] hp=3 ; Centipede hp=3 ; Chair [can't die] hp=3 ; Clay Surgeon [can't die] hp=3 ; Cleaning Drone [can't die] hp=3 ; Coil Crab (outside) hp=3 ; Corpse Crawler [can't die] hp=3 ; CosmicFlowerman hp=5 ; CountryRoadCreature [can't die] hp=3 ; Crawler hp=4 ; Creaker hp=5 ; CryoStingray hp=4 ; Dark Spring [can't die] hp=3 ; Dingu [can't die] hp=999 ; Docile Locust Bees (outside) hp=3 ; DroopMan [can't die] hp=3 ; Duck hp=3 ; Earth Leviathan (outside) [can't die] hp=3 ; Elder (outside) hp=80 ; Emma [can't die] hp=99 ; EnforcerGhost hp=6 ; Feiopar (outside) hp=4 ; Floating head hp=10 ; Flowerman hp=5 ; ForestGiant (outside) hp=38 ; GiantKiwi (outside) hp=28 ; Gilded jester [can't die] hp=3 ; Girl [can't die] hp=3 ; Hailey [can't die] hp=99 ; HarpGhost hp=4 ; Hoarding bug hp=3 ; Honey stinger hp=3 ; Horse (outside) [can't die] hp=0 ; Ice Leviathan (outside) [can't die] hp=3 ; Infected Bunker Spider hp=5 ; Jester [can't die] hp=3 ; Lasso hp=3 ; LavaStingray hp=4 ; Leaf boy (outside) hp=3 ; Locker [can't die] hp=3 ; Maneater hp=5 ; Manticoil (outside) hp=2 ; Mantis Shrimp [can't die] hp=0 ; Masked (outside) ; Masked hp=4 ; Men-stalker hp=5 ; Mobile Turret [can't die] hp=3 ; MouthDog (outside) hp=12 ; Nemo (outside) hp=1 ; Nutcracker hp=5 ; Observer hp=3 ; Ogopogo (outside) hp=50 ; OilStingray hp=4 ; Peeper (outside) hp=1 ; PjonkGoose hp=15 ; Prototax (outside) [can't die] hp=1 ; Puffer [can't die] hp=3 ; RadMech (outside) [can't die] hp=3 ; Red Locust Bees (outside) [can't die] hp=3 ; Red pill hp=3 ; redGnome [can't die] hp=4 ; Rock (outside) hp=3 ; Roller [can't die] hp=3 ; RollingGiant (outside) [can't die] hp=3 ; RollingGiant [can't die] hp=3 ; Scary [can't die] hp=0 ; SCP 053 [can't die] hp=3 ; SCP 106 [can't die] hp=3 ; SCP 939 hp=4 ; scp1507 hp=1 ; scp1507Alpha hp=2 ; scp173 [can't die] hp=0 ; SCP-2006 [can't die] hp=0 ; SCP-3166 [can't die] hp=1 ; SCP-323-1 hp=20 ; SCP-427-1 hp=50 ; SCP682 hp=18 ; SCP-999 [can't die] hp=1 ; Shy guy [can't die] hp=100 ; Siren Head (outside) [can't die] hp=0 ; Skull [can't die] hp=0 ; Smile [can't die] hp=3 ; Snatcher hp=8 ; Soul Devourer (outside) hp=6 ; Soul Devourer Inside hp=6 ; Soul_Devourer (outside) hp=6 ; SparkTower (outside) hp=15 ; Spring hp=3 ; Stingray hp=4 ; The Fiend [can't die] hp=1000 ; Thing [can't die] hp=3 ; Tour Bus (outside) [can't die] hp=10 ; Tourist (outside) [can't die] hp=10000 ; T-rex (outside) hp=15 ; Tulip Snake (outside) hp=3 ; Urchin (outside) hp=2 ; Vermin (outside) hp=2 ; VileVendingMachine [can't die] hp=69 ; VoodooEnemy [can't die] hp=50
+PREFAB Assimilated growth (AssimilatedGrowth): eye is null (AssimilatedGrowth, WesleysInteriorTools)
+PREFAB BellCrab (BellCrab): eye is null (Surfaced.BellCrabAI, Surfaced)
+PREFAB Cabinet (Cabinet): eye is null (TheCabinet.TheCabinetAI, VectorV.TheCabinet)
+PREFAB Cadaver Growths (CadaverGrowthMasterAI): eye is null (CadaverGrowthAI, Assembly-CSharp)
+PREFAB Chair (Chair): eye is null (TheRollingChair.Chair, TheRollingChair)
+PREFAB Coil Crab (CoilCrab): eye is null (Biodiversity.Creatures.CoilCrab.CoilCrabAI, com.github.biodiversitylc.Biodiversity)
+PREFAB Docile Locust Bees (DocileLocustBees): eye is null (DocileLocustBeesAI, Assembly-CSharp)
+PREFAB Duck (DuckPrefab): eye is null (TestEnemy, Assembly-CSharp)
+PREFAB Earth Leviathan (SandWorm): eye is null (SandWormAI, Assembly-CSharp)
+PREFAB Emma (HangedGirl): eye is null (DressGirlAI, Assembly-CSharp)
+PREFAB Girl (DressGirl): eye is null (DressGirlAI, Assembly-CSharp)
+PREFAB Hailey (Hailey): eye is null (DressGirlAI, Assembly-CSharp)
+PREFAB Horse (Horse): eye is null (Surfaced.HorseAI, Surfaced)
+PREFAB Horse (Horse): eye is null (Surfaced.HorseAI, Surfaced)
+PREFAB Ice Leviathan (IceWorm): eye is null (SandWormAI, Assembly-CSharp)
+PREFAB Leaf boy (LeafBoi): eye is null (Biodiversity.Creatures.Critters.LeafyBoiAI, com.github.biodiversitylc.Biodiversity)
+PREFAB Mantis Shrimp (Mantisshrimp): eye is null (Surfaced.MantisshrimpAI, Surfaced)
+PREFAB Nemo (Nemo): eye is null (Surfaced.NemoAI, Surfaced)
+PREFAB Prototax (Prototax): eye is null (Biodiversity.Creatures.Critters.FungiAI, com.github.biodiversitylc.Biodiversity)
+PREFAB Red pill (TestCapsuleEnemy): eye is null (TestEnemy, Assembly-CSharp)
+PREFAB Rock (Rock): eye is null (Biodiversity.Creatures.Rock.RockAI, com.github.biodiversitylc.Biodiversity)
+PREFAB Scary (Scary): eye is null (Scary.ScaryAI, Surfaced)
+PREFAB Skull (SkullEnemy): eye is null (SkullEnemy.SkullEnemyAI, SkullEnemy)
+PREFAB Tour Bus (TourBus): eye is null (LethalAnomalies.TourBusAI, Zeldahu.LethalAnomalies)
+PREFAB Urchin (Urchin): eye is null (Surfaced.UrchinAI, Surfaced)
+PREFABS checked
+SPAWNED 1: 0 null, 0 destroyed, 0 without eye
+KILL bug killed: Hoarding bug by player: died at (-11.2, -219.6, 59.1)
+    enemy: hidden at -10000 after 3.7 s; still there at the end, at (-10000.0, -10000.0, -10000.0)
+    credits: 60 -> 60
+    item Hoarding Bug Sample (26) appeared after 0.0 s, now at (-11.1, -219.3, 58.4): 0.7 m from where it died
+    item Dead Hoarder Bug (79) appeared after 3.7 s, now at (-11.2, -218.6, 59.1): 0.9 m from where it died
+KILL spider removed: Bunker Spider by destroy: died at (-8.8, -219.6, 43.3)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    item Bunker Spider Sample (49) appeared after 0.0 s, now at (-9.5, -219.3, 43.2): 0.7 m from where it died
+    item Magnifying glass (25) appeared after 0.0 s, now at (-8.9, -219.6, 43.9): 0.6 m from where it died
+SPAWNED 2: 0 null, 0 destroyed, 0 without eye
+ALIVE 999 a: SCP-999 for 40 s: moved 409.2 m, from (6.5, -219.2, 52.4) to (-15.0, -3.4, 28.1); behaviour states 0; targeted a player: False
+KILL 999 a: SCP-999 by destroy: died at (-15.0, -3.4, 28.1)
+    enemy: removed after 0.0 s
+    credits: 60 -> 60
+    item Old phone (68) appeared after 0.0 s, now at (-15.3, -3.6, 27.9): 0.4 m from where it died
+    item Old phone (68) appeared after 0.0 s, now at (-15.2, -3.6, 27.5): 0.7 m from where it died
+KILL 999 b: no enemy called SCP999
+SPAWNED 5: 0 null, 0 destroyed, 2 without eye ; no eye: Prototax (Biodiversity.Creatures.Critters.FungiAI) ; no eye: Prototax (Biodiversity.Creatures.Critters.FungiAI)
+
+--- errors and exceptions ---
+[before the smoke test loaded] Exception: TypeLoadException: Failure has occurred while loading a type.
+    NaturalSelection.Script.Patch () (at ./Script.cs:231)
+    NaturalSelection.Script.Awake () (at ./Script.cs:124)
+    UnityEngine.GameObject:AddComponent(Type)
+    BepInEx.Bootstrap.Chainloader:DMD<BepInEx.Bootstrap.Chainloader::Start>()
+    UnityEngine.XR.Management.XRGeneralSettings:Awake()
+[main menu] Error: NetworkPrefab (SpikeRoofTrapHazard) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error: NetworkPrefab (TurretContainer) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (mineshaft-beacon): ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft. Installed: Buttery Fixes, More Ship Upgrades.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: 1 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
+    
+[landing] Error: Material 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' with Shader 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' doesn't have a texture property '_SoftMask'
+    

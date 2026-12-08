@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.23
+
+2026-12-08, GitHub pre-release. New part **SnowyLib: enemies with no eyes** (on by default): SnowyLib's "find the closest enemy"
+searches (used by SCP-999 from ProjectSCP) read every enemy's eyes, but many enemies have none (the game's Ghost Girl, Earth
+Leviathan, Cadaver Growths and Locust Bees, Biodiversity's Prototax and others: 25 types in a big pack). Once one was on the map, the
+search threw a `NullReferenceException` on every AI interval (thousands of times a round) and SCP-999 stopped thinking. Now an enemy
+with no eyes is looked at by its body. Enemies with eyes are untouched.
+
 ## 0.1.22
 
 2026-12-07, GitHub pre-release. New part **Decals with no material** (on by default): a decal projector with no material (the
