@@ -137,7 +137,6 @@ It has fifty-three parts. The first three are older harmonizers of ours, with th
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
-| [Swimming Lessons and Company R&D](#swimming-lessons-and-company-rd) | (new, 0.1.24) | With both installed, choose who unlocks swimming: Swimming Lessons' lessons (default), Company R&D's Float Vest research, or free |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
 | [PjonkGoose for guests](#pjonkgoose-for-guests) | (new, 0.1.18) | Registers PjonkGoose's network helper, which the mod never does, so a guest can create it when joining |
@@ -1990,31 +1989,11 @@ Files: `src/ModpackHarmonizer/ModFixes/SnowyEyes.cs`.
 Checked (2026-12-08, automated one-player runs, [logs](test-logs/2026-12-08-0123-snowyeyes/)): see Testing.
 <!-- /part: snowyeyes -->
 
-## Swimming Lessons and Company R&D
-<!-- part: swimming -->
-[Swimming Lessons](https://github.com/9-7-8/LC_SwimmingLessons) 0.1.0 with [Company R&D](https://github.com/9-7-8/company-rnd) 0.6.2.
-Added 2026-12-08 (queue 5cy).
-
-**The overlap.** Swimming Lessons lets the crew swim in water and float up out of quicksand once they buy its lessons. Company R&D's
-Float Vest (a passive research at its robots) also deals with water and quicksand: you sink and lose air more slowly. Neither breaks
-the other, but with both a pack has two ways to earn being safe in water, and players may want only one.
-
-**What this part does** (setting **Swimming Lessons and Company R&D - General / SwimmingUnlockedBy**, default `SwimmingLessons`; it
-only does something with both mods installed). It sets Swimming Lessons' public hook (`SwimmingLessonsMod.Api`, by reflection; no
-patches):
-- `SwimmingLessons`: Swimming Lessons decides (buy the lessons, or free by its own settings). Installing Swimming Lessons means you
-  want it, so this is the default.
-- `CompanyRnD`: swimming and swimming in sand unlock with Company R&D's Float Vest research (`Effects.LevelOf(player, "floatvest")`);
-  the lessons aren't sold (hidden in the store or Lategame Upgrades' menu; buying says why).
-- `Free`: everyone can swim from the start; the lessons aren't sold.
-The Float Vest's slower sinking and air loss works in all three. The host's choice counts for everyone (Swimming Lessons sends it with
-its own settings). Changes take effect at once.
-Files: `src/ModpackHarmonizer/ModFixes/SwimmingControl.cs`.
-
-Checked (2026-12-08, automated one-player runs on March in Rainy weather with Lategame Upgrades, Swimming Lessons' game test; its
-TESTING.md runs 15 to 18): each of the three choices, every check passed (CompanyRnD: locked without the Float Vest, unlocked once
-it's researched, then swimming and quicksand work).
-<!-- /part: swimming -->
+## Swimming Lessons and Company R&D (retired in 0.1.25)
+This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming
+Lessons 0.2.0 does that itself (`SwimmingLessonsUnlockedBy` / `SandLessonsUnlockedBy`: Store, Free or CompanyRnD, its own research
+project), so the part was taken out (her answer, 2026-12-08). Its `SwimmingUnlockedBy` setting does nothing now; set the lessons in
+Swimming Lessons instead.
 
 ## GetLootForKills values for guests
 <!-- part: lootvalues -->
@@ -2382,7 +2361,7 @@ All in `src/ModpackHarmonizer`. Each part's folder is its own namespace; nothing
 | `Kills/` | `Plan.cs` (what's installed and needed), `Patches.cs`, `VoidFix.cs`, `Holds.cs`, `Rewards.cs`, `Deaths.cs`, `Support.cs` |
 | `Tweaks/` | `GamePatches.cs`, `Lines.cs`, `Ways.cs`, `Picks.cs`, `Clashes.cs` |
 | `Saving/`, `Startup/`, `Soundboard/`, `Mirror/`, `Tokucade/`, `Brackens/`, `Dropship/`, `RouteRandom/`, `Quota/`, `Deadline/`, `KillMoney/`, `Clownfish/`, `MoonPage/`, `OffMesh/`, `OutsideHold/`, `CallFix/`, `MoonDropship/`, `JoinHandlers/`, `Leaver/`, `FinesWindow/`, `MoonFilter/` | The small parts: `Plugin.cs`, `Safety.cs` (the fix itself, or what the preloader did), `Menu.cs`; `Startup/Settings.cs`; `Mirror/MirrorCameraTarget.cs` and `Mirror/ResizeFix.cs`; `KillMoney/Rule.cs` (when it pays); `Quota/Carryover.cs` and `Quota/CompanyDeadline.cs` (0.1.20) |
-| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs`, `LoudClips.cs` (its list of loud modded clips) and `VanillaClips.cs` (the game's own clips), `EnemyLootUnique.cs`, `PjonkGooseUtils.cs`, `ChuteBlocked.cs`, `CookieAtlas.cs`, `DecalNoMaterial.cs`, `SnowyEyes.cs`, `SwimmingControl.cs`, `LootValues.cs`, `DeadNetworkPrefabs.cs`, `Posters.cs` |
+| `ModFixes/` | One small fix per mod: `ModFix.cs` (what each has: setting, safety switch, menu page) and `Scp3199.cs`, `Scp966.cs`, `Observer.cs`, `Scp4666.cs`, `Casino.cs`, `Symbiosis.cs`, `Radiation.cs`, `FireExits.cs`, `Scp4271.cs`, `Seamines.cs`, `TulipPunch.cs`, `ChuteSlot.cs`, `SlotGuard.cs`, `BoomboxBelt.cs`, `Scp498.cs`, `LoudnessCap.cs`, `LoudClips.cs` (its list of loud modded clips) and `VanillaClips.cs` (the game's own clips), `EnemyLootUnique.cs`, `PjonkGooseUtils.cs`, `ChuteBlocked.cs`, `CookieAtlas.cs`, `DecalNoMaterial.cs`, `SnowyEyes.cs`, `LootValues.cs`, `DeadNetworkPrefabs.cs`, `Posters.cs` |
 | `Keybinds/` | `Plugin.cs` (its settings), `Safety.cs` (reading every key, the fixed keys, moving and remembering), `Menu.cs` |
 | `../ModpackHarmonizer.Preloader/Patcher.cs` | The preloader: `Patcher` (BepInEx's patcher entry, patches no game file) and the startup part's `StartupFix` |
 | `../ModpackHarmonizer.Preloader/CallFixer.cs` | The v81 call fixer: `CallFixer` (the cached fixed copies and pointing loads at them) and `CallFixes` (the changes) |
@@ -2528,7 +2507,6 @@ sections that start with the part's name:
   from the next game start. The startup part's preloader reads its line straight from the file, before any mod loads.
 - **Deadline - General**: `Enabled` (on).
 - **Keybinds - General**: `Enabled` (on), `Core mods` (plugin GUIDs whose keys never move, in order), `Mods left alone`.
-- **Swimming Lessons and Company R&D - General**: `Enabled` (on), `SwimmingUnlockedBy` (`SwimmingLessons`, `CompanyRnD` or `Free`; the host's counts; at once).
 - **Outside spawn hold - General**: `Enabled` (on), and three that count at once: `Hold until hour` (default 11), `Also hold`, `Never hold`.
 - **Suits - IDs / Rack**: `MatchHostSuitIds` (each player's own, default on), `Order` (`LoadOrder` or `Name`) and `PackOrder`
   (plugin folder names to hang first), both the host's.
@@ -2543,6 +2521,12 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.25 Swimming part retired (2026-12-09, automated two-copy LAN run)
+Release zip with Swimming Lessons 0.2.0, Company R&D 0.8.0, the Core essentials and Blame Finder, on 61 March: menu, LAN join,
+land, client death, orbit. 0 host/client differences, 0 reparent errors, nothing from Modpack Harmonizer, Swimming Lessons or
+Company R&D in Blame Finder's reports; Swimming Lessons decides who unlocks the lessons on its own
+([logs](test-logs/2026-12-09-0125-lan/)).
 
 ### 0.1.24 Swimming Lessons and Company R&D (2026-12-08, automated runs, one player)
 Debug build of this part's code (the same code as the release). Profile: Swimming Lessons 0.1.0 (Debug, with its game test),

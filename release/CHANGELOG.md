@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.25
+
+2026-12-09, GitHub pre-release. **Removed the Swimming Lessons and Company R&D part** (added in 0.1.24). Swimming Lessons 0.2.0 has
+its own setting for each lesson (Store, Free or CompanyRnD, with its own research project), so the part isn't needed. Its
+`SwimmingUnlockedBy` setting does nothing now: set `SwimmingLessonsUnlockedBy` and `SandLessonsUnlockedBy` in Swimming Lessons instead.
+
 ## 0.1.24
 
 2026-12-08, GitHub pre-release. New part **Swimming Lessons and Company R&D** (only with both installed): choose who unlocks

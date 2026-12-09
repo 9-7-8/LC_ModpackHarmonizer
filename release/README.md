@@ -88,10 +88,6 @@ this does the same.
 - **Choose the rack's order:** as loaded or A to Z, with your favourite packs hung first. Shop suits stay buyable.
 - Warns about two packs with a suit of the same name.
 
-**Swimming** (Swimming Lessons with Company R&D)
-- Both installed? Choose who unlocks swimming and floating out of quicksand: Swimming Lessons' lessons (the default), Company
-  R&D's Float Vest research, or free for everyone. The Float Vest's slower sinking works in all three.
-
 **Quitting the game** (ReservedItemSlotCore)
 - No more error when you quit from a lobby with the reserved item slots installed.
 
@@ -204,6 +200,14 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 [report what happens](https://github.com/9-7-8/LC_ModpackHarmonizer/issues/new).
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
+
+<details><summary>Test runs for 0.1.25 (automated, two game copies)</summary>
+
+| Run | Result |
+|---|---|
+| Swimming Lessons 0.2.0 + Company R&D 0.8.0, LAN on March: join, land, client death, orbit | 0 differences between host and client, no errors from our mods |
+
+</details>
 
 <details><summary>Test runs for 0.1.23 (automated, one player)</summary>
 
