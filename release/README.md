@@ -88,6 +88,10 @@ this does the same.
 - **Choose the rack's order:** as loaded or A to Z, with your favourite packs hung first. Shop suits stay buyable.
 - Warns about two packs with a suit of the same name.
 
+**Swimming** (Swimming Lessons with Company R&D)
+- Both installed? Choose who unlocks swimming and floating out of quicksand: Swimming Lessons' lessons (the default), Company
+  R&D's Float Vest research, or free for everyone. The Float Vest's slower sinking works in all three.
+
 **Quitting the game** (ReservedItemSlotCore)
 - No more error when you quit from a lobby with the reserved item slots installed.
 

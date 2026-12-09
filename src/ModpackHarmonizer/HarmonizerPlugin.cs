@@ -52,6 +52,7 @@ namespace ModpackHarmonizer
     [BepInDependency("HexiBetterShotgun", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("ThePotato-scanFixForItemsFix", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("nine78.companyrnd", BepInDependency.DependencyFlags.SoftDependency)]
+    [BepInDependency("nine78.swimminglessons", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("butterystancakes.lethalcompany.meleefixes", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("x753.More_Suits", BepInDependency.DependencyFlags.SoftDependency)]
     [BepInDependency("TooManySuits", BepInDependency.DependencyFlags.SoftDependency)]
