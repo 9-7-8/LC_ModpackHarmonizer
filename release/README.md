@@ -211,6 +211,7 @@ The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in 
 |---|---|
 | Copy of a ~300-mod pack + SCP-999, SCP-999 spawned for 40 s, part off | 2,243 SnowyLib errors (an eye-less Prototax was on the map) |
 | Same, part on | 0 SnowyLib or SCP-999 errors, two Prototax on the map |
+| Swimming Lessons + Company R&D, each of the three SwimmingUnlockedBy choices, March in the rain | Every check passed: default = lessons sold; Company R&D = locked until the Float Vest is researched; Free = everyone swims |
 
 </details>
 

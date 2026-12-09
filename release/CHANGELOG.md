@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.24
+
+2026-12-08, GitHub pre-release. New part **Swimming Lessons and Company R&D** (only with both installed): choose who unlocks
+swimming and floating out of quicksand, with the setting `SwimmingUnlockedBy`: Swimming Lessons' lessons (the default), Company
+R&D's Float Vest research, or free for everyone. The Float Vest's slower sinking and air loss works in all three. The host's choice
+counts for everyone.
+
 ## 0.1.23
 
 2026-12-08, GitHub pre-release. New part **SnowyLib: enemies with no eyes** (on by default): SnowyLib's "find the closest enemy"

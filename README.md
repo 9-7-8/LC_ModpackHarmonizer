@@ -2544,6 +2544,17 @@ two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Fir
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
 
+### 0.1.24 Swimming Lessons and Company R&D (2026-12-08, automated runs, one player)
+Debug build of this part's code (the same code as the release). Profile: Swimming Lessons 0.1.0 (Debug, with its game test),
+Company R&D 0.6.2, Core essentials (Lategame Upgrades among them), Blame Finder. Swimming Lessons' game test on 61 March in Rainy
+weather (`--swimlessons-test --sl-weather=Rainy`): lessons in Lategame Upgrades' menu, rising, floating, sinking, climbing out of
+water and a sand pit, a fall into deep water, sinking in the game's quicksand and floating back up
+([logs](test-logs/2026-12-08-0124-swimming/)).
+- `SwimmingUnlockedBy = SwimmingLessons` (default): Swimming Lessons decides; all 17 checks pass (locked, bought, then everything works).
+- `CompanyRnD`: the lessons are hidden in Lategame Upgrades' menu; swimming and sand locked without the Float Vest, unlocked once
+  it's researched (set in Company R&D's save by the test); all 12 checks pass.
+- `Free`: the lessons are hidden; everyone swims from the start; all 11 checks pass.
+
 ### 0.1.23 SnowyLib: enemies with no eyes (2026-12-08, automated runs, one player)
 Release build. Profile: a copy of the friends pack (about 300 packages, Core essentials and Blame Finder 0.2.0 among them) plus
 ProjectSCP-SCP999 2.4.0 (SnowyLib 1.29.0 was in the pack). The Modpack Builder smoke test with kill steps: main menu, new save, land on

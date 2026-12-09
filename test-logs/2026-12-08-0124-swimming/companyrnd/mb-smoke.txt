@@ -1,0 +1,15 @@
+DONE
+0 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.5 s  OK   reached the main menu
+   40.7 s  OK   new save, in the ship
+   55.7 s  OK   found moon scene March
+   90.3 s  OK   landed on 61 March (interior built: True)
+  293.3 s  OK   died
+  324.9 s  OK   ship took off, back in orbit
+  345.0 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[loading] Error from LethalLevelLoader: Could not match 'globalTimeSpeedMultiplier' field.
+    
