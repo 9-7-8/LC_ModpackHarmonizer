@@ -1,0 +1,37 @@
+DONE
+0 exceptions, 1 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   15.6 s  OK   reached the main menu
+   40.9 s  OK   new save, in the ship
+   85.6 s  OK   landed on 41 Experimentation (interior built: True)
+  147.3 s  OK   kill tests: 4 kills, 0 didn't die or were stopped
+  150.3 s  OK   died
+  181.9 s  OK   ship took off, back in orbit
+  201.9 s  OK   alive again in orbit
+
+--- kill tests ---
+ENEMIES Baboon hawk (outside) hp=4 ; Blob hp=3 ; Bunker Spider hp=5 ; Bush Wolf (outside) hp=7 ; Butler Bees [can't die] hp=3 ; Butler hp=8 ; Cadaver Bloom hp=4 ; Cadaver Growths [can't die] hp=3 ; Centipede hp=3 ; Clay Surgeon [can't die] hp=3 ; Crawler hp=4 ; Docile Locust Bees (outside) hp=3 ; Earth Leviathan (outside) [can't die] hp=3 ; Feiopar (outside) hp=4 ; Flowerman hp=5 ; ForestGiant (outside) hp=38 ; GiantKiwi (outside) hp=28 ; Girl [can't die] hp=3 ; Hoarding bug hp=3 ; Jester [can't die] hp=3 ; Lasso hp=3 ; Maneater hp=5 ; Manticoil (outside) hp=2 ; Masked hp=4 ; MouthDog (outside) hp=12 ; Nutcracker hp=5 ; Puffer [can't die] hp=3 ; RadMech (outside) [can't die] hp=3 ; Red Locust Bees (outside) [can't die] hp=3 ; Red pill hp=3 ; Spring [can't die] hp=3 ; Stingray hp=4 ; Tulip Snake (outside) hp=3
+PLAYER near: off
+KILL thumper: Crawler by direct: died at (-6.8, -219.6, 67.8)
+    enemy: still there at the end, at (-6.8, -219.6, 67.8)
+    credits: 60 -> 60
+    item Orange Orb (119) appeared after 0.0 s, now at (-6.8, -219.6, 67.8): 0.0 m from where it died
+    item Magnifying glass (53) appeared after 0.0 s, now at (-6.7, -219.6, 67.6): 0.2 m from where it died
+KILL hoarder: Hoarding bug by direct: died at (19.6, -213.3, 69.5)
+    enemy: still there at the end, at (19.6, -213.3, 69.5)
+    credits: 60 -> 60
+    item Teeth (12) appeared after 0.0 s, now at (19.3, -213.3, 69.1): 0.5 m from where it died
+KILL spider: Bunker Spider by direct: died at (9.6, -213.3, 58.5)
+    enemy: still there at the end, at (9.6, -213.3, 58.5)
+    credits: 60 -> 60
+    item Spider Egg (333) appeared after 0.0 s, now at (9.6, -213.4, 58.5): 0.0 m from where it died
+    item Chemical jug (63) appeared after 0.0 s, now at (9.4, -213.2, 58.0): 0.6 m from where it died
+KILL masked: Masked by direct: died at (16.1, -213.3, 40.2)
+    enemy: still there at the end, at (16.1, -213.3, 40.2)
+    credits: 60 -> 60
+    item Chemical jug (63) appeared after 0.0 s, now at (16.3, -213.2, 40.4): 0.3 m from where it died
+
+--- errors and exceptions ---
+[loading] Error from LethalLevelLoader: Could not match 'globalTimeSpeedMultiplier' field.
+    

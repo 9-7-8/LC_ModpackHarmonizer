@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.26
+
+2026-12-09, GitHub pre-release. The kills part knows **Extermination Crew** (our mod: every killed monster drops vanilla scrap by
+how dangerous it is): no more "Not supported" warning for it. Its drops aren't unique items, so the part "EnemyLoot with
+GetLootForKills" leaves EnemyLoot's drops alone next to it, as before without GetLootForKills.
+
 ## 0.1.25
 
 2026-12-09, GitHub pre-release. **Removed the Swimming Lessons and Company R&D part** (added in 0.1.24). Swimming Lessons 0.2.0 has

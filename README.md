@@ -406,6 +406,7 @@ All of these were checked with Kill Enemies Harmonizer 0.1.0, before it became t
 ### Not fixed
 - **Enhanced Monsters and SellBodies can't be used together.** Enhanced Monsters tells BepInEx it's incompatible with SellBodies, so it isn't loaded. Pick one.
 - EnemyLoot's "Drop Mask" setting works the wrong way round (its mask drops only when it's off). That's inside EnemyLoot, and it's left as it is.
+- Extermination Crew (ours) drops one piece of vanilla scrap for each killed monster. It needs nothing from this part and gets no warning. Its drops aren't unique items, so EnemyLoot still drops its own loot next to them.
 - KillableEnemies kills enemies without the game's usual kill, so no other mod pays for those kills. That's how it works, and it's left as it is.
 - Body Remover 1.0.1 logs an error each time it removes an enemy ("Collection was modified"): it changes its list while going through it. That's inside Body Remover; enemies are still removed, a frame apart.
 - Mods we don't support that change enemy deaths get a warning in the log and on this part's terminal page. Their patches and settings are never changed.
@@ -2521,6 +2522,13 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.26 Extermination Crew known (2026-12-09, automated run, one player)
+Release zip with Extermination Crew 0.1.0, EnemyLoot 0.3.4 (no GetLootForKills), the Core essentials and Blame Finder 0.2.2, on
+41 Experimentation with the smoke test's kill steps (`--mb-kill`): Crawler, Hoarding bug, Bunker Spider and Masked killed.
+Each dropped one piece of Extermination Crew's tiered scrap; EnemyLoot added its Orange Orb (Crawler) and Spider Egg (Bunker
+Spider). The kills part logged no "Not supported" warning; the EnemyLoot part said it had nothing to do. Blame Finder: one
+error, LethalLevelLoader's known `globalTimeSpeedMultiplier` line; 0 reparent errors ([logs](test-logs/2026-12-09-0126-kills/)).
 
 ### 0.1.25 Swimming part retired (2026-12-09, automated two-copy LAN run)
 Release zip with Swimming Lessons 0.2.0, Company R&D 0.8.0, the Core essentials and Blame Finder, on 61 March: menu, LAN join,

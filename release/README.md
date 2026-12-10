@@ -201,6 +201,14 @@ checked against the mods' code. Back up your saves, make sure everyone has the s
 
 The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in a simulation, not in the game yet.
 
+<details><summary>Test runs for 0.1.26 (automated, one player)</summary>
+
+| Run | Result |
+|---|---|
+| Extermination Crew 0.1.0 + EnemyLoot 0.3.4, no GetLootForKills, on Experimentation: four monsters killed | Each dropped Extermination Crew's scrap; EnemyLoot's own loot dropped too (Orange Orb, Spider Egg); no "Not supported" warning, no errors from our mods |
+
+</details>
+
 <details><summary>Test runs for 0.1.25 (automated, two game copies)</summary>
 
 | Run | Result |

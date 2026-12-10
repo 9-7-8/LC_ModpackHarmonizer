@@ -27,6 +27,7 @@ namespace ModpackHarmonizer.Kills
         static readonly HashSet<string> Read = new HashSet<string>
         {
             "JS03.KeepEnemyPower", "nobutlerhornets.lc.eno.pm", "Ovchinikov.KillableEnemies.Main",
+            "nine78.exterminationcrew", // drops vanilla scrap by tier, nothing unique: EnemyLoot keeps its drops (her 5gh rule)
         };
 
         static IEnumerable<MethodBase> DeathMethods()
