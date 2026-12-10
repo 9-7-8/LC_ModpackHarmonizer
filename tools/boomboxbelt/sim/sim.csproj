@@ -4,7 +4,7 @@
        Build the Harmonizer first (dotnet build -c Release src/ModpackHarmonizer). -->
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><LangVersion>latest</LangVersion><PlatformTarget>x64</PlatformTarget>
-    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\Friends Pack</Profile>
+    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\Extermination Company Modpack</Profile>
     <Core>$(Profile)\BepInEx\core</Core>
     <GameManaged>C:\Program Files (x86)\Steam\steamapps\common\Lethal Company\Lethal Company_Data\Managed</GameManaged>
     <Harmonizer>..\..\..\src\ModpackHarmonizer\bin\Release\netstandard2.1\ModpackHarmonizer.dll</Harmonizer>
