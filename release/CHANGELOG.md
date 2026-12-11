@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.27
+
+2026-12-11, not released yet. New part **Smart Cupboard keeps what's kept**: SelfSortingStorage's Smart Cupboard forgot all its
+stored scrap when the whole crew died (and everything when fired), even when KeepScrap or another mod kept that scrap. Now it keeps
+exactly the stored items that were kept, and forgets the ones that were lost. Setting: Smart Cupboard keeps what's kept - General /
+Enabled (on).
+
 ## 0.1.26
 
 2026-12-09, GitHub pre-release. The kills part knows **Extermination Crew** (our mod: every killed monster drops vanilla scrap by

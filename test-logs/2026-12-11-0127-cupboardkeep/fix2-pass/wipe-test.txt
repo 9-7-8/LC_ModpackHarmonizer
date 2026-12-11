@@ -1,0 +1,14 @@
+Wipe Test started 2026-12-11 11:44:11
+NOTE  found: SmartCupboard True, SmartMemory True, Inventory True, ItemData True
+NOTE  Smart Cupboard: unlocked #36 'Smart Cupboard'
+NOTE  ShipInventory chute: no unlockable has Inventory
+NOTE  Smart Cupboard in the ship: True; ShipInventory instance: True
+NOTE  spawned three 'Magic 7 ball' in the ship (values 41, 42, 43)
+NOTE  holding 'Magic 7 ball' before storing
+BEFORE  floor item alive True; Smart Cupboard scrap entries 1; ShipInventory items 1
+NOTE  back in orbit; allPlayersDead was seen: True
+AFTER  floor item alive True; Smart Cupboard scrap entries 1; ShipInventory items 1; 'Magic 7 ball' objects in the ship: 2 (values 41,42)
+PASS  KeepScrap: scrap on the ship floor survives the team wipe
+PASS  Smart Cupboard: stored scrap survives the team wipe (1 -> 1)
+PASS  ShipInventory: stored scrap survives the team wipe (1 -> 1)
+DONE

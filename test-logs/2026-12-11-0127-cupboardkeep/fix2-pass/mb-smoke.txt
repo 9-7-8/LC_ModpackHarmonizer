@@ -1,0 +1,31 @@
+DONE
+1 exceptions, 6 errors
+0 error(s) logged before the smoke test loaded (read from LogOutput.log)
+
+   22.0 s  OK   reached the main menu
+   72.5 s  OK   new save, in the ship
+  115.0 s  OK   landed on 41 Experimentation (interior built: True)
+  178.0 s  OK   died
+  209.5 s  OK   ship took off, back in orbit
+  229.5 s  OK   alive again in orbit
+
+--- errors and exceptions ---
+[main menu] Error: NetworkPrefab (SpikeRoofTrapHazard) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error: NetworkPrefab (TurretContainer) has a duplicate GlobalObjectIdHash source entry value of: 0!
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (mineshaft-beacon): ButteryFixes replaces the cave check, so Lategame Upgrades' Stronger Beacon does nothing on Mineshaft. Installed: Buttery Fixes, More Ship Upgrades.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: Mod clash (sell-hold): LethalFixes may reset the lever hold time, so SellMyScrap's long "HALT!" hold at the Company can be cut short (depends on load order). Installed: LethalFixes, SellMyScrap v73+.
+    
+[main menu] Error from Modpack Harmonizer/Tweaks: 2 mod clash(es) that no setting can fix (see above). The game carries on; remove one of the mods named to fix each.
+    
+[hosting] Exception: NullReferenceException: Object reference not set to an instance of an object
+    TMPro.MaterialReference..ctor (System.Int32 index, TMPro.TMP_FontAsset fontAsset, TMPro.TMP_SpriteAsset spriteAsset, UnityEngine.Material material, System.Single padding) (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_001D)
+    TMPro.TextMeshPro.SetArraySizes (TMPro.TMP_Text+UnicodeChar[] unicodeChars) (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_0083)
+    TMPro.TMP_Text.ParseInputText () (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_004C)
+    TMPro.TMP_Text.GetPreferredValues (System.Single width, System.Single height) (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_0007)
+    TMPro.TextMeshPro.Rebuild (UnityEngine.UI.CanvasUpdate update) (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_0015)
+    TMPro.TMP_UpdateManager.DoRebuilds () (at <34a16a0b0f624a15b30cd8fbba9e4e1e>:IL_0037)
+[landing] Error: Material 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' with Shader 'Hidden/UI Default with Premultiplied Alpha (Soft Masked)' doesn't have a texture property '_SoftMask'
+    

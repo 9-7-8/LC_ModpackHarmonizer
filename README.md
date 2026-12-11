@@ -137,6 +137,7 @@ It has fifty-three parts. The first three are older harmonizers of ours, with th
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
+| [Smart Cupboard keeps what's kept](#smart-cupboard-keeps-whats-kept) | (new, 0.1.27) | SelfSortingStorage's Smart Cupboard keeps the stored items your team wipe or firing choice keeps, instead of forgetting all its scrap when everyone dies |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
 | [PjonkGoose for guests](#pjonkgoose-for-guests) | (new, 0.1.18) | Registers PjonkGoose's network helper, which the mod never does, so a guest can create it when joining |
@@ -1989,6 +1990,34 @@ Files: `src/ModpackHarmonizer/ModFixes/SnowyEyes.cs`.
 
 Checked (2026-12-08, automated one-player runs, [logs](test-logs/2026-12-08-0123-snowyeyes/)): see Testing.
 <!-- /part: snowyeyes -->
+
+## Smart Cupboard keeps what's kept
+<!-- part: cupboardkeep -->
+[SelfSortingStorage](https://thunderstore.io/c/lethal-company/p/Zigzag/SelfSortingStorage/) 1.5.3 (Zigzag), its Smart Cupboard,
+with any mod that keeps scrap when everyone dies (KeepScrap and the others the firing part knows) or keeps gear when the crew is
+fired (KeepFurniture). Found 2026-12-11 (queue 5ez, her priority one).
+
+**The problem.** The cupboard keeps a list of what is stored in it, and shows each stored item on its shelves. Its
+`RoundManagerPatch.EndOfRoundCupboardEffects` (a postfix on `RoundManager.DespawnPropsAtEndOfRound`) drops every stored scrap
+entry from that list when the whole crew died, and every entry when `despawnAllItems` (the firing); its
+`StartOfRoundPatch.ResetSmartCupboard` (a postfix on `StartOfRound.ResetShip`) clears the whole list when fired. It does this
+whatever another mod kept, unless its own "Prevent memory reset on death" setting is on. So with KeepScrap, the scrap on the ship's
+floor survived a team wipe, but the cupboard forgot the scrap stored in it, although that item was still in the ship.
+
+**What this part does** (setting **Smart Cupboard keeps what's kept - General / Enabled**, on by default). Prefixes replace both
+methods with one rule: an entry whose item is on show in the cupboard stays exactly when that item still exists after the game and
+the other mods have despawned what they despawn; entries with nothing on show keep the mod's own rule. So the cupboard follows
+the team wipe and firing choice (all, half or none kept) instead of having a rule of its own. What stays is marked "kept through
+the round", as the mod does. Host only (the mod's code runs on the host); nothing new is sent. If the part fails at the end of a
+round it logs the error and lets the mod's own code run.
+Files: `src/ModpackHarmonizer/ModFixes/CupboardKeep.cs`.
+
+Checked (2026-12-11, automated one-player runs on a copy of the Extermination Company Modpack, a team wipe on Experimentation,
+with a local test plugin that stores one scrap item in the cupboard, one in ShipInventoryUpdated and leaves one on the floor,
+[logs](test-logs/2026-12-11-0127-cupboardkeep/)): without the part the cupboard went 1 -> 0 (floor and ShipInventory kept);
+with it 1 -> 1. A first run with the part showed it not loaded (the Harmonizer loaded before SelfSortingStorage; fixed with a soft
+dependency). Not yet checked: a firing, a two-player game.
+<!-- /part: cupboardkeep -->
 
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
 This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming

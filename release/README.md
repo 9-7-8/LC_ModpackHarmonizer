@@ -137,6 +137,11 @@ this does the same.
 - **Can't punch a Tulip Snake?** LethalHands' punch reached it only right at your feet. Now a punch hits it wherever a shovel
   swing would, with LethalHands' own punch.
 
+**Smart Cupboard on a team wipe** (SelfSortingStorage)
+- **Lost everything in the Smart Cupboard when the whole crew died, though your pack keeps scrap?** The cupboard forgot its
+  stored scrap on every team wipe, whatever KeepScrap or a similar mod kept. Now it keeps the stored items your team wipe and
+  firing choice keep, and only forgets the ones that are really lost.
+
 **Ship chute and the belt slot** (ShipInventoryUpdated, Boombox Controller)
 - **Game crashed when someone used the ship chute?** The chute removed the slot you had selected, not always the slot the stored
   item was in. Now it removes the right one, and a mod asking to remove an item from a slot that doesn't exist is skipped instead
@@ -214,6 +219,15 @@ The 0.1.4 quota fix and the 0.1.5 money-for-kills fix have only been checked in 
 | Run | Result |
 |---|---|
 | Swimming Lessons 0.2.0 + Company R&D 0.8.0, LAN on March: join, land, client death, orbit | 0 differences between host and client, no errors from our mods |
+
+</details>
+
+<details><summary>Test runs for 0.1.27 (automated, one player)</summary>
+
+| Run | Result |
+|---|---|
+| Copy of a ~350-mod pack (KeepScrap, SelfSortingStorage, ShipInventoryUpdated), team wipe on Experimentation, part not there | Floor scrap kept, ShipInventory kept, Smart Cupboard 1 stored scrap -> 0 |
+| Same, part on | Floor scrap kept, ShipInventory kept, Smart Cupboard 1 -> 1 |
 
 </details>
 
