@@ -92,7 +92,7 @@ that isn't there; tried, 2026-12-04), and adding the old methods back to the gam
 `KillPlayer` and the others without their parameters. They'd need a fixed copy of each mod's DLL (a fork) instead.
 
 ## What's in it
-It has fifty-three parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
+It has fifty-five parts. The first three are older harmonizers of ours, with their code changed as little as possible; the others are new, or small v81 patches of ours moved in:
 
 | Part | Was | What it makes work together |
 |---|---|---|
@@ -138,6 +138,8 @@ It has fifty-three parts. The first three are older harmonizers of ours, with th
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
+| [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
+| [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
 | [Smart Cupboard keeps what's kept](#smart-cupboard-keeps-whats-kept) | (new, 0.1.27) | SelfSortingStorage's Smart Cupboard keeps the stored items your team wipe or firing choice keeps, instead of forgetting all its scrap when everyone dies |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
@@ -146,7 +148,7 @@ It has fifty-three parts. The first three are older harmonizers of ours, with th
 | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) | (new, 0.1.17) | Trap copies LethalLevelLoader deletes also leave the network prefab list, so a save loads (no "fog, no ship") |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6; Gnomes and PjonkGoose 0.1.18) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks, Gnomes, PjonkGoose): a fixed copy loads |
 
-- **At the ship's terminal, type `harmonize`.** It shows the fifty-three parts, and each part's own menu opens under it. The old
+- **At the ship's terminal, type `harmonize`.** It shows the fifty-five parts, and each part's own menu opens under it. The old
   commands still work: `firing` opens the first part's menu and `tweaks` the third's. The suits part has no command of its own
   (so it can't take a word another mod uses). The kill enemies part's choices are in LethalConfig or the settings file, as before;
   its page at the terminal only shows them.
@@ -2025,6 +2027,72 @@ with it 1 -> 1. A first run with the part showed it not loaded (the Harmonizer l
 dependency). Not yet checked: a firing, a two-player game.
 <!-- /part: cupboardkeep -->
 
+## SCP-999: items DawnLib doesn't know
+<!-- part: scp999feed -->
+[SCP-999](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP999/) 2.4.0 (ProjectSCP) with
+[DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/) 0.9.27, and any item made while the game runs. Found
+2026-12-12 (queue "Bugs to find": 3,046 `NullReferenceException` in `SCP999AI.SetFeedTrigger` in one play night).
+
+**The problem.** `SCP999AI.Update` calls `SetFeedTrigger` every frame, on every player's game, for every SCP-999 on the map. When
+the local player holds an item, it asks DawnLib for the item's info (`Dawn.ItemExtensions.GetDawnInfo(item)`) and reads its tags,
+without checking for null. DawnLib gives info only to the `Item` assets it registered when the game started (everything in
+`StartOfRound.allItemsList` with a spawn prefab); its `DawnInfo` is an injected, non-serialized field, so an `Item` copied with
+`Object.Instantiate` or made with `ScriptableObject.CreateInstance` has none. The pack has many: Extermination Crew's monster bodies
+(one `Item` copy per kind of body), Cosmetics As Scrap's cosmetics, Company R&D's weapons and tools. So while anyone holds one with
+an SCP-999 spawned, that player's game throws every frame (and SCP-999's feed prompt is never updated).
+
+**What this part does** (setting **SCP-999: items DawnLib doesn't know - General / Enabled**, on by default). A prefix on
+`SetFeedTrigger`: when the held item has no DawnLib info, the feed prompt is turned off and the original is skipped. Such an item
+can't be one of SCP-999's candies anyway (its candy lists are DawnLib keys and tags). Every other case runs SCP-999's own code. The
+log names each such item once. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/Scp999Feed.cs`.
+
+Checked: code only (decompiled SCP-999 2.4.0 and DawnLib 0.9.27; built, not run in the game yet).
+<!-- /part: scp999feed -->
+
+## Weapons name who fired them
+<!-- part: weaponhitters -->
+For mods that credit monster kills: [Extermination Crew](https://github.com/9-7-8/LC_ExterminationCrew) (ours),
+[Hitmarker](https://thunderstore.io/c/lethal-company/p/Zehs/Hitmarker/) 1.2.3 and
+[EverythingCanDieAlternative](https://thunderstore.io/c/lethal-company/p/Lutschlon/EverythingCanDieAlternative/). The owner's ask
+(2026-12-12): "maybe we have mod harmonizer write a patch to always make weapons show who fired them?"
+
+**The problem.** Kill-credit mods read the `playerWhoHit` of a monster's hit. Items that explode through the game's
+`Landmine.SpawnExplosion` pass no player: it calls `EnemyAI.HitEnemyOnLocalClient(6)`. So Extermination Crew counts their kills as
+a trap's ("by a trap or explosion") and Hitmarker names nobody. A scan of every mod in the Extermination Company Modpack
+(2026-12-12, 360 of its 366 packages; the six not scanned are our own GitHub-only forks of monsters and fixes: every call to `HitEnemy`, `HitEnemyOnLocalClient`, `HitEnemyServerRpc`, `IHittable.Hit` and
+`SpawnExplosion`) found these weapons with no player in their hits:
+
+| Weapon | Mod (version checked) | Method | Who it names |
+|---|---|---|---|
+| Easter egg; Company R&D's Frag Grenade (its explosion is a postfix on the same method) | Lethal Company v81; Company R&D | `StunGrenadeItem.ExplodeStunGrenade` | The thrower (`playerThrownBy`) |
+| JLL throwables (items moons and interiors build on JLL) | JLL 1.10.1 (`JLLItemsModule`) | `JThrowableItem.CreateExplosion` | The thrower (`playerThrownBy`) |
+| Fuel cylinder | UsualScrap 2.1.1 | `FuelCylinderScript.ExplodeClientRpc` | Its holder, else the last player who dropped it |
+| Golden Guardian (with the host's tool rebalance) | LCGoldScrapMod 2.2.7 | `GoldenGuardianScript.Explode` | Its holder |
+| Goldmine | LCGoldScrapMod 2.2.7 | `GoldmineScript.ExplodeAndSetValues` | Its holder, else the last player who dropped or threw it |
+| Jack-in-the-Gold | LCGoldScrapMod 2.2.7 | `JackInTheGoldScript.ExplodeUponEndingClientRpc` | Its holder (who wound it) |
+| Strange dog (a developer item) | Biodiversity 0.2.95 | `StrangeDogBehaviour.Explosion` | The last player who threw it |
+
+Left as they are, because they already name their player: the Shovel, Shotgun and knives, UsualScrap's melee weapons, SCP
+Weapons, the Chargeable Jailbird, JLL melee items, Biodiversity's rifle and bayonet, Gold Scrap's Maneater glove, Company R&D's SMG
+and arc gun, LethalHands' punches, the Cruiser. Left as "nobody", because no player fires them (or who did can't be known on the
+machine that makes the hit): turrets and landmines (also Company R&D's research that turns them on monsters, and its Portable Mine
+once it has become a landmine), FairAI's turrets, mines and Boomba, Lategame Upgrades' Discombobulator, Malware Broadcaster and
+contracts, JLL and Biodiversity map hazards, Emergency Dice effects, monsters hitting monsters.
+
+**What this part does** (setting **Weapons name who fired them - General / Enabled**, on by default; nothing to do unless
+Extermination Crew, Hitmarker or EverythingCanDieAlternative is installed). A prefix (first) and postfix/finalizer on each method
+above mark "this item is going off" with its player: the holder, else the thrower (`playerThrownBy` or `previousPlayerHeldBy`), else
+the last player who dropped it (a prefix on `GrabbableObject.DiscardItem` remembers who). Only a living player who is in the game.
+A prefix (first, before the kill mods' own) on `EnemyAI.HitEnemyOnLocalClient` puts that player in a hit that names nobody, only
+inside that method and in the same frame. A hit that already names a player is never changed. Runs on the game that makes the hit
+(the monster's owner, usually the host); the game's own `HitEnemyServerRpc` carries the player to the host. Side effect, as with a
+shotgun: monsters that react to their attacker (a Hoarding bug, a Bracken) react to that player. The log names each weapon and
+player once. Files: `src/ModpackHarmonizer/ModFixes/WeaponHitters.cs`.
+
+Checked: code only (the scan above; built, not run in the game yet).
+<!-- /part: weaponhitters -->
+
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
 This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming
 Lessons 0.2.0 does that itself (`SwimmingLessonsUnlockedBy` / `SandLessonsUnlockedBy`: Store, Free or CompanyRnD, its own research
@@ -2508,6 +2576,10 @@ mod's own Harmony name.
 | `StartOfRound.ShipHasLeft` | Postfix | Light cookie overflow | Gives every cookie back |
 | `UnityEngine.Rendering.HighDefinition.DecalSystem+DecalSet.SetCullResult` (HDRP) | Prefix | Decals with no material | A missing result list (a set with no material) becomes zero results instead of an `ArgumentNullException` |
 | `SnowyLib.EnemyAIExtensions.TargetClosestEnemy`, `SnowyLib.EnemyAIExtensions.CheckLineOfSightForClosestEnemy` (SnowyLib) | Transpiler | SnowyLib: enemies with no eyes | Each read of an enemy's `eye` gives its transform when it has no eye |
+| `SCP999.SCP999AI.SetFeedTrigger` (SCP-999) | Prefix (first) | SCP-999: items DawnLib doesn't know | A held item with no DawnLib info: the feed prompt off, the original skipped |
+| `StunGrenadeItem.ExplodeStunGrenade`, `JLLItemsModule.Components.JThrowableItem.CreateExplosion` (JLL), `UsualScrap.Behaviors.FuelCylinderScript.ExplodeClientRpc` (UsualScrap), `GoldenGuardianScript.Explode`, `GoldmineScript.ExplodeAndSetValues`, `JackInTheGoldScript.ExplodeUponEndingClientRpc` (LCGoldScrapMod), `Biodiversity.Items.DeveloperItems.StrangeDogBehaviour.Explosion` (Biodiversity) | Prefix (first), Postfix (last), Finalizer | Weapons name who fired them | Mark the item's player while it goes off |
+| `EnemyAI.HitEnemyOnLocalClient` | Prefix (first) | Weapons name who fired them | A hit with no player, inside a marked item: that player |
+| `GrabbableObject.DiscardItem` | Prefix | Weapons name who fired them | Remembers who dropped the item |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
 | `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |

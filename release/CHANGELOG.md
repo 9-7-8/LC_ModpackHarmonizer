@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.30
+
+2026-12-12, GitHub pre-release. Two new parts, both on by default, checked in code only (not run in the game yet):
+
+- **SCP-999: items DawnLib doesn't know.** SCP-999 threw a `NullReferenceException` in `SetFeedTrigger` every frame while a player held an item made at run time (Extermination Crew's monster bodies, Cosmetics As Scrap, Company R&D's weapons and tools), because DawnLib has no info for such items. Now such an item simply isn't candy.
+- **Weapons name who fired them.** Explosive items (the Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's Golden Guardian, Goldmine and Jack-in-the-Gold, Biodiversity's strange dog) hurt monsters with no player named, so Extermination Crew counted their kills as a trap's and Hitmarker named nobody. Now the hit names the player who held, threw or last carried the item (only a living player). Does nothing unless Extermination Crew, Hitmarker or EverythingCanDieAlternative is installed.
+
 ## 0.1.29
 
 2026-12-12, GitHub pre-release. **Loudness cap leaves all our own mods alone again.** Its list of our mods (whose sounds it never lowers) was missing the 13 made since it was written, among them Extermination Crew, Monster Framework and Company Armor, so their sounds could be capped. Found by reading the code (no game run).

@@ -76,6 +76,9 @@ this does the same.
 - MobDrops, EnemyLoot and Huntdown rewards no longer fall under the map with Enhanced Monsters.
 - Body Remover and EverythingCanDie(Alternative) wait for SellBodies' body and DeathAnimations' animation.
 - Too many rewards for one kill? The host picks what a kill gives, and whether kills by traps or other enemies pay.
+- **Your grenade kill counted as "a trap"?** Easter eggs, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel
+  cylinder and Gold Scrap's bombs exploded without saying who set them off. Now their hits name that player, so Extermination
+  Crew and Hitmarker credit you.
 
 **Tweak and fix mods** (GeneralImprovements, NicheTweaks, ButteryFixes, ScienceBird Tweaks, LethalHUD and more)
 - 42 things two or more of them can do, like hotkeys, inventory order, the dropship limit and the terminal `scan`. Set each **once**,
@@ -165,6 +168,9 @@ this does the same.
   has two) made the game's decal drawing fail, again and again. Now such a decal just draws nothing; the log names it once.
 - **SCP-999 frozen, log full of `NullReferenceException` in SnowyLib's `TargetClosestEnemy`?** SnowyLib looked for every
   monster's eyes, and many have none. Now a monster with no eyes is looked at by its body.
+- **Log full of `NullReferenceException` in `SCP999AI.SetFeedTrigger`?** SCP-999 checked every frame whether the item in your
+  hands was candy, and items made while the game runs (monster bodies, cosmetics as scrap, Company R&D gear) made it fail. Now
+  such an item just isn't candy.
 - **Loaded into fog with no ship?** Some interiors bring their own copies of the landmine, turret and spike trap; LethalLevelLoader
   deleted them but left them listed, and Mirage then failed as the save loaded. Now the deleted copies are taken off the list.
 - **SCP-939 filling the log with path errors?** Now a path it can't ask for gets "no path" quietly, as the game would answer anyway.
