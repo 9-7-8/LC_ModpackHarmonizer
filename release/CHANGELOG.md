@@ -2,7 +2,7 @@
 
 ## 0.1.27
 
-2026-12-11, not released yet. New part **Smart Cupboard keeps what's kept**: SelfSortingStorage's Smart Cupboard forgot all its
+2026-12-12, GitHub pre-release. New part **Smart Cupboard keeps what's kept**: SelfSortingStorage's Smart Cupboard forgot all its
 stored scrap when the whole crew died (and everything when fired), even when KeepScrap or another mod kept that scrap. Now it keeps
 exactly the stored items that were kept, and forgets the ones that were lost. Setting: Smart Cupboard keeps what's kept - General /
 Enabled (on).
