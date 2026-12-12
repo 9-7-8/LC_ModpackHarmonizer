@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.29
+
+2026-12-12, GitHub pre-release. **Loudness cap leaves all our own mods alone again.** Its list of our mods (whose sounds it never lowers) was missing the 13 made since it was written, among them Extermination Crew, Monster Framework and Company Armor, so their sounds could be capped. Found by reading the code (no game run).
+
 ## 0.1.28
 
 2026-12-12, GitHub pre-release. **Outside spawn hold is now off unless you ask for it.** Its on/off setting is replaced by **Allow outside monsters before the hour**: "Let my mods decide" (the default: the Harmonizer does nothing, so mods like Extermination Crew can bring monsters outside early) or "No" (the hold as before: dangerous outside monsters wait until the hour). The old `Enabled` setting is no longer read.

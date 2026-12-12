@@ -117,6 +117,8 @@ namespace ModpackHarmonizer.ModFixes
         {
             "ModpackHarmonizer", "CompanyRnD", "CrewExpendable", "PegasusInAJar", "ShipPainter", "SuitTailor", "ColliderFix", "BlameFinder",
             "NoUnfairTraps", "LazyMoons", "SkullEnemy", "LethalCompanyVileVendingMachine", "SellBodies",
+            "ArmorTailor", "CompanyArmor", "CosmeticsAsScrap", "DeathNotice", "ExterminationCrew", "HostLifeline", "LategameResearch",
+            "LazyCosmetics", "MonsterFramework", "NoDeadlyJumps", "SwimmingLessons", "TrailLines", "TweaksHarmonizer",
         };
 
         /// <summary>Sound tools that put a helper component on the game's own sources (LCSoundTool's AudioSourceExtension on every
