@@ -1,0 +1,121 @@
+Blame Finder 0.2.2 report
+Written 2026-12-11 23:22:27, 3 min 10 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 33.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Rats (Snowlance-Rats 1.4.2): 1 distinct error, 34 times
+  DawnLib (TeamXiaolan-DawnLib 0.9.27): 1 distinct error, 1 time
+  In total: 35 errors (2 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 34 DLLs in 0.4 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): Snowlance.Rats.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/Snowlance.Rats/415627581FEDA3E6/Snowlance.Rats.dll).
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Not measured: BlameFinder.Preloader.dll isn't in BepInEx/patchers (it comes in the same package).
+
+LANDINGS (how long each landing took, step by step)
+  The last 1 landing(s), oldest first. Each step: time since the step before (and since the lever), game memory.
+  From "doors opening" to "landed" the game waits 20 s on purpose (door animation, planet card); the rest is loading.
+
+  23:20:13 41 Experimentation, interior Level1Flow, seed 54867109, as host: 29.5 s
+               (  0.0 s)  lever pulled  [5.26 GB]
+    +   0.5 s  (  0.5 s)  moon scene loaded  [5.37 GB]
+    +   0.5 s  (  1.0 s)  every player loaded the moon (host)  [5.38 GB]
+    +   0.1 s  (  1.1 s)  dungeon generation started  [5.38 GB]
+    +   5.2 s  (  6.2 s)  dungeon generated  [5.40 GB]
+    +   0.0 s  (  6.2 s)  navmesh bake started  [5.40 GB]
+    +   0.1 s  (  6.3 s)  navmesh baked  [5.40 GB]
+    +   1.6 s  (  7.9 s)  dungeon set up (lights, weather, outside hazards)  [5.44 GB]
+    +   0.8 s  (  8.7 s)  level ready (scrap, enemies' vents, props)  [5.46 GB]
+    +   0.7 s  (  9.4 s)  doors opening (the game waits 20 s from here on purpose)  [5.47 GB]
+    +  20.1 s  ( 29.5 s)  landed (lever usable)  [5.50 GB]
+    Longest freezes (frames over 0.25 s):
+        1.7 s at 8.0 s, after "dungeon set up (lights, weather, outside hazards)"; last log line before it: [Unity Log] [Dissonance:Recording] (07:20:21.108) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+        0.3 s at 8.8 s, after "level ready (scrap, enemies' vents, props)"; last log line before it: [Unity Log] ArgumentNullException: Value cannot be null. Parameter name: source Stack trace: System.Linq.Enumerable.Contains[TSource] (System.Collections.Generic.IEnumerabl...
+
+  Mods patching these steps (their code runs inside that step's time):
+    lever pulled: Coroner (postfix), LethalLevelLoader (transpiler)
+    every player loaded the moon (host): Extermination Crew (prefix)
+    dungeon generated: EverythingCanDieAlternative (postfix), SnowyLib (postfix)
+    dungeon set up (lights, weather, outside hazards): EverythingCanDieAlternative (postfix), SnowyLib (postfix)
+    level ready (scrap, enemies' vents, props): LethalLevelLoader (prefix), LethalLevelLoader (postfix)
+    landed (lever usable): LethalLevelLoader (prefix), SnowyLib (postfix), Rats (postfix)
+
+ERRORS BY MOD
+
+=== Rats (Snowlance-Rats 1.4.2): 1 distinct error, 34 times
+[1] ArgumentNullException in GrabbableObject.Start: 34 times, first seen in orbit at 23:20:21
+    Exception from Unity's log: ArgumentNullException: Value cannot be null. / Parameter name: source
+    Why: most likely Rats: first mod code in the stack
+    Also in the stack: DawnLib.DuskMod (TeamXiaolan-DawnLib 0.9.27), DawnLib (TeamXiaolan-DawnLib 0.9.27)
+    Hooking GrabbableObject.Start in this stack: DawnLib.DuskMod
+    Hooking LungProp.Start in this stack: DawnLib
+    Mods patching GrabbableObject.Start: SnowyLib (postfix), Rats (postfix)
+    Mods patching LungProp.Start: More Ship Upgrades (postfix)
+    Stack:
+      System.Linq.Enumerable.Contains[TSource] (System.Collections.Generic.IEnumerable`1[T] source, TSource value, System.Collections.Generic.IEqualityComparer`1[T] comparer) (at <ea489521390f48908a7ce45cb17a6848>:IL_000D)
+      System.Linq.Enumerable.Contains[TSource] (System.Collections.Generic.IEnumerable`1[T] source, TSource value) (at <ea489521390f48908a7ce45cb17a6848>:IL_000A)
+      Rats.RatAIPatches+<>c.<GrabbableObject_Start_Postfix>b__1_0 (Dawn.NamespacedKey x) (at <5fb078ec104a4a1eb455ff336379df3e>:IL_000B)
+      System.Linq.Enumerable.Any[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) (at <ea489521390f48908a7ce45cb17a6848>:IL_002C)
+      Rats.RatAIPatches.GrabbableObject_Start_Postfix (GrabbableObject __instance) (at <5fb078ec104a4a1eb455ff336379df3e>:IL_0025)
+      (wrapper dynamic-method) GrabbableObject.DMD<GrabbableObject::Start>(GrabbableObject)
+      (wrapper dynamic-method) MonoMod.Utils.DynamicMethodDefinition.Trampoline<GrabbableObject::Start>?-1184653806(GrabbableObject)
+      Dusk.Internal.EntityReplacementRegistrationPatch.ReplaceGrabbableObject (On.GrabbableObject+orig_Start orig, GrabbableObject self) (at ./src/Internal/Patches/EntityReplacementRegistrationPatch.cs:477)
+
+=== DawnLib (TeamXiaolan-DawnLib 0.9.27): 1 distinct error, 1 time
+[2] FileNotFoundException in Chainloader.Start: 1 time, first seen starting up at 23:19:02
+    Exception from Unity's log: FileNotFoundException: The assetbundle at plugins/..\cache\ModpackHarmonizer-v81CallFixer\Snowlance.Rats\415627581FEDA3E6\Assets\rat_nest does not exist!
+    Why: most likely DawnLib: first mod code in the stack
+    Also in the stack: DawnLib.DuskMod (TeamXiaolan-DawnLib 0.9.27), Rats (Snowlance-Rats 1.4.2)
+    Mods patching Chainloader.Start: BepInExFasterLoadAssetBundles (postfix), LethalLevelLoader.Patcher (postfix)
+    Stack:
+      Dawn.Utils.AssetBundleUtils.LoadBundle (System.Reflection.Assembly assembly, System.String filePath) (at ./src/Utils/AssetBundleUtils.cs:25)
+      Dusk.AssetBundleLoader`1[TLoader]..ctor (System.Reflection.Assembly assembly, System.String filePath) (at ./src/API/AssetLoading/AssetBundleLoader.cs:30)
+      Dusk.AssetBundleLoader`1[TLoader]..ctor (Dusk.DuskMod mod, System.String filePath) (at ./src/API/AssetLoading/AssetBundleLoader.cs:26)
+      Rats.RatsContentHandler+RatNestAssets..ctor (Dusk.DuskMod mod, System.String filePath) (at <5fb078ec104a4a1eb455ff336379df3e>:IL_0000)
+      System.Reflection.RuntimeConstructorInfo.InternalInvoke (System.Object obj, System.Object[] parameters, System.Boolean wrapExceptions) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0005)
+      Rethrow as TargetInvocationException: Exception has been thrown by the target of an invocation.
+      System.Reflection.RuntimeConstructorInfo.InternalInvoke (System.Object obj, System.Object[] parameters, System.Boolean wrapExceptions) (at <1071a2cb0cb3433aae80a793c277a048>:IL_001A)
+      System.Reflection.RuntimeConstructorInfo.DoInvoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) (at <1071a2cb0cb3433aae80a793c277a048>:IL_0086)
+
+PLUGINS (33)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.2 (nine78.blamefinder) from BlameFinderTest
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  EverythingCanDieAlternative 1.1.83 (nwnt.EverythingCanDieAlternative) from Lutschlon-EverythingCanDieAlternative 1.1.83
+  Extermination Crew 0.2.0 (nine78.exterminationcrew) from ExterminationCrew
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  LethalNetworkAPI 3.4.2 (LethalNetworkAPI) from xilophor-LethalNetworkAPI 3.4.2
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.27 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.26
+  Monster Framework 0.1.0 (nine78.monsterframework) from MonsterFramework
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Rats 1.4.2 (Snowlance.Rats) from Snowlance-Rats 1.4.2
+  Render Check 0.1.0 (nine78.rendercheck) from RenderCheck
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  Scuttler 0.1.0 (nine78.example.scuttler) from Scuttler
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  SnowyLib 1.30.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.30.0
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4
+  Virox Drone 0.1.0 (nine78.viroxdrone) from ViroxDrone
+  Zz Scaffold Test 0.1.0 (nine78.zzscaffoldtest) from ZzScaffoldTest

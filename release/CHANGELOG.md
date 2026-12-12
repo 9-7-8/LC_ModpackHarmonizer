@@ -7,6 +7,8 @@ stored scrap when the whole crew died (and everything when fired), even when Kee
 exactly the stored items that were kept, and forgets the ones that were lost. Setting: Smart Cupboard keeps what's kept - General /
 Enabled (on).
 
+v81 call fixer: **Rats** 1.4.2 now works with SnowyLib 1.30.0 (rats can drop what they carry again); a fixed mod's asset folders are copied beside its fixed copy, so DawnLib finds them.
+
 ## 0.1.26
 
 2026-12-09, GitHub pre-release. The kills part knows **Extermination Crew** (our mod: every killed monster drops vanilla scrap by

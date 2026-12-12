@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        const string FixerVersion = "3";
+        const string FixerVersion = "5";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
         public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -35,6 +35,7 @@ namespace ModpackHarmonizer.Preloader
             ["AnomalousDucks.dll"] = "Anomalous Ducks",
             ["Gnomes.dll"] = "Gnomes",
             ["PjonkGoose.dll"] = "PjonkGoose",
+            ["Snowlance.Rats.dll"] = "Rats",
         };
 
         /// <summary>What happened, per mod (read by the plugin's part for the log and the terminal menu).</summary>
@@ -110,6 +111,23 @@ namespace ModpackHarmonizer.Preloader
             }
         }
 
+        /// <summary>Libraries such as DawnLib find a mod's asset bundles next to its loaded DLL (Assembly.Location), which is now the
+        /// cached copy (Rats' Assets/rat_nest, 2026-12-11), so the mod's other files and folders are copied beside it (real copies, no
+        /// links: the cache's clean-up deletes folders recursively). Up to 64 MB; above that only the DLL is cached and a warning says so.</summary>
+        static void CopyFilesBeside(string from, string to, string dll)
+        {
+            var files = Directory.GetFiles(from, "*", SearchOption.AllDirectories)
+                .Where(f => !string.Equals(Path.GetFileName(f), dll, StringComparison.OrdinalIgnoreCase) && !f.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)).ToList();
+            long size = files.Sum(f => new FileInfo(f).Length);
+            if (size > 64L << 20) { Log.LogWarning($"{dll}: its other files ({size >> 20} MB) are too big to copy beside the fixed copy; a library that looks for them there won't find them."); return; }
+            foreach (var f in files)
+            {
+                string target = Path.Combine(to, f.Substring(from.Length).TrimStart(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));
+                Directory.CreateDirectory(Path.GetDirectoryName(target));
+                File.Copy(f, target, true);
+            }
+        }
+
         static string PatchedCopy(string file, string name, string original)
         {
             byte[] bytes = File.ReadAllBytes(original);
@@ -155,6 +173,7 @@ namespace ModpackHarmonizer.Preloader
                     asm.Write(tmp);
                     if (File.Exists(outPath)) File.Delete(outPath);
                     File.Move(tmp, outPath);
+                    CopyFilesBeside(folder, dir, file);
                     File.WriteAllText(marker, summary);
                     Results[name] = $"loads its v81-fixed copy ({summary})";
                     Log.LogInfo($"{name} {asm.Name.Version}: fixed for v81 ({summary}); cached as {key}.");
@@ -255,6 +274,14 @@ namespace ModpackHarmonizer.Preloader
                                 r.DeclaringType.Scope = dunGen;
                                 made.Add(r.DeclaringType.FullName + " moved to DunGen.dll");
                             }
+                            else if (owner == "SnowyLib.Vector3Extensions" && r.Name == "GetFloorPosition" && r.Parameters.Count == 2
+                                && r.Parameters[1].ParameterType.FullName == "System.Single" && FloorPosition(mod, resolver, r) is var (full, extra) && full != null)
+                            {
+                                // SnowyLib 1.30.0 (2026-12-09) gave GetFloorPosition(position, verticalOffset) two more optional parameters
+                                // (maxDistance, mask); Rats 1.4.2 was built against the old one, so its rats couldn't drop what they carry
+                                foreach (var e in extra) il.InsertBefore(ins, e);
+                                ins.Operand = full; made.Add("SnowyLib GetFloorPosition");
+                            }
                             else if (owner == "System.Reflection.Assembly" && r.Name == "get_Location")
                             {
                                 // the copy runs from BepInEx/cache, but the mod's files are next to the original DLL
@@ -286,6 +313,32 @@ namespace ModpackHarmonizer.Preloader
             foreach (var t in mod.GetTypes().ToList())
                 if (RegisterRpcsTheV81Way(mod, t)) made.Add("RPC list registered the v81 way");
             return made;
+        }
+
+        /// <summary>The installed SnowyLib's longer GetFloorPosition(Vector3, float, ...) when the two-parameter one is gone, and the
+        /// instructions that push its extra parameters' own default values (read from SnowyLib, so a later default change follows).
+        /// (null, null) if SnowyLib still has the old one or the defaults aren't plain numbers.</summary>
+        static (MethodReference, List<Instruction>) FloorPosition(ModuleDefinition mod, IAssemblyResolver resolver, MethodReference old)
+        {
+            TypeDefinition t;
+            try { t = old.DeclaringType.Resolve(); } catch { return (null, null); }
+            if (t == null || t.Methods.Any(m => m.Name == "GetFloorPosition" && m.Parameters.Count == 2 && m.Parameters[1].ParameterType.FullName == "System.Single")) return (null, null);
+            var full = t.Methods.Where(m => m.Name == "GetFloorPosition" && m.IsStatic && m.Parameters.Count > 2
+                    && m.Parameters[0].ParameterType.FullName == "UnityEngine.Vector3" && m.Parameters[1].ParameterType.FullName == "System.Single")
+                .OrderBy(m => m.Parameters.Count).FirstOrDefault();
+            if (full == null) return (null, null);
+            var extra = new List<Instruction>();
+            foreach (var prm in full.Parameters.Skip(2))
+            {
+                if (!prm.HasConstant) return (null, null);
+                switch (prm.Constant)
+                {
+                    case float f: extra.Add(Instruction.Create(OpCodes.Ldc_R4, f)); break;
+                    case int n: extra.Add(Instruction.Create(OpCodes.Ldc_I4, n)); break;
+                    default: return (null, null);
+                }
+            }
+            return (mod.ImportReference(full), extra);
         }
 
         /// <summary>Mods built with an old NetcodePatcher register their RPC handlers in a <c>[RuntimeInitializeOnLoadMethod]</c>

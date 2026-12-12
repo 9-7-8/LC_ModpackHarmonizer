@@ -1,0 +1,96 @@
+Blame Finder 0.2.2 report
+Written 2026-12-11 23:27:22, 3 min 10 s after the game started. Now: quitting.
+Game version: v81 (mods changed the lobby version number to 10031). BepInEx plugins loaded: 33.
+Every distinct error since the game started, and the mod it most likely comes from. "Most likely" is a
+best guess from the stack trace (the first mod code in it), so read the reason next to it. Repeats are counted, not listed.
+
+SUMMARY
+  Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.26): 1 distinct error, 1 time
+  In total: 1 error (1 distinct).
+
+MISSING METHODS, FIELDS AND TYPES (startup scan)
+  Checked 34 DLLs in 0.4 s.
+  Checked as loaded, not as on disk (a preloader loads another copy): Snowlance.Rats.dll (loaded from BepInEx/cache/ModpackHarmonizer-v81CallFixer/Snowlance.Rats/D67ABA7FBA5D1AA1/Snowlance.Rats.dll).
+  Nothing missing: every installed mod only uses methods, fields and types this game and its installed mods have.
+
+BAD DATA (left by one mod, often tripped over by another)
+  None found in the terminal, item list or moons' spawn lists.
+
+LAUNCH TIME AND MEMORY
+  Not measured: BlameFinder.Preloader.dll isn't in BepInEx/patchers (it comes in the same package).
+
+LANDINGS (how long each landing took, step by step)
+  The last 1 landing(s), oldest first. Each step: time since the step before (and since the lever), game memory.
+  From "doors opening" to "landed" the game waits 20 s on purpose (door animation, planet card); the rest is loading.
+
+  23:25:08 41 Experimentation, interior Level1Flow, seed 76625847, as host: 29.8 s
+               (  0.0 s)  lever pulled  [5.15 GB]
+    +   0.4 s  (  0.4 s)  moon scene loaded  [5.25 GB]
+    +   0.5 s  (  0.9 s)  every player loaded the moon (host)  [5.26 GB]
+    +   0.0 s  (  1.0 s)  dungeon generation started  [5.26 GB]
+    +   5.5 s  (  6.4 s)  dungeon generated  [5.28 GB]
+    +   0.0 s  (  6.4 s)  navmesh bake started  [5.28 GB]
+    +   0.1 s  (  6.5 s)  navmesh baked  [5.28 GB]
+    +   1.7 s  (  8.2 s)  dungeon set up (lights, weather, outside hazards)  [5.33 GB]
+    +   0.8 s  (  9.0 s)  level ready (scrap, enemies' vents, props)  [5.35 GB]
+    +   0.7 s  (  9.7 s)  doors opening (the game waits 20 s from here on purpose)  [5.35 GB]
+    +  20.1 s  ( 29.8 s)  landed (lever usable)  [5.37 GB]
+    Longest freezes (frames over 0.25 s):
+        1.8 s at 8.2 s, after "dungeon set up (lights, weather, outside hazards)"; last log line before it: [Unity Log] [Dissonance:Recording] (07:25:16.644) BasePreprocessingPipeline: Lost 960 samples in the preprocessor (buffer full), injecting silence to compensate
+        0.3 s at 9.1 s, after "level ready (scrap, enemies' vents, props)"; last log line before it: [Unity Log] T
+
+  Mods patching these steps (their code runs inside that step's time):
+    lever pulled: Coroner (postfix), LethalLevelLoader (transpiler)
+    every player loaded the moon (host): Extermination Crew (prefix)
+    dungeon generated: EverythingCanDieAlternative (postfix), SnowyLib (postfix)
+    dungeon set up (lights, weather, outside hazards): EverythingCanDieAlternative (postfix), SnowyLib (postfix)
+    level ready (scrap, enemies' vents, props): LethalLevelLoader (prefix), LethalLevelLoader (postfix)
+    landed (lever usable): LethalLevelLoader (prefix), SnowyLib (postfix), Rats (postfix)
+
+ERRORS BY MOD
+
+=== Modpack Harmonizer (9_7_8-Modpack_Harmonizer 0.1.26): 1 distinct error, 1 time
+[1] ArgumentException: 1 time, first seen starting up at 23:23:59
+    Error from log source "Modpack Harmonizer/Kills": Something went wrong while setting up watching kills, so Modpack Harmonizer: kill enemies is off: System.ArgumentException: EverythingCanDieAlternative.HealthManager:SendDamageBatch isn't in roster.json for ECDA, so tools/health_test hasn't checked it
+    Why: most likely Modpack Harmonizer: first mod code in the stack
+    Stack:
+      at ModpackHarmonizer.Kills.Roster.Split (System.String key, System.String at) [0x00020] in <5740986604054487b41a549e7f7a1147>:IL_0020
+      at ModpackHarmonizer.Kills.Roster.Method (System.String key, System.String at) [0x00001] in <5740986604054487b41a549e7f7a1147>:IL_0001
+      at ModpackHarmonizer.Kills.EcdaHitter.Patch (HarmonyLib.Harmony harmony) [0x00011] in <5740986604054487b41a549e7f7a1147>:IL_0011
+      at ModpackHarmonizer.Kills.Patches.Patch (HarmonyLib.Harmony harmony, ModpackHarmonizer.Kills.Plan plan) [0x00155] in <5740986604054487b41a549e7f7a1147>:IL_0155
+      at ModpackHarmonizer.Kills.Safety.Setup (HarmonyLib.Harmony harmony, ModpackHarmonizer.Kills.Plan plan) [0x0000e] in <5740986604054487b41a549e7f7a1147>:IL_000E
+
+PLUGINS (33)
+  BaconMemory 1.1.0 (baconmemory) from baconya-BaconMemory 1.1.0
+  Blame Finder 0.2.2 (nine78.blamefinder) from BlameFinderTest
+  Coroner 2.3.0 (com.elitemastereric.coroner) from EliteMasterEric-Coroner 2.4.2
+  CSync 5.0.1 (com.sigurd.csync) from Sigurd-CSync 5.0.1
+  DawnLib 0.9.27 (com.github.teamxiaolan.dawnlib) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.Compatibility 0.9.27 (com.github.teamxiaolan.dawnlib.compatibility) from TeamXiaolan-DawnLib 0.9.27
+  DawnLib.DuskMod 0.9.27 (com.github.teamxiaolan.dawnlib.dusk) from TeamXiaolan-DawnLib 0.9.27
+  EverythingCanDieAlternative 1.1.83 (nwnt.EverythingCanDieAlternative) from Lutschlon-EverythingCanDieAlternative 1.1.83
+  Extermination Crew 0.2.0 (nine78.exterminationcrew) from ExterminationCrew
+  Interactive Terminal API 1.3.3 (WhiteSpike.InteractiveTerminalAPI) from WhiteSpike-Interactive_Terminal_API 1.3.3
+  Lethal Company Input Utils 0.7.14 (com.rune580.LethalCompanyInputUtils) from Rune580-LethalCompany_InputUtils 0.7.14
+  LethalConfig 1.4.6 (ainavt.lc.lethalconfig) from AinaVT-LethalConfig 1.4.6
+  LethalLevelLoader 1.7.13 (imabatby.lethallevelloader) from IAmBatby-LethalLevelLoader 1.7.13
+  LethalLib 1.2.0 (evaisa.lethallib) from Evaisa-LethalLib 1.2.0
+  LethalNetworkAPI 3.4.2 (LethalNetworkAPI) from xilophor-LethalNetworkAPI 3.4.2
+  Modpack Builder smoke test 1.0.0 (modpackbuilder.smoketest) from ModpackBuilderSmokeTest
+  Modpack Harmonizer 0.1.27 (nine78.modpackharmonizer) from 9_7_8-Modpack_Harmonizer 0.1.26
+  Monster Framework 0.1.0 (nine78.monsterframework) from MonsterFramework
+  More Ship Upgrades 3.14.3 (com.malco.lethalcompany.moreshipupgrades) from malco-Lategame_Upgrades 3.14.3
+  More Suits 1.5.4 (x753.More_Suits) from x753-More_Suits 1.5.4
+  MoreCompany 1.14.0 (me.swipez.melonloader.morecompany) from notnotnotswipez-MoreCompany 1.14.0
+  PathfindingLib 2.4.2 (Zaggy1024.PathfindingLib) from Zaggy1024-PathfindingLib 2.4.2
+  Rats 1.4.2 (Snowlance.Rats) from Snowlance-Rats 1.4.2
+  Render Check 0.1.0 (nine78.rendercheck) from RenderCheck
+  ReservedFlashlightSlot 2.0.10 (FlipMods.ReservedFlashlightSlot) from FlipMods-ReservedFlashlightSlot 2.0.10
+  ReservedItemSlotCore 2.0.55 (FlipMods.ReservedItemSlotCore) from FlipMods-ReservedItemSlotCore 2.0.55
+  Scuttler 0.1.0 (nine78.example.scuttler) from Scuttler
+  ShipInventoryUpdated 2.0.10 (org.lethalcompanymodding.shipinventoryupdated) from LethalCompanyModding-ShipInventoryUpdated 2.0.10
+  SnowyLib 1.30.0 (Snowlance.SnowyLib) from Snowlance-SnowyLib 1.30.0
+  StaticNetcodeLib 1.2.0 (Xilophor.StaticNetcodeLib) from xilophor-StaticNetcodeLib 1.2.0
+  TooManySuits 2.0.4 (TooManySuits) from Verity-TooManySuits 2.0.4
+  Virox Drone 0.1.0 (nine78.viroxdrone) from ViroxDrone
+  Zz Scaffold Test 0.1.0 (nine78.zzscaffoldtest) from ZzScaffoldTest
