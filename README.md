@@ -117,7 +117,7 @@ It has fifty-three parts. The first three are older harmonizers of ours, with th
 | [Join and leave handlers](#join-and-leave-handlers) | (new, 0.1.12) | Every mod's join and leave handlers with each other and the game's: one broken handler can't stop the rest |
 | [Terminal after a leaver](#terminal-after-a-leaver) | (new, 0.1.12) | The game's terminal with players leaving: one who leaves while at it no longer keeps it busy for everyone (a v81 game bug) |
 | [Older moons' dropship](#older-moons-dropship) | (new, 0.1.12) | Moons made before the Company Cruiser update (Outpost 31, Crest) with v81's dropship code: no error every frame, deliveries arrive |
-| [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6) | Every mod's dangerous monsters with vanilla's rule: none outside before vanilla's hour |
+| [Outside spawn hold](#outside-spawn-hold) | (new, 0.1.6; off by default since 0.1.28) | If set to "No": every mod's dangerous monsters with vanilla's rule, none outside before vanilla's hour |
 | [Death fines](#death-fines) | (new, 0.1.6) | CustomDeathPenalty's fines with Lategame Upgrades' Life Insurance: its fine until Life Insurance is bought, then Life Insurance on top |
 | [Fines window](#fines-window) | (new, 0.1.12) | CustomDeathPenalty's fines (and Life Insurance) with the game's end-of-day penalty window: no "DUE: $0" window when nothing is taken |
 | [SCP-3199](#scp-3199), [SCP-966](#scp-966), [Observer](#observer), [SCP-4666](#scp-4666), [Lethal Casino](#lethal-casino) | (new, 0.1.6) | Small v81 and bug fixes for one mod each |
@@ -1215,7 +1215,12 @@ and Embrion; 15:00 on Vow, March, Adamance and Dine; 19:00 on Experimentation. S
 allows. In an **eclipse** (`EclipseWeather` sets `minOutsideEnemiesToSpawn`) vanilla brings outside monsters from the 7:00 batch, so
 there's no hold then.
 
-**What this part does** (on the host; settings in **Outside spawn hold - General**: `Enabled` (on), `Hold until hour`
+**Off by default since 0.1.28.** Her words 2026-12-12: "either no or let my mods decide"; "the automatically downloaded behavior of mod
+pack harmonizer, should have let my mods decided checked ... otherwise that would be mod pack harmonizer doing a new thing without
+saying so". The setting **Allow outside monsters before the hour** is "Let my mods decide" (default: no patches, monsters come
+outside whenever their mods bring them, Extermination Crew included) or "No" (everything below). The old `Enabled` key is ignored.
+
+**What this part does** with "No" (on the host; settings in **Outside spawn hold - General**: `Allow outside monsters before the hour`, `Hold until hour`
 (default 11), `Also hold` and `Never hold` (comma-separated monster names that override the list below; these three count at once)).
 **Only outside monsters are held:** ones the game or their mod marks as outside or daytime monsters (`isOutsideEnemy`,
 `isDaytimeEnemy`), or that can spawn from some moon's outside or daytime list (in it with a weight above 0: moons' lists also hold

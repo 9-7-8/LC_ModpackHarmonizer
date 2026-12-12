@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.28
+
+2026-12-12, GitHub pre-release. **Outside spawn hold is now off unless you ask for it.** Its on/off setting is replaced by **Allow outside monsters before the hour**: "Let my mods decide" (the default: the Harmonizer does nothing, so mods like Extermination Crew can bring monsters outside early) or "No" (the hold as before: dangerous outside monsters wait until the hour). The old `Enabled` setting is no longer read.
+
 ## 0.1.27
 
 2026-12-12, GitHub pre-release. New part **Smart Cupboard keeps what's kept**: SelfSortingStorage's Smart Cupboard forgot all its
