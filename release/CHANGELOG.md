@@ -9,6 +9,8 @@ Enabled (on).
 
 v81 call fixer: **Rats** 1.4.2 now works with SnowyLib 1.30.0 (rats can drop what they carry again); a fixed mod's asset folders are copied beside its fixed copy, so DawnLib finds them.
 
+Kill enemies: with EverythingCanDieAlternative, a hit on a guest's machine is now credited to the player who made it, or to nobody if no player did and that guest is dead (before, a dead player could be named as a monster's killer).
+
 ## 0.1.26
 
 2026-12-09, GitHub pre-release. The kills part knows **Extermination Crew** (our mod: every killed monster drops vanilla scrap by

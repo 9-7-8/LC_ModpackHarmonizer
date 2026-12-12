@@ -54,6 +54,7 @@
   <ItemGroup Condition="'$(Configuration)' != 'Debug'">
     <Compile Remove="Firing\SelfTest\**" />
     <Compile Remove="Suits\SelfTest\**" />
+    <Compile Remove="Kills\SelfTest\**" />
   </ItemGroup>
   <!-- this never copies itself into a profile -->
 </Project>

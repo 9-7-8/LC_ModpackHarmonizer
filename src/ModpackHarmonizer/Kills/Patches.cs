@@ -20,6 +20,9 @@ namespace ModpackHarmonizer.Kills
                 foreach (var at in new[] { "EverythingCanDieAlternative.HealthManager:ProcessHit", "EverythingCanDieAlternative.HealthManager:ProcessDamageDirectly" })
                     if (Roster.Method("ECDA", at) is System.Reflection.MethodInfo m)
                         harmony.Patch(m, prefix: new HarmonyMethod(typeof(Patches), nameof(EcdaHitPrefix)) { priority = first });
+            if (plan.Installed.Contains("ECDA"))
+                try { EcdaHitter.Patch(harmony); }
+                catch (Exception e) { Plugin.Log.LogWarning($"Couldn't fix who EverythingCanDieAlternative names for a guest's hit (the rest of this part still works): {e.Message}"); }
             harmony.Patch(AccessTools.DeclaredMethod(typeof(StartOfRound), "Start"), postfix: new HarmonyMethod(typeof(Patches), nameof(LobbyPostfix)) { priority = Priority.Last });
             if (plan.Lines.Count > 0)
                 harmony.Patch(AccessTools.DeclaredMethod(typeof(PlayerControllerB), nameof(PlayerControllerB.ConnectClientToPlayerObject)), postfix: new HarmonyMethod(typeof(Net), nameof(Net.Init)));
