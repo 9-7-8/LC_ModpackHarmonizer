@@ -138,6 +138,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) | (new, 0.1.16) | A blocked ShipInventoryUpdated chute says so, naming what's in its tray, instead of showing no prompt |
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
+| [Scrap gone before its value is sent](#scrap-gone-before-its-value-is-sent) | (new, 0.1.37) | Scrap removed before its value reaches everyone (Heavy Item SCPs' SCP-323 copies) is left out of the game's value sync instead of a "Failed to get networkobject reference for scrap" error per item |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
@@ -1957,6 +1958,19 @@ Checked (2026-12-06, [one player](test-logs/2026-12-06-0116-solo3), [two-copy LA
 its own 512x512 cookie, in view on 41 Experimentation. On: errors per second over 10 s `[15, 0, 0, 0, 0, 0, 0, 0, 0, 0]`; 60 lights
 drew plain and the 4 nearest kept their cookie. Off: the error every frame for the whole 10 s (see Testing).
 <!-- /part: cookieatlas -->
+
+## Scrap gone before its value is sent
+<!-- part: gonescrap -->
+Lethal Company itself (v81), with any mod that spawns scrap and sends its value with the game's
+`RoundManager.SyncScrapValuesClientRpc(NetworkObjectReference[], int[])`. Seen 2026-12-13 (queue 30): three SCP-323 copies from
+Heavy Item SCPs (ids 430-432) were despawned before that sync ran, and the game logged `Failed to get networkobject reference for
+scrap` for each, on the host and on every guest.
+
+**The fix.** A prefix on that method takes out each item whose reference no longer resolves to a spawned `NetworkObject`
+(`TryGet` fails, or `IsSpawned` is false), with its value, before the host sends and before each game sets the values. The rest
+goes through unchanged; when nothing is gone the arrays aren't touched. Each left-out item is logged once at debug level
+(`Scrap value sync: item N is already gone; left out`). Nothing is sent. Settings: General / Enabled (on). Checked in code only.
+<!-- /part: gonescrap -->
 
 ## Decals with no material
 <!-- part: decalnomaterial -->

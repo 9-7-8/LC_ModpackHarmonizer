@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.37
+
+2026-12-13, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet).
+
+- **Scrap gone before its value is sent.** When a mod spawns scrap that is removed again before its value reaches everyone (Heavy Item SCPs' SCP-323 copies), the game logged "Failed to get networkobject reference for scrap" for each. Items that are already gone are now left out of that value sync; the rest goes through as before. Each one is noted once in the debug log.
+
 ## 0.1.36
 
 2026-12-13, GitHub pre-release. One changed part, on by default, checked in code only (not run in the game yet).
