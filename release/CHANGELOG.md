@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.33
+
+2026-12-12, GitHub pre-release. A change to one part, checked in code only (not run in the game yet):
+
+- **Loudness cap: interior intro music.** The music an interior plays the first time a player goes in now counts as taking the place of the game's own interior stingers: at most 3 dB louder than the loudest of those (Stinger_EnterMineshaft, -21.79 dBFS). The pool rooms (LiminalPools 1.0.17) play IntroStinger2, 26 s at -14.26 dBFS, about 7.5 dB louder than the game's own; it is now turned down to about -18.8. The game plays an interior's intro music only once per player (it remembers it in the player's general save), so players who already heard it won't hear it again anyway.
+
 ## 0.1.32
 
 2026-12-12, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet):

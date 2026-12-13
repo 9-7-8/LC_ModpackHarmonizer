@@ -326,8 +326,24 @@ namespace ModpackHarmonizer.ModFixes
                 limit = new Limit(Rule.Replacement, kind, level, loudest);
                 return true;
             }
+            // an interior's "first time inside" music (played on HUDManager.UIAudio when a player first enters it): it takes the place
+            // of the game's own interior stingers, so it gets the replacement ceiling against the loudest of those (0.1.33)
+            if (IsFirstTimeAudio(clip)) { limit = new Limit(Rule.Replacement, kind, level, StingerLoudest); return true; }
             limit = new Limit(Rule.Kind, kind, level, 0f);
             return true;
+        }
+
+        /// <summary>Loudest of the game's own interior entrance stingers (Stinger_EnterMineshaft, loudest 0.4 s, dBFS; Stinger_EnterDefaultMaze
+        /// -22.38, Stinger_EnterManor -22.56).</summary>
+        internal const float StingerLoudest = -21.79f;
+
+        static bool IsFirstTimeAudio(AudioClip clip)
+        {
+            var rm = RoundManager.Instance;
+            var flows = rm != null ? rm.dungeonFlowTypes : null;
+            if (flows == null || clip == null) return false;
+            foreach (var f in flows) if (f != null && f.firstTimeAudio == clip) return true;
+            return false;
         }
 
         /// <summary>A sound's kind: what holds it (an enemy, an item), else what it sounds like: a clip of 40 s or more (or on a music

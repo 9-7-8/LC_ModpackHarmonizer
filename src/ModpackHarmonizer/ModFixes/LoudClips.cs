@@ -16,6 +16,7 @@ namespace ModpackHarmonizer.ModFixes
         internal static readonly Clip[] All =
         {
             new Clip("ExtraLoudAlarm", 11.04f, -1.33f), // ProjectSCP-ItemSCPs
+            new Clip("IntroStinger2", 26.40f, -14.26f), // theMenagerie-LiminalPools (the pool rooms' first-time music; measured 2026-12-12)
             new Clip("BerthaBoomLouder", 4.50f, -1.62f), // SurfacedTeam-Surfaced
             new Clip("HighAction1", 7.77f, -1.82f), // Inculta-SCP087B_Death_Music_Replacement
             new Clip("HighAction2", 7.77f, -1.82f), // Inculta-SCP087B_Death_Music_Replacement
