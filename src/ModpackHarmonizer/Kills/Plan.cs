@@ -35,7 +35,10 @@ namespace ModpackHarmonizer.Kills
             internal string Text => Roster.Text + (Ready ? "" : " (not ready)");
         }
 
-        internal bool Nothing => !Void && !Bodies && !Animations && Lines.Count == 0;
+        /// <summary>0.1.36: Extermination Crew is installed (it says which mobs are traps) and a mod pays for kills: a trap's death pays nothing.</summary>
+        internal bool Traps;
+
+        internal bool Nothing => !Void && !Bodies && !Animations && Lines.Count == 0 && !Traps;
 
         internal static Plan Make()
         {
@@ -52,6 +55,7 @@ namespace ModpackHarmonizer.Kills
             var givers = mods.Where(m => m.Gives != null).ToList();
             var items = givers.Where(m => m.Gives != "credits").ToList();
             var killers = mods.Where(m => m.Does.Contains("kills")).ToList();
+            p.Traps = givers.Count > 0 && Rewards.TrapsKnown;
             foreach (var line in Roster.File.Lines)
             {
                 var l = new Line { Roster = line };

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.36
+
+2026-12-13, GitHub pre-release. One changed part, on by default, checked in code only (not run in the game yet).
+
+- **Kill enemies: traps pay nothing.** With Extermination Crew 0.4.20 or later installed, mobs it counts as traps (they can't move at all: the Vile Vending Machine, Spark Tower, Tour Bus, Cadaver Growths, and any listed in its Counting/Traps setting) give nothing when killed: no SellBodies body, no Hunter sample, no EnemyLoot or GetLootForKills drop, no MobDrops scrap, no MoneyForKills credits. Monsters pay as before. Without Extermination Crew nothing changes. The log names each skipped payment ("it's a trap").
+
 ## 0.1.35
 
 2026-12-12, GitHub pre-release. One changed part and one new part, both on by default, checked in code only (not run in the game yet). From the pack's play night:

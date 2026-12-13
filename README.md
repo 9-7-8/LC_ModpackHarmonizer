@@ -392,6 +392,11 @@ Each line only shows choices your installed mods can give, and the first choice 
   stuck enemies (LostEnemyFix) don't.
 - A choice marked **(not ready)** hasn't passed our game checks with that mod yet. It can't be picked: the line stays on the default.
 - Huntdown's reward is for a mission, not a kill, so neither line changes it.
+- **Traps pay nothing (0.1.36).** With Extermination Crew 0.4.20 or later, a mob it counts as a trap (can't move at all: Vile Vending
+  Machine, Spark Tower, Tour Bus, Cadaver Growths, its Counting/Traps list) gets no payment from any of the mods above, items or credits,
+  whatever the menu says (the owner, 2026-12-13: such mobs "count as a trap by all of our mods instead of a monster"). Read by reflection
+  from `ExterminationCrew.Api.IsTrap(EnemyType)` (`Kills/Rewards.cs`); without Extermination Crew nothing changes. This part then patches
+  the paying mods even with no menu line, so it also works with only one of them installed.
 
 ### Supported mods
 All of these were checked with Kill Enemies Harmonizer 0.1.0, before it became this part: this merged mod hasn't been run (see [Testing](#testing)). How each was checked: **Our game check** = an automated single-player game run of ours with this version, which spawned and killed enemies and checked where everything ended up; **Code only** = we read its code (decompiled), but haven't run it with this mod yet. None of them has been tested by hand (two players over LAN) yet.
