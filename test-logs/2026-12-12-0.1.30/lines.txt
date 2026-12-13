@@ -1,0 +1,182 @@
+[Info   :Extermination Crew] EC FACT test = on
+[Debug  :    SCP999] Finished initializing network behaviours
+[Info   :    SCP999] ProjectSCP.SCP999 v2.4.0 has loaded!
+[Info   :   BepInEx] Loading [Modpack Harmonizer 0.1.30]
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenEveryoneDies"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFired"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - In charge/WhenFiredSeparately"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Access"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/RequirePin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/Pin"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Firing and team wipes - Terminal/OnlyAtStartOfRun"
+[Info   :Modpack Harmonizer/Firing] Modpack Harmonizer: firing and team wipes 0.1.30 loaded
+[Info   :Modpack Harmonizer/Kills] Installed: LGU. They don't need anything from it, so it does nothing.
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tweaks - General/TerminalAccess"
+[Info   :Modpack Harmonizer/Tweaks] Modpack Harmonizer: tweaks 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - IDs/MatchHostSuitIds"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/Order"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Suits - Rack/PackOrder"
+[Info   :Modpack Harmonizer/Suits] Modpack Harmonizer: suits 0.1.30 loaded
+[Info   :Modpack Harmonizer/Saving] Modpack Harmonizer: saving 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Startup - General/Enabled"
+[Info   :Modpack Harmonizer/Startup] Modpack Harmonizer: startup: FastStartup isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MemeSoundboard - General/Enabled"
+[Info   :Modpack Harmonizer/MemeSoundboard] Modpack Harmonizer: MemeSoundboard: MemeSoundboard isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/MirrorDecor - General/Enabled"
+[Info   :Modpack Harmonizer/MirrorDecor] Modpack Harmonizer: MirrorDecor: MirrorDecor isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Tokucade Scrap - General/Enabled"
+[Info   :Modpack Harmonizer/Tokucade] Modpack Harmonizer: Tokucade Scrap: Tokucade Scrap isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/CreepyBrackens - General/Enabled"
+[Info   :Modpack Harmonizer/CreepyBrackens] Modpack Harmonizer: CreepyBrackens: CreepyBrackens isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/FasterItemDropship - General/Enabled"
+[Info   :Modpack Harmonizer/FasterItemDropship] Modpack Harmonizer: FasterItemDropship: FasterItemDropship isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/RouteRandomRedexed - General/Enabled"
+[Info   :Modpack Harmonizer/RouteRandom] Modpack Harmonizer: RouteRandomRedexed: RouteRandomRedexed isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Guests get the carried-over quota"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Quota - General/Leaving the Company ends a met quota on its last day"
+[Info   :Modpack Harmonizer/Quota] Modpack Harmonizer: Quota: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Deadline - General/Enabled"
+[Info   :Modpack Harmonizer/Deadline] Modpack Harmonizer: Deadline: not two deadline mods, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Kill money - General/Enabled"
+[Info   :Modpack Harmonizer/KillMoney] Modpack Harmonizer: Kill money: MoneyForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Surfaced clownfish - General/Enabled"
+[Info   :Modpack Harmonizer/Clownfish] Modpack Harmonizer: Surfaced clownfish: Surfaced isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon page - General/Enabled"
+[Info   :Modpack Harmonizer/MoonPage] Modpack Harmonizer: Moon page: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Enemies off the navmesh - General/Enabled"
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.DoAIInterval: enemies left off the navmesh are put back on it.
+[Info   :Modpack Harmonizer/OffMesh] Patched EnemyAI.SetDestinationToPosition: no path search for an enemy whose agent is off the navmesh or turned off.
+[Info   :Modpack Harmonizer/OffMesh] Modpack Harmonizer: Enemies off the navmesh 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Allow outside monsters before the hour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Hold until hour"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Also hold"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Outside spawn hold - General/Never hold"
+[Info   :Modpack Harmonizer/OutsideHold] Modpack Harmonizer: Outside spawn hold: let the mods decide (the hold is off)
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/v81 call fixer - General/Enabled"
+[Info   :Modpack Harmonizer/CallFix] Modpack Harmonizer: v81 call fixer: None of the mods it fixes is installed, so there's nothing to do.
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Death fines - General/Enabled"
+[Info   :Modpack Harmonizer/Insurance] Modpack Harmonizer: Death fines: not both mods installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Fines window - General/Enabled"
+[Info   :Modpack Harmonizer/FinesWindow] Modpack Harmonizer: Fines window: CustomDeathPenalty isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Moon filter - General/Enabled"
+[Info   :Modpack Harmonizer/MoonFilter] Patched DawnLib's DawnCommands.FilterCommand and MainGroupAlgorithm.Group: "filter weather" and "filter price" work as in LethalLevelLoader.
+[Info   :Modpack Harmonizer/MoonFilter] Modpack Harmonizer: Moon filter 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Core mods"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Keybinds - General/Mods left alone"
+[Info   :Modpack Harmonizer/Keybinds] Patched MenuManager.Start, StartOfRound.Start and InputUtils' LcInputActions.Load: clashing keys are moved at the main menu.
+[Info   :Modpack Harmonizer/Keybinds] Modpack Harmonizer: Keybinds 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Older moons dropship - General/Enabled"
+[Info   :Modpack Harmonizer/MoonDropship] Patched ItemDropship.Start: a moon's dropship with no ropes gets a hidden stand-in.
+[Info   :Modpack Harmonizer/MoonDropship] Modpack Harmonizer: Older moons' dropship 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Join and leave handlers - General/Enabled"
+[Info   :Modpack Harmonizer/JoinHandlers] Patched NetworkConnectionManager.InvokeOnClientConnectedCallback and .InvokeOnClientDisconnectCallback: each join and leave handler runs on its own, the game's first.
+[Info   :Modpack Harmonizer/JoinHandlers] Modpack Harmonizer: Join and leave handlers 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Terminal after a leaver - General/Enabled"
+[Info   :Modpack Harmonizer/Leaver] Patched StartOfRound.OnPlayerDC: a leaving player's terminal (or other trigger) is freed on every game.
+[Info   :Modpack Harmonizer/Leaver] Modpack Harmonizer: Terminal after a leaver 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-3199 - General/Enabled"
+[Info   :Modpack Harmonizer/scp3199] Modpack Harmonizer: SCP-3199: SCP-3199 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-966 - General/Enabled"
+[Info   :Modpack Harmonizer/scp966] Modpack Harmonizer: SCP-966: SCP-966 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Observer - General/Enabled"
+[Info   :Modpack Harmonizer/observer] Modpack Harmonizer: Observer: Observer isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-4666 - General/Enabled"
+[Info   :Modpack Harmonizer/scp4666] Modpack Harmonizer: SCP-4666: SCP-4666 isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Lethal Casino - General/Enabled"
+[Info   :Modpack Harmonizer/casino] Modpack Harmonizer: Lethal Casino: Lethal Casino isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Lethal Radiation - General/Enabled"
+[Info   :Modpack Harmonizer/lethalradiation] Modpack Harmonizer: Lethal Radiation: Lethal Radiation isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Symbiosis - General/Enabled"
+[Info   :Modpack Harmonizer/symbiosis] Modpack Harmonizer: Symbiosis: Symbiosis isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Fairer Fire Exits - General/Enabled"
+[Info   :Modpack Harmonizer/fairerfireexits] Modpack Harmonizer: Fairer Fire Exits: Fairer Fire Exits isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Brutal Company Minus - General/Enabled"
+[Info   :Modpack Harmonizer/bcmwarzone] Modpack Harmonizer: Brutal Company Minus: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Brutal Company Minus names - General/Enabled"
+[Info   :Modpack Harmonizer/bcmnames] Modpack Harmonizer: Brutal Company Minus names: Brutal Company Minus isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Rats - General/Enabled"
+[Info   :Modpack Harmonizer/ratsquit] Modpack Harmonizer: Rats: Rats isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Rolling Giant - General/Enabled"
+[Info   :Modpack Harmonizer/rollinggiantquit] Modpack Harmonizer: Rolling Giant: Rolling Giant isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Emergency Dice - General/Enabled"
+[Info   :Modpack Harmonizer/dicequit] Modpack Harmonizer: Emergency Dice: Emergency Dice Updated isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Huntdown - General/Enabled"
+[Info   :Modpack Harmonizer/huntdownrewards] Modpack Harmonizer: Huntdown: Huntdown isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-427-1 - General/Enabled"
+[Info   :Modpack Harmonizer/scp4271] Modpack Harmonizer: SCP-427-1: HeavyItemSCPs isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Surfaced sea mines - General/Enabled"
+[Info   :Modpack Harmonizer/seamines] Modpack Harmonizer: Surfaced sea mines: Surfaced isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalHands tulip snakes - General/Enabled"
+[Info   :Modpack Harmonizer/tulippunch] Modpack Harmonizer: LethalHands tulip snakes: LethalHands isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/ShipInventory chute - General/Enabled"
+[Info   :Modpack Harmonizer/chuteslot] Patched ShipInventoryUpdated's ChuteStore.StoreHeldItem: the chute removes the slot the stored item is in.
+[Info   :Modpack Harmonizer/chuteslot] Modpack Harmonizer: ShipInventory chute 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/ShipInventory chute blocked tip - General/Enabled"
+[Info   :Modpack Harmonizer/chuteblocked] Patched ShipInventoryUpdated's ChuteRetrieve.FixedUpdate and the crosshair tip: a blocked chute says what blocks it.
+[Info   :Modpack Harmonizer/chuteblocked] Modpack Harmonizer: ShipInventory chute blocked tip 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Item slot guard - General/Enabled"
+[Info   :Modpack Harmonizer/slotguard] Patched PlayerControllerB.DestroyItemInSlotAndSync and DestroyItemInSlot: a slot that doesn't exist is skipped.
+[Info   :Modpack Harmonizer/slotguard] Modpack Harmonizer: Item slot guard 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Boombox Controller belt slot - General/Enabled"
+[Info   :Modpack Harmonizer/boomboxbelt] Modpack Harmonizer: Boombox Controller belt slot: Boombox Controller isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-498 mute - General/Enabled"
+[Info   :Modpack Harmonizer/scp498] Modpack Harmonizer: SCP-498 mute: ItemSCPs isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Enabled"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Replacement headroom (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Enemy ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Item ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Ambience ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/Music ceiling (dB)"
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Loudness cap - General/UI ceiling (dB)"
+[Info   :Modpack Harmonizer/loudnesscap] Patched AudioSource.Play, PlayDelayed, PlayScheduled, PlayOneShot and PlayOneShotHelper: replaced game sounds at most 3 dB over the game's; modded sounds capped by kind at enemy -7.34, item -8.13, ambience -6.25, music -11.44, UI -11.62, other -6.25 dBFS (769 known loud modded clips, 1308 vanilla clips).
+[Info   :Modpack Harmonizer/loudnesscap] Modpack Harmonizer: Loudness cap 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Light cookie overflow - General/Enabled"
+[Info   :Modpack Harmonizer/cookieatlas] Patched HDRP's LightCookieManager.LayoutIfNeeded: when the cookie atlas is full, the farthest lights draw plain.
+[Info   :Modpack Harmonizer/cookieatlas] Modpack Harmonizer: Light cookie overflow 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Decals with no material - General/Enabled"
+[Info   :Modpack Harmonizer/decalnomaterial] Patched HDRP's DecalSet.SetCullResult: a decal with no material draws nothing instead of throwing.
+[Info   :Modpack Harmonizer/decalnomaterial] Modpack Harmonizer: Decals with no material 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/GetLootForKills values for guests - General/Enabled"
+[Info   :Modpack Harmonizer/lootvalues] Modpack Harmonizer: GetLootForKills values for guests: GetLootForKills isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/EnemyLoot with GetLootForKills - General/Enabled"
+[Info   :Modpack Harmonizer/enemylootunique] Modpack Harmonizer: EnemyLoot with GetLootForKills: EnemyLoot isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/PjonkGoose for guests - General/Enabled"
+[Info   :Modpack Harmonizer/pjonkgooseutils] Modpack Harmonizer: PjonkGoose for guests: PjonkGoose isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalLevelLoader restored traps - General/Enabled"
+[Info   :Modpack Harmonizer/deadnetworkprefabs] Patched LethalLevelLoader's ContentRestorer.DestroyRestoredAssets: deleted copies leave the network prefab list.
+[Info   :Modpack Harmonizer/deadnetworkprefabs] Modpack Harmonizer: LethalLevelLoader restored traps 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/LethalPosters with CustomPosters - General/Enabled"
+[Info   :Modpack Harmonizer/posters] Modpack Harmonizer: LethalPosters with CustomPosters: LethalPosters isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SnowyLib: enemies with no eyes - General/Enabled"
+[Info   :Modpack Harmonizer/snowyeyes] Patched 2 of SnowyLib's closest-enemy searches: an enemy with no eye is looked at by its body.
+[Info   :Modpack Harmonizer/snowyeyes] Modpack Harmonizer: SnowyLib: enemies with no eyes 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Smart Cupboard keeps whats kept - General/Enabled"
+[Info   :Modpack Harmonizer/cupboardkeep] Modpack Harmonizer: Smart Cupboard keeps what's kept: SelfSortingStorage isn't installed, nothing to do
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/SCP-999: items DawnLib doesnt know - General/Enabled"
+[Info   :Modpack Harmonizer/scp999feed] Patched SCP999AI.SetFeedTrigger: an item DawnLib doesn't know isn't candy (no error every frame).
+[Info   :Modpack Harmonizer/scp999feed] Modpack Harmonizer: SCP-999: items DawnLib doesn't know 0.1.30 loaded
+[Debug  :ainavt.lc.lethalconfig] Registered config "Modpack Harmonizer/Weapons name who fired them - General/Enabled"
+[Info   :Modpack Harmonizer/weaponhitters] Weapons name who fired them: Easter egg (and Company R&D's Frag Grenade).
+[Info   :Modpack Harmonizer/weaponhitters] Modpack Harmonizer: Weapons name who fired them 0.1.30 loaded
+[Info   :Modpack Harmonizer] Modpack Harmonizer 0.1.30 loaded. Firing and team wipes: on; Kill enemies: on; Tweaks: on; Suits: on; Saving: on; Startup: off; MemeSoundboard: off; MirrorDecor: off; Tokucade Scrap: off; CreepyBrackens: off; FasterItemDropship: off; RouteRandomRedexed: off; Quota: off; Deadline: off; Kill money: off; Surfaced clownfish: off; Moon page: off; Enemies off the navmesh: on; Outside spawn hold: off; v81 call fixer: off; Death fines: off; Fines window: off; Moon filter: on; Keybinds: on; Older moons' dropship: on; Join and leave handlers: on; Terminal after a leaver: on; SCP-3199: off; SCP-966: off; Observer: off; SCP-4666: off; Lethal Casino: off; Lethal Radiation: off; Symbiosis: off; Fairer Fire Exits: off; Brutal Company Minus: off; Brutal Company Minus names: off; Rats: off; Rolling Giant: off; Emergency Dice: off; Huntdown: off; SCP-427-1: off; Surfaced sea mines: off; LethalHands tulip snakes: off; ShipInventory chute: on; ShipInventory chute blocked tip: on; Item slot guard: on; Boombox Controller belt slot: off; SCP-498 mute: off; Loudness cap: on; Light cookie overflow: on; Decals with no material: on; GetLootForKills values for guests: off; EnemyLoot with GetLootForKills: off; PjonkGoose for guests: off; LethalLevelLoader restored traps: on; LethalPosters with CustomPosters: off; SnowyLib: enemies with no eyes: on; Smart Cupboard keeps what's kept: off; SCP-999: items DawnLib doesn't know: on; Weapons name who fired them: on
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Info   :Modpack Harmonizer/Suits] 9 suit pictures in 1 pack(s): x753-More_Suits
+[Info   :Modpack Harmonizer/Keybinds] Moved More Ship Upgrades: Toggle NVG from leftalt to C: leftalt is ReservedItemSlotCore: Swap hotbars.
+[Info   :Modpack Harmonizer/Keybinds] Left as it is: More Ship Upgrades: Show Alternative Currency Counter (leftshift) shares a key with the game: Sprint: a core mod, left as it is
+[Info   :Modpack Harmonizer/Tweaks] 0 things are done by more than one installed mod: 
+[Debug  :ainavt.lc.lethalconfig] nine78.modpackharmonizer : Modpack Harmonizer : 0.1.30
+[Info   :Modpack Harmonizer/Suits] More Suits' suits have IDs 35 to 134 (9 suits, 91 spare)
+[Info   :Modpack Harmonizer] Weapons name who fired them: Easter egg (and Company R&D's Frag Grenade)'s hit on Hoarding bug is credited to Player #0.
+[Info   :Extermination Crew] EC PASS egg names the thrower (died True, by 0)
+[Debug  :    SCP999] SCP-999 Spawned
+[Debug  :    SCP999] Changing size to 1
+[Info   :Modpack Harmonizer] SCP-999: "Hoarding bug body" isn't known to DawnLib, so it isn't candy (SCP-999 would have thrown an error every frame).
+[Debug  :    SCP999] Start Following
+[Debug  :    SCP999] Switching to behavior state: Following
+[Info   :Extermination Crew] EC PASS SCP-999 no error (SCP-999 True, SetFeedTrigger errors 0 in 10 s)
+[Info   :Extermination Crew] EC FACT mhtest done
+[Info   :Modpack Harmonizer/Saving] ReservedItemSlotCore's save hook skipped: the game is quitting and its network manager is already gone.

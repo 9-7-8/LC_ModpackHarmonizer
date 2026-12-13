@@ -2047,7 +2047,7 @@ can't be one of SCP-999's candies anyway (its candy lists are DawnLib keys and t
 log names each such item once. Each player's game does its own; nothing is sent.
 Files: `src/ModpackHarmonizer/ModFixes/Scp999Feed.cs`.
 
-Checked: code only (decompiled SCP-999 2.4.0 and DawnLib 0.9.27; built, not run in the game yet).
+Checked: code (decompiled SCP-999 2.4.0 and DawnLib 0.9.27), then in the game on 2026-12-12 (one player, Core essentials, Blame Finder, SCP-999 and its libraries, Extermination Crew's Debug `--ec-mhtest`): holding a Hoarding bug body beside SCP-999 for 10 s logged "Hoarding bug body isn't known to DawnLib, so it isn't candy" and no SetFeedTrigger error (`test-logs/2026-12-12-0.1.30/`).
 <!-- /part: scp999feed -->
 
 ## Weapons name who fired them
@@ -2090,7 +2090,7 @@ inside that method and in the same frame. A hit that already names a player is n
 shotgun: monsters that react to their attacker (a Hoarding bug, a Bracken) react to that player. The log names each weapon and
 player once. Files: `src/ModpackHarmonizer/ModFixes/WeaponHitters.cs`.
 
-Checked: code only (the scan above; built, not run in the game yet).
+Checked: code (the scan above), then in the game on 2026-12-12 for the Easter egg (same run as SCP-999 above): an egg thrown by the player went off by a Hoarding bug, the hit was credited to that player and Extermination Crew counted the kill as theirs, not a trap's. The other weapons are checked in code only.
 <!-- /part: weaponhitters -->
 
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
