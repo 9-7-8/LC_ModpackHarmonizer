@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.31
+
+2026-12-12, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet):
+
+- **Monitor Label tool icons.** Monitor Label Continued 3.2.1's icon for held tools threw a `NullReferenceException` in `ToolIconSpawner.SpawnIcon` whenever there was no map to put it on (in orbit, for one). The error broke the game's own item switching, grabbing, storing in the ship, and dropping a leaving player's items, which could leave a shovel half-dropped. Now the icon waits until there is a map, and any error from it is caught so the game's code finishes. Its `showIconOnTools` setting is left as it is.
+
 ## 0.1.30
 
 2026-12-12, GitHub pre-release. Two new parts, both on by default, checked in code only (not run in the game yet):

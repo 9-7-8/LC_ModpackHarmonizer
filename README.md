@@ -140,6 +140,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
+| [Monitor Label tool icons](#monitor-label-tool-icons) | (new, 0.1.31) | Monitor Label Continued's icon for held tools no longer throws an error that broke item switching, grabbing, storing in the ship and dropping a leaving player's items |
 | [Smart Cupboard keeps what's kept](#smart-cupboard-keeps-whats-kept) | (new, 0.1.27) | SelfSortingStorage's Smart Cupboard keeps the stored items your team wipe or firing choice keeps, instead of forgetting all its scrap when everyone dies |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
@@ -2093,6 +2094,31 @@ player once. Files: `src/ModpackHarmonizer/ModFixes/WeaponHitters.cs`.
 Checked: code (the scan above), then in the game on 2026-12-12 for the Easter egg (same run as SCP-999 above): an egg thrown by the player went off by a Hoarding bug, the hit was credited to that player and Extermination Crew counted the kill as theirs, not a trap's. The other weapons are checked in code only.
 <!-- /part: weaponhitters -->
 
+## Monitor Label tool icons
+<!-- part: mlctoolicon -->
+[Monitor Label Continued](https://thunderstore.io/c/lethal-company/p/Legoman/Monitor_Label_Continued/) 3.2.1
+(`LethalCompany.Lego.MonitorLabelContinued`), with its setting `showIconOnTools` on. Found on the pack's play night of 2026-12-12
+(the owner: "weird bugs around holding shovels").
+
+**The problem.** For a held tool (a shovel and the like), Monitor Label Continued makes a radar icon with
+`ToolIconSpawner.SpawnIcon(GrabbableObject)`, which runs `Object.Instantiate(iconPrefab, RoundManager.Instance.mapPropsContainer.transform)`.
+The game only finds `mapPropsContainer` (tag `MapPropsContainer`) when a moon's map objects spawn, and it is gone in orbit, so
+`SpawnIcon` throws `NullReferenceException` (at `IL_000A`). It is called from Monitor Label Continued's postfixes on
+`PlayerControllerB.SwitchToItemSlot`, `GrabObjectClientRpc` and `SetItemInElevator`, so the throw breaks the game's own method halfway:
+"Unhandled RPC exception" on item switches and grabs, and when a player dropped out holding a shovel the game stopped dropping his items
+part-way ("Error while handling player disconnect!"), leaving the shovel half-dropped.
+
+**What this part does** (setting **Monitor Label tool icons - General / Enabled**, on by default). A prefix (first) on `SpawnIcon`:
+when the container is missing it is looked up by its tag, as the game itself does; if there is still none, or the item or Monitor Label
+Continued's icon prefab is missing, the icon is skipped for now (the tool gets one at a later switch, once there is a map). A finalizer on
+`SpawnIcon` swallows any other error from it (warning in the log, first five), so the game's code that called it always finishes. No
+config change: `showIconOnTools` stays as the pack has it. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/MlcToolIcon.cs`.
+
+Checked: built and read against Monitor Label Continued 3.2.1's code and the 2026-12-12 host log (three stacks, all `IL_000A` in
+`SpawnIcon`). Not run in the game yet.
+<!-- /part: mlctoolicon -->
+
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
 This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming
 Lessons 0.2.0 does that itself (`SwimmingLessonsUnlockedBy` / `SandLessonsUnlockedBy`: Store, Free or CompanyRnD, its own research
@@ -2580,6 +2606,7 @@ mod's own Harmony name.
 | `StunGrenadeItem.ExplodeStunGrenade`, `JLLItemsModule.Components.JThrowableItem.CreateExplosion` (JLL), `UsualScrap.Behaviors.FuelCylinderScript.ExplodeClientRpc` (UsualScrap), `GoldenGuardianScript.Explode`, `GoldmineScript.ExplodeAndSetValues`, `JackInTheGoldScript.ExplodeUponEndingClientRpc` (LCGoldScrapMod), `Biodiversity.Items.DeveloperItems.StrangeDogBehaviour.Explosion` (Biodiversity) | Prefix (first), Postfix (last), Finalizer | Weapons name who fired them | Mark the item's player while it goes off |
 | `EnemyAI.HitEnemyOnLocalClient` | Prefix (first) | Weapons name who fired them | A hit with no player, inside a marked item: that player |
 | `GrabbableObject.DiscardItem` | Prefix | Weapons name who fired them | Remembers who dropped the item |
+| `MonitorLabelsContinued.BulkImport.ToolIconSpawner.SpawnIcon` (Monitor Label Continued) | Prefix (first), Finalizer | Monitor Label tool icons | No icon while there's no map container; its errors are caught |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
 | `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
