@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.35
+
+2026-12-12, GitHub pre-release. One changed part and one new part, both on by default, checked in code only (not run in the game yet). From the pack's play night:
+
+- **"Error while joining" after a restart (LethalLevelLoader restored traps).** One guest kept getting "error while joining" (host log: `[Netcode] NetworkConfig mismatch`). The trap copies LethalLevelLoader deletes (Tomb, LiminalPools, Liminal House, the FNAF moon) are on the network prefab list Netcode compares when a player joins at a game's first start, but drop out of it at every later start once that game has been in a lobby. So a guest who had just restarted their game couldn't join a host who had hosted before in the same game, and the other way round. This part used to take the deleted copies off the list; now it gives each one an empty stand-in with the same hash, so the list is the same for every game, restarted or not, and Mirage still finds no deleted object (no "fog, no ship"). Every player needs 0.1.35.
+- **Company desk finishes a sale.** When a player left or crashed right after the Company paid for what was on the desk, the desk waited for ever for their game to answer: the hand stayed out, the pay never showed and nothing more could be sold (the game counts the answers only when one arrives). Now the host finishes such a sale as soon as everyone still there has answered, or 10 seconds after the pay: the items paid for are taken and the pay shows. Nothing is paid twice; the pay was already added when the Company bought them.
+
 ## 0.1.34
 
 2026-12-12, GitHub pre-release. Three new parts, all on by default, checked in code only (not run in the game yet). From the pack's deadline day ("It won't let me route to gordion", "or any other moon"):

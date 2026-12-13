@@ -54,7 +54,8 @@ checked any of these by hand or with two players yet.**
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | With moons and items that bring many lights with their own cookie (the pattern a lamp throws), HDRP's cookie atlas overflows: "No more space in the 2D Cookie Texture Atlas" every frame (355 times on 84 Junic in a guest's log, 2026-12-06) and some lights draw wrong | The farthest lights draw plain, the nearest keep their cookie; all come back when the ship leaves. The atlas is not made bigger | [Light cookie overflow](#light-cookie-overflow) - General / Enabled | Automated runs (2026-12-06): 64 test lights with their own cookie: on, 15 errors in the first second then none, the 4 nearest kept theirs; off, errors every second |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A decal projector with no material (Liminal Pools 1.0.17 has two, in its room `1E5B27`) makes HDRP throw `ArgumentNullException` in `DecalSystem` (`DecalSet.SetCullResult`) and stop that frame's drawing part-way: about 50 times a landing in the friends pack, thousands in a small profile; Blame Finder can't name a mod (no mod code in the stack) | A decal with no material draws nothing, as it would anyway; the part names such decals in the log once per landing | [Decals with no material](#decals-with-no-material) - General / Enabled | Automated one-player runs (2026-12-07), Liminal Pools forced: off 11,795 and 5,677 errors; on 0 in three runs, and a forced empty result set was caught every time |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): with it on, the host could use the terminal after the client's game was closed at it; off, it stayed busy. The game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
-| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | IAmBatby | Not a v81 break: with interiors or moons that bring their own copies of the game's traps (Tomb, LiminalPools, Liminal House, the FNAF moon), its `ContentRestorer` deletes those copies but leaves them on the network prefab list; Mirage's `StartOfRound.Awake` hook then throws a `NullReferenceException` and the host loads into fog with no ship, every time | Takes the deleted copies off the list right after they are deleted | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) - General / Enabled | Automated one-player runs of the full friends pack (2026-12-06): [without it](test-logs/2026-12-06-D12-friends-pack-off) no ship (stuck in fog); [with it](test-logs/2026-12-06-D12-friends-pack-on) every step passed |
+| Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: the Company desk finishes a sale only when every player's game has answered it (`CheckAllPlayersSoldItemsServerRpc` counts answers up to `GameNetworkManager.connectedPlayers`, and checks only when an answer comes). A player who leaves or crashes right after the pay, before their game answers, leaves the desk waiting for ever: hand out, no pay shown, nothing more can be sold (play night, 2026-12-12, at 71 Gordion) | The host finishes such a sale once the players still there have all answered, or 10 seconds after the pay; nothing is paid twice | [Company desk finishes a sale](#company-desk-finishes-a-sale) - General / Enabled | Code only: the game's decompiled `DepositItemsDesk` and the 2026-12-12 host log; not run in the game yet |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | IAmBatby | Not a v81 break: with interiors or moons that bring their own copies of the game's traps (Tomb, LiminalPools, Liminal House, the FNAF moon), its `ContentRestorer` deletes those copies but leaves them on the network prefab list; Mirage's `StartOfRound.Awake` hook then throws a `NullReferenceException` and the host loads into fog with no ship, every time. And since the deleted copy drops out of the list Netcode compares at every later start, a player who restarted their game got "error while joining" (`NetworkConfig mismatch`) with a host who had hosted before in the same game, or the other way round | Gives each deleted copy an empty stand-in on the list right after it is deleted (0.1.35; before, it took them off) | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) - General / Enabled | Automated one-player runs of the full friends pack (2026-12-06): [without it](test-logs/2026-12-06-D12-friends-pack-off) no ship (stuck in fog); [with it](test-logs/2026-12-06-D12-friends-pack-on) every step passed |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | 23.0.2 | SlapItNow | Not a v81 break: its punch (`PunchThrow`) sweeps a 0.8 m sphere straight ahead of the camera for `PunchRange` (1.2 m) and stops at the first thing it can hit; the Tulip Snake's only hitbox is a 0.7 m box on the ground, so a punch only reached it right at your feet, looking straight down, and never behind a friend it rides (live play, 2026-12-05: "should let you hit tulip snakes") | A punch that didn't hit a Tulip Snake also hits the nearest one a shovel swing would reach, with LethalHands' own punch | [LethalHands tulip snakes](#lethalhands-tulip-snakes) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): one punch at a snake only a shovel reached killed it with the part on, missed it off. LethalHands' decompiled `PunchThrow`, the game's `Shovel.HitShovel`, the Tulip Snake prefab's hitbox |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
@@ -150,7 +151,8 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
 | [PjonkGoose for guests](#pjonkgoose-for-guests) | (new, 0.1.18) | Registers PjonkGoose's network helper, which the mod never does, so a guest can create it when joining |
 | [LethalPosters with CustomPosters](#lethalposters-with-customposters) | (new, 0.1.19) | LethalPosters leaves the ship alone when CustomPosters has replaced its poster board (without it the ship never landed) |
-| [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) | (new, 0.1.17) | Trap copies LethalLevelLoader deletes also leave the network prefab list, so a save loads (no "fog, no ship") |
+| [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) | (new, 0.1.17; changed 0.1.35) | Trap copies LethalLevelLoader deletes get an empty stand-in on the network prefab list, so a save loads (no "fog, no ship") and a player who restarted their game can still join (no "error while joining") |
+| [Company desk finishes a sale](#company-desk-finishes-a-sale) | (new, 0.1.35) | A sale at the Company desk no longer waits for ever for a player who left right after the pay |
 | [v81 call fixer](#v81-call-fixer) | (new, 0.1.6; Gnomes and PjonkGoose 0.1.18) | Older mods that call game methods v81 changed (Scary Coil Head, Stealthy Masks, Anomalous Ducks, Gnomes, PjonkGoose): a fixed copy loads |
 
 - **At the ship's terminal, type `harmonize`.** It shows the fifty-five parts, and each part's own menu opens under it. The old
@@ -2320,19 +2322,63 @@ prefabs (`AssetBundleLoader.NetworkRegisterDungeonContent`, then `LethalLevelLoa
 `NullReferenceException`, which ends `StartOfRound.Awake` for the hooks around it: the local player is never set up, and the log repeats
 `soumdmanager: True; False` every frame. Found with a local probe plugin that logged each registration and deletion with its stack trace.
 
+**The second problem: "error while joining" (found 0.1.35).** On the pack's play night (2026-12-12) one guest kept getting "error
+while joining" and the host log said `[Netcode] NetworkConfig mismatch` for each try. Netcode's `NetworkConfig.GetConfig` hashes the keys of
+`NetworkPrefabs.NetworkPrefabOverrideLinks` (the `GlobalObjectIdHash` of every registered prefab), and `NetworkPrefabs.Initialize`
+rebuilds those keys at every `StartHost` and `StartClient`, leaving out any entry whose prefab is gone. The first trap copy (the Landmine,
+hash 0; the spike trap and turret copies are refused as duplicates of 0) is still there at a game's first start, so key 0 is in its hash.
+Once that game has loaded a lobby (where `ContentRestorer` deletes the copy), every later start leaves key 0 out, with or without this
+part. So a host and a guest matched only if both had, or both hadn't, been in a lobby since starting the game: in the host logs, the
+mismatches came when the host had hosted before in the same game and the guest had just restarted after a crash, or the other way round,
+while the guests who had stayed in the game joined fine. DawnLib's per-interior prefabs (`SyncSpawnSyncedObjects`) are registered and
+taken off again around each interior, so they don't change it.
+
 **What this part does** (setting **LethalLevelLoader restored traps - General / Enabled**, on by default). A postfix on
-`LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` removes every entry of `NetworkConfig.Prefabs` (no override) whose
-prefab has been deleted, with `NetworkPrefabs.Remove`. That method takes the entry off its lists, then reads the deleted prefab's hash
-for its override maps and throws `InvalidOperationException`, which the part catches (the entry is already off the list, checked; those
-copies were registered with hash 0, so no real prefab's override is touched). The copies are never spawned (the game's own traps are used
-instead), so nothing that worked is lost. The menu-time "duplicate GlobalObjectIdHash" errors still show (they come before the
-deletion). Each player's game does its own; nothing is sent.
+`LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` gives every entry of `NetworkConfig.Prefabs` (no override) whose prefab
+has been deleted an empty stand-in: an inactive, hidden `GameObject` kept for the whole game, with only a `NetworkObject` carrying the
+hash the entry is registered under (read from `NetworkPrefabOverrideLinks`, since the deleted prefab can't be read). The entry stays on
+the list, so every start of every game hashes the same keys whether or not it has been in a lobby before, and mods that walk the list
+(Mirage) find a live object. The copies are never spawned (the game's own traps are used instead), so nothing that worked is lost. The
+menu-time "duplicate GlobalObjectIdHash" errors still show (they come before the deletion). Each player's game does its own; nothing is
+sent. Before 0.1.35 it took the entries off the list (`NetworkPrefabs.Remove`), which fixed the missing ship but not the joining. Every
+player needs 0.1.35: a game with 0.1.34 that has been in a lobby since it started still leaves key 0 out.
 Files: `src/ModpackHarmonizer/ModFixes/DeadNetworkPrefabs.cs`.
 
 | Mod | Version | Plugin | Checked |
 |---|---|---|---|
-| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | `imabatby.lethallevelloader` | Automated one-player runs of the full friends pack (2026-12-06, 277 mods, Blame Finder 0.2.0): [without the part](test-logs/2026-12-06-D12-friends-pack-off) "new save, in the ship" FAILED (Mirage's NullReferenceException, `soumdmanager` every frame); [with it](test-logs/2026-12-06-D12-friends-pack-on) one deleted entry (Landmine) was taken off and every step passed (in the ship, landed on 41 Experimentation, died, took off, alive in orbit). Code read: decompiled LethalLevelLoader 1.7.13 and Unity Netcode's `NetworkPrefabs.Remove` |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | `imabatby.lethallevelloader` | Automated one-player runs of the full friends pack (2026-12-06, 277 mods, Blame Finder 0.2.0): [without the part](test-logs/2026-12-06-D12-friends-pack-off) "new save, in the ship" FAILED (Mirage's NullReferenceException, `soumdmanager` every frame); [with it](test-logs/2026-12-06-D12-friends-pack-on) one deleted entry (Landmine) was taken off and every step passed (in the ship, landed on 41 Experimentation, died, took off, alive in orbit). Code read: decompiled LethalLevelLoader 1.7.13 and Unity Netcode's `NetworkPrefabs.Remove`. The 0.1.35 stand-in: code only (Netcode 1.12's `NetworkConfig.GetConfig`, `NetworkPrefabs.Initialize` and `NetworkPrefab.Validate`, and the 2026-12-12 host logs); not run in the game yet |
 <!-- /part: deadnetworkprefabs -->
+
+## Company desk finishes a sale
+<!-- part: desksale -->
+Lethal Company itself (v81, a game bug any lobby can hit). Found on the pack's play night (2026-12-12), the owner hosting at 71 Gordion:
+"the company seems stuck thinking processing what we just tried to sell?"
+
+**The problem.** `DepositItemsDesk` sells in two steps. On the host, `SellItemsOnServer` adds the pay to the terminal's credits, sends
+`SellItemsClientRpc` and runs `SellAndDisplayItemProfits`, which adds to the quota and starts `delayedAcceptanceOfItems` (it waits for
+`inGrabbingObjectsAnimation` to end before it shows the pay). Every game, the host's too, then answers with
+`CheckAllPlayersSoldItemsServerRpc`; the host counts the answers in `clientsRecievedSellItemsRPC` and only when the count reaches
+`GameNetworkManager.connectedPlayers` does it despawn the sold items and send `FinishSellingItemsClientRpc`, which ends the grab and lets
+the pay show. The count is only checked when an answer arrives. So when a guest leaves or crashes after the pay but before their game
+answers, the answers already in are one short of the old player count and no more come: the desk waits for ever, the hand stays out, the
+items stay on the counter, no pay is shown, and nothing more can be sold (`PlaceItemOnCounter` needs the grab to be over). A player who
+joins during a sale never gets it, so never answers either. In the host log: the desk's countdown ran out, LCGoldScrapMod's prefix on
+`SellAndDisplayItemProfits` logged "sold goldstore items at total value of: 0" (so the host had paid), a guest's game dropped a moment
+later (clientId 5), and nothing more happened at the desk until the owner left the lobby. None of the pack's desk mods (LCGoldScrapMod
+2.2.7, SellMyScrap 1.15.3, Buttery Fixes 1.17.27; LethalFixes 1.3.3 doesn't patch the desk) cause or handle it.
+
+**What this part does** (setting **Company desk finishes a sale - General / Enabled**, on by default; host only). A prefix on
+`SellAndDisplayItemProfits` notes, on the host, the items that sale paid for. A postfix on the desk's `Update` watches them: as soon as the
+answers in reach the current player count (someone left), or 10 seconds after the pay with answers still missing (someone's game never
+answered), it does what the game does when the last answer comes, for those items only: despawns them, takes them off the counter, clears
+the count and sends `FinishSellingItemsClientRpc`. It never pays: the game's own `SellItemsOnServer` already added the pay, and the items
+it was paid for are gone afterwards, so they can't be sold again. A sale that finishes by itself is left alone. Items put on the counter
+after the pay (SellMyScrap can do that) stay for the next sale.
+Files: `src/ModpackHarmonizer/ModFixes/DeskSale.cs`.
+
+Checked: built and read against the game's decompiled `DepositItemsDesk` and `GameNetworkManager` and the 2026-12-12 host log. Not run in
+the game yet.
+<!-- /part: desksale -->
 
 ## LethalPosters with CustomPosters
 <!-- part: posters -->
@@ -2713,7 +2759,8 @@ mod's own Harmony name.
 | `Terminal.LoadNewNodeIfAffordable`; `StartOfRound.CancelChangeLevelClientRpc`; `StartOfRound.ChangeLevelClientRpc` | Prefix + Postfix; Postfix; Postfix | Refused routes say why | Notes the route this terminal asked for; a refusal shows why on that terminal; a route that went through clears the note |
 | `AutoFlyToCompany.StartMatchLeverPatch.autoFlyToCompany` (AutoFlyToCompany, its prefix on `StartMatchLever.Update`) | Prefix (first) | AutoFlyToCompany during a landing | Skipped while a landing is under way (begun on the host, a moon scene loaded or loading, or the moon being made) |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
-| `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
+| `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Gives each prefab it just deleted an empty stand-in with the same hash on the network prefab list |
+| `DepositItemsDesk.SellAndDisplayItemProfits`; `DepositItemsDesk.Update` | Prefix; Postfix | Company desk finishes a sale | Host: notes what a sale paid for; finishes a sale still waiting for a player who left, or 10 s after the pay |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
 | `ItemSCPs.SCP.SCP498Behavior.Update` (ItemSCPs) | Postfix | SCP-498 mute | Sets `mute` on its alarm source and its entrance portal sources |
 | `UnityEngine.AudioSource.Play()`, `.Play(ulong)`, `.PlayDelayed`, `.PlayScheduled` | Prefix (first) | Loudness cap | Notes the source's clip before any sound replacer's prefix swaps it |
