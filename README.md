@@ -141,6 +141,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
 | [Monitor Label tool icons](#monitor-label-tool-icons) | (new, 0.1.31) | Monitor Label Continued's icon for held tools no longer throws an error that broke item switching, grabbing, storing in the ship and dropping a leaving player's items |
+| [SCP-3166 lasagna value](#scp-3166-lasagna-value) | (new, 0.1.32) | The lasagnas SCP-3166 brings with it are no longer worth $0 |
 | [Smart Cupboard keeps what's kept](#smart-cupboard-keeps-whats-kept) | (new, 0.1.27) | SelfSortingStorage's Smart Cupboard keeps the stored items your team wipe or firing choice keeps, instead of forgetting all its scrap when everyone dies |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
@@ -2119,6 +2120,25 @@ Checked: built and read against Monitor Label Continued 3.2.1's code and the 202
 `SpawnIcon`). Not run in the game yet.
 <!-- /part: mlctoolicon -->
 
+## SCP-3166 lasagna value
+<!-- part: lasagnavalue -->
+[SCP-3166](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP3166/) 1.1.1 (`ProjectSCP.SCP3166`). Found on the pack's play night
+of 2026-12-12 (the owner: "the lasagne especially went to 0").
+
+**The problem.** When SCP-3166 comes out of a vent, `SCP3166AI.SpawnLasagna` puts lasagnas at random AI nodes through PSCPLibrary's
+`Utils.SpawnItem`, which spawns the item but never sets its value. Those lasagnas are worth $0 for the rest of the game (host log of
+2026-12-12: five lasagnas spawned with SCP-3166 on Crystallum, all $0 when the ship left), while a lasagna the moon spawns as floor scrap
+has its normal value ($47 on Bozoros the same night).
+
+**What this part does** (setting **SCP-3166 lasagna value - General / Enabled**, on by default). A postfix on `LasagnaBehavior.Start`: on
+the host, a second later, a lasagna still worth $0 gets a value the way the game values floor scrap (a random number in the lasagna's own
+min-max range, times the round's scrap value multiplier) and the host sends it to every guest (one Harmonizer message). A lasagna that
+already has a value is left alone, and so is one that loads from a save with its value.
+Files: `src/ModpackHarmonizer/ModFixes/LasagnaValue.cs`.
+
+Checked: built and read against SCP-3166 1.1.1's code and the 2026-12-12 host log. Not run in the game yet.
+<!-- /part: lasagnavalue -->
+
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
 This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming
 Lessons 0.2.0 does that itself (`SwimmingLessonsUnlockedBy` / `SandLessonsUnlockedBy`: Store, Free or CompanyRnD, its own research
@@ -2607,6 +2627,7 @@ mod's own Harmony name.
 | `EnemyAI.HitEnemyOnLocalClient` | Prefix (first) | Weapons name who fired them | A hit with no player, inside a marked item: that player |
 | `GrabbableObject.DiscardItem` | Prefix | Weapons name who fired them | Remembers who dropped the item |
 | `MonitorLabelsContinued.BulkImport.ToolIconSpawner.SpawnIcon` (Monitor Label Continued) | Prefix (first), Finalizer | Monitor Label tool icons | No icon while there's no map container; its errors are caught |
+| `SCP3166.LasagnaBehavior.Start` (SCP-3166) | Postfix | SCP-3166 lasagna value | Host: a lasagna still worth $0 a second later gets a value, sent to guests |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
 | `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |

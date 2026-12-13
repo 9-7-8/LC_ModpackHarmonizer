@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.32
+
+2026-12-12, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet):
+
+- **SCP-3166 lasagna value.** SCP-3166 1.1.1 spawns its lasagnas without a value, so they were worth $0 at the Company. On the host, a lasagna still at $0 a second after it appears now gets a value like a lasagna found on the moon, sent to every player.
+
 ## 0.1.31
 
 2026-12-12, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet):
