@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.34
+
+2026-12-12, GitHub pre-release. Three new parts, all on by default, checked in code only (not run in the game yet). From the pack's deadline day ("It won't let me route to gordion", "or any other moon"):
+
+- **Moon names at the terminal.** `route gordion` was read as Gorgonzola: the game's word for Gordion is `company`, so `gordion` matched the first three letters of `gorgonzola` instead (TerminalConflictFix: `Parsed "gorgonzola" with 3 letters`). Now a word that is the start of a moon's own name by more letters than any terminal word matches means that moon, so `gordion` and `company` both route to Gordion. Exact terminal words and everything else are read as before.
+- **Refused routes say why.** When the host's game refuses a route (the ship already landing, the moon still being made, the credits gone), the terminal said "Routing autopilot" and nothing happened. Now the player who asked sees "The route to <moon> was refused: <why>. No credits were spent." On the deadline day AutoFlyToCompany starts the landing at the Company by itself, so the reason then names it.
+- **AutoFlyToCompany during a landing.** AutoFlyToCompany switches the moon to the Company on each player's game when no days are left, and it also did that while a landing on another moon was already loading. The crew then landed on that moon (Outpost 31) while the game believed it was the Company: no sell desk, LethalLevelLoader's "Critical Failure! Scene 'Outpost31_scene' has no selection entry for ExtendedLevel Gordion!", Buttery Fixes' "Landed on unknown moon". Now it waits while a landing is under way; in orbit it sends the ship to the Company as before.
+
 ## 0.1.33
 
 2026-12-12, GitHub pre-release. A change to one part, checked in code only (not run in the game yet):

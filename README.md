@@ -142,6 +142,9 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
 | [Monitor Label tool icons](#monitor-label-tool-icons) | (new, 0.1.31) | Monitor Label Continued's icon for held tools no longer throws an error that broke item switching, grabbing, storing in the ship and dropping a leaving player's items |
 | [SCP-3166 lasagna value](#scp-3166-lasagna-value) | (new, 0.1.32) | The lasagnas SCP-3166 brings with it are no longer worth $0 |
+| [Moon names at the terminal](#moon-names-at-the-terminal) | (new, 0.1.34) | `route gordion` routes to Gordion, not to a moon whose word starts with the same three letters (Gorgonzola) |
+| [Refused routes say why](#refused-routes-say-why) | (new, 0.1.34) | When the host's game refuses a route (the ship is already landing, for one), the player who asked sees why on the terminal instead of nothing |
+| [AutoFlyToCompany during a landing](#autoflytocompany-during-a-landing) | (new, 0.1.34) | AutoFlyToCompany no longer switches the moon to the Company under a landing that is already loading, which left the crew on another moon with no sell desk |
 | [Smart Cupboard keeps what's kept](#smart-cupboard-keeps-whats-kept) | (new, 0.1.27) | SelfSortingStorage's Smart Cupboard keeps the stored items your team wipe or firing choice keeps, instead of forgetting all its scrap when everyone dies |
 | [GetLootForKills values for guests](#getlootforkills-values-for-guests) | (new, 0.1.16) | Small fix for one mod: guests see the real value of GetLootForKills' loot, not $0 |
 | [EnemyLoot with GetLootForKills](#enemyloot-with-getlootforkills) | (new, 0.1.18) | EnemyLoot drops loot only for enemies that have no unique GetLootForKills drop of their own |
@@ -2140,6 +2143,83 @@ Files: `src/ModpackHarmonizer/ModFixes/LasagnaValue.cs`.
 Checked: built and read against SCP-3166 1.1.1's code and the 2026-12-12 host log. Not run in the game yet.
 <!-- /part: lasagnavalue -->
 
+## Moon names at the terminal
+<!-- part: moonnames -->
+A guard for any moon mod. Found on the pack's deadline day of 2026-12-12 (the owner, as host: "It won't let me route to gordion").
+
+**The problem.** The game's terminal word for 71 Gordion is `company`; there is no `gordion`. `Terminal.ParseWord` takes an exact
+keyword first, and otherwise a keyword that starts with the first three or more letters of the typed word
+([TerminalConflictFix](https://thunderstore.io/c/lethal-company/p/SylviBlossom/TerminalConflictFix/) 1.2.2 makes that the longest such
+match, which is right for every other case). With the moon Gorgonzola installed,
+`gordion` matched `gor` of `gorgonzola`: TerminalConflictFix logged `Parsed "gorgonzola" with 3 letters`, the game
+`noun keyword: gorgonzola ; verb keyword: route`, and the terminal offered Gorgonzola's route.
+
+**What this part does** (setting **Moon names at the terminal - General / Enabled**, on by default). A prefix (first) on
+`Terminal.ParseWord`: when no keyword is the typed word exactly, and the typed word (four letters or more) is the start of a moon's own
+name (its planet name without the number: `71 Gordion` is `gordion`) by more letters than any keyword matches, the word becomes that
+moon's route keyword (the noun `route` takes to the page that confirms that moon). So `gordion`, `gordi` and `company` all mean Gordion.
+An exact keyword, a keyword that matches as many letters, two moons that both fit, and every other word are left to the game (and
+TerminalConflictFix). Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/MoonNames.cs`.
+
+Checked: built and read against the game's `Terminal` (v81), TerminalConflictFix 1.2.2's IL hooks and the owner's host log. Not run in
+the game yet.
+<!-- /part: moonnames -->
+
+## Refused routes say why
+<!-- part: routerefused -->
+A guard for any mod that starts a landing. Found on the same deadline day ("or any other moon").
+
+**The problem.** The terminal itself only refuses a route while the ship is landed or already flying
+(`Terminal.LoadNewNodeIfAffordable`: not `inShipPhase`, or `travellingToNewLevel`). The host's `StartOfRound.ChangeLevelServerRpc`
+also refuses when a landing has begun (`beganLoadingNewLevel`), the moon is still being made (`dungeonIsGenerating`), the credits have
+gone or it's a challenge moon, and then only sends `CancelChangeLevelClientRpc`, which gives the credits back without a word. From the
+lever to the doors opening, `inShipPhase` is still true, so in that time the terminal says "Routing autopilot to ..." and nothing happens.
+On the deadline day [AutoFlyToCompany](https://thunderstore.io/c/lethal-company/p/blink9803/AutoFlyToCompany/) starts that landing by
+itself (at the Company), so every route then failed silently: host log `Changing level server rpc 13` with no `Changing level` after it.
+Neither the game nor Progressive Deadline refuses routes because of the deadline.
+
+**What this part does** (setting **Refused routes say why - General / Enabled**, on by default). A postfix on
+`Terminal.LoadNewNodeIfAffordable` notes a route this player's terminal asked the host for (it turned `useCreditsCooldown` on for a
+`buyRerouteToMoon` page). A postfix on `CancelChangeLevelClientRpc` then shows that player, two frames later (after the game's own
+"Routing autopilot" page), a terminal page: "The route to <moon> was refused: <why>. No credits were spent." The reason follows the
+host's checks as far as that player's game can see them: the ship is already flying to / has landed on / is already landing on a moon
+(naming AutoFlyToCompany on the deadline day at the Company), the moon is still being made, or else the host's game refused it. If the
+player has left the terminal, it's a warning tip. `ChangeLevelClientRpc` (the route went through) clears the note. Routes that go
+through are not changed. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/RouteRefused.cs`.
+
+Checked: built and read against the game's `Terminal` and `StartOfRound` (v81) and the owner's host log. Not run in the game yet.
+<!-- /part: routerefused -->
+
+## AutoFlyToCompany during a landing
+<!-- part: autoflylanding -->
+[AutoFlyToCompany](https://thunderstore.io/c/lethal-company/p/blink9803/AutoFlyToCompany/) 1.0.1 (`Blink.AutoFlyToCompany`). Found on
+the same deadline day: LethalLevelLoader logged `[Fatal] Critical Failure! Scene 'Outpost31_scene' has no selection entry for
+ExtendedLevel Gordion!`, then Buttery Fixes `Landed on unknown moon`, and the [Older moons' dropship](#older-moons-dropship) part gave
+"the dropship on 71 Gordion" a stand-in rope (Gordion's own dropship has ropes; Outpost 31's doesn't).
+
+**The problem.** AutoFlyToCompany has a prefix on `StartMatchLever.Update`. On every player's game, every frame, when
+`daysUntilDeadline` is 0, the level isn't Gordion (3) and `StartOfRound.CanChangeLevels()` (not travelling, and `inShipPhase`), it calls
+`StartOfRound.ChangeLevel(3)` on that game alone (no RPC, no planet change) and then `StartMatchLever.StartGame()`. In orbit that lands
+the ship at the Company at once, which is what the mod is for. But `inShipPhase` stays true from the lever until the ship's doors open,
+so it also does it while a landing on another moon is already loading: the moon's scene finishes loading on a level that says Gordion.
+LethalLevelLoader's check on `SceneManager_OnLoadComplete1` finds that scene isn't one of Gordion's and logs the fatal; the crew stands
+on Outpost 31 while the game, the terminal and other mods believe it's the Company (no sell desk; Gordion's settings for scrap and
+enemies); its own `StartGame()` does nothing there (the game won't start a landing while a moon scene is loaded or loading).
+
+**What this part does** (setting **AutoFlyToCompany during a landing - General / Enabled**, on by default). A prefix (first) on
+AutoFlyToCompany's own `StartMatchLeverPatch.autoFlyToCompany` skips it while a landing is under way on this game: the host has begun
+one (`beganLoadingNewLevel`), a moon scene is loaded or loading (more than one scene: the game's own test in `StartMatchLever.StartGame`),
+or the moon is being made. In orbit it runs as before, so on the deadline day it still sends the ship to the Company as soon as the game
+could start a landing there. Each player's game does its own; nothing is sent.
+Files: `src/ModpackHarmonizer/ModFixes/AutoFlyLanding.cs`.
+
+Checked: built and read against AutoFlyToCompany 1.0.1's code, LethalLevelLoader 1.7.13's `StartOfRoundOnLoadComplete_Prefix`, the
+game's `StartOfRound` and `StartMatchLever` (v81), and the owner's logs (a clean deadline day on 2026-12-12 shows AutoFlyToCompany's
+switch: `AQ 3 0`, `level id: 3`, `Start game successful`, `Scene that began loading: CompanyBuilding`). Not run in the game yet.
+<!-- /part: autoflylanding -->
+
 ## Swimming Lessons and Company R&D (retired in 0.1.25)
 This part (0.1.24 only) let a pack choose who unlocks swimming when Swimming Lessons and Company R&D are both installed. Swimming
 Lessons 0.2.0 does that itself (`SwimmingLessonsUnlockedBy` / `SandLessonsUnlockedBy`: Store, Free or CompanyRnD, its own research
@@ -2629,6 +2709,9 @@ mod's own Harmony name.
 | `GrabbableObject.DiscardItem` | Prefix | Weapons name who fired them | Remembers who dropped the item |
 | `MonitorLabelsContinued.BulkImport.ToolIconSpawner.SpawnIcon` (Monitor Label Continued) | Prefix (first), Finalizer | Monitor Label tool icons | No icon while there's no map container; its errors are caught |
 | `SCP3166.LasagnaBehavior.Start` (SCP-3166) | Postfix | SCP-3166 lasagna value | Host: a lasagna still worth $0 a second later gets a value, sent to guests |
+| `Terminal.ParseWord` | Prefix (first) | Moon names at the terminal | A word that is the start of a moon's name by more letters than any keyword matches: that moon's route keyword |
+| `Terminal.LoadNewNodeIfAffordable`; `StartOfRound.CancelChangeLevelClientRpc`; `StartOfRound.ChangeLevelClientRpc` | Prefix + Postfix; Postfix; Postfix | Refused routes say why | Notes the route this terminal asked for; a refusal shows why on that terminal; a route that went through clears the note |
+| `AutoFlyToCompany.StartMatchLeverPatch.autoFlyToCompany` (AutoFlyToCompany, its prefix on `StartMatchLever.Update`) | Prefix (first) | AutoFlyToCompany during a landing | Skipped while a landing is under way (begun on the host, a moon scene loaded or loading, or the moon being made) |
 | `GetLootForKills.Patches.KillPatch.SyncScrapValuesClientRpc` (GetLootForKills) | Postfix | GetLootForKills values for guests | Host: sends the loot values to the guests |
 | `LethalLevelLoader.Tools.ContentRestorer.DestroyRestoredAssets` (LethalLevelLoader) | Postfix | LethalLevelLoader restored traps | Takes the prefabs it just deleted off the network prefab list |
 | `PlayerControllerB.ConnectClientToPlayerObject`; `GrabbableObject.Start` | Postfix; Postfix | GetLootForKills values for guests | Listens for the host's values; sets a value that came before its item |
