@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.48
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **Deadline days for a late joiner (LateLanding):** a player who joined a landed ship saw one day less on the deadline than the host until the ship was back in orbit. The game worked the days out from the time left right now; while landed they are now worked out from the time left at the start of the day, as the host's were. New part, on by default.
+- **Quantum Disruptor on a joining player (Lategame Upgrades):** its reset threw an error on a player joining a landed ship (the upgrade wasn't there yet on their game). It only ever works on the host, so on anyone else it's skipped. New part, on by default.
+
 ## 0.1.47
 
 2026-12-19, not released yet.
