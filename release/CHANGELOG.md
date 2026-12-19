@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.49
+
+2026-12-19, not released yet.
+
+- **Deadline days for a late joiner, corrected.** 0.1.48's number could still come out one day short, because the time left and the clock the host sends are a little apart (16 seconds in the test). It now takes the nearest whole day. Tested with two copies of the game: host and guest both show 3 days.
+
 ## 0.1.48
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).

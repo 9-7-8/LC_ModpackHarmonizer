@@ -22,7 +22,7 @@ namespace ModpackHarmonizer.ModFixes
         internal override string Description => "A player who joins while the ship is landed sees one day less on the deadline than everyone else, until the ship is back in orbit (the game works the days out from the time left right now instead of at the start of the day). With this on, the days shown are the same as the host's. Off: as before.";
         internal override string MenuText => "A player who joins a landed ship sees the same deadline days as the host." + (fixedCount > 0 ? $" Corrected it {fixedCount} time(s) this session." : "");
 
-        static int fixedCount;
+        static int fixedCount, said;
         static JoinDeadline fix;
 
         protected override void Apply(Harmony harmony)
@@ -45,7 +45,10 @@ namespace ModpackHarmonizer.ModFixes
                 var sor = StartOfRound.Instance;
                 if (__instance == null || sor == null || sor.inShipPhase || sor.isChallengeFile || __instance.totalTime <= 0f || __instance.timeUntilDeadline <= 0f) return;
                 float elapsed = Mathf.Max(0f, __instance.globalTime - 100f);
-                int days = (int)Mathf.Floor((__instance.timeUntilDeadline + elapsed) / __instance.totalTime + 0.001f);
+                float exact = (__instance.timeUntilDeadline + elapsed) / __instance.totalTime;
+                // each day starts on a whole number of days, so the nearest one; not Floor: the two clocks are a little apart (2.985 for 3 in the 2026-12-19 test)
+                int days = Mathf.RoundToInt(exact);
+                if (fixedCount == 0 && said++ < 3) fix?.Log.LogInfo($"Deadline while landed: {__instance.timeUntilDeadline:0.0} left at {__instance.globalTime:0.0}, days of {__instance.totalTime:0}: {exact:0.0000} at the start of today.");
                 if (days == __instance.daysUntilDeadline) return;
                 int was = __instance.daysUntilDeadline;
                 __instance.daysUntilDeadline = days;
