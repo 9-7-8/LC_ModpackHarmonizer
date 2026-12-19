@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.38
+
+2026-12-18, not released yet. One new part, on by default, checked in code only (not run in the game yet).
+
+- **Late join on a modded moon.** A player who joined while the ship was landed on a LethalLevelLoader moon (with LateLanding) made the host throw "Scene ... couldn't be loaded because it has not been added to the build settings", then "An item with the same key has already been added" every frame: that player never got in, and the error repeated every frame until the host hosted again. The moon's scene is now found by its name, as when the ship landed; and a join that still goes wrong is dropped once and that player disconnected (they can join again), so the error doesn't repeat every frame until the host hosts again.
+
 ## 0.1.37
 
 2026-12-13, GitHub pre-release. One new part, on by default, checked in code only (not run in the game yet).

@@ -56,6 +56,7 @@ checked any of these by hand or with two players yet.**
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: using the terminal marks it busy on every game (`InteractTrigger.UpdateUsedByPlayerClientRpc`), and only the user's own game frees it again. `StartOfRound.OnPlayerDC` never does, so a player who leaves (or whose game freezes and drops out) while at the terminal keeps it busy for everyone until the lobby is hosted again: nobody can use it (live play, 2026-12-05) | Every game frees the leaver's terminal (and its light), or any other trigger they were locked into, the way the game does when a player steps off it | [Terminal after a leaver](#terminal-after-a-leaver) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): with it on, the host could use the terminal after the client's game was closed at it; off, it stayed busy. The game's decompiled `InteractTrigger`, `Terminal` and `StartOfRound` |
 | Lethal Company itself (the game, not a mod) | v81 | Zeekerss | A game bug: the Company desk finishes a sale only when every player's game has answered it (`CheckAllPlayersSoldItemsServerRpc` counts answers up to `GameNetworkManager.connectedPlayers`, and checks only when an answer comes). A player who leaves or crashes right after the pay, before their game answers, leaves the desk waiting for ever: hand out, no pay shown, nothing more can be sold (play night, 2026-12-12, at 71 Gordion) | The host finishes such a sale once the players still there have all answered, or 10 seconds after the pay; nothing is paid twice | [Company desk finishes a sale](#company-desk-finishes-a-sale) - General / Enabled | Code only: the game's decompiled `DepositItemsDesk` and the 2026-12-12 host log; not run in the game yet |
 | [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) | 1.7.13 | IAmBatby | Not a v81 break: with interiors or moons that bring their own copies of the game's traps (Tomb, LiminalPools, Liminal House, the FNAF moon), its `ContentRestorer` deletes those copies but leaves them on the network prefab list; Mirage's `StartOfRound.Awake` hook then throws a `NullReferenceException` and the host loads into fog with no ship, every time. And since the deleted copy drops out of the list Netcode compares at every later start, a player who restarted their game got "error while joining" (`NetworkConfig mismatch`) with a host who had hosted before in the same game, or the other way round | Gives each deleted copy an empty stand-in on the list right after it is deleted (0.1.35; before, it took them off) | [LethalLevelLoader restored traps](#lethallevelloader-restored-traps) - General / Enabled | Automated one-player runs of the full friends pack (2026-12-06): [without it](test-logs/2026-12-06-D12-friends-pack-off) no ship (stuck in fog); [with it](test-logs/2026-12-06-D12-friends-pack-on) every step passed |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) with [LateLanding](https://thunderstore.io/c/lethal-company/p/Tweenz/LateLanding/) (and [DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/)) | 1.7.13 (LateLanding 1.0.5, DawnLib 0.9.27) | IAmBatby (Tweenz, TeamXiaolan) | Not a v81 break: LethalLevelLoader registers its bundle moons' scenes with Netcode by name only. A player joining while the ship is landed on one (LateLanding lets them) makes Netcode ask for the moon's scene by its full path, which nobody registered: "Scene '...AquatisPlanetScene.unity' couldn't be loaded because it has not been added to the build settings", then "An item with the same key has already been added" every frame; that joiner never got in, and the error went on every frame (30,000 times in a few minutes), in orbit too, until the host hosted again (live play, 2026-12-18, 112 Aquatis) | Finds the scene by its name, as the landing did; a join that still throws is dropped and that player disconnected once, so the error stops instead of repeating every frame | [Late join on a modded moon](#late-join-on-a-modded-moon) - General / Enabled | **Code only, not run in the game yet.** Decompiled LethalLevelLoader 1.7.13, DawnLib 0.9.27, LateLanding 1.0.5 and the game's Unity Netcode; the host's error lines from 2026-12-18; builds with 0 errors |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) | 23.0.2 | SlapItNow | Not a v81 break: its punch (`PunchThrow`) sweeps a 0.8 m sphere straight ahead of the camera for `PunchRange` (1.2 m) and stops at the first thing it can hit; the Tulip Snake's only hitbox is a 0.7 m box on the ground, so a punch only reached it right at your feet, looking straight down, and never behind a friend it rides (live play, 2026-12-05: "should let you hit tulip snakes") | A punch that didn't hit a Tulip Snake also hits the nearest one a shovel swing would reach, with LethalHands' own punch | [LethalHands tulip snakes](#lethalhands-tulip-snakes) - General / Enabled | Automated two-copy LAN runs, 2026-12-06 ([log](test-logs/2026-12-06-LAN-TESTING.md)): one punch at a snake only a shovel reached killed it with the part on, missed it off. LethalHands' decompiled `PunchThrow`, the game's `Shovel.HitShovel`, the Tulip Snake prefab's hitbox |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) | 1.2.2 | gamehog44 | Not a v81 break: its `EntranceTeleport.Update` postfix writes the entrance's hover tip every frame, so the game's "[Near activity detected!]" warning never shows, and once the apparatus is pulled its one shared on/off flag makes the outside entrances take turns (some say "[Radiation detected!]", others "Enter: [LMB]", or it flickers) | Takes that postfix out and adds one that does what it means: the radiation text while the apparatus is out and no enemy is near the door, otherwise the game's own tip | [Lethal Radiation](#lethal-radiation) - General / Enabled | one-player game run with Facility Meltdown 2026-12-05 ([before](test-logs/2026-12-05-MB-MHApparatus-nofix): a monster at the door, the tip stayed "Enter: [LMB]"; [with the part](test-logs/2026-12-05-MB-MHApparatus)): apparatus pulled (Facility Meltdown's meltdown started), "[Radiation detected!]" steady at both outside entrances, and with a monster at the door the game's "[Near activity detected!]" warning shows; 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) | 1.1.2 | Flof | Its shop item's terminal info page is empty, so DawnLib throws a `NullReferenceException` when the terminal starts (DawnLib's side reported as [TeamXiaolan/DawnLib#155](https://github.com/TeamXiaolan/DawnLib/issues/155)) | Fills in that info page once, as the game starts | [MemeSoundboard](#memesoundboard) - General / Enabled | Automated: error without it (run E), gone with it (runs B, C). `info soundboard` and buying it not tried |
@@ -139,6 +140,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Light cookie overflow](#light-cookie-overflow) | (new, 0.1.16) | When the game's light-cookie atlas is full, the farthest lights draw plain instead of an error every frame |
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
 | [Scrap gone before its value is sent](#scrap-gone-before-its-value-is-sent) | (new, 0.1.37) | Scrap removed before its value reaches everyone (Heavy Item SCPs' SCP-323 copies) is left out of the game's value sync instead of a "Failed to get networkobject reference for scrap" error per item |
+| [Late join on a modded moon](#late-join-on-a-modded-moon) | (new, 0.1.38) | A player joining while the ship is landed on a LethalLevelLoader moon (LateLanding) gets the moon's scene instead of an error every frame; a join that still goes wrong is dropped once instead of an error every frame until the host hosts again |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
@@ -1972,6 +1974,50 @@ goes through unchanged; when nothing is gone the arrays aren't touched. Each lef
 (`Scrap value sync: item N is already gone; left out`). Nothing is sent. Settings: General / Enabled (on). Checked in code only.
 <!-- /part: gonescrap -->
 
+## Late join on a modded moon
+<!-- part: latejoinscene -->
+[LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 moons, with a mod that lets
+players join while the ship is landed ([LateLanding](https://thunderstore.io/c/lethal-company/p/Tweenz/LateLanding/) 1.0.5) and
+[DawnLib](https://thunderstore.io/c/lethal-company/p/TeamXiaolan/DawnLib/) 0.9.27. Seen in live play, 2026-12-18: the ship was landed
+on 112 Aquatis (sfDesat's Aquatis 2.2.8), a guest left and someone joined as client 4 ("Late joiner 4 approved while landed"). The
+host logged once `Exception: Scene 'Assets/LethalCompany/Mods/sfDesat/AquatisPlanetScene.unity' couldn't be loaded because it has not
+been added to the build settings scenes in build list` (from `DawnNetworkSceneManager.HashFromScene` <-
+`NetworkSceneManager.SceneHashFromNameOrPath` <- `SynchronizeNetworkObjects` <- `NetworkConnectionManager.HandleConnectionApproval`),
+then `ArgumentException: An item with the same key has already been added. Key: 4` from `AddClient` every frame. Client 4 never got
+in (Host Lifeline later dropped it as silent), and the error kept repeating every frame, back in orbit too and after that drop
+(30,715 times by 16:59:30), until the host hosted again. Other players could still join in orbit.
+
+**Why** (decompiled code):
+- LethalLevelLoader registers the scenes in its moon bundles by **name**: `LethalBundleManager.NetworkRegisterCustomScenes` passes
+  `AssetBundleInfo.GetSceneNames()` (the name cut from each path) to `NetworkScenePatcher.AddScenePath`; its `GenerateScenesInBuild`
+  hook adds `XXHash32(name)` to Netcode's `HashToBuildIndex`, and its IL hook on `SceneHashFromNameOrPath` looks the argument up in
+  `scenePathToBuildIndex`, keyed by those names. A landing asks by name (`LoadScene(sceneName)`), so landing works.
+- A joining client is sent every loaded scene by `NetworkSceneManager.SynchronizeNetworkObjects`, which asks
+  `SceneHashFromNameOrPath(scene.path)`, the **full path**. DawnLib's hook only knows scenes registered with DawnLib
+  (`CustomMoonSceneInfo` registers the full path, so DawnLib's own moons work); LethalLevelLoader's lookup has only the name; Unity's
+  build list doesn't have it. So Netcode throws. The game's own moons (in the build list) and DawnLib moons are not affected;
+  **every LethalLevelLoader moon from a bundle is**, for anyone joining while it's loaded.
+- `HandleConnectionApproval` had already run `AddClient` (and `RemovePendingClient`, which stops the join's time-out).
+  `ProcessPendingApprovals` catches the exception and logs it, but only takes finished approvals off `ClientsToApprove`, so the
+  next frame it tries again and `AddClient` throws on the client already in `ConnectedClients`, every frame, for good.
+
+**The fix** (setting **Late join on a modded moon - General / Enabled**, on by default; does nothing unless LethalLevelLoader or
+DawnLib is installed):
+- A finalizer on `NetworkSceneManager.SceneHashFromNameOrPath(string)`: only when it threw for a full scene path (`.../Name.unity`),
+  it asks again with the scene's name and uses that hash, the one the landing used and every game already knows. If the name isn't
+  known either, Netcode's error goes on unchanged. Logged once per scene.
+- A safety net, a finalizer on `NetworkConnectionManager.HandleConnectionApproval(ulong, ConnectionApprovalResponse)`: when letting a
+  client (never the host itself) in throws on the host, for any reason (the first error, or the "same key" retry), the error is logged
+  once with the exception and the join counts as handled, so `ProcessPendingApprovals` takes it off `ClientsToApprove` instead of
+  retrying every frame. A postfix on `ProcessPendingApprovals` then disconnects that client with Netcode's `DisconnectClient`
+  (which takes the half-added client out of `ConnectedClients`, `ConnectedClientsList`, `ConnectedClientIds`, the transport and the
+  pending list), and takes out anything still left in those lists, so no half-added client stays behind. The player can join again.
+
+**Not fixed:** whether the joiner's game can load the moon's scene (LethalLevelLoader has to have that moon's bundle loaded there).
+If it can't, LateLanding gives up on its own ("the moon (...) never loaded on this game") and asks them to rejoin.
+Files: `src/ModpackHarmonizer/ModFixes/LateJoinScene.cs`. **Code only, not run in the game yet** (see Testing).
+<!-- /part: latejoinscene -->
+
 ## Decals with no material
 <!-- part: decalnomaterial -->
 Lethal Company itself (v81, HDRP), with any interior, moon or item that brings a decal projector with no material. Found
@@ -2834,6 +2880,21 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.38 Late join on a modded moon (not run yet: the test to run)
+Code only so far: built (Debug and Release, 0 errors) and checked against the decompiled LethalLevelLoader 1.7.13, DawnLib 0.9.27,
+LateLanding 1.0.5 and the game's Unity Netcode. Before it goes in a pack update, run this with two clients (host + one joiner, the
+friends pack with 0.1.38):
+1. Host lands on **112 Aquatis**. While landed, the second player joins. Expect on the host: one `Late join on a modded moon` line
+   "asked for the scene ... by its path ... Used the name's scene hash", **no** `couldn't be loaded because it has not been added to
+   the build settings`, **no** `same key has already been added`; LateLanding's "Late joiner N approved while landed", then the joiner
+   in the ship on Aquatis and able to walk out. On the joiner: no LateLanding "never loaded" give-up.
+2. The same on **another LethalLevelLoader moon** (any modded moon that isn't a DawnLib moon) and on **one vanilla moon** (41
+   Experimentation: expect no line from this part at all).
+3. Joiner leaves and joins again while landed; then a third join back in orbit. Every join gets in, and no error repeats every frame.
+4. With the part **off** (General / Enabled = false) on Aquatis, the old errors should come back (shows the test reached the bug).
+If the scene-hash line shows but the joiner still can't get in, look for this part's "Letting client N join went wrong" error and
+"Client N disconnected after their join went wrong": the safety net worked (no loop), but something else failed; send both logs.
 
 ### 0.1.26 Extermination Crew known (2026-12-09, automated run, one player)
 Release zip with Extermination Crew 0.1.0, EnemyLoot 0.3.4 (no GetLootForKills), the Core essentials and Blame Finder 0.2.2, on
