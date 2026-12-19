@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.41
+
+2026-12-18, not released yet. Checked in code only (not run in the game yet).
+
+- **Suit change while joining.** When someone changed suit while a player was joining, the joining player's game threw an error ("Unhandled RPC exception" in the game's suit change; with Suit Saver, Suit Saver's code too), because its own player wasn't set up yet, and that change was lost. The change is now kept and applied once the player is set up, unless the host's join sync (which sets everyone's suits) came after it.
+- **Fixed 0.1.40:** its two rehost parts (Lethal Hands, SnowyLib night vision) were written but not switched on (missing from the parts list); they are now.
+
 ## 0.1.40
 
 2026-12-18, not released yet. Three new parts, on by default, checked in code only (not run in the game yet).

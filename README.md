@@ -149,6 +149,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
 | [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) | (new, 0.1.39) | Dropping an SCP-207 nobody drank from no longer throws; a player leaving with one is handled fully |
+| [Suit change while joining](#suit-change-while-joining) | (new, 0.1.41) | A suit change while a player joins no longer throws on the joining player's game; it is applied once they're set up |
 | [Mirage startup](#mirage-startup) | (new, 0.1.40) | Mirage's startup can't be stopped by a slow game moving on from the launch-options screen (joining no longer says Mirage is missing) |
 | [Lethal Hands after rehosting](#lethal-hands-after-rehosting) | (new, 0.1.40) | Hosting again without restarting, Lethal Hands uses its new network helper instead of an error and the destroyed one |
 | [SnowyLib night vision after rehosting](#snowylib-night-vision-after-rehosting) | (new, 0.1.40) | Hosting or joining again without restarting, SnowyLib's night vision is made again instead of an error |
@@ -2092,6 +2093,25 @@ Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/Scp207Drop.cs`. The other I
 the friends pack that read `previousPlayerHeldBy` set it in `EquipItem` first. **Code only, not run in the game yet.**
 <!-- /part: scp207drop -->
 
+## Suit change while joining
+<!-- part: joinsuitchange -->
+Lethal Company itself (v81), and Suit Saver 1.2.1 if installed (2026-12-18: "Unhandled RPC exception" NullReferenceException in
+`UnlockableSuit.SwitchSuitClientRpc` on two joining players' games, in orbit).
+
+**The problem.** `SwitchSuitClientRpc(playerID)` (sent to every client when anyone changes suit) reads
+`GameNetworkManager.Instance.localPlayerController.playerClientId` to skip the player who changed. A joining player's game receives it
+before `PlayerControllerB.ConnectClientToPlayerObject` has set its own player, so it throws; Suit Saver's postfix on the same RPC
+(`SyncSuit`) reads the same field and throws too. The change is lost on that game.
+
+**The fix.** Only on a client whose own player isn't set yet: a first prefix holds the change per player (the suit rack it came from; its
+`syncedSuitID` is read when applied, so the Suits part's id matching applies) and skips the RPC's receiving half; Suit Saver's `SyncSuit` is
+skipped then too. A postfix on `StartOfRound.SyncShipUnlockablesClientRpc` (the host's join sync, which sets every player's suit from the
+host's list) drops what is held: the host handled those changes before building the sync, and reliable RPCs keep their order, so the sync is
+newer. A postfix on `ConnectClientToPlayerObject` applies what is still held (never to the player themself), as the RPC would have, without
+the sound. The host and players already in the game are never affected; no network messages. Settings: General / Enabled (on). Files:
+`src/ModpackHarmonizer/ModFixes/JoinSuitChange.cs`. **Code only, not run in the game yet.**
+<!-- /part: joinsuitchange -->
+
 ## Mirage startup
 <!-- part: miragestartup -->
 Mirage 1.29.1 (its plugin says 1.29.2), with a slow-loading game; seen with FastStartup 1.1.2 skipping the launch options while
@@ -3016,6 +3036,14 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.41 Suit change while joining (not run yet: the test to run)
+Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled v81 `UnlockableSuit` and `StartOfRound`
+(join order: `OnPlayerConnectedClientRpc` asks for the held-objects sync, which ends in `SyncShipUnlockablesServerRpc`) and Suit Saver
+1.2.1. With the friends pack and 0.1.41: the host and another player wear non-default suits; two guests join, and someone changes suit
+while they join. Expect on the joiners: no "Unhandled RPC exception" in `SwitchSuitClientRpc`, "held" and then "dropped" or "applied"
+lines from the part, and everyone's current suits shown. With the part off: the old error comes back. Also the 0.1.40 rehost test (step
+2), now that those parts are on.
 
 ### 0.1.40 Mirage startup, Lethal Hands and SnowyLib night vision after rehosting (not run yet: the tests to run)
 Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled Mirage 1.29.1 (one `StartCoroutine`
