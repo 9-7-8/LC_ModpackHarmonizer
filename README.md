@@ -149,6 +149,9 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
 | [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) | (new, 0.1.39) | Dropping an SCP-207 nobody drank from no longer throws; a player leaving with one is handled fully |
+| [Mirage startup](#mirage-startup) | (new, 0.1.40) | Mirage's startup can't be stopped by a slow game moving on from the launch-options screen (joining no longer says Mirage is missing) |
+| [Lethal Hands after rehosting](#lethal-hands-after-rehosting) | (new, 0.1.40) | Hosting again without restarting, Lethal Hands uses its new network helper instead of an error and the destroyed one |
+| [SnowyLib night vision after rehosting](#snowylib-night-vision-after-rehosting) | (new, 0.1.40) | Hosting or joining again without restarting, SnowyLib's night vision is made again instead of an error |
 | [Item drop guard](#item-drop-guard) | (new, 0.1.39) | An item whose own drop code throws (any mod) is still dropped for everyone; the error is still logged |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
@@ -2089,6 +2092,54 @@ Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/Scp207Drop.cs`. The other I
 the friends pack that read `previousPlayerHeldBy` set it in `EquipItem` first. **Code only, not run in the game yet.**
 <!-- /part: scp207drop -->
 
+## Mirage startup
+<!-- part: miragestartup -->
+Mirage 1.29.1 (its plugin says 1.29.2), with a slow-loading game; seen with FastStartup 1.1.2 skipping the launch options while
+LethalLevelLoader was still loading bundles (2026-12-18: LobbyCompatibility refused a join, "required mod Mirage is missing", from a player
+with the same mods as the host; "Loaded settings" never appeared in that player's log).
+
+**The problem.** Mirage's postfix on `PreInitSceneScript.Start` (`Mirage.Plugin.InitializeMirage.OnPreInitScene`, async) loads its helper
+DLLs on a worker thread, then calls `StartCoroutine(Main.main(...))` on that `PreInitSceneScript`. `Main.main` loads `Mirage.unity3d`, then
+registers with LobbyCompatibility, loads its settings and installs its hooks. FastStartup (`SkipToFinalSetting` prefix,
+`LaunchOptionsSaver.Start`) loads `InitScene` at once; when the scene changes before the coroutine is done, the `PreInitSceneScript` is
+destroyed and Unity stops its coroutines without a message. The same can happen without FastStartup by clicking Online quickly.
+
+**The fix.** A transpiler on the async method's `MoveNext` swaps its one `MonoBehaviour.StartCoroutine(IEnumerator)` call (checked in the
+IL; the part turns itself off if it doesn't find exactly one) for one that runs the same coroutine on a `DontDestroyOnLoad` object, so a
+scene change can't stop it. Mirage's code, arguments and order are unchanged; it still starts once, from the one `PreInitSceneScript.Start`.
+A `MenuManager.Start` postfix logs whether Mirage finished starting before the main menu; if it finishes later, a warning says a lobby
+hosted or joined before then may have said Mirage is missing (the main menu isn't held back). No network messages, prefabs or settings sync:
+lobby-compatible with players who don't have it. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/MirageStartup.cs`.
+**Code only, not run in the game yet.**
+<!-- /part: miragestartup -->
+
+## Lethal Hands after rehosting
+<!-- part: handsrehost -->
+Lethal Hands 23.0.2, hosting a second lobby without restarting the game (2026-12-18: a NullReferenceException in
+`LethalHandsNetworker.OnNetworkSpawn` on both rehosts).
+
+**The problem.** On the host, `OnNetworkSpawn` despawns the old `Instance` with `Instance?.gameObject...Despawn(true)`. The check is a
+plain reference check (IL `brtrue`), and the old networker was destroyed with the first lobby, so `.gameObject` throws before
+`Instance = this`: the new networker is never used, and the punch sound and item drop RPCs go to the destroyed one.
+
+**The fix.** A prefix on `OnNetworkSpawn` sets a destroyed `Instance` (Unity's own null check) to null first; a live one is never touched.
+Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/RehostLeftovers.cs`. **Code only, not run in the game yet.**
+<!-- /part: handsrehost -->
+
+## SnowyLib night vision after rehosting
+<!-- part: nightvisionrehost -->
+SnowyLib 1.30.0, a second lobby without restarting the game (2026-12-18: a NullReferenceException in `NightVision.Init`, NightVision.cs:21,
+from its `ConnectClientToPlayerObject` postfix, on both rehosts).
+
+**The problem.** `NightVision.Init` makes its object only when `Instance` is null by reference (IL `brtrue`). Its `Awake` parents it to the
+local player's camera, so the `DontDestroyOnLoad` after it does nothing (not a root object) and it is destroyed with the lobby. In the next
+lobby `Init` skips making a new one and throws at `.gameObject`; night vision then has no lights.
+
+**The fix.** A prefix on `Init` sets a destroyed `Instance` to null first, so SnowyLib makes a new one as on a fresh start; a live one is
+never touched. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/RehostLeftovers.cs`. **Code only, not run in the
+game yet.**
+<!-- /part: nightvisionrehost -->
+
 ## Item drop guard
 <!-- part: dropguard -->
 Lethal Company itself (v81), with any item mod. `GrabbableObject.DiscardItemOnClient` calls the item's own `DiscardItem()`, then
@@ -2965,6 +3016,18 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.40 Mirage startup, Lethal Hands and SnowyLib night vision after rehosting (not run yet: the tests to run)
+Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled Mirage 1.29.1 (one `StartCoroutine`
+call in `OnPreInitScene`'s `MoveNext`), FastStartup 1.1.2, Lethal Hands 23.0.2 and SnowyLib 1.30.0 (both `Instance` checks are plain
+reference checks in the IL). The scene change killing Mirage's coroutine wasn't reproduced offline (it needs Unity). Before a pack update:
+1. **Mirage:** start the game with FastStartup's launch skip on. Expect "Mirage's startup runs on an object kept across scenes", Mirage's
+   "Loaded settings", then "Mirage finished starting before the main menu" (or the warning if it finished later). On a slow PC (or
+   with a big pack while bundles load) the same, and a guest joins without "Mirage is missing". With the part off: as before.
+2. **Rehost:** host, quit to the main menu, host again (no restart). Expect no `LethalHandsNetworker.OnNetworkSpawn` or
+   `NightVision.Init` error, one "forgot it" line from each part, then punch (the hit sound plays for the other player) and use night
+   vision (lights come on). A guest who leaves and rejoins: the same for night vision.
+3. Each with its part off: the old error comes back.
 
 ### 0.1.39 EnemyLoot spoon, Fair AI berserk turrets, Coroner stun grenades, SCP-207, item drop guard (not run yet: the tests to run)
 Code only so far: built (Debug and Release, 0 errors), the transpiler targets checked in the decompiled IL (one `StopCoroutine` call in Fair

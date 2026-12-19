@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.40
+
+2026-12-18, not released yet. Three new parts, on by default, checked in code only (not run in the game yet).
+
+- **Mirage startup.** Mirage 1.29 runs its startup on the launch-options screen. When a slow game moves on before that's done (FastStartup skipping the launch options while the game is still loading, or clicking Online quickly), Mirage never finished starting: joining a lobby then said Mirage was missing, and its settings and voices didn't load. Its startup now runs on an object kept across scenes. The log says whether it finished before the main menu.
+- **Lethal Hands after rehosting.** Hosting again without restarting the game, Lethal Hands 23.0.2 threw an error as its network helper started and kept using the old, destroyed one. The old one is now forgotten first.
+- **SnowyLib night vision after rehosting.** Hosting or joining again without restarting the game, SnowyLib 1.30.0's night vision threw an error and had no lights. The old one is now forgotten first, so a new one is made.
+
 ## 0.1.39
 
 2026-12-18, not released yet. Five new parts, on by default, checked in code only (not run in the game yet).
