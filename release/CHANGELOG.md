@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.39
+
+2026-12-18, not released yet. Three new parts, on by default, checked in code only (not run in the game yet).
+
+- **EnemyLoot spoon with other items.** EnemyLoot 0.3.4's spoon check threw an error whenever a player holding anything else was hurt, and that error also stopped whatever hurt them (Surfaced's urchin, Fair AI's turrets, UsualScrap's rose in the middle of picking it up). It now only runs while the player holds EnemyLoot's spoon.
+- **Fair AI berserk turrets.** Fair AI 1.6.2 threw "routine is null" when a turret that hadn't fired yet went berserk. It now skips stopping a sound fade that isn't running, as the game's own turret code does.
+- **Coroner stun grenades.** Coroner 2.4.2 threw an error at every stun grenade explosion and never recorded a stun grenade death. It now gets the grenade's holder from the game's explosion call.
+
 ## 0.1.38
 
 2026-12-18, not released yet. One new part, on by default, checked in code only (not run in the game yet).

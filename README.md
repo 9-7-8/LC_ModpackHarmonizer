@@ -36,6 +36,9 @@ checked any of these by hand or with two players yet.**
 |---|---|---|---|---|---|---|
 | [Anomalous Ducks](https://thunderstore.io/c/lethal-company/p/Sconeys/AnomalousDucks/) | 1.1.5 | Sconeys | Its gnome and duck AIs call `EnemyAI.PlayerIsTargetable`, `EnemyAI.TargetClosestPlayer` and `PlayerControllerB.HasLineOfSightToPosition` with their pre-v81 parameters (20 call sites), so that code can't run (`MissingMethodException`); and every duck RPC throws `KeyNotFoundException` (old NetcodePatcher) | The [v81 call fixer](#v81-call-fixer) loads a fixed copy with those calls swapped for v81's and the duck's RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline (no unresolved game reference left); the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: at every take-off it despawns its Warzone object even when there was no Warzone, and logs `Failed to destroy network objects.` (4 times per landing in the friends pack) | Only despawns a spawned Warzone object, on the server; otherwise just ends Warzone as the original does first | [Brutal Company Minus](#brutal-company-minus) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 4 errors before, 0 with the part |
+| [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) | 2.4.2 | EliteMasterEric | Not a v81 break: its stun grenade prefix reads `__instance.playerHeldBy`, but the game's `StunGrenadeItem.StunExplosion` is static, so `__instance` is always null: a caught `NullReferenceException` at every stun grenade explosion, and a player killed by a grenade in their hand never gets its stun grenade cause of death (live play, 2026-12-18) | Gives Coroner's prefix the `playerHeldBy` the game passes to `StunExplosion` | [Coroner stun grenades](#coroner-stun-grenades) - General / Enabled | **Code only, not run in the game yet.** Decompiled Coroner 2.4.2 (IL of the prefix: one `ldfld playerHeldBy` after `ldarg.0`) and the game's `StunGrenadeItem`; builds with 0 errors |
+| [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) | 0.3.4 | N4ghtwolf | Not a v81 break: its spoon postfix on `PlayerControllerB.DamagePlayer` does `(held as SpoonBehaviour).IsSpoonActive`, a `NullReferenceException` whenever the hurt player holds anything else; it also stops what hurt them: Surfaced's urchin, Fair AI's turrets, UsualScrap's rose in the middle of a grab (9 times in live play, 2026-12-18) | Skips EnemyLoot's spoon postfix unless the player holds its spoon | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) - General / Enabled | **Code only, not run in the game yet.** Decompiled EnemyLoot 0.3.4 (IL_0013: `isinst SpoonBehaviour`, then `callvirt get_IsSpoonActive` on the result); builds with 0 errors |
+| [Fair AI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) | 1.6.2 | TheFluff | Not a v81 break: its `TurretAIPatch.BerserkFunction` checks the `fadeBulletAudioCoroutine` FieldInfo instead of its value before `StopCoroutine`, so a turret going berserk with no sound fade running throws "routine is null" and skips the rest of that frame (once in live play, 2026-12-18) | Skips that stop when there is no coroutine, as the game's own `Turret.Update` does | [Fair AI berserk turrets](#fair-ai-berserk-turrets) - General / Enabled | **Code only, not run in the game yet.** Decompiled Fair AI 1.6.2 (one `StopCoroutine(Coroutine)` call in `BerserkFunction`) and the game's `Turret`; builds with 0 errors |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0, its Bad Dice, Cleaners, Moving Turrets and No turrets events look for those mods' assets by old names (`GetItem(MysteryDiceItem) failed` and four more) and get blank items and enemies | Swaps each old name for the current one when only the current one is loaded ([details](#brutal-company-minus-names)) | Brutal Company Minus names - General / Enabled | Automated one-player run 2026-12-05: all five names found, the events' items and enemies have prefabs, 0 errors |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
 | [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Guodan | Its moon's item dropship was made before the Company Cruiser update and has no ropes, which v81's `ItemDropship.Update` reads every frame: a `NullReferenceException` every frame on the moon (10,233 in one landing, lag), and bought items never arrive there | Gives that dropship a hidden stand-in rope (any moon with this problem, not only these two) | [Older moons dropship](#older-moons-dropship) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): with the part off, 10,830 (Outpost 31) and 9,559 (Crest) `ItemDropship.Update` errors and an order never delivered; with it on, 0 errors and the order delivered after 28 s, on both moons and in the whole friends pack. Also: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the first error counts are from a friends session (2026-12-05) |
@@ -141,6 +144,9 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Decals with no material](#decals-with-no-material) | (new, 0.1.22) | A decal with no material (Liminal Pools has two) draws nothing instead of an error that interrupts drawing |
 | [Scrap gone before its value is sent](#scrap-gone-before-its-value-is-sent) | (new, 0.1.37) | Scrap removed before its value reaches everyone (Heavy Item SCPs' SCP-323 copies) is left out of the game's value sync instead of a "Failed to get networkobject reference for scrap" error per item |
 | [Late join on a modded moon](#late-join-on-a-modded-moon) | (new, 0.1.38) | A player joining while the ship is landed on a LethalLevelLoader moon (LateLanding) gets the moon's scene instead of an error every frame; a join that still goes wrong is dropped once instead of an error every frame until the host hosts again |
+| [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
+| [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
+| [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
@@ -2018,6 +2024,51 @@ If it can't, LateLanding gives up on its own ("the moon (...) never loaded on th
 Files: `src/ModpackHarmonizer/ModFixes/LateJoinScene.cs`. **Code only, not run in the game yet** (see Testing).
 <!-- /part: latejoinscene -->
 
+## EnemyLoot spoon with other items
+<!-- part: spoondamage -->
+[EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) 0.3.4 (`SilasMeyer.EnemyLoot`). Its
+`EnemyLoot.Behaviours.SpoonDamagePatch.Patch(PlayerControllerB, int)`, a postfix on `PlayerControllerB.DamagePlayer`, should give the
+damage back while an active spoon is held: `if (held != null && (held as SpoonBehaviour).IsSpoonActive)`. When the hurt player holds
+anything that isn't the spoon, `as` gives null and `IsSpoonActive` throws a `NullReferenceException` (IL_0013: `isinst SpoonBehaviour`
+then `callvirt get_IsSpoonActive`). A postfix that throws also ends whatever called `DamagePlayer`. Live play, 2026-12-18 (9 times):
+Surfaced's `UrchinAI.OnCollideWithPlayer`, Fair AI's turret code, and UsualScrap's `RoseScript.PocketItem` (from `SwitchToItemSlot` in
+`GrabObjectClientRpc`, so the host's grab stopped halfway).
+
+**The fix.** A prefix on that postfix: when the player holds something (the same reference check EnemyLoot makes) that isn't EnemyLoot's
+`SpoonBehaviour`, EnemyLoot's postfix is skipped; it would do nothing for that item anyway. With the spoon, or nothing held, it runs
+unchanged. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SpoonDamage.cs`. **Code only, not run in the game yet.**
+<!-- /part: spoondamage -->
+
+## Fair AI berserk turrets
+<!-- part: fairberserk -->
+[Fair AI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) 1.6.2 (`GoldenKitten.FairAI`) replaces `Turret.Update` with
+`TurretAIPatch.PatchUpdate` and its own `BerserkFunction`. When the berserk wind-up ends it stops the turret's sound fade with
+`if (field4 != null) StopCoroutine((Coroutine)field4.GetValue(turret))`: `field4` is the `FieldInfo` of `fadeBulletAudioCoroutine`,
+never null, so the value isn't checked. The game's own `Turret.Update` checks the value. A turret that has never returned to detection
+after firing (a fresh one, or one just switched on) has no fade, so it throws "routine is null" and the rest of that frame (bullet sound
+volume, turning) is skipped. Live play, 2026-12-18: once, on the turret that went berserk after being hit (see Testing, 0.1.39).
+
+**The fix.** A transpiler on `BerserkFunction` swaps that one `MonoBehaviour.StopCoroutine(Coroutine)` call for one that does nothing when
+the coroutine is null and stops it as before otherwise. The part turns itself off if it doesn't find exactly one such call. Settings:
+General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/FairBerserk.cs`. **Code only, not run in the game yet.**
+<!-- /part: fairberserk -->
+
+## Coroner stun grenades
+<!-- part: coronerstun -->
+[Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) 2.4.2 (`com.elitemastereric.coroner`). Its
+`Coroner.Patch.StunGrenadeItemStunExplosionPatch.Prefix(StunGrenadeItem __instance, ref CauseOfDeathPatchState __state)` reads
+`__instance.playerHeldBy`, but the game's `StunGrenadeItem.StunExplosion(Vector3, bool, float, float, float, bool isHeldItem,
+PlayerControllerB playerHeldBy, PlayerControllerB playerThrownBy, float)` is static, so `__instance` is always null. Every stun grenade
+explosion throws a `NullReferenceException` there (Coroner catches it and logs "Caught exception in StunGrenadeItem.StunExplosion:Prefix"),
+and a player killed by a grenade in their hand never gets Coroner's stun grenade cause of death. Live play, 2026-12-18: once.
+
+**The fix.** A first-priority prefix (with a finalizer) on `StunExplosion` notes its `playerHeldBy` argument for the length of the call, and
+a transpiler on Coroner's prefix swaps its one `ldfld GrabbableObject::playerHeldBy` for that player. A thrown grenade has no holder: Coroner
+then logs its own "PlayerController was null" warning, as for anything it can't tie to a player. The part stays off if `StunExplosion` isn't
+static or has no `playerHeldBy` parameter. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/CoronerStun.cs`.
+**Code only, not run in the game yet.**
+<!-- /part: coronerstun -->
+
 ## Decals with no material
 <!-- part: decalnomaterial -->
 Lethal Company itself (v81, HDRP), with any interior, moon or item that brings a decal projector with no material. Found
@@ -2880,6 +2931,19 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.39 EnemyLoot spoon, Fair AI berserk turrets, Coroner stun grenades (not run yet: the tests to run)
+Code only so far: built (Debug and Release, 0 errors), the transpiler targets checked in the decompiled IL (one `StopCoroutine` call in Fair
+AI 1.6.2's `BerserkFunction`, one `playerHeldBy` read in Coroner 2.4.2's stun prefix). Before a pack update, with the friends pack and 0.1.39:
+1. **EnemyLoot spoon:** hold a shovel (not the spoon) and take damage (fall, a turret, Surfaced's urchin). Expect no `SpoonDamagePatch`
+   error, normal damage. Then pick up UsualScrap's rose with another item in hand: the grab finishes. Hold EnemyLoot's spoon, activate
+   it, take damage: the damage is still given back.
+2. **Fair AI turret:** switch a turret on (No Unfair Traps' hold E) and hit it with a shovel at once, before it has ever fired. Expect it
+   to go berserk with no "routine is null" error, and the part's menu page counting one skipped stop.
+3. **Coroner:** hold a stun grenade until it goes off (and die from it if it can): expect no "Caught exception in
+   StunGrenadeItem.StunExplosion:Prefix", and Coroner's stun grenade cause on the death screen if it killed you. Throw one: only
+   Coroner's own "PlayerController was null" warnings.
+4. Each with its part off (General / Enabled = false): the old error comes back.
 
 ### 0.1.38 Late join on a modded moon (not run yet: the test to run)
 Code only so far: built (Debug and Release, 0 errors) and checked against the decompiled LethalLevelLoader 1.7.13, DawnLib 0.9.27,
