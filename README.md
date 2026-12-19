@@ -69,6 +69,7 @@ checked any of these by hand or with two players yet.**
 | [Observer](https://thunderstore.io/c/lethal-company/p/Reiko88/Observer/) | 2.1.0 | Reiko88 | `NullReferenceException` in `ObserversAI.PlayAtmosphereClientRpc` when a chaser that didn't spawn the Observer plays its atmosphere (its sound source was never set), and the sound is lost | Gives that chaser the Observer's sound source | [Observer](#observer) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [Outpost 31](https://thunderstore.io/c/lethal-company/p/LethalMatt/Outpost_31/) | 2.0.0 | LethalMatt | The same as Crest: its dropship has no ropes, so a `NullReferenceException` every frame on the moon (22,007 and 18,713 in two landings, lag), and bought items never arrive there | The same: a hidden stand-in rope | [Older moons dropship](#older-moons-dropship) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): with the part off, 10,830 (Outpost 31) and 9,559 (Crest) `ItemDropship.Update` errors and an order never delivered; with it on, 0 errors and the order delivered after 28 s, on both moons and in the whole friends pack. Also: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the first error counts are from a friends session (2026-12-05) |
 | [PjonkGoose](https://thunderstore.io/c/lethal-company/p/XuXiaolan/PjonkGoose/) | 2.0.1 | XuXiaolan | It reads `EntranceTeleport.exitPoint`, which v81 removed (at spawn, and to go through doors), and calls `DropAllHeldItems(bool, bool)` with pre-v81 parameters (moving a body): `MissingFieldException` / `MissingMethodException`. Also (not a v81 break) its network helper was never registered, so a guest couldn't create it when joining | The [v81 call fixer](#v81-call-fixer) loads a fixed copy; [PjonkGoose for guests](#pjonkgoose-for-guests) registers the helper | [v81 call fixer](#v81-call-fixer) - General / Enabled; [PjonkGoose for guests](#pjonkgoose-for-guests) - General / Enabled | Automated one-player run (2026-12-06): a spawned goose ran with no error, its door code ran |
+| [ProgressiveDeadline](https://thunderstore.io/c/lethal-company/p/LethalOrg/ProgressiveDeadline/) with [Lategame Upgrades](https://thunderstore.io/c/lethal-company/p/malco/Lategame_Upgrades/) | 2.0.0 and 3.14.3 | LethalOrg, malco | Not a v81 break: ProgressiveDeadline's postfix on `TimeOfDay.SetBuyingRateForDay` sets `companyBuyingRate` outright, wiping Sigurd Access's bonus (Lategame Upgrades adds it in a transpiler on that method and, on days before the last, in a postfix that may run before ProgressiveDeadline's), so the bought upgrade does nothing (found in code, ECM config plan 1.8, 2026-12-18) | Around ProgressiveDeadline's postfix only: what other mods added to the game's own rate before it is added back on top of its rate | [Sigurd Access with ProgressiveDeadline](#sigurd-access-with-progressivedeadline) - General / Enabled | **Code only, not run in the game yet.** Decompiled ProgressiveDeadline 2.0.0, Lategame Upgrades 3.14.3 (`TimeOfDayPatcher`, `TimeOfDayTranspilerPatcher`, `Sigurd.GetBuyingRate`) and the game's `SetBuyingRateForDay`; builds with 0 errors |
 | [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: SnowyLib 1.30.0 (2026-12-09) changed `GetFloorPosition(Vector3, float)`, so a rat dropping what it carried threw `MissingMethodException` (248 times in one four-player evening, 2026-12-11) | The [v81 call fixer](#v81-call-fixer) loads a fixed copy that calls SnowyLib's new overload with its own defaults, and copies Rats' asset folders beside it | [v81 call fixer](#v81-call-fixer) - General / Enabled | Offline: the fixed DLL calls `GetFloorPosition(pos, 0f, 80f, 268437761)`. Automated one-player run with Rats, SnowyLib 1.30.0 and DawnLib (2026-12-11): Blame Finder found nothing missing and no errors from Rats ([logs](test-logs/2026-12-11-rats-snowylib)) |
 | [Rats](https://thunderstore.io/c/lethal-company/p/Snowlance/Rats/) | 1.4.2 | Snowlance | Not a v81 break: closing the game, each item destroyed after the network is gone throws `NullReferenceException` in its `GrabbableObject.OnDestroy` postfix (`Plugin.IsServerOrHost` has no null check) | No network = not the host, so those items are skipped | [Rats](#rats) - General / Enabled | one-player game run 2026-12-05 with all five mods ([before](test-logs/2026-12-05-MB-MH5l-nofix), [with the parts](test-logs/2026-12-05-MB-MH5l-run3)): 2 errors while quitting before, 0 with the part |
 | [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/) | 2.0.55 | FlipMods | Quitting the game from a lobby logs `Error while disconnecting: NullReferenceException` (its save hook runs after the network manager is gone). Actively maintained: reported upstream as [cmooref17/Lethal-Company-ReservedItemSlotMods#74](https://github.com/cmooref17/Lethal-Company-ReservedItemSlotMods/issues/74) | Skips that hook only while the game is quitting | [Saving](#saving) (no setting) | Automated (0.1.1, one player, quitting from a lobby) |
@@ -154,6 +155,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Suit change while joining](#suit-change-while-joining) | (new, 0.1.41) | A suit change while a player joins no longer throws on the joining player's game; it is applied once they're set up |
 | [SolidLib outdoor music](#solidlib-outdoor-music) | (new, 0.1.43) | SolidLib's outdoor-music code no longer throws on v81; moons with SolidLib music play their own tracks, every other moon the game's |
 | [Soul Devourer outside type](#soul-devourer-outside-type) | (new, 0.1.44) | Soul Devourer Enemy's outside monster uses the type the mod registered: no "does not have the same enemyType" error, and other mods find it by its type |
+| [Sigurd Access with ProgressiveDeadline](#sigurd-access-with-progressivedeadline) | (new, 0.1.45) | ProgressiveDeadline's buying rate keeps Lategame Upgrades' Sigurd Access bonus on top |
 | [Mirage startup](#mirage-startup) | (new, 0.1.40) | Mirage's startup can't be stopped by a slow game moving on from the launch-options screen (joining no longer says Mirage is missing) |
 | [Lethal Hands after rehosting](#lethal-hands-after-rehosting) | (new, 0.1.40) | Hosting again without restarting, Lethal Hands uses its new network helper instead of an error and the destroyed one |
 | [SnowyLib night vision after rehosting](#snowylib-night-vision-after-rehosting) | (new, 0.1.40) | Hosting or joining again without restarting, SnowyLib's night vision is made again instead of an error |
@@ -2164,6 +2166,26 @@ own; no network messages. Settings: General / Enabled (on). Files: `src/ModpackH
 the game yet.**
 <!-- /part: souldevtype -->
 
+## Sigurd Access with ProgressiveDeadline
+<!-- part: sigurdrate -->
+ProgressiveDeadline 2.0.0 with Lategame Upgrades 3.14.3 (queue 15.7a, ECM config plan 1.8; found in code on 2026-12-18, not seen in a log).
+
+**The problem.** The game's `TimeOfDay.SetBuyingRateForDay` sets the day's rate: 1 on the last day, otherwise from 0.3 upwards. Lategame
+Upgrades adds Sigurd Access's bonus (default: 20 % chance, +20 %) twice over: a transpiler on that method wraps its 1 and 0.3 in
+`Sigurd.GetBuyingRate` (the last day, or every day in its "AllDays" mode), and a postfix (`TimeOfDayPatcher.SetBuyingRateForDayPatch`) adds to
+`companyBuyingRate` on the days before the last. ProgressiveDeadline's postfix (`BuyingRatePatch.SetBuyingRate`) sets `companyBuyingRate` to
+its own formula outright. That always wipes the transpiler's bonus, and the postfix's whenever Lategame Upgrades' postfix runs first (load
+order), so a crew that bought Sigurd Access gets nothing, or only on some days.
+
+**The fix.** A prefix and postfix on ProgressiveDeadline's postfix only. Before it, the rate is noted; after it, the difference between that
+rate and the game's own formula (what other mods added: Sigurd Access) is added on top of ProgressiveDeadline's rate, and logged. If Lategame
+Upgrades' postfix runs after ProgressiveDeadline's, it still adds as before, so the bonus counts once either way. No difference, no change.
+Every player's game runs `SetBuyingRateForDay` itself (Sigurd's roll uses the shared map seed); no network messages. Not covered:
+ProgressiveDeadline also sets the rate in a `SyncTimeClientRpc` postfix when the deadline gets longer mid-quota; that path is unchanged.
+Does nothing without Lategame Upgrades. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SigurdRate.cs`. **Code only,
+not run in the game yet.**
+<!-- /part: sigurdrate -->
+
 ## Mirage startup
 <!-- part: miragestartup -->
 Mirage 1.29.1 (its plugin says 1.29.2), with a slow-loading game; seen with FastStartup 1.1.2 skipping the launch options while
@@ -3088,6 +3110,14 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.45 Sigurd Access with ProgressiveDeadline (not run yet: the test to run)
+Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled ProgressiveDeadline 2.0.0 and Lategame
+Upgrades 3.14.3. Solo, both mods installed, in a test profile: Lategame Upgrades' Sigurd Access price 0 (or buy it) and both of its chances
+100. At start the log has "Patched ProgressiveDeadline's buying rate postfix". Each new day: "Buying rate, N day(s) to the deadline:
+ProgressiveDeadline X + 0.2 added before it by other mods (Sigurd Access) = Y" (or no line on a day where Lategame Upgrades' postfix ran after
+ProgressiveDeadline's; then the rate is still X + 0.2). The Company desk's percentage is ProgressiveDeadline's plus 20. With the part off: the
+desk shows ProgressiveDeadline's rate alone on the last day.
 
 ### 0.1.44 Soul Devourer outside type (not run yet: the test to run)
 Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled Soul Devourer Enemy 1.3.5, its bundle (four

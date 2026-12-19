@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.45
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **Sigurd Access with ProgressiveDeadline.** ProgressiveDeadline sets the Company's buying rate outright each day, which wiped out Lategame Upgrades' Sigurd Access bonus, so the bought upgrade did nothing (or only on some days, by load order). ProgressiveDeadline's rate still applies, with Sigurd Access's bonus added on top. Needs both mods. New setting: `Sigurd Access with ProgressiveDeadline - General / Enabled` (on).
+
 ## 0.1.44
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).
