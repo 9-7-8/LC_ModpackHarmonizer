@@ -2,11 +2,13 @@
 
 ## 0.1.39
 
-2026-12-18, not released yet. Three new parts, on by default, checked in code only (not run in the game yet).
+2026-12-18, not released yet. Five new parts, on by default, checked in code only (not run in the game yet).
 
 - **EnemyLoot spoon with other items.** EnemyLoot 0.3.4's spoon check threw an error whenever a player holding anything else was hurt, and that error also stopped whatever hurt them (Surfaced's urchin, Fair AI's turrets, UsualScrap's rose in the middle of picking it up). It now only runs while the player holds EnemyLoot's spoon.
 - **Fair AI berserk turrets.** Fair AI 1.6.2 threw "routine is null" when a turret that hadn't fired yet went berserk. It now skips stopping a sound fade that isn't running, as the game's own turret code does.
 - **Coroner stun grenades.** Coroner 2.4.2 threw an error at every stun grenade explosion and never recorded a stun grenade death. It now gets the grenade's holder from the game's explosion call.
+- **SCP-207 dropped undrunk.** ItemSCPs 0.1.5's SCP-207 threw an error when dropped before anyone drank from it: the drop never reached the other players, and when a player left holding one the host's handling of their leaving stopped halfway. The bottle's drop now resets the player dropping it.
+- **Item drop guard.** When any mod's item throws an error as it is dropped, the error is still logged, but the game's drop now finishes, so everyone sees the item dropped and a player leaving with it is handled fully.
 
 ## 0.1.38
 

@@ -39,6 +39,7 @@ checked any of these by hand or with two players yet.**
 | [Coroner](https://thunderstore.io/c/lethal-company/p/EliteMasterEric/Coroner/) | 2.4.2 | EliteMasterEric | Not a v81 break: its stun grenade prefix reads `__instance.playerHeldBy`, but the game's `StunGrenadeItem.StunExplosion` is static, so `__instance` is always null: a caught `NullReferenceException` at every stun grenade explosion, and a player killed by a grenade in their hand never gets its stun grenade cause of death (live play, 2026-12-18) | Gives Coroner's prefix the `playerHeldBy` the game passes to `StunExplosion` | [Coroner stun grenades](#coroner-stun-grenades) - General / Enabled | **Code only, not run in the game yet.** Decompiled Coroner 2.4.2 (IL of the prefix: one `ldfld playerHeldBy` after `ldarg.0`) and the game's `StunGrenadeItem`; builds with 0 errors |
 | [EnemyLoot](https://thunderstore.io/c/lethal-company/p/N4ghtwolf/EnemyLoot/) | 0.3.4 | N4ghtwolf | Not a v81 break: its spoon postfix on `PlayerControllerB.DamagePlayer` does `(held as SpoonBehaviour).IsSpoonActive`, a `NullReferenceException` whenever the hurt player holds anything else; it also stops what hurt them: Surfaced's urchin, Fair AI's turrets, UsualScrap's rose in the middle of a grab (9 times in live play, 2026-12-18) | Skips EnemyLoot's spoon postfix unless the player holds its spoon | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) - General / Enabled | **Code only, not run in the game yet.** Decompiled EnemyLoot 0.3.4 (IL_0013: `isinst SpoonBehaviour`, then `callvirt get_IsSpoonActive` on the result); builds with 0 errors |
 | [Fair AI](https://thunderstore.io/c/lethal-company/p/TheFluff/FairAI/) | 1.6.2 | TheFluff | Not a v81 break: its `TurretAIPatch.BerserkFunction` checks the `fadeBulletAudioCoroutine` FieldInfo instead of its value before `StopCoroutine`, so a turret going berserk with no sound fade running throws "routine is null" and skips the rest of that frame (once in live play, 2026-12-18) | Skips that stop when there is no coroutine, as the game's own `Turret.Update` does | [Fair AI berserk turrets](#fair-ai-berserk-turrets) - General / Enabled | **Code only, not run in the game yet.** Decompiled Fair AI 1.6.2 (one `StopCoroutine(Coroutine)` call in `BerserkFunction`) and the game's `Turret`; builds with 0 errors |
+| [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) (SCP-207) | 0.1.5 | ProjectSCP | Not a v81 break: `SCP207Behavior.DiscardItem` resets `previousPlayerHeldBy`, which only a drink sets, so dropping a bottle nobody drank from throws a `NullReferenceException`: the drop never reaches the other players, and when a player left holding one the host's `StartOfRound.OnPlayerDC` stopped halfway ("Error while handling player disconnect!"; live play, 2026-12-18) | Sets that holder to the player dropping the bottle; the [Item drop guard](#item-drop-guard) lets the drop finish for any item whose drop code throws | [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) and [Item drop guard](#item-drop-guard) - General / Enabled | **Code only, not run in the game yet.** Decompiled ItemSCPs 0.1.5 and the game's `GrabbableObject.DiscardItemOnClient`, `PlayerControllerB.DropAllHeldItems` / `DropHeldItem`; the guest's log from 2026-12-18; builds with 0 errors |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0, its Bad Dice, Cleaners, Moving Turrets and No turrets events look for those mods' assets by old names (`GetItem(MysteryDiceItem) failed` and four more) and get blank items and enemies | Swaps each old name for the current one when only the current one is loaded ([details](#brutal-company-minus-names)) | Brutal Company Minus names - General / Enabled | Automated one-player run 2026-12-05: all five names found, the events' items and enemies have prefabs, 0 errors |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
 | [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Guodan | Its moon's item dropship was made before the Company Cruiser update and has no ropes, which v81's `ItemDropship.Update` reads every frame: a `NullReferenceException` every frame on the moon (10,233 in one landing, lag), and bought items never arrive there | Gives that dropship a hidden stand-in rope (any moon with this problem, not only these two) | [Older moons dropship](#older-moons-dropship) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): with the part off, 10,830 (Outpost 31) and 9,559 (Crest) `ItemDropship.Update` errors and an order never delivered; with it on, 0 errors and the order delivered after 28 s, on both moons and in the whole friends pack. Also: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the first error counts are from a friends session (2026-12-05) |
@@ -147,6 +148,8 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
+| [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) | (new, 0.1.39) | Dropping an SCP-207 nobody drank from no longer throws; a player leaving with one is handled fully |
+| [Item drop guard](#item-drop-guard) | (new, 0.1.39) | An item whose own drop code throws (any mod) is still dropped for everyone; the error is still logged |
 | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) | (new, 0.1.23) | SnowyLib monsters (SCP-999) look at an enemy with no eyes by its body instead of throwing an error every moment |
 | [SCP-999: items DawnLib doesn't know](#scp-999-items-dawnlib-doesnt-know) | (new, 0.1.30) | SCP-999 no longer throws an error every frame while a player holds an item made at run time (monster bodies, cosmetics as scrap, Company R&D gear): it just isn't candy |
 | [Weapons name who fired them](#weapons-name-who-fired-them) | (new, 0.1.30) | Explosive items (Easter egg, Company R&D's Frag Grenade, JLL throwables, UsualScrap's fuel cylinder, Gold Scrap's bombs) name the player who set them off in their monster hits, so Extermination Crew and Hitmarker credit that player instead of a trap |
@@ -2069,6 +2072,37 @@ static or has no `playerHeldBy` parameter. Settings: General / Enabled (on). Fil
 **Code only, not run in the game yet.**
 <!-- /part: coronerstun -->
 
+## SCP-207 dropped undrunk
+<!-- part: scp207drop -->
+[ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) 0.1.5 (`ProjectSCP.ItemSCPs`), SCP-207 (`ItemSCPs.SCP.SCP207Behavior`).
+Its `DiscardItem` runs the game's `DiscardItem`, then sets `previousPlayerHeldBy.activatingItem = false` and its `useTZPItem` animation
+off. `previousPlayerHeldBy` is only set in `ItemActivate(buttonDown)`, so for a bottle nobody has started drinking it is null and
+`DiscardItem` throws a `NullReferenceException` (SCP207Behavior.cs:154). Live play, 2026-12-18: on the holder it ended
+`GrabbableObject.DiscardItemOnClient` inside `PlayerControllerB.DiscardHeldObject`, before the drop was sent to anyone; on the host, a
+player who left holding one ended `StartOfRound.OnPlayerDC` ("Error while handling player disconnect!", via `DropAllHeldItems` ->
+`DropHeldItem` -> `DiscardItemOnClient`), so the rest of that disconnect never ran.
+
+**The fix.** A prefix on `SCP207Behavior.DiscardItem`: when `previousPlayerHeldBy` is null, it is set to the player dropping the bottle
+(`playerHeldBy`, still set at that point), so ItemSCPs' own reset applies to that player, as it does after a drink. Settings: General /
+Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/Scp207Drop.cs`. The other ItemSCPs items' `DiscardItem` / `PocketItem` overrides
+(SCP-012, SCP-1025, SCP-420-J, SCP-689) don't use a holder that can be unset; the 27 `DiscardItem` overrides in the decompiled mods of
+the friends pack that read `previousPlayerHeldBy` set it in `EquipItem` first. **Code only, not run in the game yet.**
+<!-- /part: scp207drop -->
+
+## Item drop guard
+<!-- part: dropguard -->
+Lethal Company itself (v81), with any item mod. `GrabbableObject.DiscardItemOnClient` calls the item's own `DiscardItem()`, then
+`HUDManager.ClearControlTips`, `SyncBatteryServerRpc` and `DiscardItemRpc` (which tells everyone the item was dropped). An item whose
+`DiscardItem` override throws ends it there: the other players never see the item dropped, and the exception goes on up through
+`PlayerControllerB.DiscardHeldObject` (the holder's drop) or `DropHeldItem` / `DropAllHeldItems` / `StartOfRound.OnPlayerDC` (the host,
+when a player leaves holding it: their other items and the rest of the disconnect are skipped). Seen with ItemSCPs' SCP-207, 2026-12-18.
+
+**The fix.** A transpiler on `DiscardItemOnClient` puts its one `DiscardItem()` call in its own try/catch (the part turns itself off if it
+doesn't find exactly one). An exception is logged as an error the first time for each item type, with the full exception so Blame Finder
+still names the mod (later ones as a one-line warning), and the game's drop sync after it still runs. Nothing changes while no item throws.
+Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/DropGuard.cs`. **Code only, not run in the game yet.**
+<!-- /part: dropguard -->
+
 ## Decals with no material
 <!-- part: decalnomaterial -->
 Lethal Company itself (v81, HDRP), with any interior, moon or item that brings a decal projector with no material. Found
@@ -2932,7 +2966,7 @@ two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Fir
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
 
-### 0.1.39 EnemyLoot spoon, Fair AI berserk turrets, Coroner stun grenades (not run yet: the tests to run)
+### 0.1.39 EnemyLoot spoon, Fair AI berserk turrets, Coroner stun grenades, SCP-207, item drop guard (not run yet: the tests to run)
 Code only so far: built (Debug and Release, 0 errors), the transpiler targets checked in the decompiled IL (one `StopCoroutine` call in Fair
 AI 1.6.2's `BerserkFunction`, one `playerHeldBy` read in Coroner 2.4.2's stun prefix). Before a pack update, with the friends pack and 0.1.39:
 1. **EnemyLoot spoon:** hold a shovel (not the spoon) and take damage (fall, a turret, Surfaced's urchin). Expect no `SpoonDamagePatch`
@@ -2944,6 +2978,11 @@ AI 1.6.2's `BerserkFunction`, one `playerHeldBy` read in Coroner 2.4.2's stun pr
    StunGrenadeItem.StunExplosion:Prefix", and Coroner's stun grenade cause on the death screen if it killed you. Throw one: only
    Coroner's own "PlayerController was null" warnings.
 4. Each with its part off (General / Enabled = false): the old error comes back.
+5. **SCP-207 and the drop guard** (two players): pick up an SCP-207 and drop it without drinking: no `SCP207Behavior.DiscardItem`
+   error, and the other player sees it on the floor. Pick one up again and leave the lobby while holding it: the host's log has no
+   "Error while handling player disconnect!", has "Current players after dc", and the bottle lies where the player was. With
+   "SCP-207 dropped undrunk" off and the drop guard on: one "Item drop guard" error naming `SCP207Behavior.DiscardItem`, and the drop
+   still reaches the other player.
 
 ### 0.1.38 Late join on a modded moon (not run yet: the test to run)
 Code only so far: built (Debug and Release, 0 errors) and checked against the decompiled LethalLevelLoader 1.7.13, DawnLib 0.9.27,
