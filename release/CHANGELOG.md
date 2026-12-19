@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.43
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **SolidLib outdoor music.** SolidLib 1.3.1's outdoor-music code reads a sound timer the game keeps private in v81, so it threw a `FieldAccessException` every time the game asked for outdoor music: no music played, and every later time-of-day sting that lobby was cancelled. Its code is replaced with the same thing done safely: moons with SolidLib music play their own tracks, every other moon the game's. New setting: `SolidLib outdoor music - General / Enabled` (on).
+
 ## 0.1.42
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).
