@@ -83,6 +83,7 @@ checked any of these by hand or with two players yet.**
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break: while anything sits in the chute's tray (a check box bigger than the tray looks), the chute takes nothing and shows no prompt at all, so it looks broken | Looking at a blocked chute shows "[Chute blocked: take out the ...]" naming what's in the way; the chute is unchanged | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) - General / Enabled | Automated runs (2026-12-06, one player and two-copy LAN): the tip shows from where you use the chute, not through the wall, and the normal prompt is back once the tray is empty |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break as such: the chute (`ChuteStore.StoreHeldItem`) stores the held item, then removes `player.currentItemSlot`, trusting that the selected slot holds it; with the v81 belt slot and mods that add or change slots, they can differ (a friend's game crashed right after the host stored a belt item, 2026-12-06) | The chute removes the slot the stored item is really in | [ShipInventory chute](#shipinventory-chute) - General / Enabled | Automated two-copy LAN runs, 2026-12-07 ([log](test-logs/2026-12-07-0119-TESTING.md)): host and client each stored a belt-slot tool, and the host a normal-slot item; each was removed and nothing else. With the selected slot and the held item disagreeing, on: the held item stored and removed, the other kept; off: the other item destroyed and the held one kept as well (a copy). Not checked: an item in ReservedItemSlotCore's reserved slot. Code read: decompiled mod and the game's v81 `PlayerControllerB` |
 | [SolidLib](https://thunderstore.io/c/lethal-company/p/SolidStone/SolidLib/) | 1.3.1 | SolidStone | Its prefix on `SoundManager.PlayRandomOutsideMusic` reads and writes `timeSincePlayingLastMusic`, which is private in v81; SolidLib was built against a publicized game DLL without an `IgnoresAccessChecksTo` attribute, so the prefix throws `FieldAccessException` every time: no outdoor music, and the dead `TimeOfDay` coroutine cancels every later time-of-day sting that lobby (live play, 2026-12-18) | Takes that prefix out and puts in one that does the same safely: a moon with SolidLib's `API_MoonMusic` plays its own cues, any other moon runs the game's method | [SolidLib outdoor music](#solidlib-outdoor-music) - General / Enabled | **Code only, not run in the game yet.** Decompiled SolidLib 1.3.1 and the game's `SoundManager` / `TimeOfDay`; builds with 0 errors |
+| [Soul Devourer Enemy](https://thunderstore.io/c/lethal-company/p/bcs4313/Soul_Devourer_Enemy/) | 1.3.5 | bcs4313 | Not a v81 break: its bundle has two `EnemyType` assets named "SoulDev"; the mod registers one (enemyName "Soul Devourer") but its outside prefab points to the other ("Soul_Devourer"), so the game logs "prefab does not have the same enemyType set as enemy-to-spawn! Fix immediately" at every outside spawn, and mods that look monsters up by type miss it (Extermination Crew's full-clear reward counted it as 1 point; live play, 2026-12-18) | Points the outside prefab at the registered type once at start | [Soul Devourer outside type](#soul-devourer-outside-type) - General / Enabled | **Code only, not run in the game yet.** Decompiled Soul Devourer Enemy 1.3.5, its bundle's `EnemyType` assets read with UnityPy, the game's `RoundManager.SpawnRandomOutsideEnemy`; builds with 0 errors |
 | [Stealthy Masks (DramaMask)](https://thunderstore.io/c/lethal-company/p/necrowing/DramaMask/) | 2.1.4 | necrowing | "Undefined target method" for its mask-use patch (`GrabbableObject.ActivateItemServerRpc` is `ActivateItemRpc` in v81) and a `TypeLoadException` for `DunGen.CoroutineHelper` (moved to DunGen.dll) in `HUDManager.Start`, so the stealth meter breaks; and its Clay Surgeon patch is invalid on v81, which stops the rest of its patching: a `NullReferenceException` every frame and **deaths that never finish** | The [v81 call fixer](#v81-call-fixer) loads a fixed copy: the patch aimed at `ActivateItemRpc`, the type pointed at DunGen.dll, its "every other use on the host" skip taken out (v81's call runs once there, not twice), the Clay Surgeon patch's call given v81's 4th argument, its RPCs registered the v81 way | [v81 call fixer](#v81-call-fixer) - General / Enabled | Rewrite checked offline; the fixed copies load in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)); the two problems that run found were fixed 2026-12-05 and checked offline, not run again yet |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | A clownfish's effects (speed, jump, reach) stayed **for good** when the fish was destroyed while they ran (its `OnDisable` undo throws after the first effect, and the death boost was never undone) | Takes back exactly what each effect added, when the fish goes or the round ends | [Surfaced clownfish](#surfaced-clownfish) - General / Enabled | one-player automated game run 2026-12-05 ([log](test-logs/2026-12-05-MB-MHMid)) |
 | [Surfaced](https://thunderstore.io/c/lethal-company/p/SurfacedTeam/Surfaced/) | 1.7.1 | SurfacedTeam | Not a v81 break: with [HazardControl](https://thunderstore.io/c/lethal-company/p/Sehelitar/HazardControl/) 1.0.1 (its `EnemiesTriggerMines`, on by default) the game's landmines go off when a monster walks onto them, but Surfaced's sea mine has its own copy of the landmine's trigger code (players, bodies and held items only), so HazardControl never reaches it: monsters walked over sea mines (live play, 2026-12-05) | A monster sets off a sea mine the way HazardControl's landmines go off, while HazardControl's setting is on | [Surfaced sea mines](#surfaced-sea-mines) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): a sea mine and a Hoarding bug spawned, the mine's `OnTriggerEnter` called with the bug's collider: with the part off it did not go off, with it on it did (also in the whole friends pack). Also: the decompiled `Seamine`, HazardControl's `LandminePatch` and the game's `Landmine`; the sea mine prefab |
@@ -152,6 +153,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) | (new, 0.1.39) | Dropping an SCP-207 nobody drank from no longer throws; a player leaving with one is handled fully |
 | [Suit change while joining](#suit-change-while-joining) | (new, 0.1.41) | A suit change while a player joins no longer throws on the joining player's game; it is applied once they're set up |
 | [SolidLib outdoor music](#solidlib-outdoor-music) | (new, 0.1.43) | SolidLib's outdoor-music code no longer throws on v81; moons with SolidLib music play their own tracks, every other moon the game's |
+| [Soul Devourer outside type](#soul-devourer-outside-type) | (new, 0.1.44) | Soul Devourer Enemy's outside monster uses the type the mod registered: no "does not have the same enemyType" error, and other mods find it by its type |
 | [Mirage startup](#mirage-startup) | (new, 0.1.40) | Mirage's startup can't be stopped by a slow game moving on from the launch-options screen (joining no longer says Mirage is missing) |
 | [Lethal Hands after rehosting](#lethal-hands-after-rehosting) | (new, 0.1.40) | Hosting again without restarting, Lethal Hands uses its new network helper instead of an error and the destroyed one |
 | [SnowyLib night vision after rehosting](#snowylib-night-vision-after-rehosting) | (new, 0.1.40) | Hosting or joining again without restarting, SnowyLib's night vision is made again instead of an error |
@@ -2141,6 +2143,27 @@ empty list threw or replayed the last clip (now the game's own music plays). Eac
 Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SolidLibMusic.cs`. **Code only, not run in the game yet.**
 <!-- /part: solidlibmusic -->
 
+## Soul Devourer outside type
+<!-- part: souldevtype -->
+Soul Devourer Enemy 1.3.5 (2026-12-18, live play on Thallasic: "Error! Enemy-to-spawn 'Soul Devourer' prefab does not have the same enemyType
+set as enemy-to-spawn! Fix immediately", from `RoundManager.SpawnRandomOutsideEnemy`).
+
+**The problem.** The mod's bundle has two `EnemyType` assets named "SoulDev" (plus "SoulDevInside" and "SoulDevDaytime"). Its outside prefab's
+`SoulDevourerAI.enemyType` points to the one with enemyName "Soul_Devourer"; `LoadAsset<EnemyType>("SoulDev")` returns the other, enemyName
+"Soul Devourer", which the mod gives its configured MaxCount and PowerLevel and registers with LethalLib, so that one is on the moons' lists.
+The inside type and prefab match. So every outside Soul Devourer carries a type no moon knows: the game logs the error at each spawn, its power
+is taken off at death by the other type's PowerLevel (the same 3 unless the mod's settings change it), and mods that look monsters up by type
+miss it: Extermination Crew's danger table (`Reward.Points`), so a killed outside Soul Devourer counted 1 point in the full-clear reward
+instead of its tier's. Spawn counts and Extermination Crew's spawn tiers use the moons' lists, so they were already right.
+
+**The fix.** Once at start (Soul Devourer Enemy is a soft dependency, so it has registered by then): every type of Soul Devourer Enemy in
+LethalLib's `Enemies.spawnableEnemies` whose prefab's AI points to another type gets the prefab pointed at the registered type. Same prefab,
+same AI; nothing else changes. With "Can spawn at daytime" on, the mod registers "SoulDevDaytime" instead, and that one is used. New outside
+bodies (Extermination Crew) are named "Soul Devourer body" instead of "Soul_Devourer body"; saved ones still load. Each player's game does its
+own; no network messages. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SoulDevType.cs`. **Code only, not run in
+the game yet.**
+<!-- /part: souldevtype -->
+
 ## Mirage startup
 <!-- part: miragestartup -->
 Mirage 1.29.1 (its plugin says 1.29.2), with a slow-loading game; seen with FastStartup 1.1.2 skipping the launch options while
@@ -3065,6 +3088,14 @@ in-game menu with its description. Without it, nothing changes.
 two-copy LAN runs (2026-12-03, below), which checked the suits part, and the Firing part's 17 one-player game tests (2026-12-03,
 below, all passed). The older parts' testing below was done on the three older harmonizers, each on its own, before they
 were put together.
+
+### 0.1.44 Soul Devourer outside type (not run yet: the test to run)
+Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled Soul Devourer Enemy 1.3.5, its bundle (four
+`EnemyType` assets and three prefabs read with UnityPy), LethalLib 1.2.0's `Enemies.spawnableEnemies` and the game's `RoundManager` and
+`EnemyAI.SubtractFromPowerLevel`. Solo, with Soul Devourer Enemy: at start the log has "Soul Devourer Enemy's Soul Devourer prefab pointed to
+another type (Soul_Devourer); it now uses the registered Soul Devourer type". Spawn an outside Soul Devourer (a moon where it spawns, or a
+spawn menu that uses the moon's list) and kill it: no "does not have the same enemyType" error; Extermination Crew's body is "Soul Devourer
+body". With the part off: the error comes back at its outside spawns.
 
 ### 0.1.43 SolidLib outdoor music (not run yet: the test to run)
 Code only so far: built (Debug and Release, 0 errors, 0 warnings), checked against the decompiled SolidLib 1.3.1 (`SoundManager_Patch`,

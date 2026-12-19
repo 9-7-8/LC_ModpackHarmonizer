@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.44
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **Soul Devourer outside type.** Soul Devourer Enemy 1.3.5's outside monster pointed to a second, unregistered copy of its type, so the game logged "prefab does not have the same enemyType set as enemy-to-spawn" at every outside spawn, and Extermination Crew's full-clear reward counted a killed outside Soul Devourer as 1 point instead of its tier's. Its prefab now uses the type the mod registered. New setting: `Soul Devourer outside type - General / Enabled` (on).
+
 ## 0.1.43
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).
