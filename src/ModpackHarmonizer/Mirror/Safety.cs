@@ -26,7 +26,7 @@ namespace ModpackHarmonizer.Mirror
             {
                 var resize = AccessTools.Method(ResizeMethod, new[] { typeof(RenderTexture), typeof(int), typeof(int) })
                     ?? throw new MissingMethodException(ResizeMethod + "(RenderTexture, int, int) (a MirrorDecor version this part doesn't know)");
-                var bundle = AccessTools.Field(AccessTools.TypeByName(MirrorDecorPlugin), "Bundle")?.GetValue(null) as AssetBundle;
+                var bundle = AccessTools.Field(TypeFinder.Find(MirrorDecorPlugin), "Bundle")?.GetValue(null) as AssetBundle;
                 if (bundle == null) throw new MissingFieldException(MirrorDecorPlugin + ".Bundle wasn't found or isn't loaded");
                 var texture = bundle.LoadAsset<RenderTexture>(MirrorTexturePath);
                 if (texture == null) throw new MissingFieldException(MirrorTexturePath + " isn't in MirrorDecor's bundle");

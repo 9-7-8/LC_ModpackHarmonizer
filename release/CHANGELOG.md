@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.47
+
+2026-12-19, not released yet.
+
+- Loads faster in big packs. Looking up other mods' types no longer searches every type of every loaded mod each time. The log says how long setting up took, and names the slowest parts.
+- **Fixes that did nothing because of load order.** The SCP-3166 lasagna value fix, and in some packs the two SnowyLib fixes, said their mod "isn't installed" when it was only loaded later. Modpack Harmonizer now loads after SCP-3166, SnowyLib, AutoFlyToCompany, Monitor Label Continued and Suit Saver, and warns in the log if this ever happens with another mod.
+- **Joining while landed on a LethalLevelLoader moon, the guest's side.** The guest's game was asked for the moon before LethalLevelLoader had loaded the moon's file, so it never got in. It now loads the file first (60 seconds at most), then goes on joining.
+
 ## 0.1.46
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).

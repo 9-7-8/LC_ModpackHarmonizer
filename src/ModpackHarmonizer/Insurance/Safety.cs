@@ -36,7 +36,7 @@ namespace ModpackHarmonizer.Insurance
 
         internal static void Setup(Harmony harmony)
         {
-            var lgu = AccessTools.TypeByName(LguType) ?? throw new TypeLoadException(LguType + " (Lategame Upgrades)");
+            var lgu = TypeFinder.Find(LguType) ?? throw new TypeLoadException(LguType + " (Lategame Upgrades)");
             var cutMethod = AccessTools.Method(lgu, LguCut, Type.EmptyTypes) ?? throw new MissingMethodException(LguType, LguCut);
             cut = (Func<float>)Delegate.CreateDelegate(typeof(Func<float>), cutMethod);
             var original = AccessTools.Method(typeof(HUDManager), nameof(HUDManager.ApplyPenalty)) ?? throw new MissingMethodException("HUDManager.ApplyPenalty");

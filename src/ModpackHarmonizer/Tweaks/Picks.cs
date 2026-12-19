@@ -111,7 +111,7 @@ namespace ModpackHarmonizer.Tweaks
             if (off.Hooks != null)
             {
                 var parts = off.Hooks.Split(':');
-                var type = AccessTools.TypeByName(parts[0]);
+                var type = TypeFinder.Find(parts[0]);
                 var member = type == null ? null : (object)AccessTools.Property(type, parts[1]) ?? AccessTools.Field(type, parts[1]);
                 var value = member is PropertyInfo p ? p.GetValue(null) : (member as FieldInfo)?.GetValue(null);
                 if (value is IEnumerable hooks)

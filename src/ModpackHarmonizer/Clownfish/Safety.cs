@@ -60,7 +60,7 @@ namespace ModpackHarmonizer.Clownfish
         {
             try
             {
-                var nemo = AccessTools.TypeByName(NemoType) ?? throw new TypeLoadException(NemoType + " (a Surfaced version this part doesn't know)");
+                var nemo = TypeFinder.Find(NemoType) ?? throw new TypeLoadException(NemoType + " (a Surfaced version this part doesn't know)");
                 var moveNexts = new List<MethodInfo>();
                 foreach (var name in Effects)
                 {

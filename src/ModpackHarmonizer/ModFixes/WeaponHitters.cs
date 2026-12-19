@@ -72,7 +72,7 @@ namespace ModpackHarmonizer.ModFixes
             {
                 try
                 {
-                    var t = AccessTools.TypeByName(w.Type);
+                    var t = TypeFinder.Find(w.Type);
                     if (t == null) continue;   // that mod isn't installed
                     if (!typeof(GrabbableObject).IsAssignableFrom(t)) { Log.LogWarning($"{w.Type} ({w.Mod}) isn't an item any more: left out."); continue; }
                     var m = AccessTools.DeclaredMethod(t, w.Method);

@@ -36,7 +36,7 @@ namespace ModpackHarmonizer.KillMoney
         {
             try
             {
-                var type = AccessTools.TypeByName(MfkType);
+                var type = TypeFinder.Find(MfkType);
                 var mfk = type == null ? null : AccessTools.Method(type, MfkMethod);
                 var p = mfk?.GetParameters();
                 if (mfk == null || !mfk.IsStatic || p.Length != 1 || p[0].ParameterType != typeof(EnemyAI))

@@ -60,7 +60,7 @@ namespace ModpackHarmonizer.Tokucade
         /// <summary>Tokucade's items with no scan node, and a scan node of theirs to copy. False while LethalLevelLoader hasn't loaded them yet.</summary>
         static bool Find()
         {
-            var extended = AccessTools.Property(AccessTools.TypeByName("LethalLevelLoader.PatchedContent"), "ExtendedItems")?.GetValue(null) as IEnumerable;
+            var extended = AccessTools.Property(TypeFinder.Find("LethalLevelLoader.PatchedContent"), "ExtendedItems")?.GetValue(null) as IEnumerable;
             if (extended == null) throw new MissingMemberException("LethalLevelLoader.PatchedContent.ExtendedItems");
             var found = new HashSet<Item>();
             var names = new List<string>();

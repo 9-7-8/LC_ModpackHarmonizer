@@ -23,7 +23,7 @@ namespace ModpackHarmonizer.Dropship
         {
             try
             {
-                var type = AccessTools.TypeByName(PatcherType) ?? throw new TypeLoadException(PatcherType + " (a FasterItemDropship version this part doesn't know)");
+                var type = TypeFinder.Find(PatcherType) ?? throw new TypeLoadException(PatcherType + " (a FasterItemDropship version this part doesn't know)");
                 theirTerminal = AccessTools.Field(type, "terminalScript");
                 theirItems = AccessTools.Field(type, "itemsToDeliver");
                 if (theirTerminal?.FieldType != typeof(Terminal) || theirItems?.FieldType != typeof(List<int>))

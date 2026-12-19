@@ -29,7 +29,7 @@ namespace ModpackHarmonizer.MoonPage
         {
             try
             {
-                var config = AccessTools.TypeByName(ConfigType) ?? throw new TypeLoadException(ConfigType + " (a Brutal Company Minus version this part doesn't know)");
+                var config = TypeFinder.Find(ConfigType) ?? throw new TypeLoadException(ConfigType + " (a Brutal Company Minus version this part doesn't know)");
                 // Read the two settings when the page is drawn, not now: Brutal Company Minus binds them after its Awake, so at our
                 // start-up they can still be null (MB-MHMid run 2026-12-05: the part turned itself off with BCM 0.13.22 for that).
                 multipliersField = AccessTools.Field(config, "useWeatherMultipliers");

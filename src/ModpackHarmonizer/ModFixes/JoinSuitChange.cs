@@ -31,7 +31,7 @@ namespace ModpackHarmonizer.ModFixes
 
         long held, dropped, applied;
         static readonly Dictionary<int, UnlockableSuit> waiting = new Dictionary<int, UnlockableSuit>();
-        const string SuitSaverGuid = "Hexnet.lethalcompany.suitsaver";
+        internal const string SuitSaverGuid = "Hexnet.lethalcompany.suitsaver";
 
         protected override void Apply(Harmony harmony)
         {

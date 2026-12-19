@@ -63,7 +63,7 @@ namespace ModpackHarmonizer.Quota
         /// <summary>Puts a prefix of ours on one of the other mod's patch methods. A method we don't find is only a warning: that mod keeps working as before.</summary>
         static bool Wrap(Harmony harmony, string typeName, string methodName, string ours, string mod, string what)
         {
-            var type = AccessTools.TypeByName(typeName);
+            var type = TypeFinder.Find(typeName);
             var method = type == null ? null : AccessTools.Method(type, methodName);
             if (method == null)
             {
@@ -77,7 +77,7 @@ namespace ModpackHarmonizer.Quota
 
         static bool FindMoneyForKills()
         {
-            var type = AccessTools.TypeByName(MfkType);
+            var type = TypeFinder.Find(MfkType);
             var method = type == null ? null : AccessTools.Method(type, MfkMethod);
             var p = method?.GetParameters();
             if (method == null || method.ReturnType != typeof(bool) || p.Length != 3 || Array.Exists(p, x => !x.ParameterType.IsByRef || x.ParameterType.GetElementType() != typeof(int)))

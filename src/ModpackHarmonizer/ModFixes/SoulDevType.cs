@@ -36,7 +36,7 @@ namespace ModpackHarmonizer.ModFixes
         protected override void Apply(Harmony harmony)
         {
             var soulAsm = Chainloader.PluginInfos[ModGuid].Instance?.GetType().Assembly ?? throw new TypeLoadException("Soul Devourer Enemy's plugin isn't loaded");
-            var enemies = AccessTools.TypeByName("LethalLib.Modules.Enemies") ?? throw new TypeLoadException("LethalLib.Modules.Enemies wasn't found");
+            var enemies = TypeFinder.Find("LethalLib.Modules.Enemies") ?? throw new TypeLoadException("LethalLib.Modules.Enemies wasn't found");
             var list = AccessTools.Field(enemies, "spawnableEnemies")?.GetValue(null) as IEnumerable ?? throw new MissingFieldException(enemies.FullName, "spawnableEnemies");
             FieldInfo enemyField = null;
             var seen = new HashSet<EnemyType>();

@@ -23,7 +23,7 @@ namespace ModpackHarmonizer.RouteRandom
         {
             try
             {
-                var type = AccessTools.TypeByName(PatchType) ?? throw new TypeLoadException(PatchType + " (a RouteRandomRedexed version this part doesn't know)");
+                var type = TypeFinder.Find(PatchType) ?? throw new TypeLoadException(PatchType + " (a RouteRandomRedexed version this part doesn't know)");
                 nouns = Array.ConvertAll(Fields, f => AccessTools.Field(type, f));
                 if (Array.Exists(nouns, f => f == null || f.FieldType != typeof(CompatibleNoun)))
                     throw new MissingFieldException(PatchType + "." + string.Join(" / .", Fields) + " (a RouteRandomRedexed version this part doesn't know)");

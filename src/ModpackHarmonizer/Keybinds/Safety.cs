@@ -43,7 +43,7 @@ namespace ModpackHarmonizer.Keybinds
                 // some mods bind their key settings only when a game starts; check again then
                 var roundStart = AccessTools.Method(typeof(StartOfRound), "Start");
                 if (roundStart != null) harmony.Patch(roundStart, postfix: new HarmonyMethod(typeof(Safety), nameof(Run)));
-                var lc = AccessTools.TypeByName("LethalCompanyInputUtils.Api.LcInputActions");
+                var lc = TypeFinder.Find("LethalCompanyInputUtils.Api.LcInputActions");
                 var load = lc == null ? null : AccessTools.Method(lc, "Load");
                 if (load != null) harmony.Patch(load, postfix: new HarmonyMethod(typeof(Safety), nameof(AfterInputUtilsLoad)));
                 Plugin.Log.LogInfo("Patched MenuManager.Start, StartOfRound.Start" + (load != null ? " and InputUtils' LcInputActions.Load" : "") + ": clashing keys are moved at the main menu.");
@@ -245,7 +245,7 @@ namespace ModpackHarmonizer.Keybinds
         static List<Slot> InputUtilsSlots()
         {
             var slots = new List<Slot>();
-            var api = AccessTools.TypeByName("LethalCompanyInputUtils.LcInputActionApi");
+            var api = TypeFinder.Find("LethalCompanyInputUtils.LcInputActionApi");
             var list = api == null ? null : AccessTools.Property(api, "InputActions")?.GetValue(null) as System.Collections.IEnumerable;
             if (list == null) return slots;
             foreach (var la in list)

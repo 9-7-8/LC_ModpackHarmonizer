@@ -49,7 +49,7 @@ namespace ModpackHarmonizer.ModFixes
             var lrConfig = ModType("LethalRadiation.LRConfig");
             lrOverride = AccessTools.Field(lrConfig, "OverrideApparatusValue") ?? throw new MissingFieldException(lrConfig.FullName, "OverrideApparatusValue");
             lrValue = AccessTools.Field(lrConfig, "ApparatusValue") ?? throw new MissingFieldException(lrConfig.FullName, "ApparatusValue");
-            var fm = AccessTools.TypeByName("FacilityMeltdown.MeltdownPlugin");
+            var fm = TypeFinder.Find("FacilityMeltdown.MeltdownPlugin");
             if (fm != null)
             {
                 fmConfig = AccessTools.Property(fm, "config") ?? throw new MissingMemberException(fm.FullName, "config");

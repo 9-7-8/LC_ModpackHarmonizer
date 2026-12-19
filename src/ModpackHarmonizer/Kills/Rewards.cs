@@ -48,7 +48,7 @@ namespace ModpackHarmonizer.Kills
             looked = true;
             try
             {
-                var m = AccessTools.TypeByName("ExterminationCrew.Api")?.GetMethod("IsTrap", new[] { typeof(EnemyType) });
+                var m = TypeFinder.Find("ExterminationCrew.Api")?.GetMethod("IsTrap", new[] { typeof(EnemyType) });
                 if (m != null) ecIsTrap = (Func<EnemyType, bool>)Delegate.CreateDelegate(typeof(Func<EnemyType, bool>), m);
             }
             catch (Exception e) { Plugin.Log.LogWarning("Extermination Crew's IsTrap couldn't be read, so traps pay like monsters: " + e.Message); }

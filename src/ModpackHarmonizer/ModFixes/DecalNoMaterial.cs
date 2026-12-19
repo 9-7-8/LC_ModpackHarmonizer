@@ -43,7 +43,7 @@ namespace ModpackHarmonizer.ModFixes
             resultIndices = AccessTools.DeclaredPropertyGetter(result, "resultIndices") ?? throw new MissingMethodException(result.FullName, "resultIndices");
             if (resultIndices.ReturnType != typeof(int[])) throw new MissingMethodException(result.FullName, "int[] resultIndices");
             var setCull = AccessTools.DeclaredMethod(set, "SetCullResult", new[] { result }) ?? throw new MissingMethodException(set.FullName, "SetCullResult");
-            projectorType = AccessTools.TypeByName("UnityEngine.Rendering.HighDefinition.DecalProjector");
+            projectorType = TypeFinder.Find("UnityEngine.Rendering.HighDefinition.DecalProjector");
             projectorMaterial = projectorType != null ? AccessTools.Property(projectorType, "material") : null;
             harmony.Patch(setCull, prefix: new HarmonyMethod(typeof(DecalNoMaterial), nameof(SetCullPrefix)));
             Log.LogInfo("Patched HDRP's DecalSet.SetCullResult: a decal with no material draws nothing instead of throwing.");

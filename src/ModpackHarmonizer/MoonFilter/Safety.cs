@@ -39,10 +39,10 @@ namespace ModpackHarmonizer.MoonFilter
         {
             try
             {
-                var commands = Need(AccessTools.TypeByName("Dawn.DawnCommands"), "Dawn.DawnCommands");
-                var group = Need(AccessTools.TypeByName("Dawn.MainGroupAlgorithm"), "Dawn.MainGroupAlgorithm");
-                var moon = Need(AccessTools.TypeByName("Dawn.DawnMoonInfo"), "Dawn.DawnMoonInfo");
-                var handler = Need(AccessTools.TypeByName("Dawn.MoonRegistrationHandler"), "Dawn.MoonRegistrationHandler");
+                var commands = Need(TypeFinder.Find("Dawn.DawnCommands"), "Dawn.DawnCommands");
+                var group = Need(TypeFinder.Find("Dawn.MainGroupAlgorithm"), "Dawn.MainGroupAlgorithm");
+                var moon = Need(TypeFinder.Find("Dawn.DawnMoonInfo"), "Dawn.DawnMoonInfo");
+                var handler = Need(TypeFinder.Find("Dawn.MoonRegistrationHandler"), "Dawn.MoonRegistrationHandler");
                 var filter = AccessTools.DeclaredMethod(commands, "FilterCommand", new[] { typeof(string) }) ?? throw new MissingMethodException("Dawn.DawnCommands", "FilterCommand(string)");
                 if (filter.ReturnType != typeof(string)) throw new MissingMethodException("Dawn.DawnCommands", "FilterCommand returning string");
                 var groupMethod = AccessTools.DeclaredMethod(group, "Group", new[] { typeof(IEnumerable<>).MakeGenericType(moon), typeof(bool) })
@@ -54,8 +54,8 @@ namespace ModpackHarmonizer.MoonFilter
                 keep = AccessTools.DeclaredMethod(typeof(Safety), nameof(Keep)).MakeGenericMethod(moon);
 
                 // LethalLevelLoader's own setting (optional: DawnLib's page works without it)
-                lllFilterEnum = AccessTools.TypeByName("LethalLevelLoader.FilterInfoType");
-                lllFilterType = AccessTools.TypeByName("LethalLevelLoader.Settings") is Type settings ? AccessTools.DeclaredField(settings, "levelPreviewFilterType") : null;
+                lllFilterEnum = TypeFinder.Find("LethalLevelLoader.FilterInfoType");
+                lllFilterType = TypeFinder.Find("LethalLevelLoader.Settings") is Type settings ? AccessTools.DeclaredField(settings, "levelPreviewFilterType") : null;
                 if (lllFilterEnum == null || lllFilterType == null || lllFilterType.FieldType != lllFilterEnum || !lllFilterType.IsStatic
                     || !Enum.IsDefined(lllFilterEnum, "Weather") || !Enum.IsDefined(lllFilterEnum, "Price") || !Enum.IsDefined(lllFilterEnum, "None"))
                 {

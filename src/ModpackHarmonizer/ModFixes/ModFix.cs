@@ -48,7 +48,7 @@ namespace ModpackHarmonizer.ModFixes
             Enabled = config.Bind(Part.SectionName(Title, "General"), "Enabled", true, Description + " Works from the next game start.");
             var live = BindMore(config, Part.SectionName(Title, "General")) ?? Array.Empty<string>();
             LethalConfigSupport.TryRegister(config, null, Log, live);
-            if (ModGuid != null && !Chainloader.PluginInfos.ContainsKey(ModGuid)) { Off = $"{ModName} isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: {ModName} isn't installed, nothing to do"); return; }
+            if (ModGuid != null && !Chainloader.PluginInfos.ContainsKey(ModGuid)) { notFound = true; Off = $"{ModName} isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: {ModName} isn't installed, nothing to do"); return; }
             var nothing = NothingToDo();
             if (nothing != null) { Off = nothing; Log.LogInfo($"{Name}: {nothing}"); return; }
             if (!Enabled.Value) { Off = $"It's OFF in the settings, so {ModName} works as before (from the next game start)."; Log.LogInfo($"{Name}: off in the settings"); return; }
@@ -62,10 +62,20 @@ namespace ModpackHarmonizer.ModFixes
             }
         }
 
+        /// <summary>Once every mod has loaded: says so when a fix turned itself off because its mod "isn't installed" and that mod loaded after
+        /// this one (a missing soft dependency in HarmonizerPlugin). Found 2026-12-19: SCP-3166's and SnowyLib's fixes had done nothing.</summary>
+        internal static void WarnLoadedLater()
+        {
+            foreach (var fix in All)
+                if (fix.notFound && Chainloader.PluginInfos.ContainsKey(fix.ModGuid))
+                    fix.Log.LogWarning($"{fix.Title}: {fix.ModName} is installed, but it loaded after Modpack Harmonizer, so this fix is off this session. Please report this: Modpack Harmonizer should load after it.");
+        }
+        bool notFound;
+
         internal Part ToPart() => new Part { Title = Title, Guid = Guid, Begin = Start, TurnOff = why => Off = why, Off = () => Off, Menu = () => new Menu(this) };
 
         /// <summary>A type of the fixed mod, by full name, or an exception naming it.</summary>
-        protected static Type ModType(string fullName) => AccessTools.TypeByName(fullName) ?? throw new TypeLoadException(fullName + " wasn't found");
+        protected static Type ModType(string fullName) => TypeFinder.Find(fullName) ?? throw new TypeLoadException(fullName + " wasn't found");
 
         protected static System.Reflection.MethodInfo Method(Type t, string name, Type[] args = null) => AccessTools.Method(t, name, args) ?? throw new MissingMethodException(t.FullName, name);
 

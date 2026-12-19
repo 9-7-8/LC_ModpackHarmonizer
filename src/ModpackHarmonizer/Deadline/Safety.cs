@@ -78,7 +78,7 @@ namespace ModpackHarmonizer.Deadline
         /// the next game start. Not found: a warning, that mod works as before.</summary>
         static bool Skip(Harmony harmony, string typeName, string methodName, string mod)
         {
-            var type = AccessTools.TypeByName(typeName);
+            var type = TypeFinder.Find(typeName);
             var theirs = type == null ? null : AccessTools.Method(type, methodName);
             if (theirs == null) { Plugin.Log.LogWarning($"{mod}: {typeName}.{methodName} wasn't found (a version this part doesn't know), so {mod} works as before."); return false; }
             var from = new List<string>();
@@ -100,10 +100,10 @@ namespace ModpackHarmonizer.Deadline
 
         static bool SetupLonger(Harmony harmony)
         {
-            var cq = AccessTools.TypeByName(CqType);
+            var cq = TypeFinder.Find(CqType);
             cqSelection = cq == null ? null : AccessTools.Method(cq, "GetDeadlineSelection", new[] { typeof(int) });
             cqBonus = cq == null ? null : AccessTools.Method(cq, "GetDeadlineBonus", new[] { typeof(int) });
-            var sync = AccessTools.TypeByName(CqSyncType);
+            var sync = TypeFinder.Find(CqSyncType);
             cqSync = sync == null ? null : AccessTools.Method(sync, "SyncDeadlineToClients", new[] { typeof(int) });
             if (cqSelection == null || cqBonus == null || cqSelection.ReturnType.GetProperty("Days", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic) == null)
             { Plugin.Log.LogWarning("Configurable Quota: its deadline selection wasn't found (a version this part doesn't know), so the deadline is left to the mods as before."); return false; }

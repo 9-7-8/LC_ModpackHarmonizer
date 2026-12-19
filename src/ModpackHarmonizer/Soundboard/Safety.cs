@@ -27,9 +27,9 @@ namespace ModpackHarmonizer.Soundboard
         {
             try
             {
-                var prefab = AccessTools.Field(AccessTools.TypeByName("MemeSoundboard.MemeSoundboardBase"), "soundboardItemPrefab")?.GetValue(null) as GameObject;
+                var prefab = AccessTools.Field(TypeFinder.Find("MemeSoundboard.MemeSoundboardBase"), "soundboardItemPrefab")?.GetValue(null) as GameObject;
                 if (prefab == null) { Nothing("MemeSoundboard didn't finish loading (it has no soundboard item), so there's no info page to fix. See its own errors."); return; }
-                if (!(AccessTools.Field(AccessTools.TypeByName("LethalLib.Modules.Items"), "shopItems")?.GetValue(null) is IEnumerable shopItems)) { Nothing("LethalLib's shop list wasn't found, so there's no info page to fix."); return; }
+                if (!(AccessTools.Field(TypeFinder.Find("LethalLib.Modules.Items"), "shopItems")?.GetValue(null) is IEnumerable shopItems)) { Nothing("LethalLib's shop list wasn't found, so there's no info page to fix."); return; }
                 foreach (var shopItem in shopItems)
                 {
                     var item = Traverse.Create(shopItem).Field("item").GetValue() as Item;
