@@ -16,8 +16,7 @@ namespace ModpackHarmonizer.Startup
 
         internal static void Check()
         {
-            Off = Plugin.Retired; return;
-#pragma warning disable CS0162
+            if (!Settings.BlockSplashSkip.Value) { Off = "It's OFF in the settings (BlockSplashSkip), so FastStartup's splash skip runs as it is (from the next game start)."; return; }
             var fix = Type.GetType(PreloaderType, false);
             if (fix == null)
             {
@@ -29,8 +28,7 @@ namespace ModpackHarmonizer.Startup
             Patched = Read<bool>(fix, "Patched");
             WaitedForMods = Read<bool>(fix, "WaitedForMods");
             ModLoadingSeconds = Read<float>(fix, "ModLoadingSeconds");
-            if (!Patched) Off = Result ?? "FastStartup's splash loop wasn't patched (see the log), so it works as before.";
-#pragma warning restore CS0162
+            if (!Patched) Off = Result ?? "FastStartup's splash skip wasn't blocked (see the log).";
         }
 
         /// <summary>Tells the preloader when the game's first scene has loaded: FastStartup's loop counts its Duration from then.</summary>

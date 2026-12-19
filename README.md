@@ -641,6 +641,10 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
 
 ## Startup
 <!-- part: startup -->
+> **0.1.46: FastStartup's splash skip is blocked** (`BlockSplashSkip`, on). Even without the loop fix, 1 of 40 starts froze with
+> FastStartup's own loop (same dump: main thread in PerformDrawSplashscreenLoop waiting on the preloader while the loop thread
+> spins). The preloader now puts a prefix on `FastStartup.TimeSavers.SplashSaver.Start` that returns false, so the task is never started.
+>
 > **Retired in 0.1.42.** Two starts on 2026-12-18 froze for good after "Additional LethalLevelLoader Compatibilities Done",
 > before the first scene, with no CPU or disk use. In the first, the loop's give-up line came about 135 s after mod loading
 > (NoSceneAfter 120 + Duration 15), so FastStartup's background thread was still calling `SplashScreen.Stop` while the main

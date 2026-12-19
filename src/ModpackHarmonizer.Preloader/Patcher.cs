@@ -78,10 +78,75 @@ namespace ModpackHarmonizer.Preloader
         /// loop's give-up line came about 135 s after mod loading, with no first scene). FastStartup now runs unchanged: its loop
         /// gives up on its first turn in a big pack, as before 0.1.2, and the splash screens show for a few seconds. The old
         /// Startup - General / Enabled line in existing settings files is ignored.</summary>
+        /// <summary>0.1.46: FastStartup's splash skip is blocked. Its SplashSaver.Start starts a background task that calls
+        /// SplashScreen.Stop() in a tight loop (up to its Splashes/Duration, 15 s) while Unity is still drawing the splash and
+        /// preloading the first scene. Dumps of frozen starts (2026-12-19, the laptop) all show the main thread stuck in
+        /// PerformDrawSplashscreenLoop > PreloadManager::WaitForAllAsyncOperationsToComplete while that thread spins: 9 of 40
+        /// froze with the pre-0.1.42 loop fix, and still 1 of 40 with FastStartup alone. Unity's API isn't safe to call from
+        /// another thread. So SplashSaver.Start is skipped: the splash screens show for their few seconds and nothing races
+        /// the loading. The rest of FastStartup is unchanged. Setting Startup - General / BlockSplashSkip (on by default, read
+        /// straight from the file); FastStartup's own Splashes setting doesn't matter either way.</summary>
         internal static void Prepare()
         {
-            Result = "Retired (0.1.42): FastStartup runs unchanged. In a big pack its splash skip gives up at once and the splash screens show for a few seconds; the old loop fix was taken out because starts could freeze while it ran.";
-            Log.LogInfo("Startup part: retired in 0.1.42, FastStartup is not changed");
+            if (!BlockOn()) { Result = "OFF in the settings (Startup - General / BlockSplashSkip): FastStartup's splash skip runs as it is."; Log.LogInfo("Startup part: splash-skip block off in the settings"); return; }
+            Result = "Waiting for FastStartup to load (it isn't installed, or hasn't loaded yet).";
+            AppDomain.CurrentDomain.AssemblyLoad += OnLoadBlock;
+            foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
+                if (loaded.GetName().Name == FastStartupAssembly) { OnLoadBlock(null, new AssemblyLoadEventArgs(loaded)); break; }
+        }
+
+        public const string BlockKey = "BlockSplashSkip";
+
+        static bool BlockOn()
+        {
+            try
+            {
+                var path = Path.Combine(Paths.ConfigPath, ConfigFileName);
+                if (!File.Exists(path)) return true;
+                bool inSection = false;
+                foreach (var raw in File.ReadAllLines(path))
+                {
+                    var line = raw.Trim();
+                    if (line.StartsWith("[")) { inSection = line == "[" + Section + "]"; continue; }
+                    if (!inSection || line.StartsWith("#")) continue;
+                    int eq = line.IndexOf('=');
+                    if (eq > 0 && line.Substring(0, eq).Trim() == BlockKey) return !string.Equals(line.Substring(eq + 1).Trim(), "false", StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            catch { }
+            return true;
+        }
+
+        static void OnLoadBlock(object sender, AssemblyLoadEventArgs args)
+        {
+            try
+            {
+                if (args.LoadedAssembly.GetName().Name != FastStartupAssembly) return;
+                AppDomain.CurrentDomain.AssemblyLoad -= OnLoadBlock;
+                var saver = args.LoadedAssembly.GetType("FastStartup.TimeSavers.SplashSaver");
+                var start = saver != null ? AccessTools.Method(saver, "Start") : null;
+                if (start == null)
+                {
+                    Result = "Nothing to do: this FastStartup version has no SplashSaver.Start (FastStartup 1.1.2 has), so it isn't changed.";
+                    Log.LogWarning("FastStartup's SplashSaver.Start wasn't found, so its splash skip isn't blocked");
+                    return;
+                }
+                new Harmony("nine78.modpackharmonizer.startup").Patch(start, prefix: new HarmonyMethod(typeof(StartupFix), nameof(SkipSplashSaver)));
+                Patched = true;
+                Result = "FastStartup's splash skip is blocked: the splash screens show for a few seconds, and nothing calls Unity's splash code from another thread while the game loads (that froze starts).";
+                Log.LogInfo(Result);
+            }
+            catch (Exception e)
+            {
+                Result = "OFF: FastStartup's splash skip couldn't be blocked (see the log).";
+                Log.LogError("FastStartup's splash skip couldn't be blocked: " + e);
+            }
+        }
+
+        static bool SkipSplashSaver()
+        {
+            Log.LogInfo("Blocked FastStartup's splash skip (SplashSaver.Start): no background SplashScreen.Stop() calls");
+            return false;
         }
 
         /// <summary>The pre-0.1.42 setup, kept for reference only (nothing calls it).</summary>

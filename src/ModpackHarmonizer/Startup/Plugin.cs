@@ -25,9 +25,9 @@ namespace ModpackHarmonizer.Startup
             Settings.Bind(config);
             LethalConfigSupport.TryRegister(config, null, Log);
             if (!FastStartup) { Safety.Off = "FastStartup isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: FastStartup isn't installed, nothing to do"); return; }
-            // 0.1.42: retired (see ModpackHarmonizer.Preloader.StartupFix.Prepare); nothing is patched and the first scene isn't watched
-            Safety.Off = Retired;
-            Log.LogInfo(Retired);
+            // 0.1.46: the preloader blocks FastStartup's splash skip (ModpackHarmonizer.Preloader.StartupFix.Prepare); say what it did
+            Safety.Check();
+            if (Safety.Off != null) Log.LogWarning(Safety.Off); else Log.LogInfo(Safety.Result);
             Log.LogInfo($"{Name} {Version} loaded");
         }
 

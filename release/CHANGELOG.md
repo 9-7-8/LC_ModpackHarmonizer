@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.46
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **Start freezes: FastStartup's splash skip is blocked.** Its background task calls Unity's SplashScreen.Stop() in a loop while the game is still drawing the splash and loading; dumps of frozen starts all show the main thread stuck in the splash loop waiting on loading. On a small test profile 9 of 40 starts froze with the old loop fix and 1 of 40 with FastStartup alone. The preloader now skips FastStartup's SplashSaver.Start: the splash screens show for a few seconds and nothing races the loading. New setting `Startup - General / BlockSplashSkip` (on). The rest of FastStartup is unchanged.
+
 ## 0.1.45
 
 2026-12-19, not released yet. Checked in code only (not run in the game yet).

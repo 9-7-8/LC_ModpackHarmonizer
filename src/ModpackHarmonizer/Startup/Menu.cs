@@ -8,9 +8,7 @@ namespace ModpackHarmonizer.Startup
             var leave = Leave();
             if (Safety.Off != null) { Show(Plugin.Name, Safety.Off, WithAllParts(leave)); return; }
             Safety.Check();   // the loop may have finished since this part started
-            string seconds = Safety.ModLoadingSeconds >= 0 ? $" Mods took about {Safety.ModLoadingSeconds:0} seconds to load this time." : "";
-            Show(Plugin.Name, "FastStartup: its splash-skip loop counts its Duration from when the game has finished loading (its first scene), not from when the game started, "
-                + "so it keeps skipping the splash screens in a big modpack." + seconds, WithAllParts(leave));
+            Show(Plugin.Name, "FastStartup's splash skip is blocked: the splash screens show for a few seconds, and nothing calls Unity's splash code from another thread while the game loads (that froze game starts).", WithAllParts(leave));
         }
     }
 }
