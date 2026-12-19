@@ -16,7 +16,8 @@ namespace ModpackHarmonizer.Startup
 
         internal static void Check()
         {
-            if (!Settings.Enabled.Value) { Off = "It's OFF in the settings, so FastStartup works as before (from the next game start)."; return; }
+            Off = Plugin.Retired; return;
+#pragma warning disable CS0162
             var fix = Type.GetType(PreloaderType, false);
             if (fix == null)
             {
@@ -29,6 +30,7 @@ namespace ModpackHarmonizer.Startup
             WaitedForMods = Read<bool>(fix, "WaitedForMods");
             ModLoadingSeconds = Read<float>(fix, "ModLoadingSeconds");
             if (!Patched) Off = Result ?? "FastStartup's splash loop wasn't patched (see the log), so it works as before.";
+#pragma warning restore CS0162
         }
 
         /// <summary>Tells the preloader when the game's first scene has loaded: FastStartup's loop counts its Duration from then.</summary>

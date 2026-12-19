@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.42
+
+2026-12-19, not released yet. Checked in code only (not run in the game yet).
+
+- **Startup part retired (start freezes).** Two starts on 2026-12-18 stopped for good after mods had loaded, before the first scene. The Startup part kept FastStartup's splash loop (on its own background thread, calling the game's splash-screen stop) running through exactly that window. It's taken out: FastStartup runs unchanged, so in a big pack it gives up skipping the splash screens at once (its "Failed to remove splash screen" line comes back) and the splash shows for a few seconds. The old `Startup - General / Enabled` setting is ignored, whatever it says.
+
 ## 0.1.41
 
 2026-12-18, not released yet. Checked in code only (not run in the game yet).

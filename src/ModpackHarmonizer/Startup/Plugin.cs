@@ -25,12 +25,13 @@ namespace ModpackHarmonizer.Startup
             Settings.Bind(config);
             LethalConfigSupport.TryRegister(config, null, Log);
             if (!FastStartup) { Safety.Off = "FastStartup isn't installed, so there's nothing to do."; Log.LogInfo($"{Name}: FastStartup isn't installed, nothing to do"); return; }
-            Safety.Check();
-            // the preloader's own log line can be lost (it may run before BepInEx's log files start), so say what it did here
-            if (Safety.Off != null) Log.LogWarning(Safety.Off);
-            else { Log.LogInfo(Safety.Result); Safety.WatchFirstScene(); }
+            // 0.1.42: retired (see ModpackHarmonizer.Preloader.StartupFix.Prepare); nothing is patched and the first scene isn't watched
+            Safety.Off = Retired;
+            Log.LogInfo(Retired);
             Log.LogInfo($"{Name} {Version} loaded");
         }
+
+        internal const string Retired = "Retired in 0.1.42: FastStartup runs unchanged (in a big pack the splash screens show for a few seconds). The old splash-loop fix was taken out because game starts could freeze while it ran. The old Startup - General / Enabled setting is ignored.";
 
         internal static void TurnOff(string why) => Safety.Off = why;
     }

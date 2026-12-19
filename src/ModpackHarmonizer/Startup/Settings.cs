@@ -6,12 +6,8 @@ namespace ModpackHarmonizer.Startup
     /// before any mod loads (ModpackHarmonizer.Preloader.StartupFix: Section and Key), so keep the names in step.</summary>
     internal static class Settings
     {
-        internal static ConfigEntry<bool> Enabled;
-
-        internal static void Bind(ConfigFile c)
-        {
-            Enabled = c.Bind(Plugin.Section("General"), "Enabled", true,
-                "FastStartup: count its splash-skip Duration from when the game has finished loading (its first scene), not from when the game started. Without this, in a big modpack FastStartup gives up at once (\"Failed to remove splash screen: 15 seconds has passed since startup!\") and the splash screens aren't skipped. FastStartup's own settings aren't changed. Works from the next game start.");
-        }
+        /// <summary>0.1.42: the part is retired and binds no setting. The old "Startup - General / Enabled" line stays in existing
+        /// files (BepInEx keeps lines it no longer knows) and is ignored by both this plugin and the preloader.</summary>
+        internal static void Bind(ConfigFile c) { }
     }
 }

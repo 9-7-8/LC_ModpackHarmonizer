@@ -635,6 +635,14 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
 
 ## Startup
 <!-- part: startup -->
+> **Retired in 0.1.42.** Two starts on 2026-12-18 froze for good after "Additional LethalLevelLoader Compatibilities Done",
+> before the first scene, with no CPU or disk use. In the first, the loop's give-up line came about 135 s after mod loading
+> (NoSceneAfter 120 + Duration 15), so FastStartup's background thread was still calling `SplashScreen.Stop` while the main
+> thread was stuck loading the first scene. Calling Unity from another thread during scene loading is the suspect (not proven).
+> 0.1.42 patches nothing: the preloader only logs that the part is retired, and the plugin binds no setting and ignores the old
+> `Startup - General / Enabled` line. FastStartup gives up on its first turn again (its "Failed to remove splash screen" error
+> is expected) and the splash screens show for a few seconds. The text below describes 0.1.2 to 0.1.41.
+
 **The problem.** [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 skips the splash
 screens: in its `Awake` it starts a loop on a background thread that calls `SplashScreen.Stop` until the game reaches its launch
 screen (`PreInitSceneScript.SkipToFinalSetting`), and gives up after its `Splashes / Duration` setting ("Duration in seconds of how

@@ -73,7 +73,19 @@ namespace ModpackHarmonizer.Preloader
         const double NoSceneAfter = 120;
         static readonly Stopwatch sinceStart = Stopwatch.StartNew();
 
+        /// <summary>0.1.42: the part is retired. Its loop kept FastStartup's background thread calling SplashScreen.Stop() all
+        /// through the first scene's loading, and two of the 2026-12-18 starts stopped for good in exactly that window (the
+        /// loop's give-up line came about 135 s after mod loading, with no first scene). FastStartup now runs unchanged: its loop
+        /// gives up on its first turn in a big pack, as before 0.1.2, and the splash screens show for a few seconds. The old
+        /// Startup - General / Enabled line in existing settings files is ignored.</summary>
         internal static void Prepare()
+        {
+            Result = "Retired (0.1.42): FastStartup runs unchanged. In a big pack its splash skip gives up at once and the splash screens show for a few seconds; the old loop fix was taken out because starts could freeze while it ran.";
+            Log.LogInfo("Startup part: retired in 0.1.42, FastStartup is not changed");
+        }
+
+        /// <summary>The pre-0.1.42 setup, kept for reference only (nothing calls it).</summary>
+        static void PrepareOld()
         {
             if (!SettingOn()) { Result = "OFF in the settings (Startup - General / Enabled), so FastStartup works as before."; Log.LogInfo("Startup part: off in the settings"); return; }
             if (chainloaderDone == null) Log.LogWarning("This BepInEx version doesn't say when mods have finished loading, so FastStartup's loop will count from when it starts instead.");
