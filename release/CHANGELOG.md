@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.50
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **SCP-1507 flocks: orders sent once.** When an Alpha told its flock to charge or to stop, the mod started one copy of the order for every flamingo on the map, so each flamingo got it that many times, each time with two network messages to every player (two Alphas of 31: about 3,800 messages per order, 124 in one frame, plus 63 searches of the whole scene in one frame). Now one copy runs: each flamingo gets the same order at the same moment, once. Flock size and spawning are unchanged (spawning was already one flamingo at a time, about one every 5 seconds per Alpha). New part, on by default: `SCP-1507 flock orders - General / Enabled`.
+
 ## 0.1.49
 
 2026-12-19, released as a pre-release.
