@@ -86,6 +86,7 @@ checked any of these by hand or with two players yet.**
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) | 1.2.0 | ProjectSCP | With SnowyLib 1.28.0, **every player death** throws `MissingMethodException` (it calls `ChangePlayerSizeRpc(ulong, float)`, which SnowyLib changed) | Makes that call the new way | [SCP-4666](#scp-4666) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-1507](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP1507/) | 1.1.5 | ProjectSCP | Not a v81 break: when an Alpha orders its flock to charge or stop (`Scp1507Alpha.StartCrusade` / `StopMoving`), it starts one identical order coroutine per flamingo on the map, so every flamingo gets the order N times, each time with two ClientRpcs, plus N+1 `FindObjectsOfType` in one frame (two Alphas of 31: ~3,800 RPCs per order, 124 in one frame). Two players' games stopped while big flocks were alive (live play, 2026-12-23; cause not proven) | One order coroutine per Alpha: each flamingo gets the same order at the same moment, once. Flock size and spawning unchanged | [SCP-1507 flock orders](#scp-1507-flock-orders) - General / Enabled | **Code only, not run in the game yet.** Decompiled SCP1507 1.1.5 and the game's `EnemyAI`; builds with 0 errors |
 | [SCP-682](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP682/) | 1.0.6 | ProjectSCP | Not a v81 break: it scales itself 2.3x inside / 4x outside, which scales its NavMeshAgent radius (0.6 -> 1.4 / 2.4 m) on a human-sized nav mesh, and its states never notice standing still. Fixed by [SCP-682 pathfinding](#scp-682-pathfinding) |
+| [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) | 1.0.4 | ProjectSCP | Its noise state ends only within 0.1 m of an unsnapped random point near the noise, so it stands in corners for good; stopping distance 0. Fixed by [SCP-939 stuck spots](#scp-939-stuck-spots) |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) | 1.1.7 | ProjectSCP | Hit by another monster (EverythingCanDieAlternative), it attacks with no target: a `NullReferenceException` every AI tick, and it stands still; again when it dies | Goes back to roaming, as when it loses a player | [SCP-966](#scp-966) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-999](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP999/) with [SnowyLib](https://thunderstore.io/c/lethal-company/p/Snowlance/SnowyLib/) | 2.4.0 with 1.29.0 | ProjectSCP, Snowlance | SnowyLib's `EnemyAIExtensions.TargetClosestEnemy` (with line of sight; SCP-999 calls it every AI interval) and `CheckLineOfSightForClosestEnemy` read every spawned enemy's `eye`, which many enemies don't have (25 types in the friends pack, among them the game's Ghost Girl, Earth Leviathan, Cadaver Growths and Docile Locust Bees, and Biodiversity's Prototax, which spawns on most moons): a `NullReferenceException` on every AI interval (7,605 in one play session, 2,243 in a test run) and SCP-999 stops thinking | An enemy with no eye is looked at by its body (its transform) | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) - General / Enabled | Automated one-player runs (2026-12-08), a copy of the friends pack + SCP-999, SCP-999 spawned: off 2,243 errors; on 0, with two Prototax on the map |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break: while anything sits in the chute's tray (a check box bigger than the tray looks), the chute takes nothing and shows no prompt at all, so it looks broken | Looking at a blocked chute shows "[Chute blocked: take out the ...]" naming what's in the way; the chute is unchanged | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) - General / Enabled | Automated runs (2026-12-06, one player and two-copy LAN): the tip shows from where you use the chute, not through the wall, and the normal prompt is back once the tray is empty |
@@ -158,6 +159,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Late join on a modded moon](#late-join-on-a-modded-moon) | (new, 0.1.38) | A player joining while the ship is landed on a LethalLevelLoader moon (LateLanding) gets the moon's scene instead of an error every frame; a join that still goes wrong is dropped once instead of an error every frame until the host hosts again |
 | [SCP-1507 flock orders](#scp-1507-flock-orders) | (new, 0.1.50) | An SCP-1507 Alpha's charge and stop orders reach each flamingo once instead of once per flamingo on the map |
 | [SCP-682 pathfinding](#scp-682-pathfinding) | (new, 0.1.54) | SCP-682 keeps a normal-sized avoidance radius at any size, and gets a new path and small steps along it when it stands still with somewhere to go |
+| [SCP-939 stuck spots](#scp-939-stuck-spots) | (new, 0.1.55) | SCP-939 moves on after reaching a noise as near as it can, and has a 0.4 m stopping distance instead of 0 |
 | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
@@ -2131,6 +2133,28 @@ Surfaced's `UrchinAI.OnCollideWithPlayer`, Fair AI's turret code, and UsualScrap
 `SpoonBehaviour`, EnemyLoot's postfix is skipped; it would do nothing for that item anyway. With the spoon, or nothing held, it runs
 unchanged. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SpoonDamage.cs`. **Code only, not run in the game yet.**
 <!-- /part: spoondamage -->
+
+## SCP-939 stuck spots
+<!-- part: scp939spots -->
+[SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) 1.0.4 (ProjectSCP, plugin `project_scp.scp939`). The owner's words
+(2026-12-23): "scp 939 seems particularly given to getting stuck in corners". Read in the decompiled mod and its bundle (`scp939`):
+- **Not its size.** `NavMeshAgent`: type 0, radius 0.3, height 1.31, high-quality avoidance, root scale 1. **Stopping distance 0.**
+- **The noise state never ends.** `DoAIInterval` state 1 sends `SetDestinationClientRpc(lastNoisePosition)` every AI tick and goes back to
+  state 0 only when `Vector3.Distance(lastNoisePosition, position) <= 0.1` (3D), or to state 2 on a second noise. `lastNoisePosition` is
+  the noise plus up to 2 m of random offset (`GetClosePositionToPosition`, not put on the nav mesh), so often inside a wall or corner, or
+  above the floor; `SetDestinationToPosition` takes the nearest reachable point, and the 939 stands there for good.
+- **Exactly zero.** State 2 without a target (in `Update`) and pack followers in state 0 pick a new spot only at `remainingDistance <=
+  stoppingDistance` = 0 (followers also have a timer; state 2 doesn't).
+- **Followers.** Non-chief 939s walk to random unsnapped points within 10 m of their chief; a stuck chief holds the pack.
+- **The fix.** `SCP939EnemyAI.Start` postfix: `agent.stoppingDistance` 0.4 (it was 0; its hitbox still reaches whoever it chases).
+  `SCP939EnemyAI.DoAIInterval` postfix, owner only, state 1: within 1 m of `lastNoisePosition` on the floor (and 2.5 m in height), or
+  standing within 0.5 m for 3 s with `remainingDistance <= 0.5` → `SwitchToBehaviourState(0)` and `InstantiateFogServerRpc` if
+  `makeSmokeTimer <= 0`, as the mod does on arriving.
+- **Extermination Crew** 0.4.43's stuck nudge also covers 939 (it fires for it: walk speed, no target, not still by design), and holds its
+  destination against the mod's per-tick `SetDestinationClientRpc` while the nudge lasts.
+- Not changed, noted: the per-tick `SetDestinationClientRpc` to every player in state 1 (network chatter, harmless).
+Settings: **SCP-939 stuck spots - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/Scp939Spots.cs`. **Code only, not run in the game yet.**
+<!-- /part: scp939spots -->
 
 ## SCP-682 pathfinding
 <!-- part: scp682path -->

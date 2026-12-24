@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.55
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **SCP-939 stuck spots** (new part). After walking to a noise, SCP-939 only moved on once it was within 0.1 m of a random point near the noise, which is often inside a wall or a corner, so it stood there for good. It now moves on (as it does on arriving: back to roaming, its fog if ready) once it is within 1 m of the spot or has stood at the end of its path for 3 s, and its stopping distance is 0.4 m instead of 0, so it also notices arriving elsewhere. Its size was not the problem (radius 0.3, the game's normal agent). Hearing, chasing and attacks are unchanged.
+
 ## 0.1.54
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
