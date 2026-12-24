@@ -37,6 +37,7 @@ Each fix only gives the mod back what it was meant to do, and can be turned off 
 | Lethal Company itself (v81, not a mod) | The Snare Flea's hitbox was a small box round its head, half under the floor, that didn't follow it onto the ceiling or a face: most hits on its body missed | Every flea also gets a hitbox along its whole body that follows it; it only takes hits, so grabbing is unchanged. With LethalHands a punch also reaches one a shovel would | Code only, not run in the game yet |
 | Lethal Company itself (v81, not a mod) | A player who left or crashed right after the Company paid for the desk left it stuck: hand out, no pay shown, nothing more could be sold | The host finishes the sale once everyone still there has answered (or after 10 seconds); nothing is paid twice | Code only |
 | [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 | With some interiors and moons (Tomb, LiminalPools, Liminal House, the FNAF moon) and Mirage, you loaded into fog with no ship, every time (trap copies it deleted stayed on the network list; not a v81 break). A player who had restarted their game could also get "error while joining" | Gives the deleted copies an empty stand-in on that list, the same for everyone | Automated one-player run of a 277-mod pack: no ship without it, every step passed with it |
+| [LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 with modded interiors | The same interior could come twice (or more) in a row (not a v81 break) | The host leaves the last landing's interior out of the next pick when the moon has another one; everyone still gets the same interior | Checked in code only |
 | [LethalHands](https://thunderstore.io/c/lethal-company/p/SlapItNow/LethalHands/) 23.0.2 | Punches almost never reached a Tulip Snake (its hitbox is tiny and on the ground; not a v81 break) | A punch hits a Tulip Snake wherever a shovel swing would | Automated LAN runs (2026-12-06): one punch killed a snake only a shovel reached; off, it missed |
 | [Lethal Radiation](https://thunderstore.io/c/lethal-company/p/gamehog44/LethalRadiation/) 1.2.2 | Its text at the entrance hid the game's "[Near activity detected!]" warning, and "[Radiation detected!]" flickered once the apparatus was out (not a v81 break) | The warning shows again; the radiation text is steady. With Facility Meltdown, the higher apparatus value wins | Automated one-player run with Facility Meltdown: steady text at both entrances, warning shows, 0 errors |
 | [MemeSoundboard](https://thunderstore.io/c/lethal-company/p/Flof/MemeSoundboard/) 1.1.2 | Empty terminal page; with DawnLib, an error every time the terminal starts | Gives the soundboard its info page | Automated |
@@ -141,6 +142,10 @@ this does the same.
 - **`filter weather` not working?** DawnLib's own `filter` command took the word and looked for a tag called weather. Now
   `filter weather` lists only the moons with no weather, and `filter price` only the moons you can afford, as LethalLevelLoader meant;
   `filter none` shows them all again.
+
+**Interiors** (LethalLevelLoader with modded interiors)
+- **The same interior twice in a row?** With a modded interior installed, the next landing never gets the last one's interior
+  while the moon has another it can have (the others keep their own odds). A moon with only one interior still gets it.
 
 **Monsters and traps** (Surfaced with HazardControl; LethalHands)
 - **Monsters strolling over sea mines?** With HazardControl, landmines go off when a monster walks onto them, but Surfaced's

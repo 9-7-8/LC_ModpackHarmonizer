@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.56
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **No interior twice in a row** (new part). With at least one modded interior installed (LethalLevelLoader), the host now leaves the last landing's interior out of the next pick whenever the moon has another interior it can have, so the pick is made from the others with their own weights. A moon whose only interior is the last one still gets it, and the Company building (no interior) is skipped. The last interior is kept in the save file, so it holds after a reload, and each save file has its own. The change is made where the host picks, before LethalLevelLoader sends the list to everyone, so every player still gets the same interior. The log says so once each time it picks again. Does nothing without modded interiors. On by default: `No interior twice in a row - General / Enabled`.
+
 ## 0.1.55
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).

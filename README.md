@@ -160,6 +160,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [SCP-1507 flock orders](#scp-1507-flock-orders) | (new, 0.1.50) | An SCP-1507 Alpha's charge and stop orders reach each flamingo once instead of once per flamingo on the map |
 | [SCP-682 pathfinding](#scp-682-pathfinding) | (new, 0.1.54) | SCP-682 keeps a normal-sized avoidance radius at any size, and gets a new path and small steps along it when it stands still with somewhere to go |
 | [SCP-939 stuck spots](#scp-939-stuck-spots) | (new, 0.1.55) | SCP-939 moves on after reaching a noise as near as it can, and has a 0.4 m stopping distance instead of 0 |
+| [No interior twice in a row](#no-interior-twice-in-a-row) | (new, 0.1.56) | With a modded interior installed, the host leaves the last landing's interior out of LethalLevelLoader's next pick when the moon has another one; kept per save file |
 | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
@@ -2155,6 +2156,33 @@ unchanged. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFi
 - Not changed, noted: the per-tick `SetDestinationClientRpc` to every player in state 1 (network chatter, harmless).
 Settings: **SCP-939 stuck spots - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/Scp939Spots.cs`. **Code only, not run in the game yet.**
 <!-- /part: scp939spots -->
+
+## No interior twice in a row
+<!-- part: interiorrepeat -->
+[LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 (plugin `imabatby.lethallevelloader`).
+The owner's words (2026-12-23): "make sure that we never get the same interior twice in a row if we have any modded interiors installed".
+Read in the decompiled LethalLevelLoader 1.7.13, DawnLib 0.9.27 and the game:
+- **Where the interior is picked.** LethalLevelLoader's transpiler on `RoundManager.GenerateNewLevelClientRpc` swaps the game's
+  `GenerateNewFloor` call for `DungeonLoader.SelectDungeon` on moons with `spawnEnemiesAndScrap` (the Company building has no interior and
+  never gets there). On the host that calls `LethalLevelLoaderNetworkManager.GetRandomExtendedDungeonFlowServerRpc`, which takes
+  `DungeonManager.GetValidExtendedDungeonFlows(level)` (every vanilla and custom `ExtendedDungeonFlow` with a non-zero
+  `LevelMatchingProperties.GetDynamicRarity`; DawnLib hooks that for its own weights) and sends the flow names and weights to everyone
+  (`SetRandomExtendedDungeonFlowClientRpc`). Each game puts that list in the moon's `dungeonFlowTypes` and runs the game's
+  `GenerateNewFloor`, which picks by weight with `LevelRandom` (the shared map seed), so all games pick the same flow.
+- **The fix.** A postfix on `GetValidExtendedDungeonFlows`, only while the host runs that server RPC (a prefix/finalizer pair on it
+  counts), removes the last interior's entries from the returned list when another entry with a weight above 0 is left. The pick is then
+  made from the others with their own weights: the same odds as picking again until it differs. With no other choice the list is left
+  alone (logged). The changed list is what goes to everyone, so every game still picks the same interior. It removes the entries rather
+  than setting their weight to 0 because DawnLib's `GenerateNewFloor` hook (`UpdateDungeonWeightOnLevel`) rewrites the weights of the
+  entries in the list, and because the game's weighted pick can fall back to a plain random index.
+- **Only with modded interiors:** `PatchedContent.CustomExtendedDungeonFlows` not empty, checked at each pick (LethalLevelLoader
+  registers bundle interiors after the plugins load).
+- **The last interior:** a postfix on `RoundManager.GenerateNewFloor`, host only, not at the Company, keeps the generated flow's name
+  (`dungeonGenerator.Generator.DungeonFlow.name`, the name LethalLevelLoader sends) in the save file under the ES3 key
+  `ModpackHarmonizer_LastInterior` (`GameNetworkManager.currentSaveFileName`), so it holds after a reload and each save file has its own.
+- One log line each time it picks again ("The last interior was ...: picking again from the other N ...").
+Settings: **No interior twice in a row - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/InteriorRepeat.cs`. **Code only, not run in the game yet.**
+<!-- /part: interiorrepeat -->
 
 ## SCP-682 pathfinding
 <!-- part: scp682path -->
