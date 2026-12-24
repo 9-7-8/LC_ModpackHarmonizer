@@ -85,6 +85,7 @@ checked any of these by hand or with two players yet.**
 | [SCP-939](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP939/) | 1.0.4 | ProjectSCP | Not a v81 break: it sends its destination to every player and each game asks its agent for a path, also where the agent can't walk; Unity logs "CalculatePolygonPath can only be called on an active agent" each time (~360 in a guest's log, 2026-12-06) | Such a request gets "no path" straight away, the game's own answer, without the error | [Enemies off the navmesh](#enemies-off-the-navmesh) - General / Enabled | Automated runs (2026-12-06): SCP-939 near the ship for 25 s in a two-copy LAN run: the guest logged the error 31 times off, 0 times on; a path request with the agent turned off: 1 error off, 0 on |
 | [SCP-4666](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP4666/) | 1.2.0 | ProjectSCP | With SnowyLib 1.28.0, **every player death** throws `MissingMethodException` (it calls `ChangePlayerSizeRpc(ulong, float)`, which SnowyLib changed) | Makes that call the new way | [SCP-4666](#scp-4666) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-1507](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP1507/) | 1.1.5 | ProjectSCP | Not a v81 break: when an Alpha orders its flock to charge or stop (`Scp1507Alpha.StartCrusade` / `StopMoving`), it starts one identical order coroutine per flamingo on the map, so every flamingo gets the order N times, each time with two ClientRpcs, plus N+1 `FindObjectsOfType` in one frame (two Alphas of 31: ~3,800 RPCs per order, 124 in one frame). Two players' games stopped while big flocks were alive (live play, 2026-12-23; cause not proven) | One order coroutine per Alpha: each flamingo gets the same order at the same moment, once. Flock size and spawning unchanged | [SCP-1507 flock orders](#scp-1507-flock-orders) - General / Enabled | **Code only, not run in the game yet.** Decompiled SCP1507 1.1.5 and the game's `EnemyAI`; builds with 0 errors |
+| [SCP-682](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP682/) | 1.0.6 | ProjectSCP | Not a v81 break: it scales itself 2.3x inside / 4x outside, which scales its NavMeshAgent radius (0.6 -> 1.4 / 2.4 m) on a human-sized nav mesh, and its states never notice standing still. Fixed by [SCP-682 pathfinding](#scp-682-pathfinding) |
 | [SCP-966](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP966/) | 1.1.7 | ProjectSCP | Hit by another monster (EverythingCanDieAlternative), it attacks with no target: a `NullReferenceException` every AI tick, and it stands still; again when it dies | Goes back to roaming, as when it loses a player | [SCP-966](#scp-966) - General / Enabled | loads and patches with no error in the one-player game run 2026-12-04 ([log](test-logs/2026-12-04-night-MHSmall)) (SCP-3199 started with no tag error); the rest not set off in the game yet |
 | [SCP-999](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP999/) with [SnowyLib](https://thunderstore.io/c/lethal-company/p/Snowlance/SnowyLib/) | 2.4.0 with 1.29.0 | ProjectSCP, Snowlance | SnowyLib's `EnemyAIExtensions.TargetClosestEnemy` (with line of sight; SCP-999 calls it every AI interval) and `CheckLineOfSightForClosestEnemy` read every spawned enemy's `eye`, which many enemies don't have (25 types in the friends pack, among them the game's Ghost Girl, Earth Leviathan, Cadaver Growths and Docile Locust Bees, and Biodiversity's Prototax, which spawns on most moons): a `NullReferenceException` on every AI interval (7,605 in one play session, 2,243 in a test run) and SCP-999 stops thinking | An enemy with no eye is looked at by its body (its transform) | [SnowyLib: enemies with no eyes](#snowylib-enemies-with-no-eyes) - General / Enabled | Automated one-player runs (2026-12-08), a copy of the friends pack + SCP-999, SCP-999 spawned: off 2,243 errors; on 0, with two Prototax on the map |
 | [ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) | 2.0.10 | LethalCompanyModding | Not a v81 break: while anything sits in the chute's tray (a check box bigger than the tray looks), the chute takes nothing and shows no prompt at all, so it looks broken | Looking at a blocked chute shows "[Chute blocked: take out the ...]" naming what's in the way; the chute is unchanged | [ShipInventory chute blocked tip](#shipinventory-chute-blocked-tip) - General / Enabled | Automated runs (2026-12-06, one player and two-copy LAN): the tip shows from where you use the chute, not through the wall, and the normal prompt is back once the tray is empty |
@@ -156,6 +157,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Scrap gone before its value is sent](#scrap-gone-before-its-value-is-sent) | (new, 0.1.37) | Scrap removed before its value reaches everyone (Heavy Item SCPs' SCP-323 copies) is left out of the game's value sync instead of a "Failed to get networkobject reference for scrap" error per item |
 | [Late join on a modded moon](#late-join-on-a-modded-moon) | (new, 0.1.38) | A player joining while the ship is landed on a LethalLevelLoader moon (LateLanding) gets the moon's scene instead of an error every frame; a join that still goes wrong is dropped once instead of an error every frame until the host hosts again |
 | [SCP-1507 flock orders](#scp-1507-flock-orders) | (new, 0.1.50) | An SCP-1507 Alpha's charge and stop orders reach each flamingo once instead of once per flamingo on the map |
+| [SCP-682 pathfinding](#scp-682-pathfinding) | (new, 0.1.54) | SCP-682 keeps a normal-sized avoidance radius at any size, and gets a new path and small steps along it when it stands still with somewhere to go |
 | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
@@ -2129,6 +2131,35 @@ Surfaced's `UrchinAI.OnCollideWithPlayer`, Fair AI's turret code, and UsualScrap
 `SpoonBehaviour`, EnemyLoot's postfix is skipped; it would do nothing for that item anyway. With the spoon, or nothing held, it runs
 unchanged. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/SpoonDamage.cs`. **Code only, not run in the game yet.**
 <!-- /part: spoondamage -->
+
+## SCP-682 pathfinding
+<!-- part: scp682path -->
+[SCP-682](https://thunderstore.io/c/lethal-company/p/ProjectSCP/SCP682/) 1.0.6 (ProjectSCP, plugin `ProjectSCP.SCP682`). The owner's words
+(2026-12-23): "it's a very large model, and it keeps getting stuck on stuff". Read in the decompiled mod and its asset bundle (`scp682assets`):
+- **The agent.** The prefab's `NavMeshAgent`: agent type 0 (the only one the moons are baked for), radius 0.6, height 1.7, speed 3.5,
+  acceleration 9, stopping distance 1, low-quality obstacle avoidance, priority 50. `SCP682AI.ChangeEnemyScaleTo` scales the whole enemy
+  (root transform) to 2.3 inside and 4 outside (`GetTargetScale`), and Unity scales an agent's radius and height with its transform: inside it
+  avoids as a 1.4 m-radius agent, outside a 2.4 m one, on a nav mesh baked for a human-sized agent. Its paths fit; its avoidance doesn't. A
+  closed door is a non-carving `NavMeshObstacle` until it opens, and every monster it meets in a hall is an agent to avoid: both push it back
+  from much further away, and two monsters meeting in a corridor can both stop for good.
+- **The movement code.** Each state (`WanderThroughEntranceState`, `AtFacilityWanderingState`, `InvestigatePlayerState`, `AttackPlayerState`,
+  `AttackEnemyState`...) sets a destination and only reacts when `SetDestinationToPosition(..., true)` finds no path. Standing still with a
+  path is never noticed. Doors are bashed only in the chase states (`DoorDestroyerCollider`); wandering, it waits for the game's own enemy door
+  opening (`DoorLock.OnTriggerStay`, its `EnemyAICollisionDetect`).
+- **The fix**: a postfix on `SCP682AI.Start` adds `Scp682Unstick` to each one.
+  - Every game, every frame: `agent.radius = AgentRadius / max(|lossyScale.x|, |lossyScale.z|)`, so its avoidance radius is `AgentRadius`
+    world metres (0.6, the prefab's own value) at any size, during the scale changes too.
+  - Its owner, twice a second: with the agent on, on the mesh, not stopped, speed 0.5 or more, a path (not pending), more than stopping distance
+    + 1.5 m to go, no special animation (alone or with a player), not stunned, not roaring, and not in `OnShipAmbushState`,
+    `FromAmbushJumpPlayerState`, `DragPlayerState` or `DeadTemporarilyState`: if it stays within 0.5 m for `StuckSeconds` (3), step 1 is
+    `ResetPath` + `SetDestination` to the same spot; steps 2-4 move it (`Warp`) up to 1.5 m toward its next corner (`steeringTarget`), cut
+    short by `NavMesh.Raycast` at a mesh edge, then the same destination again; after step 4 it waits 10 s. Moving more than 1.5 m starts over.
+  - An error turns the help off for that one SCP-682 (logged once); it then moves as before.
+- **Extermination Crew** (0.4.42) nudges stuck inside monsters toward the main entrance; it skips any monster with a component whose class
+  name ends in `Unstick`, so SCP-682 is left to this part.
+Settings: **SCP-682 pathfinding - General / Enabled** (on), **AgentRadius** (0.6 m, 0.3-2.5), **StuckSeconds** (3, 1-15); the last two work at
+once. Files: `src/ModpackHarmonizer/ModFixes/Scp682Path.cs`. **Code only, not run in the game yet.**
+<!-- /part: scp682path -->
 
 ## SCP-1507 flock orders
 <!-- part: scp1507flock -->

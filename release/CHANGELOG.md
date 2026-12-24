@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.54
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **SCP-682 pathfinding** (new part). SCP-682 (ProjectSCP) makes itself 2.3 times bigger inside and 4 times outside, and Unity makes its nav mesh agent's avoidance radius that much bigger too (0.6 m becomes 1.4 m and 2.4 m) on a nav mesh baked for human-sized monsters, so closed doors and other monsters in halls held it back and it stayed stuck: its own code never notices standing still. Its avoidance radius now stays 0.6 m at any size (`AgentRadius`), and when it stands still for 3 s with somewhere to go (`StuckSeconds`), it gets a new path, then up to three small steps (1.5 m, on the nav mesh only) along its path, then a 10 s wait. Never while it's on the ship, jumping, dragging a player, "dead" or roaring. Its size, model, attacks and door bashing are unchanged. Extermination Crew 0.4.42's stuck-monster nudge leaves SCP-682 to this part.
+
 ## 0.1.53
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
