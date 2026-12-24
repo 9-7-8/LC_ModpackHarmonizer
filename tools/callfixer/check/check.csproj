@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Offline check of the v81 call fixer (no game needed): runs the REAL built ModpackHarmonizer.Preloader.dll's CallFixes on a mod's
+       DLL the way the preloader does at startup (Apply, write, read back, CheckWritten), writes the copy, and runs the guard's own tests
+       (a short jump pushed past 127 bytes must be caught; a call with a missing argument must be caught).
+       Build the preloader first (dotnet build -c Release src/ModpackHarmonizer.Preloader), then:
+       then run bin/Release/net6.0/check.exe with: the mod DLL, the copy to write, and the folders to resolve from (game Managed, BepInEx core, its dependencies).
+       Then run ILVerify on the copy. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net6.0</TargetFramework><LangVersion>latest</LangVersion><Nullable>disable</Nullable>
+    <Profile>$(APPDATA)\Thunderstore Mod Manager\DataFolder\LethalCompany\profiles\2026.11.27.01</Profile>
+    <Core>$(Profile)\BepInEx\core</Core>
+    <Preloader>..\..\..\src\ModpackHarmonizer.Preloader\bin\Release\netstandard2.1\ModpackHarmonizer.Preloader.dll</Preloader>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Mono.Cecil"><HintPath>$(Core)\Mono.Cecil.dll</HintPath></Reference>
+    <Reference Include="ModpackHarmonizer.Preloader"><HintPath>$(Preloader)</HintPath></Reference>
+  </ItemGroup>
+</Project>

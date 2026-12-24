@@ -25,7 +25,8 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        const string FixerVersion = "6";
+        // 7 (0.1.60): short jumps widened, every changed class checked; copies made by 6 are rebuilt
+        const string FixerVersion = "7";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
         public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -54,6 +55,7 @@ namespace ModpackHarmonizer.Preloader
         public static readonly Dictionary<string, string> Results = new Dictionary<string, string>();
         /// <summary>Null when it ran; why it didn't otherwise.</summary>
         public static string Off;
+        const string Unsafe = "couldn't be fixed safely (a changed class failed the check), so it loads as it is";
 
         static readonly Dictionary<string, (string Original, string Load)> paths = new Dictionary<string, (string, string)>(StringComparer.OrdinalIgnoreCase);
         [ThreadStatic] static bool busy;
@@ -165,6 +167,7 @@ namespace ModpackHarmonizer.Preloader
             {
                 string was = File.ReadAllText(marker).Trim();
                 if (was == "original") { Results[name] = "needs no v81 fix (this version is fine)"; return original; }
+                if (was == "unsafe") { Results[name] = Unsafe; Log.LogWarning($"{name}: {Unsafe} (found when the copy was made)."); return original; }
                 Results[name] = $"loads its v81-fixed copy ({was})";
                 Log.LogInfo($"{name}: loading its v81-fixed copy from cache ({was}).");
                 return outPath;
@@ -175,26 +178,50 @@ namespace ModpackHarmonizer.Preloader
                 foreach (var d in new[] { Paths.ManagedPath, Paths.BepInExAssemblyDirectory, folder }
                              .Concat(Directory.GetDirectories(Paths.PluginPath, "*", SearchOption.AllDirectories)).Distinct(StringComparer.OrdinalIgnoreCase))
                     resolver.AddSearchDirectory(d);
-                using (var ms = new MemoryStream(bytes))
-                using (var asm = AssemblyDefinition.ReadAssembly(ms, new ReaderParameters { AssemblyResolver = resolver }))
+                // The copy is read back and every class it changed is checked again (a jump that no longer fits shows only in the
+                // written bytes). A class that fails is left out and the copy made again without it; if that fails too, the mod loads
+                // as it is. Either way a bad copy never reaches the game: Mono crashes the whole game on broken code (2026-12-24).
+                var skip = new HashSet<string>();
+                string tmp = outPath + ".tmp";
+                for (int pass = 0; ; pass++)
                 {
-                    var done = CallFixes.Apply(asm.MainModule, resolver, original);
-                    if (done.Count == 0)
+                    using (var ms = new MemoryStream(bytes))
+                    using (var asm = AssemblyDefinition.ReadAssembly(ms, new ReaderParameters { AssemblyResolver = resolver }))
                     {
-                        File.WriteAllText(marker, "original");
-                        Results[name] = "needs no v81 fix (this version is fine)";
-                        Log.LogInfo($"{name} {asm.Name.Version} needs none of the v81 call fixes; it loads as it is.");
-                        return original;
+                        var touched = new HashSet<string>();
+                        var done = CallFixes.Apply(asm.MainModule, resolver, original, skip, touched, w => Log.LogWarning($"{name}: {w}"));
+                        if (done.Count == 0)
+                        {
+                            File.WriteAllText(marker, "original");
+                            Results[name] = "needs no v81 fix (this version is fine)";
+                            Log.LogInfo($"{name} {asm.Name.Version} needs none of the v81 call fixes; it loads as it is.");
+                            return original;
+                        }
+                        asm.Write(tmp);
+                        var bad = CallFixes.CheckWritten(tmp, resolver, touched);
+                        if (bad.Count > 0)
+                        {
+                            File.Delete(tmp);
+                            if (pass > 0 || bad.ContainsKey("*"))
+                            {
+                                File.WriteAllText(marker, "unsafe");
+                                Results[name] = Unsafe;
+                                Log.LogWarning($"{name}: {Unsafe} ({string.Join("; ", bad.Select(b => b.Key + ": " + b.Value))}).");
+                                return original;
+                            }
+                            foreach (var b in bad) Log.LogWarning($"{name}: {b.Key} failed the check after writing ({b.Value}); this class is left as it was.");
+                            skip.UnionWith(bad.Keys);
+                            continue;
+                        }
+                        string summary = string.Join(", ", done.GroupBy(x => x).Select(g => g.Count() + " × " + g.Key));
+                        if (File.Exists(outPath)) File.Delete(outPath);
+                        File.Move(tmp, outPath);
+                        if (!NoCopy.Contains(file)) CopyFilesBeside(folder, dir, file);
+                        File.WriteAllText(marker, summary);
+                        Results[name] = $"loads its v81-fixed copy ({summary})";
+                        Log.LogInfo($"{name} {asm.Name.Version}: fixed for v81 ({summary}); cached as {key}.");
+                        break;
                     }
-                    string summary = string.Join(", ", done.GroupBy(x => x).Select(g => g.Count() + " × " + g.Key));
-                    string tmp = outPath + ".tmp";
-                    asm.Write(tmp);
-                    if (File.Exists(outPath)) File.Delete(outPath);
-                    File.Move(tmp, outPath);
-                    if (!NoCopy.Contains(file)) CopyFilesBeside(folder, dir, file);
-                    File.WriteAllText(marker, summary);
-                    Results[name] = $"loads its v81-fixed copy ({summary})";
-                    Log.LogInfo($"{name} {asm.Name.Version}: fixed for v81 ({summary}); cached as {key}.");
                 }
             }
             foreach (var old in Directory.GetDirectories(Path.GetDirectoryName(dir)))
@@ -208,10 +235,14 @@ namespace ModpackHarmonizer.Preloader
     /// (every reference into the game that no longer resolves) and their Harmony patch targets.</summary>
     public static class CallFixes
     {
-        /// <summary>Returns one entry per change made (its kind), empty if the mod needs none.</summary>
-        public static List<string> Apply(ModuleDefinition mod, IAssemblyResolver resolver, string originalPath)
+        /// <summary>Returns one entry per change made (its kind), empty if the mod needs none. Classes named in <paramref name="skip"/>
+        /// are left alone; the classes it changed are added to <paramref name="touched"/>. Each class's changes are checked as a whole
+        /// (<see cref="Guard"/>): a class that would come out broken is put back as it was and <paramref name="warn"/> gets one line.</summary>
+        public static List<string> Apply(ModuleDefinition mod, IAssemblyResolver resolver, string originalPath,
+            ISet<string> skip = null, ISet<string> touched = null, Action<string> warn = null)
         {
             var made = new List<string>();
+            bool Skip(TypeDefinition x) => skip != null && skip.Contains(x.FullName);
             var gameRef = mod.AssemblyReferences.FirstOrDefault(a => a.Name == "Assembly-CSharp");
             if (gameRef == null) return made;
             var game = resolver.Resolve(gameRef).MainModule;
@@ -237,8 +268,9 @@ namespace ModpackHarmonizer.Preloader
             AssemblyNameReference dunGen = null;
             MethodReference zero = null, exitPoint = null;
 
-            foreach (var t in mod.GetTypes())
+            foreach (var t in mod.GetTypes().ToList())
             {
+                if (Skip(t)) continue;
                 // Harmony patches on game methods v81 renamed (the patch method's parameters still fit)
                 foreach (var ca in t.CustomAttributes.Where(a => a.AttributeType.Name == "HarmonyPatch"))
                     for (int i = 0; i < ca.ConstructorArguments.Count; i++)
@@ -249,7 +281,8 @@ namespace ModpackHarmonizer.Preloader
                             made.Add("patch retargeted to GrabbableObject.ActivateItemRpc");
                         }
 
-                foreach (var m in t.Methods.Where(x => x.HasBody))
+                Guard(t, made, touched, warn, () => {
+                foreach (var m in t.Methods.Where(x => x.HasBody).ToList())
                 {
                     var il = m.Body.GetILProcessor();
                     foreach (var ins in m.Body.Instructions.ToList())
@@ -321,6 +354,7 @@ namespace ModpackHarmonizer.Preloader
                         }
                     }
                 }
+                });
             }
             // DramaMask's ItemActivatePatch.Postfix skipped every other use on the host: the old ActivateItemServerRpc ran twice there
             // (sending, then receiving); v81's ActivateItemRpc (SendTo.NotMe) runs once, so that skip now drops half the uses.
@@ -329,20 +363,240 @@ namespace ModpackHarmonizer.Preloader
                 var patch = mod.GetTypes().FirstOrDefault(x => x.Name == "ItemActivatePatch");
                 var flip = patch?.Fields.FirstOrDefault(f => f.Name == "_useInputFlipFlop");
                 var post = patch?.Methods.FirstOrDefault(x => x.Name == "Postfix" && x.HasBody);
-                if (flip != null && post != null)
+                if (flip != null && post != null && !Skip(patch))
+                    Guard(patch, made, touched, warn, () =>
+                    {
+                        var ins = post.Body.Instructions;
+                        for (int i = 1; i < ins.Count; i++)
+                            if (ins[i].OpCode == OpCodes.Ldsfld && ins[i].Operand == flip && ins[i - 1].OpCode == OpCodes.Stsfld && ins[i - 1].Operand == flip)
+                            { ins[i].OpCode = OpCodes.Ldc_I4_0; ins[i].Operand = null; made.Add("host use no longer skipped every other time"); }
+                    });
+            }
+            foreach (var t in mod.GetTypes().Where(x => !Skip(x)).ToList())
+                Guard(t, made, touched, warn, () =>
                 {
-                    var ins = post.Body.Instructions;
-                    for (int i = 1; i < ins.Count; i++)
-                        if (ins[i].OpCode == OpCodes.Ldsfld && ins[i].Operand == flip && ins[i - 1].OpCode == OpCodes.Stsfld && ins[i - 1].Operand == flip)
-                        { ins[i].OpCode = OpCodes.Ldc_I4_0; ins[i].Operand = null; made.Add("host use no longer skipped every other time"); }
+                    foreach (var m in t.Methods.Where(x => x.HasBody))
+                        if (AddTranspilerArgument(m)) made.Add("transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument");
+                });
+            foreach (var t in mod.GetTypes().Where(x => !Skip(x)).ToList())
+                Guard(t, made, touched, warn, () => { if (RegisterRpcsTheV81Way(mod, t)) made.Add("RPC list registered the v81 way"); });
+            return made;
+        }
+
+        /// <summary>Runs one class's changes, then checks them: every changed method's short jumps are made long (an inserted
+        /// instruction can push a jump past the 127 bytes a short one reaches: in LethalPlaytime 1.3.6's HuggyAI.GetAnyPlayerLooking the
+        /// loop's first jump then landed before the method's start and Mono crashed the whole game, 2026-12-24), and its stack is
+        /// walked (<see cref="CheckStack"/>). If any changed method fails, the class is put back exactly as it was, its changes are
+        /// taken off the list, and one line says why.</summary>
+        static void Guard(TypeDefinition t, List<string> made, ISet<string> touched, Action<string> warn, Action edit)
+        {
+            var snap = new Snapshot(t);
+            int before = made.Count;
+            string why = null;
+            try
+            {
+                edit();
+                foreach (var m in snap.Changed())
+                {
+                    Widen(m.Body);
+                    why = CheckStack(m);
+                    if (why != null) { why = m.Name + ": " + why; break; }
                 }
             }
-            foreach (var t in mod.GetTypes())
-                foreach (var m in t.Methods.Where(x => x.HasBody))
-                    if (AddTranspilerArgument(m)) made.Add("transpiler's EnemyAI.PlayerIsTargetable call given v81's 4th argument");
-            foreach (var t in mod.GetTypes().ToList())
-                if (RegisterRpcsTheV81Way(mod, t)) made.Add("RPC list registered the v81 way");
-            return made;
+            catch (Exception e) { why = e.GetType().Name + ": " + e.Message; }
+            if (why == null)
+            {
+                if (made.Count > before || snap.Changed().Count > 0) touched?.Add(t.FullName);
+                return;
+            }
+            snap.Restore();
+            made.RemoveRange(before, made.Count - before);
+            warn?.Invoke($"{t.FullName}: a v81 change wouldn't be safe ({why}); this class is left as it was.");
+        }
+
+        /// <summary>A class's methods and their code, kept so the class can be put back exactly (the same instruction objects, so
+        /// jumps and exception handlers still point at them).</summary>
+        sealed class Snapshot
+        {
+            readonly TypeDefinition type;
+            readonly List<MethodDefinition> methods;
+            readonly Dictionary<MethodDefinition, (Instruction[] List, (OpCode Op, object Operand)[] Code, (Instruction, Instruction, Instruction, Instruction, Instruction)[] Handlers)> bodies
+                = new Dictionary<MethodDefinition, (Instruction[], (OpCode, object)[], (Instruction, Instruction, Instruction, Instruction, Instruction)[])>();
+
+            public Snapshot(TypeDefinition t)
+            {
+                type = t;
+                methods = t.Methods.ToList();
+                foreach (var m in methods.Where(x => x.HasBody))
+                {
+                    var list = m.Body.Instructions.ToArray();
+                    bodies[m] = (list, list.Select(i => (i.OpCode, i.Operand)).ToArray(),
+                        m.Body.ExceptionHandlers.Select(h => (h.TryStart, h.TryEnd, h.HandlerStart, h.HandlerEnd, h.FilterStart)).ToArray());
+                }
+            }
+
+            /// <summary>Methods added since, and methods whose code differs.</summary>
+            public List<MethodDefinition> Changed()
+            {
+                var changed = type.Methods.Where(m => m.HasBody && !bodies.ContainsKey(m)).ToList();
+                foreach (var b in bodies)
+                {
+                    var now = b.Key.Body.Instructions;
+                    bool same = now.Count == b.Value.List.Length;
+                    for (int i = 0; same && i < now.Count; i++)
+                        same = now[i] == b.Value.List[i] && now[i].OpCode == b.Value.Code[i].Op && Equals(now[i].Operand, b.Value.Code[i].Operand);
+                    if (!same) changed.Add(b.Key);
+                }
+                return changed;
+            }
+
+            public void Restore()
+            {
+                foreach (var m in type.Methods.Where(x => !methods.Contains(x)).ToList()) type.Methods.Remove(m);
+                foreach (var b in bodies)
+                {
+                    var body = b.Key.Body;
+                    body.Instructions.Clear();
+                    foreach (var i in b.Value.List) body.Instructions.Add(i);
+                    for (int i = 0; i < b.Value.List.Length; i++) { b.Value.List[i].OpCode = b.Value.Code[i].Op; b.Value.List[i].Operand = b.Value.Code[i].Operand; }
+                    for (int h = 0; h < b.Value.Handlers.Length && h < body.ExceptionHandlers.Count; h++)
+                    {
+                        var e = body.ExceptionHandlers[h];
+                        (e.TryStart, e.TryEnd, e.HandlerStart, e.HandlerEnd, e.FilterStart) = b.Value.Handlers[h];
+                    }
+                }
+            }
+        }
+
+        /// <summary>Makes every short jump long. Cecil writes jumps in the form they have, so a short one that now has to reach
+        /// further than 127 bytes is written wrong (it wraps around) instead of failing.</summary>
+        public static void Widen(Mono.Cecil.Cil.MethodBody body)
+        {
+            foreach (var i in body.Instructions)
+            {
+                switch (i.OpCode.Code)
+                {
+                    case Code.Br_S: i.OpCode = OpCodes.Br; break;
+                    case Code.Brfalse_S: i.OpCode = OpCodes.Brfalse; break;
+                    case Code.Brtrue_S: i.OpCode = OpCodes.Brtrue; break;
+                    case Code.Beq_S: i.OpCode = OpCodes.Beq; break;
+                    case Code.Bge_S: i.OpCode = OpCodes.Bge; break;
+                    case Code.Bgt_S: i.OpCode = OpCodes.Bgt; break;
+                    case Code.Ble_S: i.OpCode = OpCodes.Ble; break;
+                    case Code.Blt_S: i.OpCode = OpCodes.Blt; break;
+                    case Code.Bne_Un_S: i.OpCode = OpCodes.Bne_Un; break;
+                    case Code.Bge_Un_S: i.OpCode = OpCodes.Bge_Un; break;
+                    case Code.Bgt_Un_S: i.OpCode = OpCodes.Bgt_Un; break;
+                    case Code.Ble_Un_S: i.OpCode = OpCodes.Ble_Un; break;
+                    case Code.Blt_Un_S: i.OpCode = OpCodes.Blt_Un; break;
+                    case Code.Leave_S: i.OpCode = OpCodes.Leave; break;
+                }
+            }
+        }
+
+        /// <summary>Walks a method's code the way the runtime would: every jump must land on one of its instructions, the stack may
+        /// never go below empty, every path into an instruction must bring the same stack depth, calls take as many values as their
+        /// method has parameters, and ret leaves exactly the return value. Null when it holds; what's wrong otherwise. (It checks
+        /// counts, not types: enough for the mistakes a call fix can make, a missing or extra argument or a jump gone wrong.)</summary>
+        public static string CheckStack(MethodDefinition m)
+        {
+            var ins = m.Body.Instructions;
+            int n = ins.Count;
+            if (n == 0) return "no code";
+            var index = new Dictionary<Instruction, int>();
+            for (int i = 0; i < n; i++) index[ins[i]] = i;
+            var depth = new int?[n];
+            var work = new Stack<int>();
+            string bad = null;
+            void Reach(Instruction target, int d, string what)
+            {
+                if (bad != null) return;
+                if (target == null || !index.TryGetValue(target, out int k)) { bad = what + " goes outside the method"; return; }
+                if (depth[k] == null) { depth[k] = d; work.Push(k); }
+                else if (depth[k] != d) bad = $"IL_{target.Offset:x4} is reached with {depth[k]} and with {d} values on the stack";
+            }
+            Reach(ins[0], 0, "the start");
+            foreach (var h in m.Body.ExceptionHandlers)
+            {
+                Reach(h.TryStart, 0, "a try");
+                Reach(h.HandlerStart, h.HandlerType == ExceptionHandlerType.Catch || h.HandlerType == ExceptionHandlerType.Filter ? 1 : 0, "a handler");
+                if (h.HandlerType == ExceptionHandlerType.Filter) Reach(h.FilterStart, 1, "a filter");
+            }
+            bool returns = m.ReturnType.MetadataType != MetadataType.Void;
+            while (work.Count > 0 && bad == null)
+            {
+                int i = work.Pop();
+                var x = ins[i];
+                int d = depth[i].Value;
+                var op = x.OpCode;
+                int pop, push;
+                if (x.Operand is MethodReference r && (op.Code == Code.Call || op.Code == Code.Callvirt || op.Code == Code.Newobj))
+                {
+                    pop = r.Parameters.Count + (r.HasThis && op.Code != Code.Newobj ? 1 : 0);
+                    push = op.Code == Code.Newobj || r.ReturnType.MetadataType != MetadataType.Void ? 1 : 0;
+                }
+                else if (x.Operand is CallSite cs && op.Code == Code.Calli)
+                {
+                    pop = cs.Parameters.Count + (cs.HasThis ? 1 : 0) + 1;
+                    push = cs.ReturnType.MetadataType != MetadataType.Void ? 1 : 0;
+                }
+                else if (op.Code == Code.Ret) { pop = returns ? 1 : 0; push = 0; }
+                else if (op.StackBehaviourPop == StackBehaviour.PopAll) { pop = d; push = 0; }
+                else { pop = Count(op.StackBehaviourPop); push = Count(op.StackBehaviourPush); }
+                if (pop < 0 || push < 0) return $"IL_{x.Offset:x4} {op}: can't tell what it takes";
+                if (d < pop) return $"IL_{x.Offset:x4} {op} takes {pop} values but the stack has {d}";
+                d = d - pop + push;
+                string at = $"the jump at IL_{x.Offset:x4}";
+                switch (op.FlowControl)
+                {
+                    case FlowControl.Branch:
+                        Reach(x.Operand as Instruction, d, at);
+                        break;
+                    case FlowControl.Cond_Branch:
+                        if (x.Operand is Instruction[] targets) foreach (var tg in targets) Reach(tg, d, at);
+                        else Reach(x.Operand as Instruction, d, at);
+                        if (i + 1 < n) Reach(ins[i + 1], d, "the code after IL_" + x.Offset.ToString("x4")); else bad = "the method runs off its end";
+                        break;
+                    case FlowControl.Return:
+                        if (d != 0) return $"ret at IL_{x.Offset:x4} leaves {d} extra values";
+                        break;
+                    case FlowControl.Throw:
+                        break;
+                    default:
+                        if (op.Code == Code.Jmp) break;
+                        if (i + 1 < n) Reach(ins[i + 1], d, "the code after IL_" + x.Offset.ToString("x4")); else bad = "the method runs off its end";
+                        break;
+                }
+            }
+            return bad;
+        }
+
+        // "Pop0" -> 0, "Popi_popi" -> 2, "Push1_push1" -> 2, "Pushref" -> 1; Varpop/Varpush (handled above) -> -1
+        static int Count(StackBehaviour s)
+        {
+            string name = s.ToString();
+            if (name == "Pop0" || name == "Push0") return 0;
+            if (name.StartsWith("Var")) return -1;
+            return name.Split('_').Length;
+        }
+
+        /// <summary>Reads a written copy back and checks every method of the classes it changed with <see cref="CheckStack"/>
+        /// (a jump written wrong only shows here). Class name -> what's wrong; "*" if the file can't be read at all.</summary>
+        public static Dictionary<string, string> CheckWritten(string path, IAssemblyResolver resolver, ICollection<string> touched)
+        {
+            var bad = new Dictionary<string, string>();
+            try
+            {
+                using (var asm = AssemblyDefinition.ReadAssembly(path, new ReaderParameters { AssemblyResolver = resolver }))
+                    foreach (var t in asm.MainModule.GetTypes().Where(x => touched.Contains(x.FullName)))
+                        foreach (var m in t.Methods.Where(x => x.HasBody))
+                        {
+                            string why = CheckStack(m);
+                            if (why != null) { bad[t.FullName] = m.Name + ": " + why; break; }
+                        }
+            }
+            catch (Exception e) { bad["*"] = "the copy can't be read back: " + e.Message; }
+            return bad;
         }
 
         /// <summary>The installed SnowyLib's longer GetFloorPosition(Vector3, float, ...) when the two-parameter one is gone, and the
@@ -399,6 +653,11 @@ namespace ModpackHarmonizer.Preloader
                     register = b.Methods.FirstOrDefault(m => m.Name == "__registerRpc" && m.Parameters.Count == 3);
             }
             if (baseInit == null || register == null) return false;
+            // the handler as the type __registerRpc takes (NetworkBehaviour.RpcReceiveHandler); the old table's handlers were made as
+            // NetworkManager.RpcReceiveHandler, a different delegate type with the same shape (passing that one is invalid code)
+            var handlerCtor = register.Parameters[1].ParameterType.Resolve()?.Methods.FirstOrDefault(x => x.IsConstructor && !x.IsStatic && x.Parameters.Count == 2);
+            if (handlerCtor == null) return false;
+            var handlerCtorRef = mod.ImportReference(handlerCtor);
             var method = new MethodDefinition("__initializeRpcs", Mono.Cecil.MethodAttributes.Family | Mono.Cecil.MethodAttributes.Virtual | Mono.Cecil.MethodAttributes.HideBySig, mod.TypeSystem.Void);
             var il = method.Body.GetILProcessor();
             var registerRef = mod.ImportReference(register);
@@ -411,7 +670,7 @@ namespace ModpackHarmonizer.Preloader
                 il.Emit(OpCodes.Ldc_I4, (int)hash);
                 il.Emit(OpCodes.Ldnull);
                 il.Emit(OpCodes.Ldftn, r.Handler);
-                il.Emit(OpCodes.Newobj, r.Ctor);
+                il.Emit(OpCodes.Newobj, handlerCtorRef);
                 il.Emit(OpCodes.Ldstr, name);
                 il.Emit(OpCodes.Call, registerRef);
             }

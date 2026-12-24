@@ -3198,6 +3198,24 @@ Assembly-CSharp for references that don't resolve):
   that instruction for the one the loop's own condition loads (the nearest labelled instruction before the loop's `blt`).
 Every DramaMask transpiler was then run offline on v81's code, with and without these fixes: each result checked for a balanced stack,
 and every local the transpilers load checked for the right type (without the loop fix, the two above fail; with it, none).
+**Every changed class is checked before the game sees it** (0.1.60).
+- Short jumps in a changed method are made long. Cecil writes a jump in the form it has, and a short jump reaches only 127 bytes, so
+  one inserted instruction could make it wrap around. LethalPlaytime 1.3.6's `HuggyAI.GetAnyPlayerLooking` and
+  `DogdayAI.GetAnyPlayerLooking` had a 127-byte loop jump; the `HasLineOfSightToPosition` fix added one byte, so the jump landed before
+  the method's start. Mono crashed the whole game the first time Huggy Wuggy checked for players looking at him (0.1.58 and 0.1.59,
+  overnight test, 2026-12-24).
+- Each changed method's stack is walked: every jump lands inside the method, every path brings the same stack depth, calls get as
+  many values as they take, and `ret` leaves only the return value. A class that fails is put back exactly as it was, and the log
+  gets one line.
+- The written copy is read back and checked again. A class that fails there is left out and the copy is made again. If it still fails,
+  the mod loads as it is. A mod whose old calls are left in throws a `MissingMethodException`, which the game survives; broken code
+  doesn't.
+- Registered RPC handlers are made as the delegate type `__registerRpc` takes, `NetworkBehaviour.RpcReceiveHandler`. The old
+  table's type was `NetworkManager.RpcReceiveHandler`, which has the same shape but is a different type.
+- Offline check: `tools/callfixer/check` (it runs the built fixer on a mod's DLL, then the guard's own tests). With 0.1.59's fixer,
+  Huggy and Dogday fail; with 0.1.60's, LethalPlaytime, SmilingCritters, Shiba, DramaMask, Anomalous Ducks, Gnomes and PjonkGoose
+  pass. ILVerify also finds no stack, signature or missing-method errors in the fixed copies, only the access notes the original mods have too.
+
 A mod version that needs none of these loads as it is. What it did is in the log and the `harmonize` menu.
 
 | Mod | Version | Changes | How it was checked |

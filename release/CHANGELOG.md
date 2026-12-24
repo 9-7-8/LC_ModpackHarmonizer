@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.60
+
+2026-12-24, released as a pre-release. Checked offline only (the fixer was run on the mods' own DLLs and the result checked; not run in the game yet).
+
+- **LethalPlaytime crash fixed** (v81 call fixer). With 0.1.58 and 0.1.59 the whole game crashed (a Mono crash) the first time Huggy Wuggy checked whether anyone was looking at him. One of the call fixes added a byte to that check, and a short jump in it could no longer reach its target, so the jump landed outside the method. Dogday had the same check. Now every jump in a changed method is made long, and fixed copies made by the older fixer are rebuilt.
+- **The call fixer checks its own work.** Every class it changes is checked before the game loads it (jumps, stack, calls), and checked again after the copy is written. A class that fails is left as it was, and the log says so in one line. Broken code from a fix can no longer crash the game; at worst that one monster's old calls stay as they were.
+- The network messages it registers the v81 way now use the handler type v81 expects.
+
 ## 0.1.59
 
 2026-12-24, released as a pre-release. Checked offline only (builds; not run in the game yet).
