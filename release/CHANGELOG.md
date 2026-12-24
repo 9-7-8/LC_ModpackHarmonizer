@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.52
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **Quick Drop froze the game when you pressed drop.** Quick Drop 1.0.1 ran its "switch to your next item" for every player in the game, not only you. For a player whose selected slot was the belt (or a slot your game doesn't have) and who had nothing in their slots, its search went round forever, so your game stopped for good the moment you pressed drop (seen twice on one game in a play night, with the watchdog showing it). It also changed other players' selected slots on your game only, which put held items out of step between games. Now its switch only runs for you, stops after one pass over your slots, and is sent to the other players. New part, on by default: `Quick Drop freeze - General / Enabled`.
+
 ## 0.1.51
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
