@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.57
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **ShipInventory lost items** (new part). ShipInventoryUpdated keeps each stored item as a code made from its name (and its mod, for LethalLib items). When the code made when the item came out wasn't the one it went in with (a mod's item registered late, or an item that isn't in the game's item list), the item was lost with "Tried to spawn ..., but no item could have been found for it" (a body at the Company on 2026-12-23). Now such an item is found by working its code out every way ShipInventoryUpdated could have, and it comes out of the chute. On by default: `ShipInventory lost items - General / Enabled`.
+- **NiceChat and texts with no font** (new part). When NiceChat scrolled its chat while you were dead, another mod's 3D text with no font made the game throw an error from NiceChat (20 times in one night). That text now gets the game's default font (named in the log) and the error stops.
+- **Men stalker roaming** (new part). The Men stalker no longer throws an error each time it starts stalking a crouching or walking player.
+- **SpectateEnemies zoom with no camera** (new part). SpectateEnemies skips its zoom for a frame when the spectate camera isn't there, instead of an error.
+
 ## 0.1.56
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).

@@ -161,6 +161,10 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [SCP-682 pathfinding](#scp-682-pathfinding) | (new, 0.1.54) | SCP-682 keeps a normal-sized avoidance radius at any size, and gets a new path and small steps along it when it stands still with somewhere to go |
 | [SCP-939 stuck spots](#scp-939-stuck-spots) | (new, 0.1.55) | SCP-939 moves on after reaching a noise as near as it can, and has a 0.4 m stopping distance instead of 0 |
 | [No interior twice in a row](#no-interior-twice-in-a-row) | (new, 0.1.56) | With a modded interior installed, the host leaves the last landing's interior out of LethalLevelLoader's next pick when the moon has another one; kept per save file |
+| [ShipInventory lost items](#shipinventory-lost-items) | (new, 0.1.57) | An item ShipInventoryUpdated can't find again when it comes out of the chute (its stored code no longer matches) is found by every way its code could have been made, instead of being lost |
+| [NiceChat and texts with no font](#nicechat-and-texts-with-no-font) | (new, 0.1.57) | When NiceChat's chat scroll makes the game redraw another mod's text that has no font, that text gets the game's default font instead of an error |
+| [Men stalker roaming](#men-stalker-roaming) | (new, 0.1.57) | men_stalker no longer throws each time it starts stalking a crouching or walking player |
+| [SpectateEnemies zoom with no camera](#spectateenemies-zoom-with-no-camera) | (new, 0.1.57) | SpectateEnemies skips its zoom for a frame when the spectate camera isn't there, instead of an error |
 | [EnemyLoot spoon with other items](#enemyloot-spoon-with-other-items) | (new, 0.1.39) | EnemyLoot's spoon check no longer throws when a player holding anything else is hurt (and no longer stops the urchin, turret or rose code that hurt them) |
 | [Fair AI berserk turrets](#fair-ai-berserk-turrets) | (new, 0.1.39) | Fair AI's berserk turrets no longer throw "routine is null" when there is no sound fade to stop |
 | [Coroner stun grenades](#coroner-stun-grenades) | (new, 0.1.39) | Coroner's stun grenade check gets the grenade's holder from the game's explosion call instead of an error at every explosion |
@@ -2156,6 +2160,62 @@ unchanged. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFi
 - Not changed, noted: the per-tick `SetDestinationClientRpc` to every player in state 1 (network chatter, harmless).
 Settings: **SCP-939 stuck spots - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/Scp939Spots.cs`. **Code only, not run in the game yet.**
 <!-- /part: scp939spots -->
+
+## ShipInventory lost items
+<!-- part: chuteids -->
+[ShipInventoryUpdated](https://thunderstore.io/c/lethal-company/p/LethalCompanyModding/ShipInventoryUpdated/) 2.0.10 (plugin `org.lethalcompanymodding.shipinventoryupdated`).
+Queue "D35 night findings" (2026-12-23 play night, at the Company): "Tried to spawn '<garbage bytes>', but no item could have been found for it".
+Read in its source (`Helpers.API/ItemIdentifier.cs`, `Dependencies.LethalLib/Dependency.cs`, `Scripts/ChuteRetrieve.cs`):
+- **The garbage bytes are the id itself.** Each stored entry keeps only `SHA256(name)` read back as text and cut to 29 bytes
+  (`FixedString32Bytes`). The name is `modName/itemName` for an item in LethalLib's lists (ShipInventoryUpdated copies those lists once,
+  the first time it is asked) and the plain `itemName` for any other item. Taking an entry out works the id out again for LethalLib's items
+  and for `StartOfRound.allItemsList`. An entry is lost whenever the id it went in with isn't one of those any more: a LethalLib item that
+  wasn't in the copied lists when it went in (stored under its plain name, looked for under `modName/itemName`), the other way round, or an
+  item that isn't in `allItemsList`. The entry is already off the list by then, so it is gone; the others still come out (the spawn queue
+  carries on).
+- **That night's id** is the hash of the plain name `Body` (checked by hashing every item name in the log): Crew Expendable's bodies (a
+  LethalLib item named "Body") and players' own bodies have that name. Neither the chute nor Pegasus's unload stores a player's body
+  (both refuse `RagdollGrabbableObject`); Crew Expendable's bodies are stored by both. Nothing in the night's log was stored under that id,
+  so the entry came from the save file.
+- **The fix.** A postfix on `ItemIdentifier.GetItem(string)`, only when ShipInventoryUpdated found nothing: it works the id out the same way
+  (same hash, same fixed string) for every loaded `Item` (`allItemsList` and `Resources.FindObjectsOfTypeAll<Item>()`), each under its plain
+  name and, for LethalLib's items, under `modName/itemName`, and returns the match, preferring an item that can be spawned and isn't a
+  player's body, then one in `allItemsList`. Each id is looked for once a session; one log line for each found (or still lost) id.
+Settings: **ShipInventory lost items - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/ChuteIds.cs`. **Code only, not run in the game yet.**
+<!-- /part: chuteids -->
+
+## NiceChat and texts with no font
+<!-- part: nicechatfont -->
+[NiceChat](https://thunderstore.io/c/lethal-company/p/taffyko/NiceChat/) 1.2.7 (plugin `taffyko.NiceChat`). Queue "D35 night findings": a
+NullReferenceException in `PlayerControllerB.Update`, 20 times. The stack: NiceChat's `Player_Update` postfix sets its chat's
+`ScrollRect.verticalNormalizedPosition`, which calls `Canvas.ForceUpdateCanvases`, which rebuilds the TextMeshPro texts waiting for it; one
+of them (a world-space `TextMeshPro` of another mod) has no font asset and TMP throws in `MaterialReference`'s constructor. NiceChat only
+asked for the redraw, but its exception leaves `Update`, so the postfixes after it don't run that frame.
+The fix: a finalizer on NiceChat's `Player_Update`. Only for a NullReferenceException thrown inside TMPro, it gives every text with no font
+the game's default TMP font (else the chat's font), names each in the log, and drops that exception. Any other exception is passed on.
+Settings: **NiceChat and texts with no font - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/NiceChatFont.cs`. **Code only, not run in the game yet.**
+<!-- /part: nicechatfont -->
+
+## Men stalker roaming
+<!-- part: menstalkerroam -->
+[men_stalker](https://thunderstore.io/c/lethal-company/p/YaBoiDucki/men_stalker/) 3.1.2 (plugin `snickerbarYaboiDucki.menstalker_yaboiduckisnickerbar`).
+Queue "D35 night findings": a NullReferenceException in `Menstalker_ybdkSKB.DoAIInterval`, 4 times. Decompiled: in its roaming state, when the
+nearest player crouches or walks within 14 m, it switches to stalking and then reads `roamMap.inProgress` with no null check; `roamMap` is
+never set (its own `StartSearch` call passes `roamMap = null`), so that line always throws, after the switch. Its other use checks for null.
+The fix: a prefix on `DoAIInterval` gives `roamMap` an empty `AISearchRoutine` (not in progress) while it is null, so that check reads "not
+in progress", the same as its null-checked twin. Nothing else changes.
+Settings: **Men stalker roaming - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/NiceChatFont.cs`. **Code only, not run in the game yet.**
+<!-- /part: menstalkerroam -->
+
+## SpectateEnemies zoom with no camera
+<!-- part: spectatezoom -->
+[SpectateEnemies](https://thunderstore.io/c/lethal-company/p/AllToasters/SpectateEnemies/) 2.9.1 (plugin `SpectateEnemy`). Queue "D35 night
+findings": a NullReferenceException in `SpectateEnemies.LateUpdate`, 2 times. The IL offset (0x261) is its last statement, the zoom:
+`spectateCameraPivot.GetComponentInChildren<Camera>().transform.localPosition = ...`; there was no camera under the pivot that frame.
+The fix: a finalizer on `LateUpdate` that drops only that exception (a NullReferenceException while the local player's spectate pivot has no
+camera under it), so only the zoom is skipped for that frame. Any other exception is passed on.
+Settings: **SpectateEnemies zoom with no camera - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/NiceChatFont.cs`. **Code only, not run in the game yet.**
+<!-- /part: spectatezoom -->
 
 ## No interior twice in a row
 <!-- part: interiorrepeat -->
