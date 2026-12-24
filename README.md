@@ -1887,6 +1887,24 @@ runs as before.
 Files: `src/ModpackHarmonizer/ModFixes/SlotGuard.cs`. Checked: Automated two-copy LAN runs, 2026-12-07 ([log](test-logs/2026-12-07-0119-TESTING.md)): `DestroyItemInSlotAndSync(60)` on: skipped with a warning naming the caller, no error on either game; off: `IndexOutOfRangeException` thrown to the caller. Code read: decompiled mod and the game's v81 `PlayerControllerB`.
 <!-- /part: slotguard -->
 
+## Grab slot guard
+<!-- part: grabslotguard -->
+A guard against any mod; the game's own code never trips it. Queue section 2, "Inventory slots out of step between players" (2026-12-23):
+`IndexOutOfRangeException` in `PlayerControllerB.SwitchToItemSlot` from `GrabObjectClientRpc`, on the host and a guest. v81's
+`GrabObjectClientRpc` runs on every game and does `SwitchToItemSlot(FirstEmptyItemSlot(item), item)`. On a game whose copy of the grabbing
+player has every slot full (their own game had room), `FirstEmptyItemSlot` gives -1, and `SwitchToItemSlot`'s first line reads
+`HUDManager.itemSlotIconFrames[-1]`. The same line throws for a slot past this game's hotbar (ReservedItemSlotCore's slots out of step).
+The exception ends the grab there: on that game the item is never marked held.
+
+**What this part does** (setting **Grab slot guard - General / Enabled**, on by default). A prefix (first) on `SwitchToItemSlot`. Only for a
+slot this game doesn't have (not 50, and below 0 or past `ItemSlots` or the hotbar): it logs a warning naming the cause (the player, each slot
+as this game sees it, the selected slot, whether ReservedItemSlotCore's `ReservedPlayerData.allPlayerData` has the player, the caller). For
+another player's grab (an item to put in) it uses a slot this game has instead: their selected slot, else the first empty one, else 0. Only
+this game's copy of their inventory changes. Every other call runs as before.
+Files: `src/ModpackHarmonizer/ModFixes/GrabSlotGuard.cs`. **Code only, not run in the game yet.** Code read: the game's v81 `PlayerControllerB`
+and ReservedItemSlotCore 2.0.55's `PlayerPatcher` (its `FirstEmptyItemSlot` postfix also gives -1 when every non-reserved slot is full).
+<!-- /part: grabslotguard -->
+
 ## Boombox Controller belt slot
 <!-- part: boomboxbelt -->
 [Boombox Controller](https://thunderstore.io/c/lethal-company/p/KoderTeh/Boombox_Controller/) 1.2.7 (KoderTeh, plugin `KoderTech.BoomboxController`). A v81 break.
@@ -2199,6 +2217,32 @@ The fix: a finalizer on NiceChat's `Player_Update`. Only for a NullReferenceExce
 the game's default TMP font (else the chat's font), names each in the log, and drops that exception. Any other exception is passed on.
 Settings: **NiceChat and texts with no font - General / Enabled** (on). Files: `src/ModpackHarmonizer/ModFixes/NiceChatFont.cs`. **Code only, not run in the game yet.**
 <!-- /part: nicechatfont -->
+
+## Texts with no font
+<!-- part: textfontguard -->
+A guard against any mod. Queue 15.10d: `NullReferenceException` in `TMPro.MaterialReference..ctor` <- `TextMeshPro.SetArraySizes` <-
+`ParseInputText` <- `GetPreferredValues` <- `TextMeshPro.Rebuild` <- `TMP_UpdateManager.DoRebuilds`, in bursts at each lobby load: some mod's
+world-space `TextMeshPro` has no font asset. Whatever asks for the redraw gets the exception (NiceChat's chat scroll in the D35 logs).
+
+**What this part does** (setting **Texts with no font - General / Enabled**, on by default). A prefix (first) on `TextMeshPro.Rebuild` and
+`TextMeshProUGUI.Rebuild`: a text whose font is null gets `TMP_Settings.defaultFontAsset` (else the chat's font), with a warning naming it
+(path, scene, the non-Unity components on it and its parents with their assemblies, the first 40 characters of its text). Texts with a font
+aren't touched. Files: `src/ModpackHarmonizer/ModFixes/TextFontGuard.cs`. **Code only, not run in the game yet.**
+<!-- /part: textfontguard -->
+
+## Moon filter words
+<!-- part: filterwords -->
+[LethalLevelLoader](https://thunderstore.io/c/lethal-company/p/IAmBatby/LethalLevelLoader/) 1.7.13 (plugin `imabatby.lethallevelloader`). Queue
+"Freeze Ray not buyable by name": its moons page makes one FILTER noun per moon content tag (`TerminalManager.CreateTerminalEventNodes("Filter", tags)`:
+FREE, PAID, WASTELAND, VALLEY, CANYON, TUNDRA, MARSH, MILITARY, ROCKY, COMPANY, modded tags, and PRICE, WEATHER, NONE), each with `defaultVerb` =
+FILTER. The game's `Terminal.ParseWord` cuts the typed word down to match ("freeze" -> "free"), so an item or command whose first word starts with a
+tag word, with no longer keyword, opened the moons filter.
+
+**What this part does** (setting **Moon filter words - General / Enabled**, on by default). A postfix (last) on `ParseWord`: only when the result is a
+FILTER noun (not a verb, `defaultVerb.word == "filter"`) and the typed word is longer than it, the search is redone without the FILTER nouns (verbs
+skipped after a verb, an exact word first, else the keyword sharing the longest start, more than `specificityRequired` letters) and that, or nothing,
+is returned. FREE, FRE and FILTER FREE work as before. Files: `src/ModpackHarmonizer/ModFixes/FilterWords.cs`. **Code only, not run in the game yet.**
+<!-- /part: filterwords -->
 
 ## Men stalker roaming
 <!-- part: menstalkerroam -->

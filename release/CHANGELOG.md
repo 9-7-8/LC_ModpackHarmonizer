@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.59
+
+2026-12-24, released as a pre-release. Checked offline only (builds; not run in the game yet).
+
+- **Grab slot guard** (new part). When another player picked something up and your game's copy of their inventory was full or had fewer slots than theirs (their slots out of step between games), the game threw `IndexOutOfRangeException` in `SwitchToItemSlot` and on your game the item stayed where it was. Now the item goes into a slot your game has (their selected slot, else the first empty one), and the log says why the slots were out of step: every slot as your game sees it, the hotbar size, whether ReservedItemSlotCore knows that player, and the caller.
+- **Moon filter words** (new part). LethalLevelLoader adds a FILTER word for each moon tag (FREE, PAID, VALLEY, ROCKY and more), and the terminal cut a longer typed word down to one of them, so an item or command starting with such a word ("freeze...") opened the moons filter. Now a filter word only matches what you typed or its start; a longer word finds its own keyword (the longest match), or nothing. FREE, FRE and FILTER FREE still filter. (Company R&D 0.20.10 already fixed its Freeze Ray; this covers every other mod.)
+- **Texts with no font** (new part). A mod's 3D text with no font threw an error each time the game redrew it, whatever asked for the redraw (NiceChat's chat scroll was one). Now such a text gets the game's default font, and the log names it: its path, scene, the mod components on it, and its text. NiceChat's part uses the same naming.
+
 ## 0.1.58
 
 2026-12-24, released as a pre-release. Checked offline only (not run in the game yet).

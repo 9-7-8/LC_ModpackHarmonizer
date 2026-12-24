@@ -60,17 +60,8 @@ namespace ModpackHarmonizer.ModFixes
             if (font == null) { if (told++ < 5) Fix.Log.LogWarning("A text has no font and there's no default font to give it: the error is hidden."); return; }
             foreach (var t in Resources.FindObjectsOfTypeAll<TMP_Text>().Where(t => t != null && t.font == null && t.gameObject.scene.IsValid()))
             {
-                t.font = font;
-                given++;
-                if (told++ < 20) Fix.Log.LogWarning($"The text \"{PathOf(t.transform)}\" had no font (NiceChat's chat scroll redrew it and it threw): it now has {font.name}.");
+                if (TextFontGuard.Give(t, "NiceChat's chat scroll redrew it and it threw")) given++;
             }
-        }
-
-        static string PathOf(Transform t)
-        {
-            string p = t.name;
-            for (var up = t.parent; up != null; up = up.parent) p = up.name + "/" + p;
-            return p;
         }
 
         static NiceChatFont Fix => (NiceChatFont)Array.Find(All, f => f is NiceChatFont);

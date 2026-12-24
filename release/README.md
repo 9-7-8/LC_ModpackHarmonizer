@@ -170,6 +170,10 @@ this does the same.
 - **Game crashed when someone used the ship chute?** The chute removed the slot you had selected, not always the slot the stored
   item was in. Now it removes the right one, and a mod asking to remove an item from a slot that doesn't exist is skipped instead
   of breaking every player's game.
+- **Someone's pick-up stayed on the floor on your screen, with an error?** Your game's copy of their inventory was full or
+  shorter than theirs (out of step). Now the item goes into a slot your game has, and the log says why they were out of step.
+- **Typed an item's name at the terminal and got the moons list?** LethalLevelLoader's moon filter words (FREE, PAID, ROCKY...) caught
+  longer words that start with them ("freeze"). Now a longer word finds its own item; FREE and FILTER FREE still filter.
 - **Errors while holding an item on your belt?** Boombox Controller's pick-up tip didn't know the v81 belt slot. Now it does.
 - **Chute stopped taking items, with no prompt?** Something is sitting in its tray (the check area is bigger than the tray
   looks). Now the chute tells you: `[Chute blocked: take out the Soccer ball]`. Take it out and it works again.
