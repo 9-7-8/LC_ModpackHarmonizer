@@ -178,6 +178,7 @@ It has fifty-five parts. The first three are older harmonizers of ours, with the
 | [Soul Devourer outside type](#soul-devourer-outside-type) | (new, 0.1.44) | Soul Devourer Enemy's outside monster uses the type the mod registered: no "does not have the same enemyType" error, and other mods find it by its type |
 | [Sigurd Access with ProgressiveDeadline](#sigurd-access-with-progressivedeadline) | (new, 0.1.45) | ProgressiveDeadline's buying rate keeps Lategame Upgrades' Sigurd Access bonus on top |
 | [Mirage startup](#mirage-startup) | (new, 0.1.40) | Mirage's startup can't be stopped by a slow game moving on from the launch-options screen (joining no longer says Mirage is missing) |
+| [Mirage libraries](#mirage-libraries) | (new, 0.1.61) | Mirage's helper DLLs (FSharp.Core and others) still load, and its startup still runs, when one of them was already loaded early |
 | [Lethal Hands after rehosting](#lethal-hands-after-rehosting) | (new, 0.1.40) | Hosting again without restarting, Lethal Hands uses its new network helper instead of an error and the destroyed one |
 | [SnowyLib night vision after rehosting](#snowylib-night-vision-after-rehosting) | (new, 0.1.40) | Hosting or joining again without restarting, SnowyLib's night vision is made again instead of an error |
 | [Item drop guard](#item-drop-guard) | (new, 0.1.39) | An item whose own drop code throws (any mod) is still dropped for everyone; the error is still logged |
@@ -2519,6 +2520,28 @@ hosted or joined before then may have said Mirage is missing (the main menu isn'
 lobby-compatible with players who don't have it. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/MirageStartup.cs`.
 **Code only, not run in the game yet.**
 <!-- /part: miragestartup -->
+
+## Mirage libraries
+<!-- part: miragelibraries -->
+Mirage 1.29.1 with Mirage.Core 1.0.4. Seen in the D36 test (2026-12-24, full pack, one player): an exception at the main menu from
+`Assembly.LoadFrom` for `FSharp.Core.dll`, although the file was there.
+
+**The problem.** `Mirage.Plugin.InitializeMirage.LoadDependencies` loads six DLLs from Mirage.Core's folder with `Assembly.LoadFrom`, one after
+another, on a worker thread (`System.Threading.Channels`, `FSharp.Core`, `Collections.Pooled`, `IcedTasks`, `SileroVAD`, `FSharpPlus`).
+`OnPreInitScene` awaits it and only then starts Mirage's startup coroutine. When one load throws, the rest aren't loaded and the startup never
+runs: no settings, no hooks, no LobbyCompatibility registration (guests are told Mirage is missing). Only Mirage.Core ships `FSharp.Core` in
+this pack (every package zip of the pack checked, 2026-12-24), so it's not a second version. What was new in D36 is
+`RiskofThunder-FixPluginTypesSerialization`, pulled in with `bbepis-BepInExPack` through a cosmetics mod's dependency list. It hands Unity
+every .NET DLL under `BepInEx/plugins` and Unity loads them natively at startup, so Mirage's libraries were loaded before Mirage asked
+for them. Pack Launcher 0.2.2 no longer installs those loader packs; this part makes Mirage safe against any early load.
+
+**The fix.** A prefix on `LoadDependencies` does the same loads, in the same order, from the same folder (Mirage.Core's
+`Plugin.Directory`), but a library already loaded (by name) is used as it is, and a load that fails is logged (file present or not, and
+the error) while the rest still load. Then Mirage's startup runs as usual. When nothing was loaded early it does exactly what Mirage does.
+One summary line: `Mirage's libraries: N loaded, N already loaded, N failed.` No network messages, prefabs or settings sync:
+lobby-compatible with players who don't have it. Settings: General / Enabled (on). Files: `src/ModpackHarmonizer/ModFixes/MirageLibraries.cs`.
+**Code only, not run in the game yet.**
+<!-- /part: miragelibraries -->
 
 ## Lethal Hands after rehosting
 <!-- part: handsrehost -->

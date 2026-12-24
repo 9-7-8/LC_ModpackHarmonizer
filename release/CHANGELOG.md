@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.61
+
+2026-12-24, released as a pre-release. Checked offline only (builds; checked against the decompiled Mirage 1.29.1; not run in the game yet).
+
+- **Mirage libraries** (new part). Mirage loads six helper DLLs (FSharp.Core and others) when the game starts, and if one of them had
+  already been loaded another way, Mirage gave up on its whole startup: it did nothing that session and guests were told it was missing
+  (seen in the D36 test as an `FSharp.Core.dll` error at the main menu). Now a library that's already loaded is used as it is, a failed one
+  is logged and the others still load, and Mirage starts.
+
 ## 0.1.60
 
 2026-12-24, released as a pre-release. Checked offline only (the fixer was run on the mods' own DLLs and the result checked; not run in the game yet).
