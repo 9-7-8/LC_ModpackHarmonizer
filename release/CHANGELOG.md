@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.53
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **Every weapon fits the weapon slot.** ReservedWeaponSlot only put the weapons on its own list of names into the weapon slot (the shovel, the signs, the kitchen knife, the shotgun, the zap gun and a few more), so scrap weapons such as UsualScrap's Antique Sword, Crowbar or Fire Axe and Company R&D's Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray and Breaching Hammer went into the normal slots. Now, when a game starts, the host finds every weapon in the game by what it does (shovel, knife and gun scripts and their copies, items marked as weapons, mod items whose code hits things, and Company R&D's battery guns) and adds it to the weapon slot; guests get the host's list, as before. Two-handed items stay out (the slot mod would put them in different slots on different games), and so do grenades and other throwables (one-use: they would push your melee weapon out of the slot) and anything already in another reserved slot. The weapons it added are written to the log once and shown on its menu page. New part, on by default: `Every weapon fits the weapon slot - General / Enabled`, and `Leave out` for names it should never add.
+
 ## 0.1.52
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).

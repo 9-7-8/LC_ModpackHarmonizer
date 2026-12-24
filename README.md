@@ -42,6 +42,8 @@ checked any of these by hand or with two players yet.**
 | [ItemSCPs](https://thunderstore.io/c/lethal-company/p/ProjectSCP/ItemSCPs/) (SCP-207) | 0.1.5 | ProjectSCP | Not a v81 break: `SCP207Behavior.DiscardItem` resets `previousPlayerHeldBy`, which only a drink sets, so dropping a bottle nobody drank from throws a `NullReferenceException`: the drop never reaches the other players, and when a player left holding one the host's `StartOfRound.OnPlayerDC` stopped halfway ("Error while handling player disconnect!"; live play, 2026-12-18) | Sets that holder to the player dropping the bottle; the [Item drop guard](#item-drop-guard) lets the drop finish for any item whose drop code throws | [SCP-207 dropped undrunk](#scp-207-dropped-undrunk) and [Item drop guard](#item-drop-guard) - General / Enabled | **Code only, not run in the game yet.** Decompiled ItemSCPs 0.1.5 and the game's `GrabbableObject.DiscardItemOnClient`, `PlayerControllerB.DropAllHeldItems` / `DropHeldItem`; the guest's log from 2026-12-18; builds with 0 errors |
 | [Quick Drop freeze](#quick-drop-freeze) | (new, 0.1.52) | Quick Drop's next-item switch runs only for the local player, can't loop forever, and is sent to the others |
 | [Quick Drop](https://thunderstore.io/c/lethal-company/p/Nases/Quick_Drop/) | 1.0.1 | Nases | Not a v81 break: `quickDropItemsPatch`, a prefix on `PlayerControllerB.Discard_performed`, runs for every player object (the game's own body returns for all but the local one) and loops `for (num = NextItemSlot(true); num != currentItemSlot; num = (num + 1) % ItemSlots.Length)`; with `currentItemSlot` outside the slots (50, the belt, after its tool is gone) and every slot empty it never ends: a permanent freeze on the drop key (2026-12-23, twice on one guest). It also switches other players' slots locally only | Skips it and does the switch bounded, for the local player only, sent with `SwitchToSlotServerRpc` |
+| [Every weapon fits the weapon slot](#every-weapon-fits-the-weapon-slot) | (new, 0.1.53) | Every weapon in the game (items that hit or shoot) goes into ReservedWeaponSlot's weapon slot, not only its list of names |
+| [ReservedWeaponSlot](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedWeaponSlot/) (on ReservedItemSlotCore 2.0.55) | 1.1.5 | FlipMods | Not a v81 break: what counts as a weapon is a fixed list of item names made in its `Awake` (Shovel, Stop sign, Yield sign, Kitchen knife, Toy Hammer, Australium Shovel, Shotgun, Zap gun, Rocket Launcher, Flaregun, Revolver) plus its `AdditionalMeleeWeaponsInSlot` setting, so scrap weapons (UsualScrap's Antique Sword) and researched ones (Company R&D's Arc Rifle, Breaching Hammer) went into the normal slots | When a game starts, the host adds every weapon it finds to that slot through ReservedItemSlotCore's `AddItemToReservedItemSlot` (guests get the host's list) |
 | [Brutal Company Minus](https://thunderstore.io/c/lethal-company/p/DrinkableWater/Brutal_Company_Minus/) | 0.13.22 | DrinkableWater | Not a v81 break: with Emergency Dice Updated 1.14.2 and Moonswept 1.4.0, its Bad Dice, Cleaners, Moving Turrets and No turrets events look for those mods' assets by old names (`GetItem(MysteryDiceItem) failed` and four more) and get blank items and enemies | Swaps each old name for the current one when only the current one is loaded ([details](#brutal-company-minus-names)) | Brutal Company Minus names - General / Enabled | Automated one-player run 2026-12-05: all five names found, the events' items and enemies have prefabs, 0 errors |
 | [CreepyBrackens](https://thunderstore.io/c/lethal-company/p/J_Mods/CreepyBrackens/) | 1.0.0 | J_Mods | Loads its sound from `plugins\ColtG5-CreepyBrackens\`, a folder mod managers no longer make (it installs as `J_Mods-CreepyBrackens`), so the sound never plays and it logs `InvalidOperationException: HTTP/1.1 404 Not Found` when a Bracken comes near | Points it at the `creepy-bracken-sound.mp3` next to its own DLL; if the old folder exists, nothing changes | [CreepyBrackens](#creepybrackens) - General / Enabled | Automated: error with 0.1.2, gone with 0.1.3 (Bracken spawned near the player). Hearing the sound not checked |
 | [Crest](https://thunderstore.io/c/lethal-company/p/Guodan/Crest/) | 1.1.2 | Guodan | Its moon's item dropship was made before the Company Cruiser update and has no ropes, which v81's `ItemDropship.Update` reads every frame: a `NullReferenceException` every frame on the moon (10,233 in one landing, lag), and bought items never arrive there | Gives that dropship a hidden stand-in rope (any moon with this problem, not only these two) | [Older moons dropship](#older-moons-dropship) - General / Enabled | Automated one-player game runs ([2026-12-05-B solo runs](test-logs/2026-12-05-B-TESTING.md)): with the part off, 10,830 (Outpost 31) and 9,559 (Crest) `ItemDropship.Update` errors and an order never delivered; with it on, 0 errors and the order delivered after 28 s, on both moons and in the whole friends pack. Also: both moons' scene files read (their dropship has no `ropes` or `ropeDestinations`); the first error counts are from a friends session (2026-12-05) |
@@ -2363,6 +2365,45 @@ logged as a warning (20 at most). Settings: General / Enabled (on). Files: `src/
 **Code only, not run in the game yet.** Test: with Quick Drop, have one player pick up a flashlight (it goes on the belt), drop it with
 nothing else in their slots, then another player presses drop: no freeze, and the warning appears on that player's log.
 <!-- /part: quickdrop -->
+
+## Every weapon fits the weapon slot
+<!-- part: weaponslotall -->
+[ReservedWeaponSlot](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedWeaponSlot/) 1.1.5 (`FlipMods.ReservedWeaponSlot`) on [ReservedItemSlotCore](https://thunderstore.io/c/lethal-company/p/FlipMods/ReservedItemSlotCore/)
+2.0.55. ReservedWeaponSlot makes its slot in `Plugin.CreateReservedItemSlots` with a fixed list of item names (melee: Shovel, Stop sign,
+Yield sign, Kitchen knife, Toy Hammer, Australium Shovel; ranged: Shotgun, Zap gun, Rocket Launcher, Flaregun, Revolver; the pack combines
+the two into one slot) and adds the names in its `AdditionalMeleeWeaponsInSlot` / `AdditionalRangedWeaponsInSlot` settings (empty in the
+pack). ReservedItemSlotCore matches an item by its original `itemName` only (`ReservedItemSlotData.reservedItemData`). The host copies
+every slot's names out of `ReservedItemSlotData.allReservedItemSlotData` in its postfix on `PlayerControllerB.ConnectClientToPlayerObject`
+and sends them to every guest, who uses the host's list. So the owner's report (2026-12-23): UsualScrap's Antique Sword and Company R&D's
+Arc Rifle didn't go into the weapon slot.
+
+**The fix.** A prefix (first) on `ConnectClientToPlayerObject`, on the host only, so before ReservedItemSlotCore's copy: it goes through
+every item the game knows (`StartOfRound.allItemsList` and the items of the network prefabs) and adds each weapon's name to
+ReservedWeaponSlot's own slot data with ReservedItemSlotCore's `AddItemToReservedItemSlot`, as ReservedWeaponSlot does with the names in
+its settings. Neither mod's checks are patched. A weapon, by what the item does:
+- its script is the game's `Shovel`, `KnifeItem`, `ShotgunItem` or `PatcherTool`, or a subclass (Company R&D's Breaching Hammer, SCP
+  Weapons' katana and knife, Gold Scrap's pickaxe);
+- its `Item.isDefensiveWeapon` is set;
+- a mod's item script hits things itself: a method of it (its coroutines and lambdas included) calls `IHittable.Hit` or
+  `EnemyAI.HitEnemy*` (read from the IL). In the pack (scanned offline, 2026-12-23): UsualScrap's Antique Sword, Crowbar, Fire Axe,
+  Sledgehammer, Regal Scepter, Sizable Scissors, Gumball Machine and blowtorch, JLL melee weapons, Gold Scrap's Golden Glove, Wesley's
+  custom shotgun, SCP equipment's Jailbird, Biodiversity's musket, and Custom Item Behaviour Library guns;
+- Company R&D's battery guns (Arc Rifle, Turret SMG, Shrink Ray, Freeze Ray): a `CompanyRnD.GearItem` whose gear has a `Battery` share,
+  which only those four have. Its Company Shotgun and knife are the game's own items, already on the list.
+
+Left out: two-handed items (ReservedItemSlotCore's grab prefix sends the grabbing player's copy to a normal slot, but its
+`GrabObjectClientRpc` prefix on the other games doesn't check, so the slots would differ between games; each one is named in the log
+once); grenades and throwables (`StunGrenadeItem`, so Company R&D's Frag Grenade and Portable Mine, and any script named like a
+throwable or grenade): one-use, and in the one weapon slot they would push the player's melee weapon into the normal slots; items
+already in another reserved slot (flashlights, walkie-talkies, ammo); and the names in `Leave out`. The belt slot (50) and the
+selected-slot cases are unchanged: ReservedItemSlotCore's own `FirstEmptyItemSlot` postfix places a weapon exactly as it places the shovel.
+Pegasus saddlebags drop the held item with `DiscardHeldObject` and ShipInventoryUpdated's chute removes the slot the item is really in
+([ShipInventory chute](#shipinventory-chute)), so both work as with a shovel. The added names are logged once per game start and listed
+on the part's menu page. Settings: General / Enabled (on), General / Leave out (empty). Files:
+`src/ModpackHarmonizer/ModFixes/WeaponSlotAll.cs`. **Code only, not run in the game yet.** Test: host, pick up an Antique Sword, a
+Breaching Hammer and an Arc Rifle (with a guest watching): each goes into the weapon slot on both games; a Frag Grenade does not; the
+log names the added weapons once.
+<!-- /part: weaponslotall -->
 
 ## Decals with no material
 <!-- part: decalnomaterial -->
