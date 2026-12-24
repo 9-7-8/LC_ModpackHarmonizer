@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        const string FixerVersion = "5";
+        const string FixerVersion = "6";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
         public static readonly Dictionary<string, string> Targets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
@@ -36,7 +36,19 @@ namespace ModpackHarmonizer.Preloader
             ["Gnomes.dll"] = "Gnomes",
             ["PjonkGoose.dll"] = "PjonkGoose",
             ["Snowlance.Rats.dll"] = "Rats",
+            ["ReavsStuff.ShibaEnemy.dll"] = "Shiba Bat Inu",
+            // SmilingCritters before LethalPlaytime (LethalPlaytime uses it); both have their own setting, see PlaytimeSection
+            ["Nuclear_Fox.SmilingCritters.dll"] = "SmilingCritters",
+            ["Nuclear_Fox.LethalPlaytime.dll"] = "LethalPlaytime",
         };
+
+        /// <summary>The LethalPlaytime v81 fixes part's setting (added 0.1.58). The two Nuclear_Fox DLLs follow it instead of the call
+        /// fixer's own Enabled, so either can be turned off on its own. The plugin's ModFixes.LethalPlaytime binds it.</summary>
+        public const string PlaytimeSection = "LethalPlaytime v81 fixes - General";
+        static readonly HashSet<string> Playtime = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Nuclear_Fox.SmilingCritters.dll", "Nuclear_Fox.LethalPlaytime.dll" };
+        /// <summary>Mods whose other files aren't copied beside the fixed copy: they find their asset bundles through Assembly.Location,
+        /// which the copy points at the original DLL, and their bundles are large (LethalPlaytime and SmilingCritters, ~170 MB).</summary>
+        static readonly HashSet<string> NoCopy = Playtime;
 
         /// <summary>What happened, per mod (read by the plugin's part for the log and the terminal menu).</summary>
         public static readonly Dictionary<string, string> Results = new Dictionary<string, string>();
@@ -49,7 +61,8 @@ namespace ModpackHarmonizer.Preloader
 
         internal static void Prepare()
         {
-            if (!Settings.On(Section, Key)) { Off = "OFF in the settings (v81 call fixer - General / Enabled), so those mods load as they are."; Log.LogInfo("v81 call fixer: off in the settings"); return; }
+            bool callFix = Settings.On(Section, Key), playtime = Settings.On(PlaytimeSection, Key);
+            if (!callFix && !playtime) { Off = "OFF in the settings (v81 call fixer - General / Enabled), so those mods load as they are."; Log.LogInfo("v81 call fixer: off in the settings"); return; }
             var harmony = new Harmony("nine78.modpackharmonizer.callfixer");
             harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFile), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
             harmony.Patch(typeof(Assembly).GetMethod(nameof(Assembly.LoadFrom), new[] { typeof(string) }), prefix: new HarmonyMethod(typeof(CallFixer), nameof(Redirect)) { priority = Priority.First });
@@ -57,7 +70,7 @@ namespace ModpackHarmonizer.Preloader
             {
                 string n = e.LoadedAssembly.GetName().Name;
                 if (n == "FixPluginTypesSerialization") PointFixPluginTypesSerialization();
-                else if (n == "DramaMask") DramaMaskLoops.Patch(e.LoadedAssembly, harmony);
+                else if (n == "DramaMask" && callFix) DramaMaskLoops.Patch(e.LoadedAssembly, harmony);
             };
             foreach (var target in Targets)
             {
@@ -67,6 +80,11 @@ namespace ModpackHarmonizer.Preloader
                     original = Directory.GetFiles(Paths.PluginPath, target.Key, SearchOption.AllDirectories)
                         .FirstOrDefault(p => !p.StartsWith(Paths.CachePath, StringComparison.OrdinalIgnoreCase));
                     if (original == null) continue;   // not installed: nothing to do, nothing to say
+                    if (!(Playtime.Contains(target.Key) ? playtime : callFix))
+                    {
+                        Results[target.Value] = $"loads as it is (OFF in the settings: {(Playtime.Contains(target.Key) ? PlaytimeSection : Section)} / {Key})";
+                        continue;
+                    }
                     busy = true;
                     try { paths[target.Key] = (original, PatchedCopy(target.Key, target.Value, original)); } finally { busy = false; }
                 }
@@ -173,7 +191,7 @@ namespace ModpackHarmonizer.Preloader
                     asm.Write(tmp);
                     if (File.Exists(outPath)) File.Delete(outPath);
                     File.Move(tmp, outPath);
-                    CopyFilesBeside(folder, dir, file);
+                    if (!NoCopy.Contains(file)) CopyFilesBeside(folder, dir, file);
                     File.WriteAllText(marker, summary);
                     Results[name] = $"loads its v81-fixed copy ({summary})";
                     Log.LogInfo($"{name} {asm.Name.Version}: fixed for v81 ({summary}); cached as {key}.");
@@ -213,6 +231,9 @@ namespace ModpackHarmonizer.Preloader
             var drop = Import(pcb, "DropAllHeldItemsAndSyncNonexact", 0);
             // DropAllHeldItems(itemsFall, disconnecting, setInShip = false, setInElevator = false, then five positions = default)
             var drop9 = Import(pcb, "DropAllHeldItems", 9);
+            // ChooseFarthestNodeFromPosition(pos, avoidLineOfSight, offset, doAsync, maxAsyncIterations, int capDistance): the last was a bool
+            var farthestDef = enemyAI.Methods.FirstOrDefault(m => m.Name == "ChooseFarthestNodeFromPosition" && m.Parameters.Count == 6 && m.Parameters[5].ParameterType.FullName == "System.Int32");
+            MethodReference farthest = null;
             AssemblyNameReference dunGen = null;
             MethodReference zero = null, exitPoint = null;
 
@@ -250,6 +271,15 @@ namespace ModpackHarmonizer.Preloader
                             { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = target6; made.Add("EnemyAI.TargetClosestPlayer"); }
                             else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "HasLineOfSightToPosition" && r.Parameters.Count == 4)
                             { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_M1)); ins.Operand = los5; made.Add("PlayerControllerB.HasLineOfSightToPosition"); }
+                            else if (owner == "EnemyAI" && r.Name == "ChooseFarthestNodeFromPosition" && r.Parameters.Count == 6
+                                && r.Parameters[5].ParameterType.FullName == "System.Boolean" && farthestDef != null)
+                            {
+                                // the old bool capDistance became an int (-1 = no cap): false -> -1, true -> 1, worked out as 2x - 1
+                                farthest ??= mod.ImportReference(farthestDef);
+                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_2)); il.InsertBefore(ins, il.Create(OpCodes.Mul));
+                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); il.InsertBefore(ins, il.Create(OpCodes.Sub));
+                                ins.Operand = farthest; made.Add("EnemyAI.ChooseFarthestNodeFromPosition");
+                            }
                             else if (owner == "RoundManager" && r.Name == "PlayRandomClip" && r.Parameters.Count == 5)
                             { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4, 1000)); ins.Operand = clip6; made.Add("RoundManager.PlayRandomClip"); }
                             else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsAndSync" && r.Parameters.Count == 0)

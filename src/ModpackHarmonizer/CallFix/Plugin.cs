@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.CallFix
         internal static void Start(ConfigFile config)
         {
             Enabled = config.Bind(Part.SectionName(Title, "General"), "Enabled", true,
-                "Scary Coil Head, Stealthy Masks (DramaMask), Anomalous Ducks, Gnomes, PjonkGoose and Rats: these older mods call game methods (or read a field) that v81 changed, or (Rats) a SnowyLib method that SnowyLib 1.30.0 changed, so parts of them can't run (their monsters freeze or error, the goose can't use doors, the mask's stealth meter breaks, rats can't drop what they carry). Before they load, a fixed copy of each is made in BepInEx/cache with those calls changed to v81's (their own files aren't touched), and that copy loads instead. Works from the next game start.");
+                "Scary Coil Head, Stealthy Masks (DramaMask), Anomalous Ducks, Gnomes, PjonkGoose, Shiba Bat Inu and Rats: these older mods call game methods (or read a field) that v81 changed, or (Rats) a SnowyLib method that SnowyLib 1.30.0 changed, so parts of them can't run (their monsters freeze or error, the goose can't use doors, the Shiba's bat hits never reach other players, the mask's stealth meter breaks, rats can't drop what they carry). Before they load, a fixed copy of each is made in BepInEx/cache with those calls changed to v81's (their own files aren't touched), and that copy loads instead. Works from the next game start.");
             LethalConfigSupport.TryRegister(config, null, Log);
             var fixer = Type.GetType(PreloaderType, false);
             if (fixer == null)

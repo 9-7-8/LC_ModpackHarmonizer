@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.58
+
+2026-12-24, released as a pre-release. Checked offline only (not run in the game yet).
+
+- **LethalPlaytime v81 fixes** (new part). LethalPlaytime 1.3.6 and SmilingCritters 2.1.2 (Nuclear_Fox, deprecated in 2024) load as v81-fixed copies: their monsters' old game calls are swapped for v81's, and their network messages are registered the v81 way, so grabs, jumpscares, animations, Boxy Boo's music box and Huggy's roar reach the other players. Miss Delight's door check no longer errors on doors it can't use, and her light flicker runs at most once a second. Both mods still come from Thunderstore; nothing of theirs is in this mod. Don't also install PlaytimeAndCrittersFix or Lethargique_Creatures. On by default: `LethalPlaytime v81 fixes - General / Enabled`.
+- **v81 call fixer: Shiba Bat Inu** 0.0.7. Its sight check and its six network messages (its bat hits among them) work on v81. Also new in the call fixer: `ChooseFarthestNodeFromPosition`'s old `bool` last parameter.
+
 ## 0.1.57
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
