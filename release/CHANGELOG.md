@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.51
+
+2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
+
+- **Snare Flea hitbox.** Its only hitbox was a small box round its head that reached half a metre under the floor, while the rest of its body (about 1.7 m) had none, and the box didn't follow the flea onto the ceiling or a player's head. Now every Snare Flea also gets a hitbox along its whole body (six capsules on its spine bones, moved with them every frame), so shovels, punches and guns hit it where it's drawn: on the floor, the ceiling and a face. It only takes hits: the flea grabs players exactly as before. With LethalHands, a punch also reaches a flea a shovel swing would (one riding a friend's head, behind the friend). New part, on by default: `Snare flea hitbox - General / Enabled` (and `Thickness`, 1).
+
 ## 0.1.50
 
 2026-12-23, released as a pre-release. Checked in code only (not run in the game yet).
