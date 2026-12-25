@@ -5,8 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.FinesWindow
 {
-    /// <summary>The fines window part (added 2026-12-05, queue item 5eh; her words: "for harmonizer, if we have turned off fines for not
-    /// recovering dead bodies / for dying, can you just hide that window entirely?"). With CustomDeathPenalty set to fine nothing (and
+    /// <summary>The fines window part. With CustomDeathPenalty set to fine nothing (and
     /// raise the quota by nothing), the end-of-day penalty window still came up after every death, saying "DUE: $0". With this on, the
     /// window is skipped when the day's penalty took nothing: no credits, no quota raise. It still shows whenever anything is taken.
     /// Only the window: the fine and the quota are worked out exactly as before. Does nothing unless CustomDeathPenalty is installed

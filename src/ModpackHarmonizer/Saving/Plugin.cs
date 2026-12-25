@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Saving
 {
-    /// <summary>The saving part (added 2026-12-04, no older mod): keeps other mods' save hooks from failing when the game saves
+    /// <summary>The saving part (no older mod): keeps other mods' save hooks from failing when the game saves
     /// while it quits. Quitting the game from a lobby saves after the game's NetworkManager is already gone; ReservedItemSlotCore
     /// reads NetworkManager.Singleton in its save hook and logged a NullReferenceException ("Error while disconnecting"). There is
     /// nothing to save for a lobby being torn down at that point (the game saved already), so the hook is skipped only then.

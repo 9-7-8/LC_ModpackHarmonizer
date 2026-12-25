@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Quota
 {
-    /// <summary>The quota part (added 2026-12-04, 0.1.4): MoneyForKills 1.4.4 (Plotection) has a prefix on TimeOfDay.SetNewProfitQuota
+    /// <summary>The quota part: MoneyForKills 1.4.4 (Plotection) has a prefix on TimeOfDay.SetNewProfitQuota
     /// that skips the game's method until the deadline (its way of keeping the quota until then, instead of the game's early new quota
     /// once the quota is met). Other mods still run their own code on that call as if a new quota had started:
     /// - ProgressiveDeadline 2.0.0's postfix sets a new deadline every day the quota is met, so the deadline never comes

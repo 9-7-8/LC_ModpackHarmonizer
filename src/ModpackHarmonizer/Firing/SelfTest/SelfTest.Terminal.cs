@@ -15,7 +15,7 @@ namespace ModpackHarmonizer.Firing
 
         static Found KeepGear => OtherMods.Setting("CompanyRnD", "Getting fired|KeepGear");
 
-        /// <summary>Asks to turn Company R&D's KeepGear on or off as this player. Returns "done", or the answer if nothing changed.</summary>
+        /// <summary>Asks to turn Company R&amp;D's KeepGear on or off as this player. Returns "done", or the answer if nothing changed.</summary>
         static string AskAs(ulong player, string pin = null)
         {
             string before = KeepGear.Entry.GetSerializedValue(), to = before == "true" ? "false" : "true";

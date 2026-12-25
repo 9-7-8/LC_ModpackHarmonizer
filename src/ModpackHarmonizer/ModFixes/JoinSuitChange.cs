@@ -53,7 +53,7 @@ namespace ModpackHarmonizer.ModFixes
             Log.LogInfo($"Patched UnlockableSuit.SwitchSuitClientRpc, StartOfRound.SyncShipUnlockablesClientRpc, PlayerControllerB.ConnectClientToPlayerObject{also}: a suit change while joining waits for the joining player's own player.");
         }
 
-        static bool Joining(UnityEngine.Component on)
+        static bool Joining()
         {
             var nm = Unity.Netcode.NetworkManager.Singleton;
             return nm != null && nm.IsClient && !nm.IsServer && GameNetworkManager.Instance != null && GameNetworkManager.Instance.localPlayerController == null;
@@ -63,7 +63,7 @@ namespace ModpackHarmonizer.ModFixes
         {
             try
             {
-                if (Fix.Off != null || !Joining(__instance)) return true;
+                if (Fix.Off != null || !Joining()) return true;
                 // a client only runs the RPC's receiving half, so skipping it skips nothing else
                 waiting[playerID] = __instance;
                 Fix.held++;
@@ -73,7 +73,7 @@ namespace ModpackHarmonizer.ModFixes
             catch (Exception e) { Fix.Log.LogError($"Holding a suit change went wrong; the game's code runs as before: {e}"); return true; }
         }
 
-        static bool SuitSaverSkip() => Fix.Off != null || !Joining(null);
+        static bool SuitSaverSkip() => Fix.Off != null || !Joining();
 
         static void Synced()
         {

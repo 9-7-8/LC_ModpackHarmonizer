@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.ModFixes
 {
-    /// <summary>No interior twice in a row (added 2026-12-23, 0.1.56). The owner's words: "make sure that we never get the same interior
+    /// <summary>No interior twice in a row. The owner's words: "make sure that we never get the same interior
     /// twice in a row if we have any modded interiors installed". Read in the decompiled LethalLevelLoader 1.7.13 and the game:
     /// - LethalLevelLoader's transpiler on RoundManager.GenerateNewLevelClientRpc swaps the game's GenerateNewFloor call for its own
     ///   DungeonLoader.SelectDungeon on moons that have an interior (spawnEnemiesAndScrap; the Company building has none and never gets

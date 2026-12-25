@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.63
+- Code clean-up; no change in behaviour.
+
 ## 0.1.62
 
 2026-12-24. Checked offline only (builds, the plan and order tests; not run in the game yet).

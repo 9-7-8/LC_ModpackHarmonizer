@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Insurance
 {
-    /// <summary>The death fines part (added 2026-12-05, queue 5ba Q12): CustomDeathPenalty and Lategame Upgrades' Life Insurance both
+    /// <summary>The death fines part: CustomDeathPenalty and Lategame Upgrades' Life Insurance both
     /// change the fine for dead players, and which one wins depended on the load order (with CustomDeathPenalty first, Life Insurance
     /// did nothing). Decided 2026-12-05: CustomDeathPenalty's fine counts until Life Insurance is bought, then Life Insurance is applied
     /// on top of it, in the most generous version (<see cref="Rule"/>). Adds no fine or upgrade of its own; does nothing unless both

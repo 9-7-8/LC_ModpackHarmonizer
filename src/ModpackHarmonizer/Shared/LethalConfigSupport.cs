@@ -21,6 +21,9 @@ namespace ModpackHarmonizer
 
         internal static bool Present => Chainloader.PluginInfos.ContainsKey(Guid);
 
+        /// <param name="file">The settings file whose settings are shown.</param>
+        /// <param name="description">The mod's description in LethalConfig's list (null: leave what is there).</param>
+        /// <param name="log">Where a failure is reported (as a warning).</param>
         /// <param name="live">"Section/Key" of settings that take effect without restarting the game.</param>
         internal static void TryRegister(ConfigFile file, string description, ManualLogSource log, params string[] live)
         {

@@ -5,8 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.MoonPage
 {
-    /// <summary>The moon page part (added 2026-12-04 night, queue item 5p; her words: "Keep them, but use our modpack harmonizer to add a
-    /// single line to the top of the moon page explaining them"): Brutal Company Minus prints its weather multipliers next to each moon on
+    /// <summary>The moon page part: Brutal Company Minus prints its weather multipliers next to each moon on
     /// the terminal's moons page, as "(x1.20, x0.90)", with only "Format: (xScrapValue, xScrapAmount)" to explain them. This puts one plain
     /// line at the top of the page instead. Only when Brutal Company Minus is installed and its "Enable terminal text?" is on.
     /// ModpackHarmonizer.HarmonizerPlugin starts it after Brutal Company Minus has loaded.</summary>

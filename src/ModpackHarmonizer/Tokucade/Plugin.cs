@@ -9,7 +9,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Tokucade
 {
-    /// <summary>The Tokucade Scrap part (added 2026-12-04, 0.1.3): Tokucade Scrap 1.7.0 (Caigan, a LethalLevelLoader bundle, no DLL of
+    /// <summary>The Tokucade Scrap part: Tokucade Scrap 1.7.0 (Caigan, a LethalLevelLoader bundle, no DLL of
     /// its own) ships its Golden Cheese without a scan node, so the game logs "Scan node is missing for item!: goldencheese(Clone)"
     /// when it spawns, and it can't be scanned. This gives each Tokucade item that has no scan node one like its siblings'. It does
     /// nothing without Tokucade Scrap. ModpackHarmonizer.HarmonizerPlugin starts it.</summary>

@@ -29,7 +29,7 @@ namespace ModpackHarmonizer.Firing
             warnings.Clear();
             if (Safety.Off != null) Warn(Safety.Off);
             else foreach (var owner in Deciders.Failed.Select(f => f.owner).Distinct())
-                Warn($"Some of {NameOf(owner)}'s patches couldn't be switched, so mods might conflict. Restart the game, and check the log.");
+                    Warn($"Some of {NameOf(owner)}'s patches couldn't be switched, so mods might conflict. Restart the game, and check the log.");
         }
 
         static string NameOf(string owner) => Deciders.All.FirstOrDefault(d => d.Owner == owner)?.Name ?? owner;

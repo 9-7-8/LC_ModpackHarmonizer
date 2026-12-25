@@ -70,7 +70,7 @@ namespace ModpackHarmonizer.ModFixes
                     return $"{t.FullName}.{m.Name} ({asm})";
                 }
             }
-            catch { }
+            catch { /* the stack can't be read: the caller is only named for the log */ }
             return "an unknown caller (a network message from another player, or a patched method)";
         }
 

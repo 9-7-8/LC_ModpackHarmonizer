@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.OffMesh
 {
-    /// <summary>The off-navmesh part (added 2026-12-04 night, queue item 5ak; her choice: "All enemies, all moons (Recommended)"): a modded
+    /// <summary>The off-navmesh part"): a modded
     /// enemy or moon can leave an enemy's NavMeshAgent off the navmesh (a Surfaced Horse on 1983 Pizzeria logged "Agent 'Horse' #4: Agent
     /// not on nav mesh when trying to set destination" 2,280 times and stood still). When the game is about to log that error, this puts
     /// the enemy back on the nearest navmesh, on any moon. Enemies whose agent is turned off (flying, burrowing, carried) are left alone,

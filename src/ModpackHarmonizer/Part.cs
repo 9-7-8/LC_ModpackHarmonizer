@@ -50,7 +50,7 @@ namespace ModpackHarmonizer
                 Begin = Soundboard.Plugin.Start, TurnOff = Soundboard.Plugin.TurnOff, Off = () => Soundboard.Safety.Off, Menu = () => new Soundboard.Menu() },
             new Part { Title = Mirror.Plugin.Title, Guid = Mirror.Plugin.Guid, OldGuid = Mirror.Plugin.OldGuid, OldName = Mirror.Plugin.OldName,
                 Begin = Mirror.Plugin.Start, TurnOff = Mirror.Plugin.TurnOff, Off = () => Mirror.Safety.Off, Menu = () => new Mirror.Menu() },
-            // added 2026-12-04 (0.1.3): small v81 fixes for single mods (her yes); no older mod
+            // small v81 fixes for single mods (her yes); no older mod
             new Part { Title = Tokucade.Plugin.Title, Guid = Tokucade.Plugin.Guid,
                 Begin = Tokucade.Plugin.Start, TurnOff = Tokucade.Plugin.TurnOff, Off = () => Tokucade.Safety.Off, Menu = () => new Tokucade.Menu() },
             new Part { Title = Brackens.Plugin.Title, Guid = Brackens.Plugin.Guid,
@@ -59,13 +59,13 @@ namespace ModpackHarmonizer
                 Begin = Dropship.Plugin.Start, TurnOff = Dropship.Plugin.TurnOff, Off = () => Dropship.Safety.Off, Menu = () => new Dropship.Menu() },
             new Part { Title = RouteRandom.Plugin.Title, Guid = RouteRandom.Plugin.Guid,
                 Begin = RouteRandom.Plugin.Start, TurnOff = RouteRandom.Plugin.TurnOff, Off = () => RouteRandom.Safety.Off, Menu = () => new RouteRandom.Menu() },
-            // added 2026-12-04 (0.1.4): MoneyForKills keeps the quota; the mods that act on a new quota wait for a real one
+            // MoneyForKills keeps the quota; the mods that act on a new quota wait for a real one
             new Part { Title = Quota.Plugin.Title, Guid = Quota.Plugin.Guid,
                 Begin = Quota.Plugin.Start, TurnOff = Quota.Plugin.TurnOff, Off = () => Quota.Safety.Off, Menu = () => new Quota.Menu() },
-            // added 2026-12-05 (unreleased): deadline mods together (her answers "Patch it", "Turn one command off")
+            // deadline mods together (her answers "Patch it", "Turn one command off")
             new Part { Title = Deadline.Plugin.Title, Guid = Deadline.Plugin.Guid,
                 Begin = Deadline.Plugin.Start, TurnOff = Deadline.Plugin.TurnOff, Off = () => Deadline.Safety.Off, Menu = () => new Deadline.Menu() },
-            // added 2026-12-04 (0.1.5): MoneyForKills pays only for real deaths, once per enemy (her choice "Any real death")
+            // MoneyForKills pays only for real deaths, once per enemy (her choice "Any real death")
             new Part { Title = KillMoney.Plugin.Title, Guid = KillMoney.Plugin.Guid,
                 Begin = KillMoney.Plugin.Start, TurnOff = KillMoney.Plugin.TurnOff, Off = () => KillMoney.Safety.Off, Menu = () => new KillMoney.Menu() },
             // added 2026-12-04 night (unreleased): Surfaced clownfish effects that stayed for good
@@ -83,25 +83,25 @@ namespace ModpackHarmonizer
             // added 2026-12-04 night (unreleased): the v81 call fixer (the fix is in the preloader; her answer "In Modpack Harmonizer")
             new Part { Title = CallFix.Plugin.Title, Guid = CallFix.Plugin.Guid,
                 Begin = CallFix.Plugin.Start, TurnOff = CallFix.Plugin.TurnOff, Off = () => CallFix.Plugin.Off, Menu = () => new CallFix.Menu() },
-            // added 2026-12-05 (unreleased): CustomDeathPenalty's fine until Life Insurance is bought, then Life Insurance on top (decided 2026-12-05)
+            // CustomDeathPenalty's fine until Life Insurance is bought, then Life Insurance on top (decided 2026-12-05)
             new Part { Title = Insurance.Plugin.Title, Guid = Insurance.Plugin.Guid,
                 Begin = Insurance.Plugin.Start, TurnOff = Insurance.Plugin.TurnOff, Off = () => Insurance.Safety.Off, Menu = () => new Insurance.Menu() },
-            // added 2026-12-05 (unreleased, queue 5eh): CustomDeathPenalty's fines off = no "DUE: $0" penalty window (her ask)
+            // CustomDeathPenalty's fines off = no "DUE: $0" penalty window (her ask)
             new Part { Title = FinesWindow.Plugin.Title, Guid = FinesWindow.Plugin.Guid,
                 Begin = FinesWindow.Plugin.Start, TurnOff = FinesWindow.Plugin.TurnOff, Off = () => FinesWindow.Safety.Off, Menu = () => new FinesWindow.Menu() },
-            // added 2026-12-05 (unreleased, queue 5eb): LethalLevelLoader's "filter weather" / "filter price" through DawnLib's filter command (her ask)
+            // LethalLevelLoader's "filter weather" / "filter price" through DawnLib's filter command (her ask)
             new Part { Title = MoonFilter.Plugin.Title, Guid = MoonFilter.Plugin.Guid,
                 Begin = MoonFilter.Plugin.Start, TurnOff = MoonFilter.Plugin.TurnOff, Off = () => MoonFilter.Safety.Off, Menu = () => new MoonFilter.Menu() },
-            // added 2026-12-05 (unreleased, queue 5cc + 5cf): clashing keys move to a free key near S; the game's and core mods' keys stay
+            // clashing keys move to a free key near S; the game's and core mods' keys stay
             new Part { Title = Keybinds.Plugin.Title, Guid = Keybinds.Plugin.Guid,
                 Begin = Keybinds.Plugin.Start, TurnOff = Keybinds.Plugin.TurnOff, Off = () => Keybinds.Safety.Off, Menu = () => new Keybinds.Menu() },
-            // added 2026-12-05 (unreleased, queue 5dc): moons made before v55 (Outpost 31, Crest) have a dropship with no ropes; it gets a hidden stand-in
+            // moons made before v55 (Outpost 31, Crest) have a dropship with no ropes; it gets a hidden stand-in
             new Part { Title = MoonDropship.Plugin.Title, Guid = MoonDropship.Plugin.Guid,
                 Begin = MoonDropship.Plugin.Start, TurnOff = MoonDropship.Plugin.TurnOff, Off = () => MoonDropship.Safety.Off, Menu = () => new MoonDropship.Menu() },
-            // added 2026-12-05 (unreleased, queue 5dh + 5dj): one mod's broken join/leave handler can't stop the others (the game's own gives a joiner their body)
+            // one mod's broken join/leave handler can't stop the others (the game's own gives a joiner their body)
             new Part { Title = JoinHandlers.Plugin.Title, Guid = JoinHandlers.Plugin.Guid,
                 Begin = JoinHandlers.Plugin.Start, TurnOff = JoinHandlers.Plugin.TurnOff, Off = () => JoinHandlers.Safety.Off, Menu = () => new JoinHandlers.Menu() },
-            // added 2026-12-05 (unreleased, queue 5df): a player who leaves while at the terminal no longer keeps it busy for everyone (a v81 game bug)
+            // a player who leaves while at the terminal no longer keeps it busy for everyone (a v81 game bug)
             new Part { Title = Leaver.Plugin.Title, Guid = Leaver.Plugin.Guid,
                 Begin = Leaver.Plugin.Start, TurnOff = Leaver.Plugin.TurnOff, Off = () => Leaver.Safety.Off, Menu = () => new Leaver.Menu() },
         }.Concat(ModFixes.ModFix.All.Select(f => f.ToPart())).ToList();   // added 2026-12-04 night (unreleased): small fixes for single mods (ModFixes/)

@@ -34,7 +34,7 @@ namespace ModpackHarmonizer.Firing
             // the game test's control run: without our patches, nothing else is changed
             if (!SelfTest.Control)
 #endif
-            Safety.Setup(new Harmony(Guid));
+                Safety.Setup(new Harmony(Guid));
             Menu.Register(); // even if it's off, because the menu says why
             // the game destroys the object the plugin is on, so this needs its own
             runnerObject = new GameObject("ModpackHarmonizer.Firing.Runner") { hideFlags = HideFlags.HideAndDontSave };

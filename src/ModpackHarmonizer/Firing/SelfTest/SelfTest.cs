@@ -22,7 +22,7 @@ namespace ModpackHarmonizer.Firing
     /// tests a choice has to pass to be marked as tested in the roster.
     /// --ftwp-menu-split: scrap and gear chosen separately when fired, with each mod, and the normal game, deciding the rest.
     /// --ftwp-guest: what a guest does with the host's settings, without a second player. It can't test the messages between players.
-    /// --ftwp-extras: Company R&D's and Lategame Upgrades' settings for being fired, changed through the menu and checked by what's left.
+    /// --ftwp-extras: Company R&amp;D's and Lategame Upgrades' settings for being fired, changed through the menu and checked by what's left.
     /// --ftwp-terminal: types the command at the real terminal and uses the menu there. Also who can make changes, and the PIN.
     /// --ftwp-errors: a mod we don't know (tools/bad_mod), and an error in our own code while the crew is fired.
     /// --ftwp-broken: our own startup fails partway through. Everything has to work as it does without us.

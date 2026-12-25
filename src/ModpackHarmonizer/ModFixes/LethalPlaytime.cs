@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ModpackHarmonizer.ModFixes
 {
-    /// <summary>LethalPlaytime 1.3.6 and SmilingCritters 2.1.2 (Nuclear_Fox, both deprecated in 2024) on v81 (added 0.1.58, the owner's
+    /// <summary>LethalPlaytime 1.3.6 and SmilingCritters 2.1.2 (Nuclear_Fox, both deprecated in 2024) on v81 (the owner's
     /// pick, 2026-12-24: "more fixes" in the harmonizer rather than a separate mod). Two halves, both behind this part's one setting:
     /// <list type="bullet">
     /// <item>Before they load, the preloader's v81 call fixer (CallFixer.cs, <c>CallFixer.PlaytimeSection</c>) loads fixed copies of the

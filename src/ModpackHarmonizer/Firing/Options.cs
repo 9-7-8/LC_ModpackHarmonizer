@@ -147,7 +147,9 @@ namespace ModpackHarmonizer.Firing
                 var plan = now.Off == "" ? now.Planner.For(line, choice) : null;
                 shown.Picks.Add(new Pick
                 {
-                    Id = choice.Id, Now = isNow, Changes = plan?.Changes ?? new List<string>(),
+                    Id = choice.Id,
+                    Now = isNow,
+                    Changes = plan?.Changes ?? new List<string>(),
                     Text = isNow ? outcome.Text : plan?.Text ?? (here == null ? choice.Text : now.Planner.Describe(choice, here, new Dictionary<string, string>())),
                     Off = plan != null ? "" : now.Off != "" ? now.Off : "not ready yet",
                 });
@@ -200,7 +202,9 @@ namespace ModpackHarmonizer.Firing
             foreach (string value in Values(f.Entry, known?.Unit))
                 shown.Picks.Add(new Pick
                 {
-                    Id = value, Text = Pretty(f.Entry, value, known?.Unit), Now = value == now,
+                    Id = value,
+                    Text = Pretty(f.Entry, value, known?.Unit),
+                    Now = value == now,
                     // one setting can change more than one line
                     Changes = value == now ? new List<string>() : events.Where(e => e.Deciding?.Mod != null && OtherMods.Roster.Mods[e.Deciding.Mod].Plugin == f.Mod.Metadata.GUID)
                         .SelectMany(e => e.Planner.ChangedBy(f.Entry.Definition.Section + "|" + f.Entry.Definition.Key, value, parent.StartsWith("line|") ? parent.Substring(5) : "")).ToList(),

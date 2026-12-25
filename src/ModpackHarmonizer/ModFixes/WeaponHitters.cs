@@ -168,7 +168,7 @@ namespace ModpackHarmonizer.ModFixes
                 dropped.Remove(__instance);
                 dropped.Add(__instance, __instance.playerHeldBy);
             }
-            catch { }
+            catch { /* only a note of who dropped it: never get in the way of the game's own drop */ }
         }
 
         static string Key(MethodBase m) => m.DeclaringType?.FullName + "." + m.Name;

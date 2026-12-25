@@ -57,6 +57,9 @@ namespace ModpackHarmonizer.Firing
         /// <param name="leaders">The mods that can decide this event, in their default order.</param>
         /// <param name="unsure">What to say if we can't tell what will happen, or null if we can.</param>
         /// <param name="read">A setting's value (mod, section|key), or null if it isn't there.</param>
+        /// <param name="roster">The mods this part knows.</param>
+        /// <param name="when">"fired" or "wipe": which of the two plans this is.</param>
+        /// <param name="deciding">The mod chosen to decide, or null for the normal game.</param>
         /// <param name="tidy">A value (mod, section|key, value) as that setting would write it, or null if it can't be that.</param>
         /// <param name="ready">Whether an entry has been tested.</param>
         /// <param name="works">False if another installed mod breaks it, and we can't fix that.</param>
@@ -208,8 +211,12 @@ namespace ModpackHarmonizer.Firing
             }
             return new Plan
             {
-                Mod = mod, Set = s.Set.Where(v => read(mod, v.Key) != v.Value).ToDictionary(v => v.Key, v => v.Value), Split = s.Split,
-                Cost = Cost(changes, s), Text = OutcomeOf(line, s).Text, Changes = changes.Select(l => $"{l.Label}: {OutcomeOf(l, s).Text}").ToList(),
+                Mod = mod,
+                Set = s.Set.Where(v => read(mod, v.Key) != v.Value).ToDictionary(v => v.Key, v => v.Value),
+                Split = s.Split,
+                Cost = Cost(changes, s),
+                Text = OutcomeOf(line, s).Text,
+                Changes = changes.Select(l => $"{l.Label}: {OutcomeOf(l, s).Text}").ToList(),
             };
         }
 

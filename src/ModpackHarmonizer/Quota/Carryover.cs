@@ -5,7 +5,7 @@ using Unity.Netcode;
 
 namespace ModpackHarmonizer.Quota
 {
-    /// <summary>Added 0.1.20 (queue 5em, untested by her say; MoneyForKills support is deprecated). MoneyForKills 1.4.4 carries a met
+    /// <summary>Untested by her say (MoneyForKills support is deprecated). MoneyForKills 1.4.4 carries a met
     /// quota's surplus into the next one: its prefix LC_MoneyForKills.Patches.MoneyPatch.ResetQuota saves quotaFulfilled - profitQuota
     /// at the deadline, and its postfix SetQuotaFulfilledHost writes it back into quotaFulfilled after TimeOfDay.SetNewProfitQuota.
     /// That method only runs on the host, and the game's SyncNewProfitQuotaClientRpc sets every guest's quotaFulfilled to 0, so from

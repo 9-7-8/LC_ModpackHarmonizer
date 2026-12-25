@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.KillMoney
 {
-    /// <summary>The kill money part (added 2026-12-04, 0.1.5): MoneyForKills 1.4.4 (Plotection) pays in a postfix on EnemyAI.KillEnemy
+    /// <summary>The kill money part: MoneyForKills 1.4.4 (Plotection) pays in a postfix on EnemyAI.KillEnemy
     /// (LC_MoneyForKills.Patches.MoneyPatch.KillEnemyPatch) with no check at all, so it pays for every call: the game despawning daytime
     /// enemies when they leave (Manticoils, Tulip Snakes, bees: KillEnemyOnOwnerClient(overrideDestroy: true), so KillEnemy(destroy: true),
     /// which only despawns them), other mods removing enemies the same way, calls that kill nothing (an enemy that can't die), and a

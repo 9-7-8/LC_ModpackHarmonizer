@@ -15,7 +15,7 @@ namespace ModpackHarmonizer.Saving
         {
             try
             {
-                // TypeFinder, not AccessTools.Method("Type:Method"): the string form lists every type of every mod (0.1.62)
+                // TypeFinder, not AccessTools.Method("Type:Method"): the string form lists every type of every mod
                 var manager = TypeFinder.Find("ReservedItemSlotCore.SessionManager");
                 var hook = (manager != null ? AccessTools.Method(manager, "OnSaveGameValues") : null)
                     ?? throw new MissingMethodException("ReservedItemSlotCore.SessionManager.OnSaveGameValues (a ReservedItemSlotCore version this part doesn't know)");

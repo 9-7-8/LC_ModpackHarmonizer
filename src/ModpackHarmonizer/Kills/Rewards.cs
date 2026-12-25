@@ -31,7 +31,7 @@ namespace ModpackHarmonizer.Kills
 
         internal static void Clear() => decided.Clear();
 
-        // ---------------- traps (0.1.36) ----------------
+        // ---------------- traps ----------------
         // The owner's rule (2026-12-13): "any mob which cannot move at all in any way (such as the vile vending machine) count as a trap by
         // all of our mods instead of a monster". Extermination Crew (0.4.20 or later) decides which mobs those are (ExterminationCrew.Api.IsTrap,
         // its own list plus its Counting/Traps and Counting/NotTraps settings); killing one pays nothing here: no body, sample, loot,

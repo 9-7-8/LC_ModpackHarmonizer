@@ -5,8 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.MoonFilter
 {
-    /// <summary>The moon filter part (added 2026-12-05, queue item 5eb; her words: "we need a way to list all the moons with no weather on
-    /// the terminal", then "filter weather does not appear to work"). LethalLevelLoader has the terminal words "filter weather" (only
+    /// <summary>The moon filter part. LethalLevelLoader has the terminal words "filter weather" (only
     /// moons with no weather) and "filter price" (only moons the crew can afford). DawnLib 0.9.27 registers its own "filter" command
     /// (moons by content tag), which wins the keyword, so "filter weather" looked for a tag called weather and found none; and DawnLib
     /// draws the moons page itself, so LethalLevelLoader's filter couldn't show there anyway. With this on, DawnLib's filter command

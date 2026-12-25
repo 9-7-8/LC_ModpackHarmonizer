@@ -103,7 +103,8 @@ namespace ModpackHarmonizer.Tweaks
                 if (ways.Count < 2) continue;
                 var line = new Line
                 {
-                    Spec = spec, Ways = ways,
+                    Spec = spec,
+                    Ways = ways,
                     Value = config.Bind(Plugin.Section("Lines"), spec.Id, "", $"{spec.Label}. Set at the terminal (\"{Menu.Command}\"). off, on, or the value. Empty = take it from the mods the first time."),
                     By = config.Bind(Plugin.Section("Lines"), spec.Id + " by", Line.Auto, "Which mod does it: " + string.Join(", ", ways.Select(w => w.Spec.Mod + " = " + w.Name)) + ", or auto."),
                 };

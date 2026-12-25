@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Brackens
 {
-    /// <summary>The CreepyBrackens part (added 2026-12-04, 0.1.3): CreepyBrackens 1.0.0 (J_Mods; plugin ColtG5.CreepyBrackens) loads its
+    /// <summary>The CreepyBrackens part: CreepyBrackens 1.0.0 (J_Mods; plugin ColtG5.CreepyBrackens) loads its
     /// sound from a hard-coded folder, plugins\ColtG5-CreepyBrackens, but the mod now installs as J_Mods-CreepyBrackens, so the sound
     /// never plays and it logs "HTTP/1.1 404 Not Found" when a Bracken comes near. This points it at the sound next to its own DLL.
     /// It does nothing without CreepyBrackens. ModpackHarmonizer.HarmonizerPlugin starts it after CreepyBrackens has loaded.</summary>

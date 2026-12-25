@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Keybinds
 {
-    /// <summary>The keybinds part (added 2026-12-05, queue 5cc + 5cf). Her words: "create a mod harmonizer patch to automatically fix
+    /// <summary>The keybinds part. Her words: "create a mod harmonizer patch to automatically fix
     /// keybind conflicts, and to try to always keep the flashlight as F", and the rule for where a moved key goes: "as close to the S key
     /// as possible ... keys they can hit with their left hand, if possible ... a list of what keys are already used by vanilla lethal
     /// company, what keys are used by our core mods, and then try to always keep those the same, and force new mods after that to respect

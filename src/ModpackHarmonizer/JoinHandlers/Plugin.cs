@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.JoinHandlers
 {
-    /// <summary>The join and leave handlers part (added 2026-12-05, queue items 5dh and 5dj). Netcode (NGO) calls everything subscribed
+    /// <summary>The join and leave handlers part. Netcode (NGO) calls everything subscribed
     /// to NetworkManager.OnClientConnectedCallback (and OnClientDisconnectCallback) as one multicast delegate inside one try/catch,
     /// so the first handler that throws skips every handler after it. One of them is the game's own
     /// (GameNetworkManager.Singleton_OnClientConnectedCallback, which gives a joining player their body). Seen live with Mystery Button

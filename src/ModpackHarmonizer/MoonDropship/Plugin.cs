@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.MoonDropship
 {
-    /// <summary>The older moons' dropship part (added 2026-12-05, queue item 5dc): each moon scene has its own copy of the item dropship.
+    /// <summary>The older moons' dropship part: each moon scene has its own copy of the item dropship.
     /// Moons built before the game added the Company Cruiser (v55) have a copy without the rope fields (ropes, ropeDestinations), so on
     /// v81 they load as null. ItemDropship.Update reads ropes[0] every frame on every game, before anything else, so it throws a
     /// NullReferenceException every frame for the whole landing (22,007 on Outpost 31, 10,233 on Crest in one friends session), and the

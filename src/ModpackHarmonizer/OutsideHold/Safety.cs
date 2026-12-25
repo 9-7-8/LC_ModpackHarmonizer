@@ -12,7 +12,7 @@ namespace ModpackHarmonizer.OutsideHold
     /// (1) RoundManager.SpawnRandomOutsideEnemy, vanilla's hourly outside spawning, which every content mod (DawnLib, LethalLib, LethalLevelLoader
     /// moons) feeds: before the hour, a prefix sets spawningDisabled on the dangerous monsters of the moon's outside list, the way the game
     /// itself skips a monster, and a finalizer sets it back. Vanilla then picks among the rest (or spawns nothing).
-    /// Only outside monsters are ever held (<see cref="Danger.IsOutsideMonster"/>); inside monsters are never touched.
+    /// Only outside monsters are ever held (<see cref="Danger.OutsideReason"/>); inside monsters are never touched.
     /// (2) Any other way a mod brings a monster in: a postfix on EnemyAI.Start (which every monster runs once, wherever it came from). Before
     /// the hour, a dangerous monster that appears outside (above y = -80, the game's own outside test) is despawned on the next frame (the
     /// game's own EnemyAI.OnDestroy then takes it off the enemy list and gives its power back). Not held: monsters placed in the moon's scene,

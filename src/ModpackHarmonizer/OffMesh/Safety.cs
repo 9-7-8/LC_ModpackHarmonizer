@@ -46,7 +46,7 @@ namespace ModpackHarmonizer.OffMesh
 
         static void Forget() => offMesh.Clear();
 
-        /// <summary>Path requests (added 0.1.16, queue 5fq). EnemyAI.SetDestinationToPosition(position, checkForPath: true) asks the agent for
+        /// <summary>Path requests. EnemyAI.SetDestinationToPosition(position, checkForPath: true) asks the agent for
         /// a path (NavMeshAgent.CalculatePath). When the agent is turned off or not on the navmesh, Unity logs "\"CalculatePolygonPath\" can
         /// only be called on an active agent that has been placed on a NavMesh." and the call returns false. ProjectSCP's SCP-939 1.0.4
         /// sends its destination to every player (SetDestinationClientRpc) and each game makes that call, also where the agent can't path

@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.RouteRandom
 {
-    /// <summary>The RouteRandomRedexed part (added 2026-12-04, 0.1.3): RouteRandomRedexed 1.7.0 (Index154, maintained) makes the terminal
+    /// <summary>The RouteRandomRedexed part: RouteRandomRedexed 1.7.0 (Index154, maintained) makes the terminal
     /// pages for "route random" and "route randomfilterweather" without any text (displayText null). Players never see those pages
     /// (its own ParsePlayerSentence postfix always swaps them for the moon it picks), but mods that read every page's text when the
     /// terminal starts can throw on them, as DawnLib did on MemeSoundboard's empty page. This gives the two pages an empty text ("").

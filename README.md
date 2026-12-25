@@ -674,6 +674,7 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
 > 0.1.42 patches nothing: the preloader only logs that the part is retired, and the plugin binds no setting and ignores the old
 > `Startup - General / Enabled` line. FastStartup gives up on its first turn again (its "Failed to remove splash screen" error
 > is expected) and the splash screens show for a few seconds. The text below describes 0.1.2 to 0.1.41.
+> 0.1.63 took that old loop fix's code out of the preloader (nothing had called it since 0.1.42); `StartupFix`'s public members stay.
 >
 > **0.1.47: other mods' types are looked up by `TypeFinder`, not `AccessTools.TypeByName`.** Harmony's version lists every type of every
 > loaded assembly on each call. `TypeFinder.Find` asks each assembly for the one name and remembers the answer. In a 267-plugin pack
@@ -3433,7 +3434,7 @@ mod's own Harmony name.
 | SellBodies (`SpawnScrapBody`, `MoveBody`, `DropMaskOnDeath`), Enhanced Monsters (`EnemyAI_Patches:KillEnemy`), Lategame Upgrades (`EnemyAIPatcher:SpawnSample`), GetLootForKills (`KillPatch:PatchKillEnemyOnOwnerClient`), MobDrops (each `Patch…Drop:instantiateDrop`), EnemyLoot (each `…Drop:Patch`), MoneyForKills (`MoneyPatch:KillEnemyPatch`) | Prefix (first) | Kills | Only when the host has menu lines: skips that mod's reward for a kill the host's choice excludes |
 | `MoreSuits.MoreSuitsMod+StartOfRoundPatch:StartPatch` (More Suits) | Prefix, Postfix | Suits | Notes the list length before More Suits adds suits; afterwards records its IDs, restores them, applies the host's order and fixes shop pages |
 | `ReservedItemSlotCore.SessionManager:OnSaveGameValues` (ReservedItemSlotCore) | Prefix | Saving | Skips it only while the game quits (no `NetworkManager` left), where it threw |
-| The splash loop in `FastStartup.TimeSavers.SplashSaver` (its compiler-made lambda `<>c.<Start>b__…`, found by what it calls) | Transpiler (from the preloader, as FastStartup's DLL loads) | Startup | Its one `Time.realtimeSinceStartup` call becomes `StartupFix.SecondsSinceGameLoaded` |
+| `FastStartup.TimeSavers.SplashSaver:Start` (FastStartup) | Prefix (from the preloader, as FastStartup's DLL loads) | Startup | Returns false, so FastStartup's background splash-skip task never starts (`BlockSplashSkip`) |
 | `MirrorDecor.Plugin:Resize(RenderTexture, int, int)` (MirrorDecor) | Prefix (replaces it) | MirrorDecor | Never releases the mirror's texture while a camera uses it |
 | `CreepyBrackens.Patches.BrackenUpdatePatch:UpdatePatch` (CreepyBrackens; an async method, so its state machine's `MoveNext`) | Transpiler | CreepyBrackens | The sound's address, once built, goes through `Brackens.Safety.RealAddress`: unchanged if that file exists, otherwise the sound next to CreepyBrackens.dll |
 | Not patched, changed once at start: MemeSoundboard's shop item info `TerminalNode` (via LethalLib's `Items.shopItems`), MirrorDecor's prefab camera (`targetTexture` cleared, `MirrorCameraTarget` added) | Data | MemeSoundboard, MirrorDecor | See those parts |

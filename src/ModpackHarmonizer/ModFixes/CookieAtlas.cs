@@ -73,7 +73,7 @@ namespace ModpackHarmonizer.ModFixes
             {
                 fix.Log.LogError($"Handling the full light-cookie atlas went wrong, so the part is off and the cookies are given back: {e}");
                 fix.Off = "It's OFF, because something went wrong (see the log). Lights are as before.";
-                try { fix.Restore(); } catch { }
+                try { fix.Restore(); } catch { /* already reporting an error above: a second one from the tidy-up adds nothing */ }
             }
         }
 

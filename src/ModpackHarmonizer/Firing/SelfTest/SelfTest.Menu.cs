@@ -326,13 +326,13 @@ namespace ModpackHarmonizer.Firing
                 InPlace(what + ", before", tv, teleporter, table);
                 // items stay at targetFloorPosition, which is relative to what they're on, so set that as the game does
                 if (furniture != null) foreach (var item in onTable)
-                {
-                    item.transform.SetParent(furniture.transform, true);
-                    item.transform.position = furniture.GetComponentInChildren<PlaceableShipObject>().placeObjectCollider.bounds.center + Vector3.up * 0.5f;
-                    item.startFallingPosition = item.targetFloorPosition = item.transform.localPosition;
-                    item.fallTime = 1f;
-                    item.hasHitGround = item.reachedFloorTarget = true;
-                }
+                    {
+                        item.transform.SetParent(furniture.transform, true);
+                        item.transform.position = furniture.GetComponentInChildren<PlaceableShipObject>().placeObjectCollider.bounds.center + Vector3.up * 0.5f;
+                        item.startFallingPosition = item.targetFloorPosition = item.transform.localPosition;
+                        item.fallTime = 1f;
+                        item.hasHitGround = item.reachedFloorTarget = true;
+                    }
                 yield return new WaitForSecondsRealtime(1f);
                 Check($"{what}: the items on the table are inside the ship before being fired", () => Outside(onTable));
                 yield return GetFired(what);

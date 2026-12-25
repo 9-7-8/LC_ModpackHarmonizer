@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.OutsideHold
 {
-    /// <summary>The outside-spawn hold (added 2026-12-04 night, queue item 5ac). Her words: "this is us restoring vanilla behavior: dangerous
+    /// <summary>The outside-spawn hold. Her words: "this is us restoring vanilla behavior: dangerous
     /// mobs don't spawn outside before a certain hour"; "it should apply univerally ... by default they don't / cant't spawn in until the
     /// vanilla time"; "dangerous" means "it actively pursues the player in some way AND can deal direct damage to the player". Modded
     /// monsters (the Wendigo SCP-323-1 and the Flesh Beast SCP-427-1 on 2026-12-04) appeared outside in the morning. This keeps every

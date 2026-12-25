@@ -6,11 +6,11 @@ namespace ModpackHarmonizer.Startup
     /// before any mod loads (ModpackHarmonizer.Preloader.StartupFix: Section and Key), so keep the names in step.</summary>
     internal static class Settings
     {
-        /// <summary>0.1.42: the part is retired and binds no setting. The old "Startup - General / Enabled" line stays in existing
-        /// files (BepInEx keeps lines it no longer knows) and is ignored by both this plugin and the preloader.</summary>
+        /// <summary>The part's one setting. An older "Startup - General / Enabled" line may still be in existing files (BepInEx keeps
+        /// lines it doesn't know); neither this plugin nor the preloader reads it.</summary>
         internal static ConfigEntry<bool> BlockSplashSkip;
 
-        /// <summary>0.1.46: one setting, read by the preloader straight from the file (StartupFix.BlockKey).</summary>
+        /// <summary>The preloader reads the setting straight from the file (StartupFix.BlockKey): it runs before this binds it.</summary>
         internal static void Bind(ConfigFile c)
         {
             BlockSplashSkip = c.Bind(Plugin.Section("General"), "BlockSplashSkip", true,

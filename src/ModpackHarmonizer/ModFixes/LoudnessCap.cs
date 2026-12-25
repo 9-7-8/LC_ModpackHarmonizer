@@ -61,8 +61,8 @@ namespace ModpackHarmonizer.ModFixes
         int lowered;
         static readonly Dictionary<string, List<LoudClips.Clip>> table = new Dictionary<string, List<LoudClips.Clip>>(StringComparer.Ordinal);
         static readonly Dictionary<string, List<LoudClips.Clip>> vanilla = new Dictionary<string, List<LoudClips.Clip>>(StringComparer.Ordinal);
-        /// <summary>The most clips or sources remembered by instance ID before a table starts over (0.1.62: the two clip tables
-        /// only ever grew). They can all be worked out again; <see cref="replaces"/> can't, and holds only replacement clips.</summary>
+        /// <summary>The most clips or sources remembered by instance ID before a table starts over (without a limit the two
+        /// clip tables only ever grow). They can all be worked out again; <see cref="replaces"/> can't, and holds only replacement clips.</summary>
         const int MaxRemembered = 20000;
         /// <summary>Each clip's level by instance ID; NaN = not known.</summary>
         static readonly Dictionary<int, float> levels = new Dictionary<int, float>();
@@ -330,7 +330,7 @@ namespace ModpackHarmonizer.ModFixes
                 return true;
             }
             // an interior's "first time inside" music (played on HUDManager.UIAudio when a player first enters it): it takes the place
-            // of the game's own interior stingers, so it gets the replacement ceiling against the loudest of those (0.1.33)
+            // of the game's own interior stingers, so it gets the replacement ceiling against the loudest of those
             if (IsFirstTimeAudio(clip)) { limit = new Limit(Rule.Replacement, kind, level, StingerLoudest); return true; }
             limit = new Limit(Rule.Kind, kind, level, 0f);
             return true;
@@ -464,7 +464,7 @@ namespace ModpackHarmonizer.ModFixes
             if (assemblies.TryGetValue(asm, out var k)) return k;
             var name = asm.GetName().Name ?? "";
             string where = "";
-            try { where = asm.Location ?? ""; } catch { }
+            try { where = asm.Location ?? ""; } catch { /* an assembly made in memory has no location */ }
             if (ours.Contains(name) || name.StartsWith("Mirage", StringComparison.OrdinalIgnoreCase)) k = Owner.LeftAlone;
             else if (SoundTool(name)) k = Owner.Game;
             else if (where.Length > 0 && Path.GetFileName(Path.GetDirectoryName(where) ?? "").Equals("Managed", StringComparison.OrdinalIgnoreCase)

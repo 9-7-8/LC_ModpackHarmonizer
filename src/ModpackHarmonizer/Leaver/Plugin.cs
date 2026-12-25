@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Leaver
 {
-    /// <summary>The terminal after a leaver part (added 2026-12-05, queue item 5df): a v81 game bug, no mod needed. Using the terminal
+    /// <summary>The terminal after a leaver part: a v81 game bug, no mod needed. Using the terminal
     /// marks its InteractTrigger busy on every game (UpdateUsedByPlayerClientRpc: isPlayingSpecialAnimation, and the user's
     /// currentTriggerInAnimationWith); only the user's own game frees it again (StopSpecialAnimation -> StopUsingServerRpc). When that
     /// player leaves or their game freezes and drops out, StartOfRound.OnPlayerDC never frees it, so the terminal stays busy for everyone

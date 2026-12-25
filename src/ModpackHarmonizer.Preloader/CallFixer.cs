@@ -25,7 +25,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The harmonizer's setting that turns this on or off (the plugin binds it: v81 call fixer - General / Enabled).</summary>
         public const string Section = "v81 call fixer - General", Key = "Enabled";
         internal static readonly ManualLogSource Log = Logger.CreateLogSource("Modpack Harmonizer/v81 call fixer");
-        // 7 (0.1.60): short jumps widened, every changed class checked; copies made by 6 are rebuilt
+        // Part of every fixed copy's stamp: raise it whenever the fixer would write a copy differently, so older copies are rebuilt.
         const string FixerVersion = "7";
 
         /// <summary>The mods it fixes: DLL file name → the name players know it by.</summary>
@@ -43,7 +43,7 @@ namespace ModpackHarmonizer.Preloader
             ["Nuclear_Fox.LethalPlaytime.dll"] = "LethalPlaytime",
         };
 
-        /// <summary>The LethalPlaytime v81 fixes part's setting (added 0.1.58). The two Nuclear_Fox DLLs follow it instead of the call
+        /// <summary>The LethalPlaytime v81 fixes part's setting. The two Nuclear_Fox DLLs follow it instead of the call
         /// fixer's own Enabled, so either can be turned off on its own. The plugin's ModFixes.LethalPlaytime binds it.</summary>
         public const string PlaytimeSection = "LethalPlaytime v81 fixes - General";
         static readonly HashSet<string> Playtime = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "Nuclear_Fox.SmilingCritters.dll", "Nuclear_Fox.LethalPlaytime.dll" };
@@ -281,79 +281,80 @@ namespace ModpackHarmonizer.Preloader
                             made.Add("patch retargeted to GrabbableObject.ActivateItemRpc");
                         }
 
-                Guard(t, made, touched, warn, () => {
-                foreach (var m in t.Methods.Where(x => x.HasBody).ToList())
+                Guard(t, made, touched, warn, () =>
                 {
-                    var il = m.Body.GetILProcessor();
-                    foreach (var ins in m.Body.Instructions.ToList())
+                    foreach (var m in t.Methods.Where(x => x.HasBody).ToList())
                     {
-                        if (ins.OpCode == OpCodes.Ldfld && ins.Operand is FieldReference fr && fr.Name == "exitPoint" && fr.DeclaringType.FullName == "EntranceTeleport")
+                        var il = m.Body.GetILProcessor();
+                        foreach (var ins in m.Body.Instructions.ToList())
                         {
-                            // v81 removed EntranceTeleport.exitPoint (the other side's entrancePoint, set by FindExitPoint): a helper in
-                            // the mod itself finds the other side and gives its entrancePoint
-                            exitPoint ??= AddExitPointHelper(mod, game);
-                            ins.OpCode = OpCodes.Call; ins.Operand = exitPoint; made.Add("EntranceTeleport.exitPoint");
-                            continue;
-                        }
-                        if (ins.Operand is MethodReference r && (ins.OpCode == OpCodes.Call || ins.OpCode == OpCodes.Callvirt || ins.OpCode == OpCodes.Newobj))
-                        {
-                            string owner = r.DeclaringType.FullName;
-                            if (owner == "EnemyAI" && r.Name == "PlayerIsTargetable" && r.Parameters.Count == 3)
-                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = targetable4; made.Add("EnemyAI.PlayerIsTargetable"); }
-                            else if (owner == "EnemyAI" && r.Name == "TargetClosestPlayer" && r.Parameters.Count == 3)
-                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = target6; made.Add("EnemyAI.TargetClosestPlayer"); }
-                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "HasLineOfSightToPosition" && r.Parameters.Count == 4)
-                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_M1)); ins.Operand = los5; made.Add("PlayerControllerB.HasLineOfSightToPosition"); }
-                            else if (owner == "EnemyAI" && r.Name == "ChooseFarthestNodeFromPosition" && r.Parameters.Count == 6
-                                && r.Parameters[5].ParameterType.FullName == "System.Boolean" && farthestDef != null)
+                            if (ins.OpCode == OpCodes.Ldfld && ins.Operand is FieldReference fr && fr.Name == "exitPoint" && fr.DeclaringType.FullName == "EntranceTeleport")
                             {
-                                // the old bool capDistance became an int (-1 = no cap): false -> -1, true -> 1, worked out as 2x - 1
-                                farthest ??= mod.ImportReference(farthestDef);
-                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_2)); il.InsertBefore(ins, il.Create(OpCodes.Mul));
-                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); il.InsertBefore(ins, il.Create(OpCodes.Sub));
-                                ins.Operand = farthest; made.Add("EnemyAI.ChooseFarthestNodeFromPosition");
+                                // v81 removed EntranceTeleport.exitPoint (the other side's entrancePoint, set by FindExitPoint): a helper in
+                                // the mod itself finds the other side and gives its entrancePoint
+                                exitPoint ??= AddExitPointHelper(mod, game);
+                                ins.OpCode = OpCodes.Call; ins.Operand = exitPoint; made.Add("EntranceTeleport.exitPoint");
+                                continue;
                             }
-                            else if (owner == "RoundManager" && r.Name == "PlayRandomClip" && r.Parameters.Count == 5)
-                            { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4, 1000)); ins.Operand = clip6; made.Add("RoundManager.PlayRandomClip"); }
-                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsAndSync" && r.Parameters.Count == 0)
-                            { ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsAndSync"); }
-                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsServerRpc" && r.Parameters.Count == 0)
+                            if (ins.Operand is MethodReference r && (ins.OpCode == OpCodes.Call || ins.OpCode == OpCodes.Callvirt || ins.OpCode == OpCodes.Newobj))
                             {
-                                // the old server RPC dropped the player's items on every game; v81's DropAllHeldItemsAndSyncNonexact does that
-                                ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsServerRpc");
-                            }
-                            else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItems" && r.Parameters.Count == 2)
-                            {
-                                // v81 added setInShip, setInElevator (false) and five synced positions (default, Vector3.zero)
-                                zero ??= mod.ImportReference(ResolveVector3Zero(resolver));
-                                il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0));
-                                for (int z = 0; z < 5; z++) il.InsertBefore(ins, il.Create(OpCodes.Call, zero));
-                                ins.Operand = drop9; made.Add("PlayerControllerB.DropAllHeldItems");
-                            }
-                            else if (r.DeclaringType.Namespace == "DunGen" && r.DeclaringType.Scope is AssemblyNameReference sc && sc.Name == "Assembly-CSharp" && enemyAI.Module.GetType(r.DeclaringType.FullName) == null)
-                            {
-                                // DunGen's types moved from Assembly-CSharp to DunGen.dll in v81 (DunGen.CoroutineHelper)
-                                dunGen ??= mod.AssemblyReferences.FirstOrDefault(a => a.Name == "DunGen") ?? AddRef(mod, resolver, "DunGen");
-                                r.DeclaringType.Scope = dunGen;
-                                made.Add(r.DeclaringType.FullName + " moved to DunGen.dll");
-                            }
-                            else if (owner == "SnowyLib.Vector3Extensions" && r.Name == "GetFloorPosition" && r.Parameters.Count == 2
-                                && r.Parameters[1].ParameterType.FullName == "System.Single" && FloorPosition(mod, resolver, r) is var (full, extra) && full != null)
-                            {
-                                // SnowyLib 1.30.0 (2026-12-09) gave GetFloorPosition(position, verticalOffset) two more optional parameters
-                                // (maxDistance, mask); Rats 1.4.2 was built against the old one, so its rats couldn't drop what they carry
-                                foreach (var e in extra) il.InsertBefore(ins, e);
-                                ins.Operand = full; made.Add("SnowyLib GetFloorPosition");
-                            }
-                            else if (owner == "System.Reflection.Assembly" && r.Name == "get_Location")
-                            {
-                                // the copy runs from BepInEx/cache, but the mod's files are next to the original DLL
-                                il.InsertBefore(ins, il.Create(OpCodes.Pop));
-                                ins.OpCode = OpCodes.Ldstr; ins.Operand = originalPath;
+                                string owner = r.DeclaringType.FullName;
+                                if (owner == "EnemyAI" && r.Name == "PlayerIsTargetable" && r.Parameters.Count == 3)
+                                { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = targetable4; made.Add("EnemyAI.PlayerIsTargetable"); }
+                                else if (owner == "EnemyAI" && r.Name == "TargetClosestPlayer" && r.Parameters.Count == 3)
+                                { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); ins.Operand = target6; made.Add("EnemyAI.TargetClosestPlayer"); }
+                                else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "HasLineOfSightToPosition" && r.Parameters.Count == 4)
+                                { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_M1)); ins.Operand = los5; made.Add("PlayerControllerB.HasLineOfSightToPosition"); }
+                                else if (owner == "EnemyAI" && r.Name == "ChooseFarthestNodeFromPosition" && r.Parameters.Count == 6
+                                    && r.Parameters[5].ParameterType.FullName == "System.Boolean" && farthestDef != null)
+                                {
+                                    // the old bool capDistance became an int (-1 = no cap): false -> -1, true -> 1, worked out as 2x - 1
+                                    farthest ??= mod.ImportReference(farthestDef);
+                                    il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_2)); il.InsertBefore(ins, il.Create(OpCodes.Mul));
+                                    il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_1)); il.InsertBefore(ins, il.Create(OpCodes.Sub));
+                                    ins.Operand = farthest; made.Add("EnemyAI.ChooseFarthestNodeFromPosition");
+                                }
+                                else if (owner == "RoundManager" && r.Name == "PlayRandomClip" && r.Parameters.Count == 5)
+                                { il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4, 1000)); ins.Operand = clip6; made.Add("RoundManager.PlayRandomClip"); }
+                                else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsAndSync" && r.Parameters.Count == 0)
+                                { ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsAndSync"); }
+                                else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItemsServerRpc" && r.Parameters.Count == 0)
+                                {
+                                    // the old server RPC dropped the player's items on every game; v81's DropAllHeldItemsAndSyncNonexact does that
+                                    ins.Operand = drop; made.Add("PlayerControllerB.DropAllHeldItemsServerRpc");
+                                }
+                                else if (owner == "GameNetcodeStuff.PlayerControllerB" && r.Name == "DropAllHeldItems" && r.Parameters.Count == 2)
+                                {
+                                    // v81 added setInShip, setInElevator (false) and five synced positions (default, Vector3.zero)
+                                    zero ??= mod.ImportReference(ResolveVector3Zero(resolver));
+                                    il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0)); il.InsertBefore(ins, il.Create(OpCodes.Ldc_I4_0));
+                                    for (int z = 0; z < 5; z++) il.InsertBefore(ins, il.Create(OpCodes.Call, zero));
+                                    ins.Operand = drop9; made.Add("PlayerControllerB.DropAllHeldItems");
+                                }
+                                else if (r.DeclaringType.Namespace == "DunGen" && r.DeclaringType.Scope is AssemblyNameReference sc && sc.Name == "Assembly-CSharp" && enemyAI.Module.GetType(r.DeclaringType.FullName) == null)
+                                {
+                                    // DunGen's types moved from Assembly-CSharp to DunGen.dll in v81 (DunGen.CoroutineHelper)
+                                    dunGen ??= mod.AssemblyReferences.FirstOrDefault(a => a.Name == "DunGen") ?? AddRef(mod, resolver, "DunGen");
+                                    r.DeclaringType.Scope = dunGen;
+                                    made.Add(r.DeclaringType.FullName + " moved to DunGen.dll");
+                                }
+                                else if (owner == "SnowyLib.Vector3Extensions" && r.Name == "GetFloorPosition" && r.Parameters.Count == 2
+                                    && r.Parameters[1].ParameterType.FullName == "System.Single" && FloorPosition(mod, r) is var (full, extra) && full != null)
+                                {
+                                    // SnowyLib 1.30.0 (2026-12-09) gave GetFloorPosition(position, verticalOffset) two more optional parameters
+                                    // (maxDistance, mask); Rats 1.4.2 was built against the old one, so its rats couldn't drop what they carry
+                                    foreach (var e in extra) il.InsertBefore(ins, e);
+                                    ins.Operand = full; made.Add("SnowyLib GetFloorPosition");
+                                }
+                                else if (owner == "System.Reflection.Assembly" && r.Name == "get_Location")
+                                {
+                                    // the copy runs from BepInEx/cache, but the mod's files are next to the original DLL
+                                    il.InsertBefore(ins, il.Create(OpCodes.Pop));
+                                    ins.OpCode = OpCodes.Ldstr; ins.Operand = originalPath;
+                                }
                             }
                         }
                     }
-                }
                 });
             }
             // DramaMask's ItemActivatePatch.Postfix skipped every other use on the host: the old ActivateItemServerRpc ran twice there
@@ -602,7 +603,7 @@ namespace ModpackHarmonizer.Preloader
         /// <summary>The installed SnowyLib's longer GetFloorPosition(Vector3, float, ...) when the two-parameter one is gone, and the
         /// instructions that push its extra parameters' own default values (read from SnowyLib, so a later default change follows).
         /// (null, null) if SnowyLib still has the old one or the defaults aren't plain numbers.</summary>
-        static (MethodReference, List<Instruction>) FloorPosition(ModuleDefinition mod, IAssemblyResolver resolver, MethodReference old)
+        static (MethodReference, List<Instruction>) FloorPosition(ModuleDefinition mod, MethodReference old)
         {
             TypeDefinition t;
             try { t = old.DeclaringType.Resolve(); } catch { return (null, null); }
@@ -810,6 +811,7 @@ namespace ModpackHarmonizer.Preloader
     {
         static readonly HashSet<string> told = new HashSet<string>();
 
+        /// <summary>Puts the loop fix on the DramaMask methods it knows. Called once, when DramaMask's DLL has loaded.</summary>
         public static void Patch(Assembly dramaMask, Harmony harmony)
         {
             try

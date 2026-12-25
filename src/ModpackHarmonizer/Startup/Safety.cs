@@ -31,21 +31,6 @@ namespace ModpackHarmonizer.Startup
             if (!Patched) Off = Result ?? "FastStartup's splash skip wasn't blocked (see the log).";
         }
 
-        /// <summary>Tells the preloader when the game's first scene has loaded: FastStartup's loop counts its Duration from then.</summary>
-        internal static void WatchFirstScene()
-        {
-            var fix = Type.GetType(PreloaderType, false);
-            var told = fix?.GetMethod("FirstSceneLoaded", BindingFlags.Public | BindingFlags.Static);
-            if (told == null) { Plugin.Log.LogWarning("The preloader is another version (no FirstSceneLoaded), so FastStartup's loop counts from 2 minutes after the mods have loaded."); return; }
-            void Loaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
-            {
-                UnityEngine.SceneManagement.SceneManager.sceneLoaded -= Loaded;
-                try { told.Invoke(null, null); Plugin.Log.LogInfo($"The game's first scene ({scene.name}) has loaded: FastStartup's splash loop counts its Duration from now."); }
-                catch (Exception e) { Plugin.Log.LogError($"Couldn't tell the preloader that the first scene has loaded (FastStartup's loop then counts from 2 minutes after the mods have loaded): {e}"); }
-            }
-            UnityEngine.SceneManagement.SceneManager.sceneLoaded += Loaded;
-        }
-
         static T Read<T>(Type t, string name)
         {
             var f = t.GetField(name, BindingFlags.Public | BindingFlags.Static);

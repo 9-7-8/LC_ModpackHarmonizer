@@ -76,13 +76,10 @@ namespace ModpackHarmonizer.OutsideHold
             return type.isDaytimeEnemy ? null : $"an outside monster ({outside}), not a daytime one";
         }
 
-        /// <summary>An outside monster: marked outside or daytime by its mod, or able to spawn from some moon's outside or daytime list
-        /// (in it with a weight above 0). Moons' lists hold monsters with weight 0 that can't spawn there (SCP-4666 sits in every moon's
-        /// outside list at 0), so a 0 weight doesn't count. Like <see cref="HoldReason"/>, read it after EnemyAI.Start
-        /// has returned.</summary>
-        internal static bool IsOutsideMonster(EnemyType type) => OutsideReason(type) != null;
-
-        /// <summary>Why a monster counts as an outside one (for the log), or null if it doesn't.</summary>
+        /// <summary>Why a monster counts as an outside one (for the log), or null if it doesn't. An outside monster is one marked
+        /// outside or daytime by its mod, or able to spawn from some moon's outside or daytime list (in it with a weight above 0).
+        /// Moons' lists hold monsters with weight 0 that can't spawn there (SCP-4666 sits in every moon's outside list at 0), so a
+        /// 0 weight doesn't count. Like <see cref="HoldReason"/>, read it after EnemyAI.Start has returned.</summary>
         internal static string OutsideReason(EnemyType type)
         {
             if (type == null) return null;

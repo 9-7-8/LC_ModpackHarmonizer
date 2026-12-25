@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Clownfish
 {
-    /// <summary>The Surfaced clownfish part (added 2026-12-04 night, queue item 5ad): Surfaced 1.7.1's clownfish (Nemo) gives players
+    /// <summary>The Surfaced clownfish part: Surfaced 1.7.1's clownfish (Nemo) gives players
     /// buffs and debuffs (faster, higher jumps, longer reach, can't look or move, and "The Final Doot" when it dies) by changing the
     /// player's own numbers, and takes them back in a coroutine that runs on the fish. When the fish goes away first, the change can stay
     /// for the rest of the game: its OnDisable clean-up stops with an exception after the first effect (it removes from a list while

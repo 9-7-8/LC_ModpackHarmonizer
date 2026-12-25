@@ -3,7 +3,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Quota
 {
-    /// <summary>Added 0.1.20 (queue 5dr, untested by her say; MoneyForKills support is deprecated). With MoneyForKills keeping a met
+    /// <summary>Untested by her say (MoneyForKills support is deprecated). With MoneyForKills keeping a met
     /// quota until the deadline, the last day could loop at the Company (her live session, 2026-12-05): AutoFlyToCompany 1.0.1 sends the
     /// ship to Gordion whenever daysUntilDeadline is 0, and leaving the Company didn't use up the time left. StartOfRound.PassTimeToNextDay
     /// subtracts globalTimeAtEndOfDay - globalTime when daysUntilDeadline is 0, but at the Company the day's clock never starts, so

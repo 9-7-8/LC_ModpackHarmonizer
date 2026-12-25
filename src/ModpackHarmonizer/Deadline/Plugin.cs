@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Deadline
 {
-    /// <summary>The deadline part (added 2026-12-05, queue 5cb part 2; her answers "Patch it" and "Turn one command off"). Up to three
+    /// <summary>The deadline part. Up to three
     /// mods set the deadline length when a new quota starts (Configurable Quota 2.0.0, ProgressiveDeadline 2.0.0, ExtraDaysToDeadline
     /// 2.2.2), and the last one by load order won. Two mods sell extra deadline days at the terminal (ExtraDaysToDeadline's "buyday",
     /// Extend Deadline 1.0.4's "extend deadline"). This part:

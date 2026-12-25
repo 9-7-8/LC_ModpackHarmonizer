@@ -6,7 +6,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Suits
 {
-    /// <summary>The suits part (added 2026-12-03, no older mod): makes suit packs loaded by More Suits work together and with
+    /// <summary>The suits part (no older mod): makes suit packs loaded by More Suits work together and with
     /// everyone in the lobby. More Suits gives each suit the next free ID in the order it finds the pictures, so two players
     /// whose packs or load order differ see different suits under the same ID. This part makes every guest's suit IDs match the
     /// host's (by suit name), keeps shop suits buyable after that, reports suit packs that clash (the same suit name twice, the

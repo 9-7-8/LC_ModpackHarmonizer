@@ -5,7 +5,7 @@ using HarmonyLib;
 
 namespace ModpackHarmonizer.Dropship
 {
-    /// <summary>The FasterItemDropship part (added 2026-12-04, 0.1.3): FasterItemDropship 1.3.1 (FlipMods, last updated 2024-08-25) keeps
+    /// <summary>The FasterItemDropship part: FasterItemDropship 1.3.1 (FlipMods, last updated 2024-08-25) keeps
     /// its own copy of the ship's terminal, set only in a prefix on Terminal.Start. When that copy is missing, its prefix on
     /// ItemDropship.Update throws a NullReferenceException every frame on a moon, and the faster dropship doesn't work. This gives it
     /// the terminal the dropship itself uses. It does nothing without FasterItemDropship. ModpackHarmonizer.HarmonizerPlugin starts it

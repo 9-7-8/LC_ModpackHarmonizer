@@ -205,8 +205,11 @@ namespace ModpackHarmonizer.Tweaks
 
         static readonly Dictionary<string, string> mousePaths = new Dictionary<string, string>
         {
-            ["MouseLeft"] = "leftButton", ["MouseRight"] = "rightButton", ["MouseMiddle"] = "middleButton",
-            ["MouseBackButton"] = "backButton", ["MouseForwardButton"] = "forwardButton",
+            ["MouseLeft"] = "leftButton",
+            ["MouseRight"] = "rightButton",
+            ["MouseMiddle"] = "middleButton",
+            ["MouseBackButton"] = "backButton",
+            ["MouseForwardButton"] = "forwardButton",
         };
 
         internal static string PathOfKey(string key)
