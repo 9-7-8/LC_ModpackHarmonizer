@@ -49,7 +49,7 @@ def part_of(text, name):
     return text[text.index(start):text.index(end)]
 
 
-whole = read('README.md')
+whole = read('DEVELOPERS.md')
 readme = part_of(whole, 'kills')
 table = section('### Supported mods')
 for label in LABELS.values():

@@ -58,7 +58,7 @@ def has(text, mod):
     return f"{LINK}{mods[mod]['page']}/" in text
 
 
-whole = read('README.md')
+whole = read('DEVELOPERS.md')
 readme = part_of(whole, 'firing')
 roster = json.loads(read('src', 'ModpackHarmonizer', 'Firing', 'roster.json'))
 mods, lines = roster['mods'], roster['lines']
