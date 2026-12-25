@@ -678,6 +678,9 @@ its hook as before. It has no settings; its page under `harmonize` shows how man
 > **0.1.47: other mods' types are looked up by `TypeFinder`, not `AccessTools.TypeByName`.** Harmony's version lists every type of every
 > loaded assembly on each call. `TypeFinder.Find` asks each assembly for the one name and remembers the answer. In a 267-plugin pack
 > (one run each, 2026-12-19) this mod's loading went from 44.9 s to 5.0 s. `Awake` logs how long the parts took and the slowest of them.
+> 0.1.62: the last two string lookups (`AccessTools.Method("Type:Method")`, which calls `TypeByName` inside Harmony) went the same
+> way: the Saving part's ReservedItemSlotCore hook and the Suits part's More Suits patch. The loudness cap's two per-clip tables
+> (`levels`, `isVanilla`) start over past 20,000 entries, like `owners`.
 
 **The problem.** [FastStartup](https://thunderstore.io/c/lethal-company/p/flerouwu/LC_FastStartup/) 1.1.2 skips the splash
 screens: in its `Awake` it starts a loop on a background thread that calls `SplashScreen.Stop` until the game reaches its launch

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.62
+
+2026-12-24. Checked offline only (builds, the plan and order tests; not run in the game yet).
+
+- **A little faster to load in a big pack.** The Saving part and the Suits part still found one method each the slow way, which
+  lists every type of every installed mod (up to seconds each in a large pack without a fast-lookup patcher). Both now ask for
+  the one type by name, like every other part since 0.1.47. Nothing else changes.
+- The loudness cap's two per-sound tables no longer grow without limit in a very long session (they start over past 20,000 sounds).
+
 ## 0.1.61
 
 2026-12-24, released as a pre-release. Checked offline only (builds; checked against the decompiled Mirage 1.29.1; not run in the game yet).

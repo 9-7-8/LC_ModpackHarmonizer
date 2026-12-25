@@ -16,7 +16,9 @@ namespace ModpackHarmonizer.Suits
             try
             {
                 doing = "finding More Suits' StartOfRound.Start patch";
-                var moreSuits = AccessTools.Method("MoreSuits.MoreSuitsMod+StartOfRoundPatch:StartPatch")
+                // TypeFinder, not AccessTools.Method("Type:Method"): the string form lists every type of every mod (0.1.62)
+                var patchClass = TypeFinder.Find("MoreSuits.MoreSuitsMod+StartOfRoundPatch");
+                var moreSuits = (patchClass != null ? AccessTools.Method(patchClass, "StartPatch") : null)
                     ?? throw new MissingMethodException("MoreSuits.MoreSuitsMod+StartOfRoundPatch.StartPatch (a More Suits version this part doesn't know)");
                 doing = "patching it";
                 harmony.Patch(moreSuits, prefix: new HarmonyMethod(typeof(Ids), nameof(Ids.BeforeMoreSuits)), postfix: new HarmonyMethod(typeof(Ids), nameof(Ids.AfterMoreSuits)));

@@ -61,6 +61,9 @@ namespace ModpackHarmonizer.ModFixes
         int lowered;
         static readonly Dictionary<string, List<LoudClips.Clip>> table = new Dictionary<string, List<LoudClips.Clip>>(StringComparer.Ordinal);
         static readonly Dictionary<string, List<LoudClips.Clip>> vanilla = new Dictionary<string, List<LoudClips.Clip>>(StringComparer.Ordinal);
+        /// <summary>The most clips or sources remembered by instance ID before a table starts over (0.1.62: the two clip tables
+        /// only ever grew). They can all be worked out again; <see cref="replaces"/> can't, and holds only replacement clips.</summary>
+        const int MaxRemembered = 20000;
         /// <summary>Each clip's level by instance ID; NaN = not known.</summary>
         static readonly Dictionary<int, float> levels = new Dictionary<int, float>();
         /// <summary>Whether each clip is a vanilla clip (name and length in the vanilla list), by instance ID.</summary>
@@ -363,6 +366,7 @@ namespace ModpackHarmonizer.ModFixes
         {
             int id = clip.GetInstanceID();
             if (isVanilla.TryGetValue(id, out var v)) return v;
+            if (isVanilla.Count > MaxRemembered) isVanilla.Clear();
             v = false;
             if (vanilla.TryGetValue(clip.name ?? "", out var list))
                 foreach (var c in list) if (Mathf.Abs(c.Length - clip.length) < 0.05f) { v = true; break; }
@@ -374,6 +378,7 @@ namespace ModpackHarmonizer.ModFixes
         {
             int id = clip.GetInstanceID();
             if (levels.TryGetValue(id, out var known)) return known;
+            if (levels.Count > MaxRemembered) levels.Clear();
             float level = float.NaN;
             string name = clip.name ?? "";
             if (vanilla.TryGetValue(name, out var vlist))
@@ -429,7 +434,7 @@ namespace ModpackHarmonizer.ModFixes
         {
             int id = source.GetInstanceID();
             if (owners.TryGetValue(id, out var w)) return w;
-            if (owners.Count > 20000) owners.Clear();   // sources come and go (PlayClipAtPoint makes one each time): start over now and then
+            if (owners.Count > MaxRemembered) owners.Clear();   // sources come and go (PlayClipAtPoint makes one each time): start over now and then
             var owner = Owner.Game; var holder = Holder.None;
             foreach (var mb in source.GetComponentsInParent<MonoBehaviour>(true))
             {

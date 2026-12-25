@@ -15,7 +15,9 @@ namespace ModpackHarmonizer.Saving
         {
             try
             {
-                var hook = AccessTools.Method("ReservedItemSlotCore.SessionManager:OnSaveGameValues")
+                // TypeFinder, not AccessTools.Method("Type:Method"): the string form lists every type of every mod (0.1.62)
+                var manager = TypeFinder.Find("ReservedItemSlotCore.SessionManager");
+                var hook = (manager != null ? AccessTools.Method(manager, "OnSaveGameValues") : null)
                     ?? throw new MissingMethodException("ReservedItemSlotCore.SessionManager.OnSaveGameValues (a ReservedItemSlotCore version this part doesn't know)");
                 harmony.Patch(hook, prefix: new HarmonyMethod(typeof(Safety), nameof(SkipWhenQuitting)));
             }
